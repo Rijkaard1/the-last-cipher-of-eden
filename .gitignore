@@ -1,0 +1,14 @@
+# Report template from another project (kept only on this computer)
+Cooking_Game_EN.docx
+
+# Scratch and check files
+_track_check.pdf
+chk_*.png
+__pycache__/
+*.pyc
+
+# Local Claude settings
+.claude/
+
+# Unity rules for the game project are in TheLastCipherOfEden/.gitignore
+# (Library, Temp, Logs, obj, UserSettings, Build are not uploaded)

@@ -1,0 +1,956 @@
+{
+  "language": "JavaScript",
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which statement shows text in the console?",
+      "code": "",
+      "choices": [
+        "print(\"Hi\");",
+        "console.log(\"Hi\");",
+        "echo(\"Hi\");",
+        "System.out.println(\"Hi\");"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "console.log() writes the text to the console."
+    },
+    {
+      "id": 2,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(\"5\" + 3);",
+      "choices": [
+        "8",
+        "An error",
+        "53",
+        "5 3"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "When one side of + is text, JavaScript joins them as text: \"5\" + 3 gives \"53\"."
+    },
+    {
+      "id": 3,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which keyword creates a variable that cannot be given a new value later?",
+      "code": "",
+      "choices": [
+        "var",
+        "let",
+        "static",
+        "const"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "A const variable keeps the value it was given. let and var can be changed."
+    },
+    {
+      "id": 4,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(typeof 42);",
+      "choices": [
+        "number",
+        "int",
+        "integer",
+        "float"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "JavaScript has one type for all numbers, whole or decimal: number."
+    },
+    {
+      "id": 5,
+      "difficulty": "Beginner",
+      "type": "CorrectLoop",
+      "text": "Which loop prints the numbers 0, 1, 2, 3, 4?",
+      "code": "",
+      "choices": [
+        "for (let i = 1; i < 5; i++)",
+        "for (let i = 0; i <= 5; i++)",
+        "for (let i = 0; i < 5; i++)",
+        "for (i in 5)"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "It starts at 0 and keeps going while i is less than 5, so it stops after 4."
+    },
+    {
+      "id": 6,
+      "difficulty": "Beginner",
+      "type": "FindError",
+      "text": "This code crashes. What is the error?",
+      "code": "let x = 10;\nconsole.log(X);",
+      "choices": [
+        "let must be written as var",
+        "X is not the same name as x: JavaScript is case-sensitive",
+        "10 must be in quotes",
+        "console.log needs two values"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "x and X are two different names. X was never created, so this throws ReferenceError."
+    },
+    {
+      "id": 7,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(\"5\" - 3);",
+      "choices": [
+        "53",
+        "NaN",
+        "An error",
+        "2"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "- only works with numbers, so JavaScript turns \"5\" into the number 5. 5 - 3 = 2."
+    },
+    {
+      "id": 8,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which symbol starts a one-line comment in JavaScript?",
+      "code": "",
+      "choices": [
+        "//",
+        "#",
+        "--",
+        "<!--"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "Everything after // on a line is a comment."
+    },
+    {
+      "id": 9,
+      "difficulty": "Beginner",
+      "type": "CorrectDataStructure",
+      "text": "You want to keep the scores 90, 75 and 60 in order. Which line is correct?",
+      "code": "",
+      "choices": [
+        "let scores = (90, 75, 60);",
+        "let scores = <90, 75, 60>;",
+        "let scores = [90, 75, 60];",
+        "let scores = \"90 75 60\";"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "Square brackets make an array: an ordered list of values."
+    },
+    {
+      "id": 10,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(7 / 2);",
+      "choices": [
+        "3",
+        "3.5",
+        "4",
+        "3.0"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "JavaScript numbers keep their decimal part, so 7 / 2 is 3.5."
+    },
+    {
+      "id": 11,
+      "difficulty": "Beginner",
+      "type": "FindError",
+      "text": "Why does this code not run at all?",
+      "code": "let name = \"Eden;\nconsole.log(name);",
+      "choices": [
+        "The closing quote of the text is missing",
+        "name is a reserved word",
+        "let cannot hold text",
+        "console.log must be written as Console.Log"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "\"Eden needs a closing quote: \"Eden\". Without it, the rest of the line is not valid code."
+    },
+    {
+      "id": 12,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let a = [1, 2, 3];\na.push(4);\nconsole.log(a.length);",
+      "choices": [
+        "3",
+        "5",
+        "[1, 2, 3, 4]",
+        "4"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "push(4) adds a fourth item to the end of the array, so its length is 4."
+    },
+    {
+      "id": 13,
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "In Node.js, which line loads the module for reading and writing files?",
+      "code": "",
+      "choices": [
+        "const fs = require(\"file\");",
+        "const fs = require(\"fs\");",
+        "const fs = require(\"os\");",
+        "const fs = require(\"io\");"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "fs stands for file system. It has readFileSync, writeFileSync and more."
+    },
+    {
+      "id": 14,
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "Which line gives a random whole number from 1 to 6, like a dice?",
+      "code": "",
+      "choices": [
+        "Math.random(1, 6)",
+        "random.randint(1, 6)",
+        "Math.round(Math.random() * 6)",
+        "Math.floor(Math.random() * 6) + 1"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "Math.random() gives 0 up to (not including) 1. Times 6, rounded down, gives 0 to 5. Plus 1 gives 1 to 6."
+    },
+    {
+      "id": 15,
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "What goes wrong when this code runs?",
+      "code": "const user = null;\nconsole.log(user.name);",
+      "choices": [
+        "It prints null",
+        "It prints undefined",
+        "It crashes: you cannot read a property of null",
+        "It prints an empty line"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "user is null, so user.name throws TypeError. Check first, or use user?.name."
+    },
+    {
+      "id": 16,
+      "difficulty": "Amateur",
+      "type": "CorrectDataStructure",
+      "text": "You want to store visitor names with no duplicates. Which fits best?",
+      "code": "",
+      "choices": [
+        "new Set()",
+        "[]",
+        "\"\"",
+        "new Array(10)"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "A Set ignores a value that is already inside it, so every name is kept only once."
+    },
+    {
+      "id": 17,
+      "difficulty": "Amateur",
+      "type": "CorrectDataStructure",
+      "text": "You want to find a phone number quickly by the person's name. Which fits best?",
+      "code": "",
+      "choices": [
+        "[]",
+        "new Set()",
+        "new Map()",
+        "\"\""
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "A Map stores key and value pairs: the name is the key and the number is the value."
+    },
+    {
+      "id": 18,
+      "difficulty": "Amateur",
+      "type": "CorrectLoop",
+      "text": "You want each value of the array nums, not its position. Which loop gives the values?",
+      "code": "",
+      "choices": [
+        "for (const n in nums)",
+        "for (const n of nums)",
+        "for (const n = nums)",
+        "for each (n in nums)"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "for...of gives the values. for...in gives the positions (0, 1, 2 ...) as text."
+    },
+    {
+      "id": 19,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(0.1 + 0.2 === 0.3);",
+      "choices": [
+        "true",
+        "false",
+        "0.3",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "Computers store 0.1 and 0.2 with tiny rounding errors, so 0.1 + 0.2 is 0.30000000000000004."
+    },
+    {
+      "id": 20,
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "This code prints undefined instead of 5. Why?",
+      "code": "function add(a, b) {\n  const sum = a + b;\n}\nconsole.log(add(2, 3));",
+      "choices": [
+        "The function does not return sum",
+        "a and b must be numbers in quotes",
+        "const cannot be used inside a function",
+        "add must be called with new"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "A function without return gives back undefined. Add: return sum;"
+    },
+    {
+      "id": 21,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(1 == \"1\", 1 === \"1\");",
+      "choices": [
+        "true true",
+        "false false",
+        "false true",
+        "true false"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "== changes the types before comparing, so 1 == \"1\" is true. === also checks the type, so it is false."
+    },
+    {
+      "id": 22,
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "Which Node.js module joins folder and file names safely, as in join(\"data\", \"save.json\")?",
+      "code": "",
+      "choices": [
+        "require(\"folder\")",
+        "require(\"url\")",
+        "require(\"fs\")",
+        "require(\"path\")"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "The path module builds file paths with the right separator for the computer: path.join(\"data\", \"save.json\")."
+    },
+    {
+      "id": 23,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(x);\nvar x = 5;",
+      "choices": [
+        "5",
+        "undefined",
+        "An error",
+        "null"
+      ],
+      "correctIndex": 1,
+      "hint": "var is created before the code runs, but gets its value only on its own line.",
+      "explanation": "A var declaration is moved to the top of its function (hoisting), but its value is not. So x exists, but it is still undefined."
+    },
+    {
+      "id": 24,
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "You need fast lookup by key, and the keys can be numbers or objects, not only text. Which is the best choice?",
+      "code": "",
+      "choices": [
+        "A plain object {}",
+        "An array",
+        "new Map()",
+        "new Set()"
+      ],
+      "correctIndex": 2,
+      "hint": "A plain object turns every key into a string.",
+      "explanation": "A Map keeps every key as it is. A plain object turns every key into a string."
+    },
+    {
+      "id": 25,
+      "difficulty": "Professional",
+      "type": "CorrectModule",
+      "text": "In a modern JavaScript module, which line imports readFile from fs/promises?",
+      "code": "",
+      "choices": [
+        "import { readFile } from \"fs/promises\";",
+        "include readFile from \"fs/promises\";",
+        "using readFile = \"fs/promises\";",
+        "import readFile from fs/promises;"
+      ],
+      "correctIndex": 0,
+      "hint": "The module name is always in quotes, and a named export is in { }.",
+      "explanation": "import { name } from \"module\"; takes one named export from a module."
+    },
+    {
+      "id": 26,
+      "difficulty": "Professional",
+      "type": "CorrectLoop",
+      "text": "You need both the position and the value of each item in nums. Which loop works?",
+      "code": "",
+      "choices": [
+        "for (const i, v of nums)",
+        "for (const [i, v] in nums)",
+        "nums.forEach(v, i => {})",
+        "for (const [i, v] of nums.entries())"
+      ],
+      "correctIndex": 3,
+      "hint": "Arrays have a method that gives [index, value] pairs.",
+      "explanation": "entries() gives [index, value] pairs, and [i, v] takes each pair apart."
+    },
+    {
+      "id": 27,
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "This code should sort the numbers from small to big, but prints 1,10,9. Which change fixes it?",
+      "code": "const n = [10, 9, 1];\nn.sort();\nconsole.log(n.join(\",\"));",
+      "choices": [
+        "n.sort().reverse();",
+        "n.sort((a, b) => a - b);",
+        "n.sort(Number);",
+        "n.sort(\"number\");"
+      ],
+      "correctIndex": 1,
+      "hint": "Without a compare function, sort() treats every value as text.",
+      "explanation": "sort() with nothing inside compares the values as text, and \"10\" comes before \"9\". (a, b) => a - b compares numbers."
+    },
+    {
+      "id": 28,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "const r = [1, 2, 3]\n  .map(x => x * 2)\n  .filter(x => x > 2);\nconsole.log(r.join(\",\"));",
+      "choices": [
+        "2,4,6",
+        "4,6",
+        "6",
+        "1,2,3"
+      ],
+      "correctIndex": 1,
+      "hint": "Do the map() first, then the filter().",
+      "explanation": "map() doubles every number: 2, 4, 6. filter() then keeps only the ones above 2: 4 and 6."
+    },
+    {
+      "id": 29,
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "This code should print 6 but prints [object Promise]1. What is missing?",
+      "code": "async function getData() {\n  return 5;\n}\nconst v = getData();\nconsole.log(v + 1);",
+      "choices": [
+        "return must be written as resolve",
+        "async must be removed from getData",
+        "The result must be awaited: const v = await getData();",
+        "v + 1 must be written as v++"
+      ],
+      "correctIndex": 2,
+      "hint": "What does an async function give back?",
+      "explanation": "An async function always gives back a Promise. await waits for the Promise and takes out its value."
+    },
+    {
+      "id": 30,
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "An undo button must always undo the most recent action first. Which fits best?",
+      "code": "",
+      "choices": [
+        "An array used with push() and shift()",
+        "A Set",
+        "A string",
+        "An array used with push() and pop()"
+      ],
+      "correctIndex": 3,
+      "hint": "Last in, first out.",
+      "explanation": "push() and pop() both work at the end of the array, so the last action in is the first out (a stack)."
+    },
+    {
+      "id": 31,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "const fs = [];\nfor (var i = 0; i < 3; i++) {\n  fs.push(() => i);\n}\nconsole.log(fs.map(f => f()).join(\"\"));",
+      "choices": [
+        "012",
+        "333",
+        "000",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "hint": "var does not make a new i for each pass of the loop. let does.",
+      "explanation": "var makes one shared i for the whole loop. The functions run after the loop, when i is 3. With let, each loop gets its own i."
+    },
+    {
+      "id": 32,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "In which order are the letters printed?",
+      "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");",
+      "choices": [
+        "A B C D",
+        "A D B C",
+        "A C D B",
+        "A D C B"
+      ],
+      "correctIndex": 3,
+      "hint": "Promise callbacks run before timer callbacks.",
+      "explanation": "Normal code runs first (A, D). Then promise callbacks (C). Then timers, even with 0 ms (B)."
+    },
+    {
+      "id": 33,
+      "difficulty": "Legend",
+      "type": "CorrectDataStructure",
+      "text": "Tasks are added all the time, and you must always take out the task with the smallest number first. Which is the most efficient?",
+      "code": "",
+      "choices": [
+        "An array sorted again after every push",
+        "A binary heap (a priority queue)",
+        "A Set",
+        "A Map"
+      ],
+      "correctIndex": 1,
+      "hint": "Sorting the whole array every time is slow. One tree-shaped structure always keeps the smallest item on top.",
+      "explanation": "A heap adds an item and removes the smallest one in logarithmic time. JavaScript has none built in, so you write one or use a library."
+    },
+    {
+      "id": 34,
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code should print 5 but prints undefined. Which change fixes it?",
+      "code": "const timer = {\n  seconds: 5,\n  start() {\n    [1].forEach(function () {\n      console.log(this.seconds);\n    });\n  }\n};\ntimer.start();",
+      "choices": [
+        "Write the callback as an arrow function: [1].forEach(() => { ... })",
+        "Rename seconds to this.seconds",
+        "Make timer a class",
+        "Change const timer to let timer"
+      ],
+      "correctIndex": 0,
+      "hint": "Which kind of function does not have its own this?",
+      "explanation": "A normal function gets its own this. An arrow function uses the this of start(), which is timer."
+    },
+    {
+      "id": 35,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(typeof NaN, NaN === NaN);",
+      "choices": [
+        "number false",
+        "NaN true",
+        "undefined false",
+        "number true"
+      ],
+      "correctIndex": 0,
+      "hint": "NaN is never equal to anything, not even to NaN.",
+      "explanation": "NaN (Not a Number) still has the type number, and NaN is the only value not equal to itself. Use Number.isNaN()."
+    },
+    {
+      "id": 36,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(10 % 3);",
+      "choices": [
+        "3",
+        "1",
+        "0",
+        "3.33"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "% gives the remainder of a division: 10 divided by 3 is 3, with 1 left over."
+    },
+    {
+      "id": 37,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(\"Eden\".length);",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "Eden"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "length gives the number of characters in the text: E, d, e, n."
+    },
+    {
+      "id": 38,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which keyword creates a function in JavaScript?",
+      "code": "",
+      "choices": [
+        "def",
+        "func",
+        "function",
+        "method"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "function starts a function, for example: function greet() { ... }"
+    },
+    {
+      "id": 39,
+      "difficulty": "Beginner",
+      "type": "FindError",
+      "text": "Why does this code not run at all?",
+      "code": "let total = 5;\nif (total > 3 {\n  console.log(\"big\");\n}",
+      "choices": [
+        "The closing bracket ) is missing after total > 3",
+        "let must be written as var",
+        "console.log needs a semicolon",
+        "3 must be in quotes"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "The condition of an if must be inside round brackets: if (total > 3) {"
+    },
+    {
+      "id": 40,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(3 > 2 && 2 > 5);",
+      "choices": [
+        "true",
+        "false",
+        "1",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "&& is true only when both sides are true. 3 > 2 is true, but 2 > 5 is false."
+    },
+    {
+      "id": 41,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(\"Hello\".toUpperCase()[1]);",
+      "choices": [
+        "e",
+        "H",
+        "E",
+        "L"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "toUpperCase() gives \"HELLO\", and [1] is the second character, because counting starts at 0."
+    },
+    {
+      "id": 42,
+      "difficulty": "Amateur",
+      "type": "CorrectLoop",
+      "text": "Which loop prints 10, 8, 6, 4, 2?",
+      "code": "",
+      "choices": [
+        "for (let i = 10; i > 0; i -= 2)",
+        "for (let i = 10; i >= 0; i -= 2)",
+        "for (let i = 2; i <= 10; i += 2)",
+        "for (let i = 10; i > 2; i -= 2)"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "It starts at 10, goes down by 2, and stops before 0. The second one also prints 0."
+    },
+    {
+      "id": 43,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "const words = [\"sun\", \"moon\"];\nconsole.log(words.join(\"-\"));",
+      "choices": [
+        "sun,moon",
+        "sun-moon",
+        "sunmoon",
+        "[sun-moon]"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "join() puts the text it is given between the items of the array."
+    },
+    {
+      "id": 44,
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "What goes wrong when this code runs?",
+      "code": "const max = 5;\nmax = 6;\nconsole.log(max);",
+      "choices": [
+        "It crashes with TypeError: a const cannot be given a new value",
+        "It prints 6",
+        "It prints 5",
+        "It crashes because max is a reserved word"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "A const variable keeps its first value. Giving it a new one throws TypeError. Use let if it must change."
+    },
+    {
+      "id": 45,
+      "difficulty": "Amateur",
+      "type": "CorrectDataStructure",
+      "text": "You want to keep one player's name, score and level together and read them by name, for example player.score. Which line is correct?",
+      "code": "",
+      "choices": [
+        "const player = { name: \"Ann\", score: 90, level: 3 };",
+        "const player = [name, score, level];",
+        "const player = (\"Ann\", 90, 3);",
+        "const player = \"Ann 90 3\";"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "An object keeps values under names (keys), so player.score reads the score."
+    },
+    {
+      "id": 46,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "const [first, ...rest] = [1, 2, 3];\nconsole.log(first, rest.length);",
+      "choices": [
+        "1 2",
+        "1 3",
+        "[1] 2",
+        "1 [2, 3]"
+      ],
+      "correctIndex": 0,
+      "hint": "...rest collects all the items that are left over.",
+      "explanation": "first takes the first item, and ...rest collects all the items that are left: [2, 3], which has a length of 2."
+    },
+    {
+      "id": 47,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "const user = { name: \"Ann\" };\nconsole.log(user.address?.city ?? \"none\");",
+      "choices": [
+        "undefined",
+        "none",
+        "An error",
+        "null"
+      ],
+      "correctIndex": 1,
+      "hint": "?. does not crash when the value before it is missing.",
+      "explanation": "?. stops and gives undefined because there is no address, and ?? replaces undefined with \"none\"."
+    },
+    {
+      "id": 48,
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "This function should print true, but it prints false. Why?",
+      "code": "function hasEven(nums) {\n  nums.forEach(n => {\n    if (n % 2 === 0) return true;\n  });\n  return false;\n}\nconsole.log(hasEven([1, 2, 3]));",
+      "choices": [
+        "return only leaves the arrow function inside forEach; use nums.some() instead",
+        "2 % 2 is not 0",
+        "forEach skips the second item",
+        "return true must be written as return (true)"
+      ],
+      "correctIndex": 0,
+      "hint": "Which function does that return statement leave?",
+      "explanation": "The return true ends only the small arrow function. forEach goes on, and hasEven() still returns false."
+    },
+    {
+      "id": 49,
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "You must count how many times each word appears in a text. Which structure fits best?",
+      "code": "",
+      "choices": [
+        "A Map from each word to its count",
+        "An array of the words",
+        "A Set of the words",
+        "One long string"
+      ],
+      "correctIndex": 0,
+      "hint": "Each word must be linked to a number.",
+      "explanation": "A Map links each word (the key) to its count (the value) and finds it quickly."
+    },
+    {
+      "id": 50,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "const a = { n: 1 };\nconst b = { ...a };\nb.n = 2;\nconsole.log(a.n, b.n);",
+      "choices": [
+        "2 2",
+        "1 1",
+        "1 2",
+        "2 1"
+      ],
+      "correctIndex": 2,
+      "hint": "Is b the same object as a, or a new copy?",
+      "explanation": "{ ...a } makes a new object with a copy of the values, so changing b does not change a."
+    },
+    {
+      "id": 51,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "function counter() {\n  let count = 0;\n  return () => ++count;\n}\nconst c = counter();\nc();\nc();\nconsole.log(c());",
+      "choices": [
+        "1",
+        "0",
+        "undefined",
+        "3"
+      ],
+      "correctIndex": 3,
+      "hint": "The same count is kept between the calls.",
+      "explanation": "The arrow function remembers count from counter() (a closure). Each call adds 1, so the third call gives 3."
+    },
+    {
+      "id": 52,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(typeof null);",
+      "choices": [
+        "null",
+        "undefined",
+        "object",
+        "number"
+      ],
+      "correctIndex": 2,
+      "hint": "This is a famous old mistake in the language.",
+      "explanation": "typeof null gives \"object\". It is a mistake from the first version of JavaScript that was never changed."
+    },
+    {
+      "id": 53,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "const wait = (v, t) =>\n  new Promise(r => setTimeout(() => r(v), t));\nPromise.all([wait(\"a\", 30), wait(\"b\", 10)])\n  .then(r => console.log(r.join(\"\")));",
+      "choices": [
+        "ba",
+        "ab",
+        "a",
+        "b"
+      ],
+      "correctIndex": 1,
+      "hint": "Is the order of the results the order they finished, or the order of the list?",
+      "explanation": "\"b\" finishes first, but Promise.all() keeps the results in the order of the list: \"a\", then \"b\"."
+    },
+    {
+      "id": 54,
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code should print same, but it prints different. Why?",
+      "code": "const a = [1, 2];\nconst b = [1, 2];\nconsole.log(a === b ? \"same\" : \"different\");",
+      "choices": [
+        "=== checks if a and b are the same object, not if their items match",
+        "The arrays have different lengths",
+        "=== cannot be used with arrays",
+        "The items must be strings"
+      ],
+      "correctIndex": 0,
+      "hint": "Are a and b one array or two arrays?",
+      "explanation": "a and b are two separate arrays that happen to hold the same items. === compares the objects, not their contents."
+    },
+    {
+      "id": 55,
+      "difficulty": "Legend",
+      "type": "CorrectDataStructure",
+      "text": "You must keep extra data for some objects, and the data must disappear when an object is no longer used, so memory is not wasted. Which structure is built for this?",
+      "code": "",
+      "choices": [
+        "WeakMap",
+        "Map",
+        "Array",
+        "Set"
+      ],
+      "correctIndex": 0,
+      "hint": "One structure does not keep its keys alive by itself.",
+      "explanation": "A WeakMap does not keep its keys alive. When an object is no longer used, its entry can be removed by itself."
+    }
+  ],
+  "finalChallenge": {
+    "title": "The Last Cipher",
+    "description": "The Boss Bug has broken the program that prints the passcode of the cell. Find every wrong line and choose the right fix. You may make 3 mistakes.",
+    "lines": [
+      "const { format } = require(\"utils\");",
+      "",
+      "const cipher = [72, 79, 80, 69];",
+      "const chars = {};",
+      "for (let i = 0; i <= cipher.length; i++) {",
+      "  chars.push(String.fromCharCode(cipher[i]));",
+      "}",
+      "const word = chars.join(\"\");",
+      "",
+      "const code = 1;",
+      "for (let n = 1; n <= 6; n++) {",
+      "  code *= n;",
+      "}",
+      "console.log(format(\"%s-%d\", word, code));"
+    ],
+    "errors": [
+      {
+        "line": 1,
+        "hint": "Node's built-in module names are short. Check the name inside require().",
+        "fixChoices": [
+          "const { format } = require(\"format\");",
+          "import format from \"utils\";",
+          "const { format } = require(\"util\");",
+          "const format = require(\"util\");"
+        ],
+        "correctFixIndex": 2,
+        "explanation": "Wrong module: Node's built-in module is called util, and format is taken out of it with { }."
+      },
+      {
+        "line": 4,
+        "hint": "push() and join() are used on chars. Which kind of value has them?",
+        "fixChoices": [
+          "const chars = [];",
+          "const chars = \"\";",
+          "const chars = new Set();",
+          "const chars = 0;"
+        ],
+        "correctFixIndex": 0,
+        "explanation": "Wrong data structure: push() and join() belong to arrays, so chars must be []."
+      },
+      {
+        "line": 5,
+        "hint": "The last index is length - 1. Does this loop stop in time?",
+        "fixChoices": [
+          "for (let i = 1; i <= cipher.length; i++) {",
+          "for (let i = 1; i < cipher.length; i++) {",
+          "for (let i = 0; i < cipher.length - 1; i++) {",
+          "for (let i = 0; i < cipher.length; i++) {"
+        ],
+        "correctFixIndex": 3,
+        "explanation": "Wrong loop: the last index is length - 1, so the loop must stop while i < cipher.length."
+      },
+      {
+        "line": 10,
+        "hint": "code is changed later by code *= n. Can a const be changed?",
+        "fixChoices": [
+          "const code = 0;",
+          "let code = 1;",
+          "var code;",
+          "let code = 0;"
+        ],
+        "correctFixIndex": 1,
+        "explanation": "A const cannot be changed, but code *= n changes it. It must be let, and it must start at 1."
+      }
+    ],
+    "passcode": "HOPE-720"
+  }
+}

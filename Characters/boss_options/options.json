@@ -1,0 +1,17 @@
+{
+  "title": "The Boss Bug: 4 Designs",
+  "subtitle": "The final enemy, in the Byte Spider's family. Below each: the Boss next to the Coder and a normal Bug, at game size.",
+  "pair_height": 150,
+  "pair_label": "with the Coder and a Bug,",
+  "also": [{"file": "bug.svg", "height": 52}],
+  "options": [
+    {"file": "boss_1_overlord.svg", "name": "The Overlord",
+     "text": "A giant Byte Spider in gold armour: a crown of circuit spikes, three red eyes, a striped back, thick legs with spiked gold tips and big fangs. The king of the Bugs."},
+    {"file": "boss_2_kernel.svg", "name": "The Kernel",
+     "text": "Its body is a computer chip with gold pins and the word KERNEL, one huge red eye in a gold core ring, and eight legs growing out of the pins. The heart of the system."},
+    {"file": "boss_3_webmaster.svg", "name": "The Web Master",
+     "text": "Waits in the middle of a gold web of code, with six small red eyes and one big one, holding the gold padlock of her cell. Ties straight into the story."},
+    {"file": "boss_4_fatal_error.svg", "name": "The Fatal Error",
+     "text": "Its body is an old computer monitor showing an angry red pixel face and FATAL ERROR, with cables for antennae and eight legs. Every programmer's nightmare."}
+  ]
+}

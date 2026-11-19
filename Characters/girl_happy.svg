@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560">
+  <!-- Girl design 2: The Girl of Eden. Long wavy hair with a gold headband, a cream dress with a gold
+       belt and a red hem, holding a red apple - a nod to the game's name, Eden. -->
+  <ellipse cx="200" cy="530" rx="100" ry="12" fill="#000000" opacity="0.28"/>
+
+  <!-- long wavy hair (behind the body) -->
+  <path d="M124 150 Q104 220 120 270 Q110 300 128 336 L272 336 Q290 300 280 270 Q296 220 276 150 Z" fill="#4a2c20"/>
+
+  <!-- legs and red flat shoes -->
+  <rect x="172" y="396" width="20" height="108" rx="9" fill="#e0ad80"/>
+  <rect x="208" y="396" width="20" height="108" rx="9" fill="#d9a678"/>
+  <ellipse cx="180" cy="512" rx="22" ry="11" fill="#d1495b"/>
+  <ellipse cx="220" cy="512" rx="22" ry="11" fill="#b83d4e"/>
+
+  <!-- right arm (down) -->
+  <path d="M252 264 Q278 308 270 352" stroke="#e8b88a" stroke-width="24" stroke-linecap="round" fill="none"/>
+  <circle cx="269" cy="360" r="14" fill="#e8b88a"/>
+
+  <!-- dress: cream, gold belt, red hem -->
+  <path d="M150 250 Q200 232 250 250 L262 302 L294 412 Q200 428 106 412 L138 302 Z" fill="#e8e2cf"/>
+  <path d="M138 300 Q200 312 262 300 L264 314 Q200 326 136 314 Z" fill="#c9a24b"/>
+  <circle cx="200" cy="314" r="6" fill="#d1495b"/>
+  <path d="M110 398 Q200 414 290 398 L294 412 Q200 428 106 412 Z" fill="#d1495b"/>
+  <!-- puffed sleeves -->
+  <ellipse cx="146" cy="262" rx="20" ry="16" fill="#e8e2cf"/>
+  <ellipse cx="254" cy="262" rx="20" ry="16" fill="#e8e2cf"/>
+  <path d="M182 246 Q200 262 218 246" stroke="#c9a24b" stroke-width="3" fill="none"/>
+
+  <!-- left arm holding the apple in front -->
+  <path d="M146 270 Q130 306 166 330" stroke="#e8b88a" stroke-width="24" stroke-linecap="round" fill="none"/>
+  <circle cx="182" cy="336" r="18" fill="#d1495b"/>
+  <circle cx="176" cy="330" r="5" fill="#e8798a" opacity="0.7"/>
+  <path d="M182 318 Q184 310 188 306" stroke="#5a3b26" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M188 310 Q200 302 204 312 Q194 318 188 310 Z" fill="#c9a24b"/>
+  <circle cx="166" cy="334" r="13" fill="#e8b88a"/>
+
+  <!-- neck -->
+  <rect x="190" y="210" width="20" height="34" rx="6" fill="#d9a678"/>
+
+  <!-- head -->
+  <circle cx="200" cy="150" r="72" fill="#e8b88a"/>
+  <!-- wavy fringe, parted in the middle -->
+  <path d="M126 160 Q118 84 200 76 Q282 84 274 160 Q270 120 248 108 Q236 130 214 116 Q206 104 200 100
+           Q194 104 186 116 Q164 130 152 108 Q130 120 126 160 Z" fill="#4a2c20"/>
+  <path d="M126 160 Q116 196 132 214 Q122 186 132 160 Z M274 160 Q284 196 268 214 Q278 186 268 160 Z" fill="#4a2c20"/>
+  <!-- gold headband with a small apple -->
+  <path d="M136 116 Q200 66 264 116" stroke="#c9a24b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <circle cx="200" cy="83" r="7" fill="#d1495b"/>
+  <path d="M200 76 Q204 70 210 70" stroke="#c9a24b" stroke-width="2.5" fill="none"/>
+  <!-- face: happy -->
+  <path d="M163 139 Q175 132 187 137" stroke="#4a2c20" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M213 137 Q225 132 237 139" stroke="#4a2c20" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M166 163 Q176 152 186 163" stroke="#14182b" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M214 163 Q224 152 234 163" stroke="#14182b" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M166 158 L161 154 M234 158 L239 154" stroke="#14182b" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="158" cy="182" rx="12" ry="7" fill="#d1495b" opacity="0.5"/>
+  <ellipse cx="242" cy="182" rx="12" ry="7" fill="#d1495b" opacity="0.5"/>
+  <path d="M184 186 Q200 190 216 186 Q214 206 200 207 Q186 206 184 186 Z" fill="#7a3b2e"/>
+  <path d="M190 199 Q200 193 210 199 Q205 206 200 206 Q195 206 190 199 Z" fill="#d1495b"/>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- Boss design 4: The Fatal Error. A spider whose body is an old computer monitor. Its screen shows an
+       angry red pixel face and FATAL ERROR, cables stick out like antennae, and eight legs carry it. -->
+  <ellipse cx="200" cy="372" rx="168" ry="16" fill="#000000" opacity="0.35"/>
+
+  <!-- cables like antennae -->
+  <path d="M162 92 Q140 50 104 44" stroke="#3a2d52" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M238 92 Q262 50 298 44" stroke="#3a2d52" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <rect x="88" y="34" width="20" height="16" rx="3" fill="#c9a24b"/>
+  <rect x="294" y="34" width="20" height="16" rx="3" fill="#c9a24b"/>
+  <path d="M84 38 L76 34 M84 46 L76 50 M318 38 L326 34 M318 46 L326 50" stroke="#c9a24b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- eight legs -->
+  <g stroke="#3a2d52" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M100 150 L54 108 L18 146"/>
+    <path d="M96 200 L36 196 L12 248"/>
+    <path d="M100 248 L44 280 L30 336"/>
+    <path d="M136 290 L104 336 L100 372"/>
+    <path d="M300 150 L346 108 L382 146"/>
+    <path d="M304 200 L364 196 L388 248"/>
+    <path d="M300 248 L356 280 L370 336"/>
+    <path d="M264 290 L296 336 L300 372"/>
+  </g>
+  <g fill="#c9a24b">
+    <circle cx="54" cy="108" r="8"/><circle cx="36" cy="196" r="8"/><circle cx="44" cy="280" r="8"/>
+    <circle cx="104" cy="336" r="7"/><circle cx="346" cy="108" r="8"/><circle cx="364" cy="196" r="8"/>
+    <circle cx="356" cy="280" r="8"/><circle cx="296" cy="336" r="7"/>
+  </g>
+
+  <!-- the monitor -->
+  <rect x="92" y="88" width="216" height="200" rx="22" fill="#3a2d52"/>
+  <rect x="110" y="106" width="180" height="140" rx="10" fill="#0b0e1a"/>
+  <rect x="110" y="106" width="180" height="140" rx="10" fill="none" stroke="#c9a24b" stroke-width="3"/>
+  <!-- angry pixel face on the screen -->
+  <g fill="#d1495b" shape-rendering="crispEdges">
+    <rect x="146" y="136" width="12" height="12"/><rect x="158" y="148" width="12" height="12"/>
+    <rect x="146" y="160" width="12" height="12"/><rect x="170" y="160" width="12" height="12"/>
+    <rect x="242" y="136" width="12" height="12"/><rect x="230" y="148" width="12" height="12"/>
+    <rect x="242" y="160" width="12" height="12"/><rect x="218" y="160" width="12" height="12"/>
+    <rect x="164" y="196" width="72" height="10"/><rect x="152" y="206" width="12" height="10"/>
+    <rect x="236" y="206" width="12" height="10"/>
+  </g>
+  <text x="200" y="236" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#d1495b"
+        text-anchor="middle" letter-spacing="2">FATAL ERROR</text>
+  <!-- the power light and buttons -->
+  <circle cx="276" cy="266" r="6" fill="#d1495b"/>
+  <rect x="124" y="261" width="40" height="10" rx="4" fill="#c9a24b"/>
+  <!-- fangs under the monitor -->
+  <path d="M178 286 L188 322 L198 286 Z" fill="#e8e2cf"/>
+  <path d="M202 286 L212 322 L222 286 Z" fill="#e8e2cf"/>
+</svg>

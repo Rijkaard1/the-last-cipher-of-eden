@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Cipher of Eden - Design Diagrams</title>
+<style>
+ body { font-family: "Times New Roman", serif; margin: 24px; background: #fff; color: #000; }
+ h1 { text-align: center; }
+ h2 { border-bottom: 1px solid #999; margin-top: 40px; }
+ pre.mermaid { text-align: center; background: #fff; }
+ #errors { color: #b00020; white-space: pre-wrap; }
+</style></head><body>
+<h1>The Last Cipher of Eden - Design Diagrams</h1>
+<div id="errors"></div>
+<h2>1. Use Case Diagram</h2>
+<pre class="mermaid">flowchart LR
+    Player([&quot;Player&quot;])
+
+    subgraph SYS[&quot;The Last Cipher of Eden&quot;]
+        direction TB
+        UC1([&quot;Start Adventure&quot;])
+        UC2([&quot;View How to Play&quot;])
+        UC3([&quot;Read Story and Briefing&quot;])
+        UC4([&quot;Choose Programming Language&quot;])
+        UC5([&quot;Answer Question&quot;])
+        UC6([&quot;View Question Warning&quot;])
+        UC7([&quot;Use Hint&quot;])
+        UC8([&quot;Receive Map Reward&quot;])
+        UC9([&quot;Fix Final Program&quot;])
+        UC10([&quot;Watch Story Scene&quot;])
+        UC11([&quot;Pause Game&quot;])
+        UC12([&quot;Resume Game&quot;])
+        UC13([&quot;Leave Adventure&quot;])
+        UC14([&quot;Turn Sound On or Off&quot;])
+        UC15([&quot;Try Again&quot;])
+        UC16([&quot;Return to Main Menu&quot;])
+        UC17([&quot;Exit Game&quot;])
+    end
+
+    Player --- UC1
+    Player --- UC2
+    Player --- UC5
+    Player --- UC9
+    Player --- UC11
+    Player --- UC12
+    Player --- UC14
+    Player --- UC15
+    Player --- UC16
+    Player --- UC17
+
+    UC1 -. &quot;include&quot; .-&gt; UC3
+    UC1 -. &quot;include&quot; .-&gt; UC4
+    UC5 -. &quot;include&quot; .-&gt; UC6
+    UC7 -. &quot;extend&quot; .-&gt; UC5
+    UC8 -. &quot;extend&quot; .-&gt; UC5
+    UC7 -. &quot;extend&quot; .-&gt; UC9
+    UC9 -. &quot;include&quot; .-&gt; UC10
+    UC13 -. &quot;extend&quot; .-&gt; UC11
+
+    classDef actor fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
+    classDef usecase fill:#eef3fb,stroke:#1f3a68,color:#000000
+    class Player actor
+    class UC1,UC2,UC3,UC4,UC5,UC6,UC7,UC8,UC9,UC10,UC11,UC12,UC13,UC14,UC15,UC16,UC17 usecase
+</pre>
+<h2>2. Sequence Diagrams</h2>
+<h3>2.1 Start Adventure and Choose Language</h3>
+<pre class="mermaid">sequenceDiagram
+    actor Player
+    participant UI as UIManager
+    participant BR as BriefingScene
+    participant GM as GameManager
+    participant QL as QuestionLoader
+    participant GS as GameSession
+    participant QB as QuestionBank
+    participant Cell as BugCell
+
+    Player-&gt;&gt;UI: Select Start Adventure
+    UI-&gt;&gt;BR: ShowPage(story)
+    BR--&gt;&gt;Player: The sad Coder tells the story
+    Player-&gt;&gt;BR: Next
+    BR--&gt;&gt;Player: How it works, then the warning with the Byte Spider
+    Player-&gt;&gt;UI: Confirm the briefing
+    UI--&gt;&gt;Player: Show the 9 programming languages
+    Player-&gt;&gt;UI: Choose one language
+    UI-&gt;&gt;GM: StartAdventure(language)
+    GM-&gt;&gt;QL: Load(language)
+    QL--&gt;&gt;GM: QuestionBank (55 questions and the final program)
+    GM-&gt;&gt;GS: new GameSession(bank), Start()
+    GS-&gt;&gt;Cell: Reset() bugs = 0, streak = 0
+    GS-&gt;&gt;QB: DrawLevel(Beginner)
+    QB--&gt;&gt;GS: 12 of the 17 Beginner questions, in a random order
+    GM--&gt;&gt;UI: LevelStarted(Beginner)
+    UI--&gt;&gt;Player: Level introduction with her cell (no Byte Spiders yet)
+</pre>
+<h3>2.2 Answer a Question</h3>
+<pre class="mermaid">sequenceDiagram
+    actor Player
+    participant QUI as QuestionUI
+    participant GM as GameManager
+    participant GS as GameSession
+    participant T as CountdownTimer
+    participant Cell as BugCell
+    participant RE as ReactionUI
+
+    GM-&gt;&gt;QUI: QuestionReady(question)
+    QUI--&gt;&gt;Player: Warning card: type, time limit, her cell
+    Player-&gt;&gt;QUI: Ready
+    QUI-&gt;&gt;GM: BeginQuestion()
+    GM-&gt;&gt;GS: BeginQuestion()
+    GS-&gt;&gt;T: Start(timeLimit)
+    QUI--&gt;&gt;Player: Question, code and 4 answers
+
+    loop every frame while the timer runs
+        GM-&gt;&gt;T: Tick(deltaTime)
+        GM--&gt;&gt;QUI: TimerChanged(secondsLeft)
+    end
+
+    opt Professional or Legend level
+        Player-&gt;&gt;QUI: Show Hint
+        QUI-&gt;&gt;GM: UseHint()
+        GM--&gt;&gt;QUI: hint text
+    end
+
+    alt Player answers in time
+        Player-&gt;&gt;QUI: Select an answer
+        QUI-&gt;&gt;GM: SubmitAnswer(choice)
+        GM-&gt;&gt;GS: SubmitAnswer(choice)
+    else Time runs out
+        GM-&gt;&gt;GS: TimeUp() counts as wrong
+    end
+    GS-&gt;&gt;T: Stop()
+
+    alt Answer is correct
+        GS-&gt;&gt;Cell: AddCorrect()
+        opt 3 correct in a row and bugs above 0
+            Cell-&gt;&gt;Cell: remove 1 bug, streak = 0
+        end
+    else Answer is wrong or the time ran out
+        GS-&gt;&gt;Cell: AddBug(), streak = 0
+    end
+    GS--&gt;&gt;GM: AnswerResult
+    GM--&gt;&gt;QUI: AnswerResolved(result)
+    QUI--&gt;&gt;Player: Correct or Wrong, the explanation, the bug counter
+    GM--&gt;&gt;RE: AnswerResolved(result)
+    RE--&gt;&gt;Player: Wrong: a Byte Spider drops. 3 in a row: the happy Coder praises the player
+
+    Player-&gt;&gt;QUI: Continue
+    QUI-&gt;&gt;GM: Continue()
+    alt 5 bugs in the cell
+        GM--&gt;&gt;QUI: GameEnded(GameOver)
+        QUI--&gt;&gt;Player: Defeat scene, then the game over screen
+    else The level has more questions
+        GM--&gt;&gt;QUI: QuestionReady(next question)
+    else The level is complete
+        GM--&gt;&gt;QUI: LevelCompleted(level)
+        QUI--&gt;&gt;Player: Treasure Map: the Coder walks to the next stop
+    end
+</pre>
+<h3>2.3 Final Challenge and the Endings</h3>
+<pre class="mermaid">sequenceDiagram
+    actor Player
+    participant FUI as FinalUI
+    participant ST as StoryUI
+    participant BW as BossWatcher
+    participant GS as GameSession
+    participant FC as FinalChallenge
+    participant Cell as BugCell
+
+    GS-&gt;&gt;FC: StartFinalChallenge() after the Legend map
+    FUI-&gt;&gt;ST: Play(BossScene)
+    ST--&gt;&gt;Player: The darkness, the Overlord laughs, the shivering Coder asks for help
+    Player-&gt;&gt;ST: READY TO GO
+    FUI--&gt;&gt;Player: The broken program, Wrong fixes 0 / 3
+    BW--&gt;&gt;Player: I am watching you, little coder.
+
+    loop until all errors are fixed, the 4th wrong fix, or 5 bugs
+        opt once: Show Hint
+            Player-&gt;&gt;FUI: Show Hint
+            FUI-&gt;&gt;GS: UseFinalHint()
+            GS-&gt;&gt;FC: UseHint()
+            FC--&gt;&gt;FUI: first line with an error and its clue (the line turns gold)
+        end
+        Player-&gt;&gt;FUI: Click a line
+        FUI-&gt;&gt;GS: SelectLine(line)
+        alt The line has no error
+            GS-&gt;&gt;Cell: AddBug()
+            BW--&gt;&gt;Player: Another Byte Spider enters her cell.
+        else The line has an error
+            FUI--&gt;&gt;Player: Show 4 possible fixes
+            Player-&gt;&gt;FUI: Choose a fix
+            FUI-&gt;&gt;GS: SubmitFix(line, fix)
+            GS-&gt;&gt;FC: CheckFix(line, fix)
+            alt Right fix
+                FC--&gt;&gt;FUI: Fixed: the line turns green
+            else Wrong fix
+                FC-&gt;&gt;FC: mistakes = mistakes + 1
+                BW--&gt;&gt;Player: The Overlord warns how many mistakes are left
+            end
+        end
+    end
+
+    alt All errors fixed (Victory)
+        FC--&gt;&gt;FUI: RevealPasscode()
+        FUI-&gt;&gt;ST: Play(VictoryBattle)
+        ST--&gt;&gt;Player: The power ball hits the Overlord, he growls and gives the passcode
+        FUI--&gt;&gt;Player: The map: the Coder walks to her cell
+        FUI-&gt;&gt;ST: Play(VictoryRescue)
+        ST--&gt;&gt;Player: Firewall Dungeon: the passcode is typed, the cell opens, the hug
+        FUI--&gt;&gt;Player: Victory screen: Main Menu or Try Again
+    else The 4th wrong fix (BadEnding)
+        FUI-&gt;&gt;ST: Play(DefeatScene)
+        ST--&gt;&gt;Player: The Coder cries, the Overlord laughs
+        FUI--&gt;&gt;Player: Bad ending screen: the girl cries, Main Menu or Try Again
+    else 5 bugs in the cell (GameOver)
+        FUI--&gt;&gt;Player: Defeat scene, then the game over screen
+    end
+</pre>
+<h3>2.4 Pause, Resume and Leave the Adventure</h3>
+<pre class="mermaid">sequenceDiagram
+    actor Player
+    participant PU as PauseUI
+    participant GM as GameManager
+    participant T as CountdownTimer
+    participant AU as AudioManager
+    participant UI as UIManager
+
+    Player-&gt;&gt;PU: Pause button or Esc
+    PU-&gt;&gt;GM: PauseGame()
+    GM-&gt;&gt;T: Pause()
+    AU--&gt;&gt;Player: The music becomes quieter
+    PU--&gt;&gt;Player: Pause screen: Resume, Sound, Leave the Adventure
+
+    alt Resume
+        Player-&gt;&gt;PU: Resume (or Esc)
+        PU-&gt;&gt;GM: ResumeGame()
+        GM-&gt;&gt;T: Resume() only if it was running before
+        PU--&gt;&gt;Player: Back to the same screen
+    else Leave the Adventure
+        Player-&gt;&gt;PU: Leave the Adventure
+        PU--&gt;&gt;Player: Leave the Adventure? All progress will be lost.
+        alt Yes
+            Player-&gt;&gt;PU: Confirm
+            PU-&gt;&gt;UI: LeaveAdventure()
+            UI-&gt;&gt;GM: AbandonAdventure()
+            UI--&gt;&gt;Player: Main menu
+        else No
+            Player-&gt;&gt;PU: Cancel
+            PU--&gt;&gt;Player: Back to the pause screen
+        end
+    end
+</pre>
+<h2>3. Activity Diagram (Whole Game Flow)</h2>
+<pre class="mermaid">flowchart TD
+    Start((&quot;Start&quot;)) --&gt; Menu[&quot;Show main menu&quot;]
+    Menu --&gt; Choice{&quot;Player selects&quot;}
+    Choice -- &quot;How to Play&quot; --&gt; Help[&quot;Show instructions&quot;]
+    Help --&gt; Menu
+    Choice -- &quot;Sound On/Off&quot; --&gt; Sound[&quot;Turn sound on or off (saved)&quot;]
+    Sound --&gt; Menu
+    Choice -- &quot;Exit&quot; --&gt; Quit((&quot;End&quot;))
+    Choice -- &quot;Start Adventure&quot; --&gt; Brief[&quot;Briefing: the story, how it works, the warning&quot;]
+
+    Brief --&gt; Lang[&quot;Player chooses 1 of 9 languages&quot;]
+    Lang --&gt; Init[&quot;Bugs = 0, streak = 0, level = Beginner&quot;]
+    Init --&gt; Draw[&quot;Draw this level&#x27;s questions at random: 12, 10, 8 or 5 of 17, 15, 13 or 10&quot;]
+    Draw --&gt; Intro[&quot;Level introduction with her cell&quot;]
+    Intro --&gt; Warn[&quot;Warning card: type, time limit, her cell&quot;]
+    Warn --&gt; Ask[&quot;Show question and start the timer&quot;]
+    Ask --&gt; HintQ{&quot;Professional or Legend?&quot;}
+    HintQ -- &quot;Yes&quot; --&gt; Hint[&quot;One hint is available&quot;]
+    HintQ -- &quot;No&quot; --&gt; Wait
+    Hint --&gt; Wait[&quot;Player answers or time runs out&quot;]
+    Wait --&gt; Correct{&quot;Answer correct?&quot;}
+
+    Correct -- &quot;Yes&quot; --&gt; StreakUp[&quot;streak = streak + 1&quot;]
+    StreakUp --&gt; Streak3{&quot;streak = 3 and bugs &gt; 0?&quot;}
+    Streak3 -- &quot;Yes&quot; --&gt; Remove[&quot;Remove 1 bug, streak = 0, the Coder praises the player&quot;]
+    Streak3 -- &quot;No&quot; --&gt; More
+    Remove --&gt; More
+
+    Correct -- &quot;No or time up&quot; --&gt; AddBug[&quot;Add 1 bug, streak = 0, a Byte Spider drops&quot;]
+    AddBug --&gt; Five{&quot;bugs = 5?&quot;}
+    Five -- &quot;Yes&quot; --&gt; Over[&quot;Defeat scene, game over: all progress lost&quot;]
+    Five -- &quot;No&quot; --&gt; More
+
+    More{&quot;More questions in this level?&quot;}
+    More -- &quot;Yes&quot; --&gt; Warn
+    More -- &quot;No&quot; --&gt; Map[&quot;Treasure Map: the Coder walks to the next stop&quot;]
+    Map --&gt; Last{&quot;Legend level completed?&quot;}
+    Last -- &quot;No&quot; --&gt; NextL[&quot;Go to the next level&quot;]
+    NextL --&gt; ProQ{&quot;Next level is Professional?&quot;}
+    ProQ -- &quot;Yes&quot; --&gt; ProScene[&quot;Story scene: the serious Coder explains the last levels&quot;]
+    ProQ -- &quot;No&quot; --&gt; Draw
+    ProScene --&gt; Draw
+
+    Last -- &quot;Yes&quot; --&gt; Boss[&quot;Story scene: the Overlord in the dark&quot;]
+    Boss --&gt; Prog[&quot;Show the program with errors, mistakes = 0, one free hint&quot;]
+    Prog --&gt; Pick[&quot;Player clicks a line (or uses the hint)&quot;]
+    Pick --&gt; HasErr{&quot;Does the line have an error?&quot;}
+    HasErr -- &quot;No&quot; --&gt; FinalBug[&quot;Add 1 bug to the cell&quot;]
+    FinalBug --&gt; Five2{&quot;bugs = 5?&quot;}
+    Five2 -- &quot;Yes&quot; --&gt; Over
+    Five2 -- &quot;No&quot; --&gt; Pick
+    HasErr -- &quot;Yes&quot; --&gt; Fix[&quot;Player chooses one of 4 fixes&quot;]
+    Fix --&gt; FixOK{&quot;Fix correct?&quot;}
+    FixOK -- &quot;No&quot; --&gt; Mist[&quot;mistakes = mistakes + 1&quot;]
+    Mist --&gt; Over3{&quot;mistakes &gt; 3?&quot;}
+    Over3 -- &quot;No&quot; --&gt; Pick
+    Over3 -- &quot;Yes&quot; --&gt; Bad[&quot;Defeat scene, bad ending: the cipher is sealed&quot;]
+    FixOK -- &quot;Yes&quot; --&gt; AllFixed{&quot;All errors fixed?&quot;}
+    AllFixed -- &quot;No&quot; --&gt; Pick
+    AllFixed -- &quot;Yes&quot; --&gt; Battle[&quot;The power ball hits the Overlord; he gives the passcode&quot;]
+    Battle --&gt; Rescue[&quot;The map to her cell; in the Firewall Dungeon the passcode opens the cell; the hug&quot;]
+    Rescue --&gt; Win[&quot;Victory screen&quot;]
+
+    Over --&gt; EndChoice{&quot;Main Menu or Try Again?&quot;}
+    Bad --&gt; EndChoice
+    Win --&gt; EndChoice
+    EndChoice -- &quot;Try Again&quot; --&gt; Init
+    EndChoice -- &quot;Main Menu&quot; --&gt; Menu
+</pre>
+<h2>4. Class Diagrams</h2>
+<h3>4.1 The Game Rules (Eden.Core)</h3>
+<pre class="mermaid">classDiagram
+    direction TB
+
+    class GameRules {
+        &lt;&lt;static&gt;&gt;
+        +int MaxBugs = 5$
+        +int StreakToRemoveBug = 3$
+        +int MaxFinalMistakes = 3$
+        +int FinalHints = 1$
+        +QuestionCount(level)$ int
+        +TimeLimit(level)$ float
+        +HintAllowed(level)$ bool
+        +IsLastLevel(level)$ bool
+    }
+
+    class GameSession {
+        -QuestionBank bank
+        -List~Question~ levelQuestions
+        -int questionIndex
+        -bool hintUsed
+        +GameState State
+        +Difficulty Level
+        +BugCell Cell
+        +CountdownTimer Timer
+        +FinalChallenge Final
+        +int CorrectAnswers
+        +int WrongAnswers
+        +Start() void
+        +NextLevel() void
+        +BeginQuestion() void
+        +UseHint() string
+        +SubmitAnswer(choiceIndex) AnswerResult
+        +TimeUp() AnswerResult
+        +StartFinalChallenge() void
+        +SelectLine(lineNumber) FixResult
+        +SubmitFix(lineNumber, fixIndex) FixResult
+        +UseFinalHint() ProgramError
+    }
+
+    class AnswerResult {
+        +bool IsCorrect
+        +bool TimedOut
+        +int CorrectIndex
+        +string Explanation
+        +bool BugAdded
+        +bool BugRemoved
+        +int BugCount
+        +bool LevelCompleted
+        +bool GameOver
+    }
+
+    class BugCell {
+        +int BugCount
+        +int CorrectStreak
+        +bool IsFull
+        +AddBug() void
+        +AddCorrect() bool
+        +Reset() void
+    }
+
+    class CountdownTimer {
+        +float TimeLimit
+        +float TimeLeft
+        +bool IsRunning
+        +bool IsPaused
+        +Start(timeLimit) void
+        +Stop() void
+        +Pause() void
+        +Resume() void
+        +Tick(deltaSeconds) bool
+    }
+
+    class QuestionBank {
+        -QuestionSet set
+        -Random random
+        +Language Language
+        +GetAll(level) List~Question~
+        +DrawLevel(level) List~Question~
+    }
+
+    class QuestionSet {
+        +string language
+        +Question[] questions
+        +FinalChallengeData finalChallenge
+    }
+
+    class Question {
+        +int id
+        +Difficulty Difficulty
+        +QuestionType Type
+        +string text
+        +string code
+        +string[] choices
+        +int correctIndex
+        +string hint
+        +string explanation
+        +CheckAnswer(choiceIndex) bool
+    }
+
+    class FinalChallenge {
+        -FinalChallengeData data
+        +int Mistakes
+        +int HintsLeft
+        +int HintedLine
+        +string[] Lines
+        +int FixedCount
+        +bool IsAllFixed
+        +bool IsFailed
+        +GetError(lineNumber) ProgramError
+        +SelectLine(lineNumber) FixResult
+        +CheckFix(lineNumber, fixIndex) FixResult
+        +UseHint() ProgramError
+        +RevealPasscode() string
+    }
+
+    class FinalChallengeData {
+        +string title
+        +string[] lines
+        +ProgramError[] errors
+        +string passcode
+    }
+
+    class ProgramError {
+        +int line
+        +string[] fixChoices
+        +int correctFixIndex
+        +string explanation
+        +string hint
+        +bool isFixed
+    }
+
+    class Language {
+        &lt;&lt;enumeration&gt;&gt;
+        Python
+        Java
+        CSharp
+        JavaScript
+        TypeScript
+        CPlusPlus
+        Rust
+        SQL
+        PHP
+    }
+
+    class Difficulty {
+        &lt;&lt;enumeration&gt;&gt;
+        Beginner
+        Amateur
+        Professional
+        Legend
+    }
+
+    class QuestionType {
+        &lt;&lt;enumeration&gt;&gt;
+        MultipleChoice
+        FindError
+        CorrectModule
+        CorrectLoop
+        CorrectDataStructure
+        QuickQuestion
+    }
+
+    class GameState {
+        &lt;&lt;enumeration&gt;&gt;
+        NotStarted
+        Playing
+        LevelComplete
+        FinalChallenge
+        Victory
+        GameOver
+        BadEnding
+    }
+
+    class FixResult {
+        &lt;&lt;enumeration&gt;&gt;
+        NeedsFix
+        Fixed
+        WrongFix
+        LineIsFine
+        AlreadyFixed
+    }
+
+    GameSession &quot;1&quot; --&gt; &quot;1&quot; QuestionBank : draws questions from
+    GameSession &quot;1&quot; *-- &quot;1&quot; BugCell : has
+    GameSession &quot;1&quot; *-- &quot;1&quot; CountdownTimer : has
+    GameSession &quot;1&quot; *-- &quot;0..1&quot; FinalChallenge : runs
+    GameSession ..&gt; AnswerResult : returns
+    GameSession ..&gt; GameRules : follows
+    GameSession --&gt; GameState
+    QuestionBank &quot;1&quot; o-- &quot;1&quot; QuestionSet : reads
+    QuestionSet &quot;1&quot; o-- &quot;55&quot; Question : holds
+    QuestionSet &quot;1&quot; o-- &quot;1&quot; FinalChallengeData : holds
+    FinalChallenge &quot;1&quot; --&gt; &quot;1&quot; FinalChallengeData : built from
+    FinalChallengeData &quot;1&quot; *-- &quot;many&quot; ProgramError : contains
+    FinalChallenge ..&gt; FixResult : returns
+    Question --&gt; Difficulty
+    Question --&gt; QuestionType
+    QuestionBank --&gt; Language
+</pre>
+<h3>4.2 The Screens and Unity (Eden.Game and Eden.UI)</h3>
+<pre class="mermaid">classDiagram
+    direction TB
+
+    class GameManager {
+        +GameSession Session
+        +bool IsPaused
+        +LevelStarted event
+        +QuestionReady event
+        +TimerChanged event
+        +AnswerResolved event
+        +LevelCompleted event
+        +FinalStarted event
+        +GameEnded event
+        +StartAdventure(language) bool
+        +EnterLevel() void
+        +BeginQuestion() void
+        +UseHint() string
+        +SubmitAnswer(choiceIndex) void
+        +Continue() void
+        +NextLevel() void
+        +SelectLine(lineNumber) FixResult
+        +SubmitFix(lineNumber, fixIndex) FixResult
+        +PauseGame() void
+        +ResumeGame() void
+        +RestartGame() void
+        +AbandonAdventure() void
+        +ExitGame() void
+    }
+
+    class QuestionLoader {
+        &lt;&lt;static&gt;&gt;
+        +Exists(language)$ bool
+        +Load(language)$ QuestionBank
+    }
+
+    class AudioManager {
+        +bool SoundOn$
+        +Play(sfx)$ void
+        +ToggleSound()$ void
+        -WantedMusic() AudioClip
+    }
+
+    class UIManager {
+        +Show(panel) void
+        +ShowMainMenu() void
+        +OpenBriefing() void
+        +OpenLanguageChoice() void
+        +ShowLevelIntro() void
+        +AskToLeaveAdventure() void
+        +LeaveAdventure() void
+    }
+
+    class BriefingScene {
+        +ShowPage(page) void
+    }
+
+    class QuestionUI {
+        +ShowWarning(session) void
+        +ShowQuestion(session) void
+        +ShowTimer(secondsLeft, limit) void
+        +ShowResult(result, chosenIndex, cell) void
+        +ShowMap(session) void
+        +ShowGameOver() void
+        +ShowVictoryMap(onContinue) void
+    }
+
+    class ReactionUI {
+        +HideAll() void
+    }
+
+    class MapWalker {
+        +Play(finished, line) void
+    }
+
+    class FinalUI {
+        +ShowBoss(final) void
+        +ShowFinal(session) void
+        +ClickLine(lineNumber) void
+        +ClickFix(fixIndex) void
+        +ClickHint() void
+        +Refresh() void
+        +ShowVictory(session) void
+    }
+
+    class BossWatcher {
+        +Say(line, delay) void
+    }
+
+    class StoryUI {
+        +Play(beats, lastButton, done, passcode) void
+        +ProfessionalScene()$ Beat[]
+        +BossScene()$ Beat[]
+        +VictoryBattle(passcode)$ Beat[]
+        +VictoryRescue(passcode)$ Beat[]
+        +DefeatScene(cipherSealed)$ Beat[]
+    }
+
+    class Beat {
+        +string text
+        +Speaker speaker
+        +Face coder
+        +bool overlord
+        +bool dark
+        +Picture picture
+        +Ball ball
+        +bool castle
+        +Cue[] sounds
+    }
+
+    class PauseUI {
+        +OpenPause() void
+        +Resume() void
+        +ConfirmLeave() void
+    }
+
+    class SoundToggle
+    class IdleMotion
+    class PopIn
+
+    class GameText {
+        &lt;&lt;static&gt;&gt;
+        +Name(language)$ string
+        +LevelDetails(level)$ string
+        +MapMessage(finished)$ string
+        +string[] BossScene$
+        +VictoryBattle(passcode)$ string[]
+        +VictoryRescue(passcode)$ string[]
+        +DefeatScene(cipherSealed)$ string[]
+    }
+
+    class Sfx {
+        &lt;&lt;enumeration&gt;&gt;
+        Click
+        Correct
+        Wrong
+        BugOut
+        Tick
+        ClockTick
+        ClockTock
+        TimeUp
+        LevelComplete
+        Boss
+        Victory
+        Defeat
+        OverlordLaugh
+        OverlordGrowl
+        Laugh
+        GirlCry
+        KeyBeep
+        AccessGranted
+        CellOpen
+        EdenSaved
+        DefeatScene
+        PowerBall
+        BallThrow
+        BallHit
+        Step
+        Hop
+        Tension
+        HintUnlock
+        BattleWon
+    }
+
+    GameManager &quot;1&quot; --&gt; &quot;1&quot; GameSession : runs the rules
+    GameManager ..&gt; QuestionLoader : loads the language
+    UIManager --&gt; GameManager : starts and leaves
+    UIManager *-- BriefingScene
+    UIManager *-- PauseUI
+    UIManager --&gt; StoryUI : Professional scene
+    QuestionUI --&gt; UIManager : shows its screens
+    QuestionUI ..&gt; GameManager : listens to its events
+    QuestionUI *-- MapWalker
+    QuestionUI --&gt; StoryUI : defeat scene (5 bugs)
+    ReactionUI ..&gt; GameManager : listens to AnswerResolved
+    FinalUI --&gt; UIManager : shows its screens
+    FinalUI --&gt; QuestionUI : map to her cell, game over
+    FinalUI ..&gt; GameManager : listens to FinalStarted
+    FinalUI *-- BossWatcher
+    FinalUI --&gt; StoryUI : Overlord and ending scenes
+    StoryUI *-- &quot;many&quot; Beat : plays
+    PauseUI --&gt; GameManager : pause and resume
+    AudioManager ..&gt; GameManager : listens to its events
+    StoryUI ..&gt; AudioManager : plays the scene sounds
+    AudioManager --&gt; Sfx
+    SoundToggle ..&gt; AudioManager : Sound On/Off
+    StoryUI ..&gt; GameText : formal words
+    QuestionUI ..&gt; GameText
+    FinalUI ..&gt; GameText
+</pre>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+ mermaid.initialize({ startOnLoad: false, theme: "neutral", securityLevel: "loose" });
+ (async () => {
+   const blocks = document.querySelectorAll("pre.mermaid");
+   let n = 0, bad = [];
+   for (const b of blocks) {
+     n++;
+     try { await mermaid.parse(b.textContent); } catch (e) { bad.push("Diagram " + n + ": " + e.message); }
+   }
+   document.getElementById("errors").textContent = bad.join("\n");
+   document.body.dataset.checked = blocks.length + " diagrams, " + bad.length + " errors";
+   await mermaid.run({ querySelector: "pre.mermaid" });
+ })();
+</script>
+</body></html>

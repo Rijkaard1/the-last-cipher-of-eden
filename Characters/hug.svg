@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" width="560" height="560">
+  <!-- The Coder and the Girl of Eden in a side hug, laughing (victory). Made by make_ending_art.py. -->
+  <ellipse cx="283" cy="530" rx="185" ry="13" fill="#000000" opacity="0.28"/>
+
+  <!-- her hair, behind everything of hers -->
+  <g transform="translate(5 0) rotate(7 200 232)">
+  <!-- long wavy hair (behind the body) -->
+  <path d="M124 150 Q104 220 120 270 Q110 300 128 336 L272 336 Q290 300 280 270 Q296 220 276 150 Z" fill="#4a2c20"/>
+
+  </g>
+
+  <!-- his near arm: from his shoulder, behind her neck, to her far shoulder -->
+  <path d="M301 256 Q210 228 155 246" stroke="#b08a3a" stroke-width="30" stroke-linecap="round" fill="none"/>
+
+  <g transform="translate(5 0)">
+  <!-- legs and red flat shoes -->
+  <rect x="172" y="396" width="20" height="108" rx="9" fill="#e0ad80"/>
+  <rect x="208" y="396" width="20" height="108" rx="9" fill="#d9a678"/>
+  <ellipse cx="180" cy="512" rx="22" ry="11" fill="#d1495b"/>
+  <ellipse cx="220" cy="512" rx="22" ry="11" fill="#b83d4e"/>
+
+  
+  <!-- dress: cream, gold belt, red hem -->
+  <path d="M150 250 Q200 232 250 250 L262 302 L294 412 Q200 428 106 412 L138 302 Z" fill="#e8e2cf"/>
+  <path d="M138 300 Q200 312 262 300 L264 314 Q200 326 136 314 Z" fill="#c9a24b"/>
+  <circle cx="200" cy="314" r="6" fill="#d1495b"/>
+  <path d="M110 398 Q200 414 290 398 L294 412 Q200 428 106 412 Z" fill="#d1495b"/>
+  <!-- puffed sleeves -->
+  <ellipse cx="146" cy="262" rx="20" ry="16" fill="#e8e2cf"/>
+  <ellipse cx="254" cy="262" rx="20" ry="16" fill="#e8e2cf"/>
+  <path d="M182 246 Q200 262 218 246" stroke="#c9a24b" stroke-width="3" fill="none"/>
+
+  
+  <!-- neck -->
+  <rect x="190" y="210" width="20" height="34" rx="6" fill="#d9a678"/>
+
+  </g>
+
+  <!-- her far arm, hanging down beside her dress (from under the puffed sleeve) -->
+  <path d="M145 280 Q129 310 133 350" stroke="#e8b88a" stroke-width="22" stroke-linecap="round" fill="none"/>
+  <circle cx="134" cy="358" r="13" fill="#e8b88a"/>
+
+  <!-- her near arm: from her shoulder, behind his back -->
+  <path d="M257 266 Q287 330 417 382" stroke="#e8b88a" stroke-width="24" stroke-linecap="round" fill="none"/>
+
+  <g transform="translate(5 0) rotate(7 200 232)">
+  <!-- head -->
+  <circle cx="200" cy="150" r="72" fill="#e8b88a"/>
+  <!-- wavy fringe, parted in the middle -->
+  <path d="M126 160 Q118 84 200 76 Q282 84 274 160 Q270 120 248 108 Q236 130 214 116 Q206 104 200 100
+           Q194 104 186 116 Q164 130 152 108 Q130 120 126 160 Z" fill="#4a2c20"/>
+  <path d="M126 160 Q116 196 132 214 Q122 186 132 160 Z M274 160 Q284 196 268 214 Q278 186 268 160 Z" fill="#4a2c20"/>
+  <!-- gold headband with a small apple -->
+  <path d="M136 116 Q200 66 264 116" stroke="#c9a24b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <circle cx="200" cy="83" r="7" fill="#d1495b"/>
+  <path d="M200 76 Q204 70 210 70" stroke="#c9a24b" stroke-width="2.5" fill="none"/>
+  <!-- face: happy -->
+  <path d="M163 139 Q175 132 187 137" stroke="#4a2c20" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M213 137 Q225 132 237 139" stroke="#4a2c20" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M166 163 Q176 152 186 163" stroke="#14182b" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M214 163 Q224 152 234 163" stroke="#14182b" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M166 158 L161 154 M234 158 L239 154" stroke="#14182b" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="158" cy="182" rx="12" ry="7" fill="#d1495b" opacity="0.5"/>
+  <ellipse cx="242" cy="182" rx="12" ry="7" fill="#d1495b" opacity="0.5"/>
+  <path d="M184 186 Q200 190 216 186 Q214 206 200 207 Q186 206 184 186 Z" fill="#7a3b2e"/>
+  <path d="M190 199 Q200 193 210 199 Q205 206 200 206 Q195 206 190 199 Z" fill="#d1495b"/>
+</g>
+
+  <!-- his hand on her far shoulder, with the end of his gold sleeve -->
+  <circle cx="163" cy="246" r="15" fill="#b08a3a"/>
+  <circle cx="149" cy="252" r="15" fill="#e8b88a"/>
+
+  <g transform="translate(155 0)">
+  <!-- legs and shoes -->
+  <rect x="160" y="372" width="36" height="132" rx="14" fill="#2e3763"/>
+  <rect x="204" y="372" width="36" height="132" rx="14" fill="#262d52"/>
+  <rect x="144" y="498" width="58" height="26" rx="13" fill="#e8e2cf"/>
+  <rect x="198" y="498" width="58" height="26" rx="13" fill="#e8e2cf"/>
+  <rect x="144" y="516" width="58" height="8" rx="4" fill="#c9a24b"/>
+  <rect x="198" y="516" width="58" height="8" rx="4" fill="#c9a24b"/>
+
+  
+  <!-- hoodie -->
+  <path d="M138 252 Q200 226 262 252 L274 392 Q200 410 126 392 Z" fill="#c9a24b"/>
+  <path d="M158 334 L242 334 L252 380 L148 380 Z" fill="#b08a3a"/>
+  <path d="M200 334 L200 380" stroke="#9c7a31" stroke-width="3"/>
+  <!-- the cipher-wheel emblem from the logo -->
+  <circle cx="200" cy="296" r="23" fill="#14182b"/>
+  <circle cx="200" cy="296" r="16" fill="none" stroke="#c9a24b" stroke-width="2.5"/>
+  <circle cx="200" cy="296" r="9" fill="none" stroke="#c9a24b" stroke-width="1.5"/>
+  <text x="200" y="301" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#c9a24b" text-anchor="middle">E</text>
+  <!-- hood and drawstrings -->
+  <path d="M148 254 Q200 288 252 254 Q242 232 200 230 Q158 232 148 254 Z" fill="#a8853a"/>
+  <path d="M186 268 L183 300 M214 268 L217 300" stroke="#e8e2cf" stroke-width="3" stroke-linecap="round"/>
+
+  </g>
+
+  <!-- her hand at his far hip -->
+  <circle cx="421" cy="384" r="13" fill="#e8b88a"/>
+
+  <!-- his far arm, hanging a little away from his body -->
+  <path d="M411 262 Q455 298 459 350" stroke="#c9a24b" stroke-width="36" stroke-linecap="round" fill="none"/>
+  <circle cx="460" cy="364" r="15" fill="#e8b88a"/>
+
+  <g transform="translate(155 0)">
+  <!-- neck and headphones -->
+  <rect x="188" y="210" width="24" height="34" rx="6" fill="#d9a678"/>
+  <path d="M160 250 Q200 278 240 250" stroke="#14182b" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="157" cy="250" rx="13" ry="16" fill="#14182b" stroke="#c9a24b" stroke-width="3"/>
+  <ellipse cx="243" cy="250" rx="13" ry="16" fill="#14182b" stroke="#c9a24b" stroke-width="3"/>
+
+  </g>
+  <g transform="translate(155 0) rotate(-7 200 232)">
+  <!-- head -->
+  
+  <circle cx="271" cy="160" r="14" fill="#e0ad80"/>
+  <circle cx="200" cy="150" r="72" fill="#e8b88a"/>
+  <!-- spiky hair -->
+  <path d="M127 152 Q118 84 172 70 L182 46 L198 68 L214 44 L228 70 Q288 80 273 152
+           Q262 112 236 102 Q206 124 166 104 Q140 112 127 152 Z" fill="#2a1d17"/>
+  <!-- face: very happy (praising the player) -->
+  <path d="M162 136 Q174 128 188 133" stroke="#2a1d17" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M212 133 Q226 128 238 136" stroke="#2a1d17" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M166 162 Q176 150 186 162" stroke="#14182b" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M214 162 Q224 150 234 162" stroke="#14182b" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="158" cy="180" rx="12" ry="7" fill="#d1495b" opacity="0.45"/>
+  <ellipse cx="242" cy="180" rx="12" ry="7" fill="#d1495b" opacity="0.45"/>
+  <path d="M180 182 Q200 186 220 182 Q218 210 200 212 Q182 210 180 182 Z" fill="#7a3b2e"/>
+  <path d="M188 200 Q200 192 212 200 Q206 210 200 210 Q194 210 188 200 Z" fill="#d1495b"/>
+  <path d="M181 183 Q200 188 219 183 L218 189 Q200 193 182 189 Z" fill="#ffffff"/>
+</g>
+</svg>

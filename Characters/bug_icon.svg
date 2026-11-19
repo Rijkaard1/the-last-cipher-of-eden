@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 112 340 254" width="340" height="254">
+  <!-- Bug design 2: The Byte Spider. A round dark body covered in gold circuit lines, one big red eye
+       like a warning light, eight thin legs with gold joints, and two small fangs. -->
+
+  <!-- eight legs -->
+  <g stroke="#3a2d52" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M140 190 L96 136 L58 170"/>
+    <path d="M126 222 L70 200 L40 246"/>
+    <path d="M128 262 L72 280 L52 330"/>
+    <path d="M146 292 L108 330 L102 360"/>
+    <path d="M260 190 L304 136 L342 170"/>
+    <path d="M274 222 L330 200 L360 246"/>
+    <path d="M272 262 L328 280 L348 330"/>
+    <path d="M254 292 L292 330 L298 360"/>
+  </g>
+  <g fill="#c9a24b">
+    <circle cx="96" cy="136" r="6"/><circle cx="70" cy="200" r="6"/><circle cx="72" cy="280" r="6"/>
+    <circle cx="108" cy="330" r="6"/><circle cx="304" cy="136" r="6"/><circle cx="330" cy="200" r="6"/>
+    <circle cx="328" cy="280" r="6"/><circle cx="292" cy="330" r="6"/>
+  </g>
+
+  <!-- body with circuit lines -->
+  <circle cx="200" cy="232" r="92" fill="#3a2d52"/>
+  <g stroke="#c9a24b" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85">
+    <path d="M130 196 L156 196 L168 184"/>
+    <path d="M122 250 L150 250 L162 262 L162 290"/>
+    <path d="M270 196 L244 196 L232 184"/>
+    <path d="M278 250 L250 250 L238 262 L238 290"/>
+    <path d="M200 302 L200 318"/>
+  </g>
+  <g fill="#c9a24b">
+    <circle cx="168" cy="184" r="4"/><circle cx="162" cy="290" r="4"/>
+    <circle cx="232" cy="184" r="4"/><circle cx="238" cy="290" r="4"/><circle cx="200" cy="320" r="4"/>
+  </g>
+  <text x="200" y="168" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#c9a24b"
+        text-anchor="middle">&lt;/&gt;</text>
+
+  <!-- one big red eye -->
+  <circle cx="200" cy="228" r="38" fill="#e8e2cf"/>
+  <circle cx="200" cy="232" r="23" fill="#d1495b"/>
+  <circle cx="200" cy="232" r="10" fill="#14182b"/>
+  <circle cx="210" cy="222" r="6" fill="#ffffff"/>
+  <path d="M160 206 Q200 182 240 206" stroke="#3a2d52" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+  <!-- small fangs -->
+  <path d="M186 276 L192 296 L198 276 Z" fill="#e8e2cf"/>
+  <path d="M202 276 L208 296 L214 276 Z" fill="#e8e2cf"/>
+</svg>

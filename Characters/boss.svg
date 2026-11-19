@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- Boss design 1: The Overlord. A giant Byte Spider in gold armour: a crown of circuit spikes, three red
+       eyes, a striped back, thick legs with spiked gold tips, and big fangs. -->
+  <ellipse cx="200" cy="372" rx="170" ry="16" fill="#000000" opacity="0.35"/>
+
+  <!-- the big striped back (behind the body) -->
+  <ellipse cx="200" cy="150" rx="128" ry="92" fill="#2a2040"/>
+  <path d="M96 128 Q200 92 304 128" stroke="#c9a24b" stroke-width="7" fill="none"/>
+  <path d="M82 162 Q200 126 318 162" stroke="#d1495b" stroke-width="6" fill="none"/>
+  <path d="M100 196 Q200 166 300 196" stroke="#c9a24b" stroke-width="7" fill="none"/>
+
+  <!-- eight thick legs with gold joints and spiked tips -->
+  <g stroke="#3a2d52" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M128 228 L70 172 L26 214"/>
+    <path d="M118 262 L50 252 L18 306"/>
+    <path d="M126 298 L68 322 L52 364"/>
+    <path d="M146 324 L112 356 L108 380"/>
+    <path d="M272 228 L330 172 L374 214"/>
+    <path d="M282 262 L350 252 L382 306"/>
+    <path d="M274 298 L332 322 L348 364"/>
+    <path d="M254 324 L288 356 L292 380"/>
+  </g>
+  <g fill="#c9a24b">
+    <circle cx="70" cy="172" r="9"/><circle cx="50" cy="252" r="9"/><circle cx="68" cy="322" r="9"/>
+    <circle cx="112" cy="356" r="8"/><circle cx="330" cy="172" r="9"/><circle cx="350" cy="252" r="9"/>
+    <circle cx="332" cy="322" r="9"/><circle cx="288" cy="356" r="8"/>
+    <path d="M20 214 L30 206 L28 222 Z"/><path d="M12 306 L22 298 L22 314 Z"/>
+    <path d="M380 214 L370 206 L372 222 Z"/><path d="M388 306 L378 298 L378 314 Z"/>
+  </g>
+
+  <!-- the body, with gold armour plates and circuit lines -->
+  <circle cx="200" cy="262" r="104" fill="#3a2d52"/>
+  <path d="M110 224 Q200 186 290 224" stroke="#c9a24b" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <g stroke="#c9a24b" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85">
+    <path d="M118 290 L146 290 L158 302 L158 334"/>
+    <path d="M282 290 L254 290 L242 302 L242 334"/>
+  </g>
+  <circle cx="158" cy="336" r="4.5" fill="#c9a24b"/>
+  <circle cx="242" cy="336" r="4.5" fill="#c9a24b"/>
+
+  <!-- the crown of circuit spikes -->
+  <path d="M138 200 L150 158 L168 190 L184 146 L200 186 L216 146 L232 190 L250 158 L262 200 Q200 182 138 200 Z"
+        fill="#c9a24b"/>
+  <circle cx="184" cy="150" r="5" fill="#d1495b"/>
+  <circle cx="216" cy="150" r="5" fill="#d1495b"/>
+  <circle cx="150" cy="162" r="4" fill="#e8e2cf"/>
+  <circle cx="250" cy="162" r="4" fill="#e8e2cf"/>
+
+  <!-- three red eyes: one big, two small -->
+  <circle cx="200" cy="254" r="34" fill="#e8e2cf"/>
+  <circle cx="200" cy="258" r="21" fill="#d1495b"/>
+  <circle cx="200" cy="258" r="9" fill="#14182b"/>
+  <circle cx="209" cy="249" r="5.5" fill="#ffffff"/>
+  <circle cx="148" cy="250" r="15" fill="#e8e2cf"/>
+  <circle cx="150" cy="253" r="8" fill="#d1495b"/>
+  <circle cx="252" cy="250" r="15" fill="#e8e2cf"/>
+  <circle cx="250" cy="253" r="8" fill="#d1495b"/>
+  <path d="M126 232 L170 244 M274 232 L230 244" stroke="#3a2d52" stroke-width="9" stroke-linecap="round"/>
+  <path d="M166 226 Q200 208 234 226" stroke="#3a2d52" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+  <!-- big fangs -->
+  <path d="M176 298 L186 334 L196 298 Z" fill="#e8e2cf"/>
+  <path d="M204 298 L214 334 L224 298 Z" fill="#e8e2cf"/>
+</svg>

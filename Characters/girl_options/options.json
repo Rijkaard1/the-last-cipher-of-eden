@@ -1,0 +1,14 @@
+{
+  "title": "The Girl: 4 Designs",
+  "subtitle": "Drawn in the same style as the Coder. Below each: the two of them together, at game size.",
+  "options": [
+    {"file": "girl_1_coder.svg", "name": "The Coder's Partner",
+     "text": "Matches the boy: the same jeans and sneakers, a red hoodie with a gold heart, a high ponytail, a tablet. Waving. The two look like a team."},
+    {"file": "girl_2_eden.svg", "name": "The Girl of Eden",
+     "text": "Long wavy hair with a gold headband, a cream dress with a gold belt and red hem, holding a red apple: a nod to the name Eden."},
+    {"file": "girl_3_dreamer.svg", "name": "The Dreamer",
+     "text": "A short black bob with a big red bow, a navy pinafore over a cream blouse, hugging a gold book with the cipher wheel."},
+    {"file": "girl_4_starlight.svg", "name": "The Starlight",
+     "text": "A long auburn braid with a gold star clip, a cream sweater, red scarf and long navy skirt. Hands clasped: hopeful, waiting to be saved."}
+  ]
+}

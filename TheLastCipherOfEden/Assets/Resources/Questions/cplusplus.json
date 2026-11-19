@@ -1,0 +1,957 @@
+{
+  "language": "CPlusPlus",
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which line shows the text Hi on the screen?",
+      "code": "",
+      "choices": [
+        "print(\"Hi\");",
+        "std::cout << \"Hi\";",
+        "std::cin >> \"Hi\";",
+        "Console.WriteLine(\"Hi\");"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "std::cout is the output stream. << sends the text into it."
+    },
+    {
+      "id": 2,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "std::cout << 10 - 2 * 3;",
+      "choices": [
+        "24",
+        "16",
+        "4",
+        "0"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "Multiplication comes before subtraction: 2 * 3 = 6, then 10 - 6 = 4."
+    },
+    {
+      "id": 3,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Where does every C++ program start running?",
+      "code": "",
+      "choices": [
+        "int main()",
+        "void start()",
+        "public static void main()",
+        "def main():"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "The program starts at the first line inside int main()."
+    },
+    {
+      "id": 4,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which type stores one single character, like 'A'?",
+      "code": "",
+      "choices": [
+        "string",
+        "int",
+        "bool",
+        "char"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "A char holds one character, written in single quotes: char c = 'A';"
+    },
+    {
+      "id": 5,
+      "difficulty": "Beginner",
+      "type": "CorrectLoop",
+      "text": "Which loop prints the numbers 0, 1, 2, 3, 4?",
+      "code": "",
+      "choices": [
+        "for (int i = 1; i < 5; i++)",
+        "for (int i = 0; i <= 5; i++)",
+        "for (int i = 0; i < 4; i++)",
+        "for (int i = 0; i < 5; i++)"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "It starts at 0 and keeps going while i is less than 5, so it stops after 4."
+    },
+    {
+      "id": 6,
+      "difficulty": "Beginner",
+      "type": "FindError",
+      "text": "This code does not compile. What is the error?",
+      "code": "int x = 10\nstd::cout << x;",
+      "choices": [
+        "The semicolon (;) is missing after int x = 10",
+        "x must be a string",
+        "std::cout must be written as cout()",
+        "int must be written as Int"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "Every statement in C++ ends with a semicolon: int x = 10;"
+    },
+    {
+      "id": 7,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "std::cout << 7 / 2;",
+      "choices": [
+        "3.5",
+        "3",
+        "4",
+        "3.0"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "Dividing two int values gives an int. The part after the decimal point is dropped."
+    },
+    {
+      "id": 8,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "What does the line #include <iostream> do?",
+      "code": "",
+      "choices": [
+        "It starts the program",
+        "It makes the program run faster",
+        "It brings in the tools for input and output, like std::cout",
+        "It creates a new file"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "Without #include <iostream>, std::cout and std::cin are not known."
+    },
+    {
+      "id": 9,
+      "difficulty": "Beginner",
+      "type": "CorrectDataStructure",
+      "text": "You do not know how many scores you will have, and you want to add more later. Which fits best?",
+      "code": "",
+      "choices": [
+        "int scores[3];",
+        "std::vector<int> scores;",
+        "int scores;",
+        "char scores;"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "A vector grows: scores.push_back(90) adds one more score at any time. A plain array has a fixed size."
+    },
+    {
+      "id": 10,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "int a = 17;\nstd::cout << a % 5;",
+      "choices": [
+        "2",
+        "3",
+        "3.4",
+        "12"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "% gives the remainder of a division: 17 divided by 5 is 3, remainder 2."
+    },
+    {
+      "id": 11,
+      "difficulty": "Beginner",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "std::cout >> \"Hi\";",
+      "choices": [
+        "\"Hi\" needs single quotes",
+        "std::cout needs brackets",
+        "Output uses <<, not >>: std::cout << \"Hi\";",
+        "The program needs two lines"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": ">> is for reading input with std::cin. Output with std::cout uses <<."
+    },
+    {
+      "id": 12,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "bool b = 5 > 3;\nstd::cout << b;",
+      "choices": [
+        "true",
+        "1",
+        "0",
+        "5 > 3"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "5 > 3 is true. std::cout prints true as 1 and false as 0."
+    },
+    {
+      "id": 13,
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "Which line do you need to use std::string?",
+      "code": "",
+      "choices": [
+        "#include <text>",
+        "#include <iostream.h>",
+        "#include <string>",
+        "import string;"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "std::string is in the <string> header."
+    },
+    {
+      "id": 14,
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "You want std::sqrt() to get a square root. Which header do you include?",
+      "code": "",
+      "choices": [
+        "#include <math>",
+        "#include <cmath>",
+        "#include <sqrt>",
+        "#include <numbers>"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "<cmath> has the maths functions: sqrt, pow, abs, round and more."
+    },
+    {
+      "id": 15,
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "This code compiles, but what goes wrong when it runs?",
+      "code": "std::vector<int> v = {1, 2, 3};\nstd::cout << v.at(3);",
+      "choices": [
+        "It prints 3",
+        "It prints 0",
+        "It crashes: index 3 does not exist, the last index is 2",
+        "It prints the whole vector"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "A vector of 3 items has the indexes 0, 1 and 2. at(3) checks the index and throws std::out_of_range."
+    },
+    {
+      "id": 16,
+      "difficulty": "Amateur",
+      "type": "CorrectDataStructure",
+      "text": "You want to store visitor names with no duplicates. Which fits best?",
+      "code": "",
+      "choices": [
+        "std::vector<std::string>",
+        "std::string",
+        "std::set<std::string>",
+        "char names[10];"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "A set ignores a value that is already inside it, so every name is kept only once."
+    },
+    {
+      "id": 17,
+      "difficulty": "Amateur",
+      "type": "CorrectDataStructure",
+      "text": "You want to find a phone number quickly by the person's name. Which fits best?",
+      "code": "",
+      "choices": [
+        "std::map<std::string, std::string>",
+        "std::vector<std::string>",
+        "std::set<std::string>",
+        "int phones[100];"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "A map stores key and value pairs: the name is the key and the number is the value."
+    },
+    {
+      "id": 18,
+      "difficulty": "Amateur",
+      "type": "CorrectLoop",
+      "text": "You want each number in the vector nums, and you do not need its position. Which loop is the clearest?",
+      "code": "",
+      "choices": [
+        "for (int n in nums)",
+        "for (int n : nums)",
+        "foreach (int n in nums)",
+        "for (nums as int n)"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "The range-based for loop reads: for each int n in nums. C++ uses a colon."
+    },
+    {
+      "id": 19,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "void add(int x) {\n    x += 5;\n}\n\n// in main:\nint n = 1;\nadd(n);\nstd::cout << n;",
+      "choices": [
+        "6",
+        "5",
+        "An error",
+        "1"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "add() gets a copy of n. Changing the copy x does not change n."
+    },
+    {
+      "id": 20,
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "std::cout << total;\nint total = 5;",
+      "choices": [
+        "total is used before it is declared",
+        "5 is not an int",
+        "std::cout cannot print numbers",
+        "int must be written before std::cout"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "C++ reads from top to bottom. A variable must be declared before the line that uses it."
+    },
+    {
+      "id": 21,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "int x = 5;\nint y = x++;\nstd::cout << x << \" \" << y;",
+      "choices": [
+        "5 5",
+        "6 6",
+        "6 5",
+        "5 6"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "x++ gives the old value (5) to y, and then adds 1 to x. So x is 6 and y is 5."
+    },
+    {
+      "id": 22,
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "You want std::sort() to sort a vector. Which header do you include?",
+      "code": "",
+      "choices": [
+        "#include <sort>",
+        "#include <vector>",
+        "#include <order>",
+        "#include <algorithm>"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "<algorithm> has sort, find, count, reverse, min and max, and many more."
+    },
+    {
+      "id": 23,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "void add(int& x) {\n    x += 5;\n}\n\n// in main:\nint n = 1;\nadd(n);\nstd::cout << n;",
+      "choices": [
+        "1",
+        "6",
+        "5",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "hint": "Look at the & after int.",
+      "explanation": "int& x is a reference: x is another name for n, so x += 5 changes n."
+    },
+    {
+      "id": 24,
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "You need a queue where items are added at the back and removed from the front very often. Which is the most efficient choice?",
+      "code": "",
+      "choices": [
+        "std::vector with erase(begin())",
+        "std::string",
+        "std::queue<int>",
+        "int items[100];"
+      ],
+      "correctIndex": 2,
+      "hint": "Removing the first item of a vector moves all the other items.",
+      "explanation": "std::queue adds at the back with push() and removes from the front with pop() quickly. Erasing the first item of a vector moves every other item."
+    },
+    {
+      "id": 25,
+      "difficulty": "Professional",
+      "type": "CorrectModule",
+      "text": "You want std::unique_ptr, so memory is freed by itself. Which header do you include?",
+      "code": "",
+      "choices": [
+        "#include <memory>",
+        "#include <pointer>",
+        "#include <new>",
+        "#include <cstdlib>"
+      ],
+      "correctIndex": 0,
+      "hint": "Smart pointers manage memory.",
+      "explanation": "Smart pointers such as std::unique_ptr and std::shared_ptr are in <memory>."
+    },
+    {
+      "id": 26,
+      "difficulty": "Professional",
+      "type": "CorrectLoop",
+      "text": "You must double every number inside the vector nums. Which loop works?",
+      "code": "",
+      "choices": [
+        "for (int n : nums) n *= 2;",
+        "for (auto n : nums) n = n * 2;",
+        "for (int i : nums) nums *= 2;",
+        "for (int& n : nums) n *= 2;"
+      ],
+      "correctIndex": 3,
+      "hint": "Does the loop variable hold a copy or the item itself?",
+      "explanation": "int& n is a reference to each item, so the change goes into the vector. int n would only change a copy."
+    },
+    {
+      "id": 27,
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "The average of 3 and 4 should be 3.5, but this code prints 3. Which line fixes it?",
+      "code": "int a = 3, b = 4;\ndouble avg = (a + b) / 2;\nstd::cout << avg;",
+      "choices": [
+        "int avg = (a + b) / 2;",
+        "double avg = (a + b) / 2.0;",
+        "double avg = (double)((a + b) / 2);",
+        "float avg = (a + b) / 2;"
+      ],
+      "correctIndex": 1,
+      "hint": "The division happens before the value is stored in avg.",
+      "explanation": "(a + b) / 2 with int values gives 3. Dividing by 2.0 makes it a double division, giving 3.5."
+    },
+    {
+      "id": 28,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "int x = 10;\nint* p = &x;\n*p = 20;\nstd::cout << x;",
+      "choices": [
+        "10",
+        "An address like 0x7ff...",
+        "20",
+        "An error"
+      ],
+      "correctIndex": 2,
+      "hint": "* in front of a pointer means the value it points to.",
+      "explanation": "p holds the address of x. *p means the value at that address, so *p = 20 changes x."
+    },
+    {
+      "id": 29,
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "This code still crashes. What is wrong?",
+      "code": "try {\n    int n = std::stoi(\"abc\");\n} catch (std::out_of_range& e) {\n    std::cout << \"Not a number\";\n}",
+      "choices": [
+        "stoi cannot be used in try",
+        "n must be declared before try",
+        "catch needs a semicolon",
+        "It catches the wrong exception: stoi(\"abc\") throws invalid_argument"
+      ],
+      "correctIndex": 3,
+      "hint": "Which exception does std::stoi throw for text that is not a number?",
+      "explanation": "std::stoi(\"abc\") throws std::invalid_argument, so catch (std::out_of_range&) never catches it."
+    },
+    {
+      "id": 30,
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "You count words, need very fast lookup, and do not care about the order. Which fits best?",
+      "code": "",
+      "choices": [
+        "std::map<std::string, int>",
+        "std::unordered_map<std::string, int>",
+        "std::vector<std::string>",
+        "std::set<std::string>"
+      ],
+      "correctIndex": 1,
+      "hint": "One map keeps its keys sorted. The other one does not need to.",
+      "explanation": "unordered_map is a hash table: lookup is constant time on average. std::map keeps keys sorted, which costs more."
+    },
+    {
+      "id": 31,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "std::cout << \"Hello\" + 1;",
+      "choices": [
+        "Hello1",
+        "An error",
+        "ello",
+        "H"
+      ],
+      "correctIndex": 2,
+      "hint": "A string literal is a pointer to char, not a std::string.",
+      "explanation": "\"Hello\" is a pointer to its first character. + 1 moves the pointer one character on, so printing starts at e."
+    },
+    {
+      "id": 32,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "struct Animal {\n    std::string s() { return \"...\"; }\n};\nstruct Dog : Animal {\n    std::string s() { return \"Woof\"; }\n};\n\n// in main:\nDog d;\nAnimal& a = d;\nstd::cout << a.s();",
+      "choices": [
+        "Woof",
+        "...",
+        "An error",
+        "Nothing"
+      ],
+      "correctIndex": 1,
+      "hint": "Look for the word virtual.",
+      "explanation": "s() is not virtual, so the type of the reference (Animal&) decides which s() runs, not the real object."
+    },
+    {
+      "id": 33,
+      "difficulty": "Legend",
+      "type": "CorrectDataStructure",
+      "text": "Tasks are added all the time, and you must always take out the task with the smallest number first. Which is the right tool?",
+      "code": "",
+      "choices": [
+        "A plain std::priority_queue<int>",
+        "A std::vector sorted after every push_back",
+        "A std::stack<int>",
+        "A std::priority_queue with std::greater<int>"
+      ],
+      "correctIndex": 3,
+      "hint": "By default, a priority_queue puts the largest item on top.",
+      "explanation": "A plain priority_queue gives the largest item first. With std::greater<int> it gives the smallest first."
+    },
+    {
+      "id": 34,
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This should print smaller but prints bigger. Which change fixes it?",
+      "code": "std::vector<int> v = {1, 2, 3};\nint i = -1;\nif (i < v.size())\n    std::cout << \"smaller\";\nelse\n    std::cout << \"bigger\";",
+      "choices": [
+        "if (i < (int)v.size())",
+        "int i = 1;",
+        "if (i <= v.size())",
+        "std::vector<unsigned> v = {1, 2, 3};"
+      ],
+      "correctIndex": 0,
+      "hint": "What type does size() give back, and can it be negative?",
+      "explanation": "v.size() is unsigned. To compare, C++ turns -1 into a huge unsigned number. Turning size() into an int compares normally."
+    },
+    {
+      "id": 35,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "int counter() {\n    static int c = 0;\n    return ++c;\n}\n\n// in main:\ncounter();\ncounter();\nstd::cout << counter();",
+      "choices": [
+        "1",
+        "0",
+        "3",
+        "2"
+      ],
+      "correctIndex": 2,
+      "hint": "static inside a function means the variable is not reset on each call.",
+      "explanation": "A static local variable is created only once and keeps its value between calls: 1, 2, then 3."
+    },
+    {
+      "id": 36,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "std::string s = \"Eden\";\nstd::cout << s.size();",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "Eden"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "size() gives the number of characters in the string: E, d, e, n."
+    },
+    {
+      "id": 37,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which symbol starts a one-line comment in C++?",
+      "code": "",
+      "choices": [
+        "#",
+        "--",
+        "//",
+        "<!--"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "Everything after // on a line is a comment."
+    },
+    {
+      "id": 38,
+      "difficulty": "Beginner",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "int count = 5;\nstd::cout << Count;",
+      "choices": [
+        "C++ is case-sensitive: Count is not the same as count",
+        "count must be a string",
+        "std::cout cannot print a number",
+        "5 must be written as 5.0"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "The variable is called count. Count with a capital C was never declared."
+    },
+    {
+      "id": 39,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "std::cout << (3 > 2 && 2 > 5);",
+      "choices": [
+        "1",
+        "0",
+        "true",
+        "false"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "&& is true only when both sides are true; 2 > 5 is false. std::cout prints false as 0."
+    },
+    {
+      "id": 40,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "int a = 5;\na *= 2;\na -= 3;\nstd::cout << a;",
+      "choices": [
+        "7",
+        "10",
+        "2",
+        "13"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "a *= 2 makes a 10, then a -= 3 makes it 7."
+    },
+    {
+      "id": 41,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "std::string s = \"Hello\";\nstd::cout << s[1] << s.back();",
+      "choices": [
+        "Ho",
+        "eo",
+        "el",
+        "Hl"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "s[1] is the second character, 'e', because counting starts at 0. back() is the last character, 'o'."
+    },
+    {
+      "id": 42,
+      "difficulty": "Amateur",
+      "type": "CorrectLoop",
+      "text": "Which loop prints 10, 8, 6, 4, 2?",
+      "code": "",
+      "choices": [
+        "for (int i = 10; i > 0; i -= 2)",
+        "for (int i = 10; i >= 0; i -= 2)",
+        "for (int i = 2; i <= 10; i += 2)",
+        "for (int i = 10; i > 2; i -= 2)"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "It starts at 10, goes down by 2, and stops before 0. The second one also prints 0."
+    },
+    {
+      "id": 43,
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "const int max = 5;\nmax = 6;",
+      "choices": [
+        "max is const, so it cannot be given a new value",
+        "max is a reserved word",
+        "5 must be written as 5.0",
+        "const must come after int"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "A const variable keeps the value it was given. Changing it later is a compile error."
+    },
+    {
+      "id": 44,
+      "difficulty": "Amateur",
+      "type": "CorrectDataStructure",
+      "text": "You must keep the moves of a game so that the last move made is the first one undone. Which container fits best?",
+      "code": "",
+      "choices": [
+        "std::stack<std::string>",
+        "std::queue<std::string>",
+        "std::set<std::string>",
+        "std::map<int, int>"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "A stack gives back the last item put in first (last in, first out), just like an undo button."
+    },
+    {
+      "id": 45,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "std::vector<int> v = {3, 7, 2};\nstd::sort(v.begin(), v.end());\nstd::cout << v[0] << v[2];",
+      "choices": [
+        "37",
+        "27",
+        "32",
+        "72"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "std::sort() puts the vector in order: 2, 3, 7. v[0] is 2 and v[2] is 7."
+    },
+    {
+      "id": 46,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "std::map<std::string, int> m;\nm[\"pear\"] = 3;\nm[\"apple\"] = 5;\nfor (auto& [k, v] : m) std::cout << k[0];",
+      "choices": [
+        "pa",
+        "ap",
+        "53",
+        "35"
+      ],
+      "correctIndex": 1,
+      "hint": "In which order does a std::map keep its keys?",
+      "explanation": "A std::map keeps its keys sorted, so \"apple\" comes before \"pear\". k[0] is the first letter of each key."
+    },
+    {
+      "id": 47,
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "struct Box {\n    int n = 1;\n    void grow() { n++; }\n};\n\nvoid use(const Box& b) {\n    b.grow();\n}",
+      "choices": [
+        "b is a const reference, so it cannot call grow(), which changes the box",
+        "A struct member cannot be changed",
+        "n++ must be written as n += 1",
+        "use() must return a value"
+      ],
+      "correctIndex": 0,
+      "hint": "What does const in front of Box& promise?",
+      "explanation": "A const Box& promises not to change the box. grow() is not marked const, so calling it is not allowed."
+    },
+    {
+      "id": 48,
+      "difficulty": "Professional",
+      "type": "CorrectModule",
+      "text": "You want std::accumulate() to add up all the numbers in a vector. Which header do you need?",
+      "code": "",
+      "choices": [
+        "#include <numeric>",
+        "#include <algorithm>",
+        "#include <cmath>",
+        "#include <vector>"
+      ],
+      "correctIndex": 0,
+      "hint": "It is not <algorithm>, although many similar tools live there.",
+      "explanation": "std::accumulate() is in <numeric>, the header for working with sums and other number sequences."
+    },
+    {
+      "id": 49,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "int a = 1, b = 2;\nint& r = a;\nr = b;\nb = 7;\nstd::cout << a << \" \" << b;",
+      "choices": [
+        "7 7",
+        "2 7",
+        "1 7",
+        "2 2"
+      ],
+      "correctIndex": 1,
+      "hint": "A reference cannot be moved to another variable after it is made.",
+      "explanation": "r is another name for a. r = b copies the value 2 into a; it does not make r refer to b. Then only b becomes 7."
+    },
+    {
+      "id": 50,
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "You must check many times whether a word is one of 100 000 banned words, and the order does not matter. Which container is the fastest?",
+      "code": "",
+      "choices": [
+        "std::unordered_set<std::string>",
+        "std::vector<std::string>",
+        "std::list<std::string>",
+        "std::string"
+      ],
+      "correctIndex": 0,
+      "hint": "Choose the container that does not look through every item, one by one.",
+      "explanation": "An unordered_set finds an item at once by its hash, without looking through every word."
+    },
+    {
+      "id": 51,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "struct A {\n    virtual std::string f() { return \"A\"; }\n};\nstruct B : A {\n    std::string f() override { return \"B\"; }\n};\n\n// in main:\nB b;\nA& ref = b;\nA copy = b;\nstd::cout << ref.f() << copy.f();",
+      "choices": [
+        "BB",
+        "AA",
+        "BA",
+        "AB"
+      ],
+      "correctIndex": 2,
+      "hint": "What is left when a B is copied into a plain A?",
+      "explanation": "ref refers to the real B, so the virtual call gives \"B\". copy is a new A made from the A part of b (object slicing), so it gives \"A\"."
+    },
+    {
+      "id": 52,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "unsigned int u = 0;\nu = u - 1;\nstd::cout << (u > 100);",
+      "choices": [
+        "0",
+        "1",
+        "-1",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "hint": "Can an unsigned value ever be below zero?",
+      "explanation": "An unsigned int cannot be negative. 0 - 1 wraps around to the largest unsigned value, which is greater than 100."
+    },
+    {
+      "id": 53,
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "auto a = std::make_unique<int>(5);\nauto b = a;",
+      "choices": [
+        "A unique_ptr cannot be copied, only moved: auto b = std::move(a);",
+        "make_unique needs a size",
+        "auto cannot hold a pointer",
+        "5 must be written as new int(5)"
+      ],
+      "correctIndex": 0,
+      "hint": "How many owners can a unique_ptr have?",
+      "explanation": "A unique_ptr is the only owner of its memory, so copying it is forbidden. std::move hands the ownership over."
+    },
+    {
+      "id": 54,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "int x = 1;\nauto byVal = [x] { return x; };\nauto byRef = [&x] { return x; };\nx = 5;\nstd::cout << byVal() << byRef();",
+      "choices": [
+        "11",
+        "55",
+        "15",
+        "51"
+      ],
+      "correctIndex": 2,
+      "hint": "Which lambda keeps a copy, and which one refers to x itself?",
+      "explanation": "[x] copies x when the lambda is made, so it keeps 1. [&x] refers to x itself, so it sees the new value 5."
+    },
+    {
+      "id": 55,
+      "difficulty": "Legend",
+      "type": "CorrectDataStructure",
+      "text": "You must keep numbers in sorted order, allow the same number more than once, and find every copy of a number quickly. Which container fits?",
+      "code": "",
+      "choices": [
+        "std::multiset<int>",
+        "std::set<int>",
+        "std::unordered_set<int>",
+        "std::stack<int>"
+      ],
+      "correctIndex": 0,
+      "hint": "A plain std::set keeps only one copy of each value.",
+      "explanation": "A multiset keeps its items sorted and allows duplicates; equal_range() finds every copy of a value."
+    }
+  ],
+  "finalChallenge": {
+    "title": "The Last Cipher",
+    "description": "The Boss Bug has broken the program that prints the passcode of the cell. Find every wrong line and choose the right fix. You may make 3 mistakes.",
+    "lines": [
+      "#include <iostream>",
+      "#include <vectors>",
+      "#include <string>",
+      "",
+      "int main() {",
+      "    std::vector<int> cipher = {72, 79, 80, 69};",
+      "    char chars[];",
+      "    for (size_t i = 0; i <= cipher.size(); i++)",
+      "        chars.push_back(cipher.at(i));",
+      "    std::string word(chars.begin(), chars.end());",
+      "    int code = 1;",
+      "    for (int n = 2; n <= 8; n *= 2) code *= n;",
+      "    std::cout << word + \"-\" + code << \"\\n\";",
+      "    return 0;",
+      "}"
+    ],
+    "errors": [
+      {
+        "line": 2,
+        "hint": "Check the name of the header that std::vector comes from.",
+        "fixChoices": [
+          "#include <vector.h>",
+          "#include <list>",
+          "#include <vector>",
+          "import <vectors>;"
+        ],
+        "correctFixIndex": 2,
+        "explanation": "Wrong header: std::vector is in <vector>."
+      },
+      {
+        "line": 7,
+        "hint": "push_back() is used on chars. Does a plain array have push_back()?",
+        "fixChoices": [
+          "    std::vector<char> chars;",
+          "    std::string chars[];",
+          "    char chars[4];",
+          "    std::vector<char> chars();"
+        ],
+        "correctFixIndex": 0,
+        "explanation": "Wrong data structure: push_back() needs a vector. A plain array has no push_back()."
+      },
+      {
+        "line": 8,
+        "hint": "at() checks every index. The last valid index is size() - 1.",
+        "fixChoices": [
+          "    for (size_t i = 1; i < cipher.size(); i++)",
+          "    for (size_t i = 1; i <= cipher.size(); i++)",
+          "    for (size_t i = 0; i < cipher.size() - 1; i++)",
+          "    for (size_t i = 0; i < cipher.size(); i++)"
+        ],
+        "correctFixIndex": 3,
+        "explanation": "Wrong loop: the last index is size() - 1, so the loop must stop while i < cipher.size()."
+      },
+      {
+        "line": 13,
+        "hint": "A std::string and an int cannot be joined with +. How else can std::cout print several parts?",
+        "fixChoices": [
+          "    std::cout >> word >> \"-\" >> code;",
+          "    std::cout << word << \"-\" << code << \"\\n\";",
+          "    std::cout << word + \"-\" + (char)code << \"\\n\";",
+          "    std::cout << word - \"-\" - code << \"\\n\";"
+        ],
+        "correctFixIndex": 1,
+        "explanation": "A std::string and an int cannot be joined with +. Send each part to std::cout with <<."
+      }
+    ],
+    "passcode": "HOPE-64"
+  }
+}

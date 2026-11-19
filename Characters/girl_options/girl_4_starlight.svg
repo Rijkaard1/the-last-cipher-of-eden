@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560">
+  <!-- Girl design 4: The Starlight. A long auburn braid over her shoulder with a gold star clip, a cream
+       sweater and a red scarf, a long navy skirt with a gold hem. Hands clasped: hopeful, waiting to be saved. -->
+  <ellipse cx="200" cy="530" rx="100" ry="12" fill="#000000" opacity="0.28"/>
+
+  <!-- boots under the long skirt -->
+  <path d="M164 496 L194 496 L196 524 L156 524 Q154 508 164 496 Z" fill="#5a3b26"/>
+  <path d="M206 496 L236 496 Q246 508 244 524 L204 524 Z" fill="#4e3321"/>
+
+  <!-- long navy skirt with a gold hem -->
+  <path d="M138 378 L262 378 L284 502 Q200 514 116 502 Z" fill="#2e3763"/>
+  <path d="M120 488 Q200 500 280 488" stroke="#c9a24b" stroke-width="4" fill="none"/>
+
+  <!-- cream sweater -->
+  <path d="M142 252 Q200 230 258 252 L264 386 Q200 398 136 386 Z" fill="#e8e2cf"/>
+  <path d="M140 372 Q200 382 260 372" stroke="#d6cfb8" stroke-width="6" fill="none"/>
+
+  <!-- arms, hands clasped in front -->
+  <path d="M146 262 Q124 304 186 318" stroke="#e8e2cf" stroke-width="30" stroke-linecap="round" fill="none"/>
+  <path d="M254 262 Q276 304 214 318" stroke="#d6cfb8" stroke-width="30" stroke-linecap="round" fill="none"/>
+  <circle cx="193" cy="318" r="14" fill="#e8b88a"/>
+  <circle cx="207" cy="316" r="14" fill="#e0ad80"/>
+
+  <!-- red scarf -->
+  <path d="M160 238 Q200 262 240 238 L244 256 Q200 284 156 256 Z" fill="#d1495b"/>
+  <path d="M218 258 L232 302 L214 304 L208 262 Z" fill="#b83d4e"/>
+
+  <!-- neck -->
+  <rect x="190" y="210" width="20" height="30" rx="6" fill="#d9a678"/>
+
+  <!-- the braid over her right shoulder -->
+  <g fill="#7a3b2e">
+    <ellipse cx="148" cy="214" rx="15" ry="18"/>
+    <ellipse cx="146" cy="244" rx="14" ry="17"/>
+    <ellipse cx="148" cy="273" rx="13" ry="16"/>
+    <ellipse cx="146" cy="300" rx="12" ry="15"/>
+    <ellipse cx="148" cy="325" rx="10" ry="13"/>
+  </g>
+  <rect x="138" y="334" width="20" height="8" rx="3" fill="#c9a24b"/>
+  <path d="M142 342 L138 362 L148 352 L158 362 L154 342 Z" fill="#7a3b2e"/>
+
+  <!-- head -->
+  <circle cx="200" cy="150" r="72" fill="#e8b88a"/>
+  <!-- hair, side part, swept to her right -->
+  <path d="M127 170 Q114 82 196 76 Q282 78 274 156 Q264 112 236 104 Q216 112 196 104
+           Q168 120 144 118 Q130 140 127 170 Z" fill="#7a3b2e"/>
+  <!-- gold star clip -->
+  <path d="M246 102 L250 112 L261 112 L252 118 L256 129 L246 122 L236 129 L240 118 L231 112 L242 112 Z" fill="#c9a24b"/>
+  <!-- face: hopeful, eyes looking up -->
+  <path d="M163 138 Q175 132 187 136" stroke="#7a3b2e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M213 136 Q225 132 237 138" stroke="#7a3b2e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="176" cy="161" rx="7.5" ry="10.5" fill="#14182b"/>
+  <ellipse cx="224" cy="161" rx="7.5" ry="10.5" fill="#14182b"/>
+  <path d="M169 154 L163 149 M231 154 L237 149" stroke="#14182b" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="178" cy="155" r="3" fill="#ffffff"/>
+  <circle cx="226" cy="155" r="3" fill="#ffffff"/>
+  <ellipse cx="158" cy="183" rx="11" ry="6" fill="#d1495b" opacity="0.4"/>
+  <ellipse cx="242" cy="183" rx="11" ry="6" fill="#d1495b" opacity="0.4"/>
+  <path d="M190 190 Q200 197 210 190" stroke="#7a3b2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

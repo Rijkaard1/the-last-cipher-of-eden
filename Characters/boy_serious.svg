@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560">
+  <!-- Design 1: The Coder. A friendly student programmer in a gold hoodie with the cipher-wheel emblem,
+       headphones round his neck and a laptop under his arm. -->
+  <ellipse cx="200" cy="530" rx="100" ry="12" fill="#000000" opacity="0.28"/>
+
+  <!-- legs and shoes -->
+  <rect x="160" y="372" width="36" height="132" rx="14" fill="#2e3763"/>
+  <rect x="204" y="372" width="36" height="132" rx="14" fill="#262d52"/>
+  <rect x="144" y="498" width="58" height="26" rx="13" fill="#e8e2cf"/>
+  <rect x="198" y="498" width="58" height="26" rx="13" fill="#e8e2cf"/>
+  <rect x="144" y="516" width="58" height="8" rx="4" fill="#c9a24b"/>
+  <rect x="198" y="516" width="58" height="8" rx="4" fill="#c9a24b"/>
+
+  <!-- left arm (behind the body) -->
+  <path d="M146 262 Q116 306 120 362" stroke="#b08a3a" stroke-width="36" stroke-linecap="round" fill="none"/>
+  <circle cx="121" cy="376" r="15" fill="#e8b88a"/>
+
+  <!-- hoodie -->
+  <path d="M138 252 Q200 226 262 252 L274 392 Q200 410 126 392 Z" fill="#c9a24b"/>
+  <path d="M158 334 L242 334 L252 380 L148 380 Z" fill="#b08a3a"/>
+  <path d="M200 334 L200 380" stroke="#9c7a31" stroke-width="3"/>
+  <!-- the cipher-wheel emblem from the logo -->
+  <circle cx="200" cy="296" r="23" fill="#14182b"/>
+  <circle cx="200" cy="296" r="16" fill="none" stroke="#c9a24b" stroke-width="2.5"/>
+  <circle cx="200" cy="296" r="9" fill="none" stroke="#c9a24b" stroke-width="1.5"/>
+  <text x="200" y="301" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#c9a24b" text-anchor="middle">E</text>
+  <!-- hood and drawstrings -->
+  <path d="M148 254 Q200 288 252 254 Q242 232 200 230 Q158 232 148 254 Z" fill="#a8853a"/>
+  <path d="M186 268 L183 300 M214 268 L217 300" stroke="#e8e2cf" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- laptop under the right arm -->
+  <g transform="rotate(-12 268 330)">
+    <rect x="232" y="300" width="74" height="50" rx="5" fill="#14182b" stroke="#8a8fa8" stroke-width="2"/>
+    <text x="269" y="331" font-family="Consolas, monospace" font-size="16" fill="#c9a24b" text-anchor="middle">&lt;/&gt;</text>
+  </g>
+  <path d="M254 262 Q294 300 270 344" stroke="#c9a24b" stroke-width="36" stroke-linecap="round" fill="none"/>
+  <circle cx="266" cy="354" r="15" fill="#e8b88a"/>
+
+  <!-- neck and headphones -->
+  <rect x="188" y="210" width="24" height="34" rx="6" fill="#d9a678"/>
+  <path d="M160 250 Q200 278 240 250" stroke="#14182b" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="157" cy="250" rx="13" ry="16" fill="#14182b" stroke="#c9a24b" stroke-width="3"/>
+  <ellipse cx="243" cy="250" rx="13" ry="16" fill="#14182b" stroke="#c9a24b" stroke-width="3"/>
+
+  <!-- head -->
+  <circle cx="129" cy="160" r="14" fill="#e0ad80"/>
+  <circle cx="271" cy="160" r="14" fill="#e0ad80"/>
+  <circle cx="200" cy="150" r="72" fill="#e8b88a"/>
+  <!-- spiky hair -->
+  <path d="M127 152 Q118 84 172 70 L182 46 L198 68 L214 44 L228 70 Q288 80 273 152
+           Q262 112 236 102 Q206 124 166 104 Q140 112 127 152 Z" fill="#2a1d17"/>
+  <!-- face: serious, a still face -->
+  <path d="M162 140 L188 140" stroke="#2a1d17" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M212 140 L238 140" stroke="#2a1d17" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="176" cy="161" rx="7" ry="9.5" fill="#14182b"/>
+  <ellipse cx="224" cy="161" rx="7" ry="9.5" fill="#14182b"/>
+  <circle cx="178.5" cy="157" r="2.6" fill="#ffffff"/>
+  <circle cx="226.5" cy="157" r="2.6" fill="#ffffff"/>
+  <ellipse cx="158" cy="182" rx="11" ry="6" fill="#d1495b" opacity="0.2"/>
+  <ellipse cx="242" cy="182" rx="11" ry="6" fill="#d1495b" opacity="0.2"/>
+  <path d="M188 192 L212 192" stroke="#7a3b2e" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+</svg>

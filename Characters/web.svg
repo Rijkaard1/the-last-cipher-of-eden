@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- A spider web for the top-left corner of a defeat screen (turned for the other corners). -->
+  <g stroke="#e8e2cf" stroke-width="2.5" fill="none" opacity="0.55" stroke-linecap="round">
+    <path d="M0 0 L380 0"/><path d="M0 0 L367 98"/><path d="M0 0 L329 190"/><path d="M0 0 L269 269"/><path d="M0 0 L190 329"/><path d="M0 0 L98 367"/><path d="M0 0 L0 380"/>
+    <path d="M70 0 Q62 8 64 17 Q58 24 61 35 Q50 38 47 47 Q38 50 35 61 Q24 58 17 64 Q8 62 0 70"/><path d="M130 0 Q115 15 118 32 Q107 45 113 65 Q93 70 86 86 Q70 93 65 113 Q45 107 32 118 Q15 115 0 130"/><path d="M190 0 Q169 21 173 46 Q157 66 165 95 Q135 103 126 126 Q103 135 95 165 Q66 157 46 173 Q21 169 0 190"/><path d="M250 0 Q222 28 227 61 Q206 86 217 125 Q178 135 166 166 Q135 178 125 217 Q86 206 61 227 Q28 222 0 250"/><path d="M310 0 Q275 35 281 75 Q256 107 268 155 Q221 168 206 206 Q168 221 155 268 Q107 256 75 281 Q35 275 0 310"/><path d="M370 0 Q328 42 336 90 Q305 128 320 185 Q263 200 246 246 Q200 263 185 320 Q128 305 90 336 Q42 328 0 370"/>
+  </g>
+</svg>

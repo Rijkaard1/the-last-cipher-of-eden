@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- The small red heart above the Coder and the girl. -->
+  <path d="M100 176 C40 132 14 100 14 66 C14 36 38 18 62 18 C80 18 94 28 100 44 C106 28 120 18 138 18
+           C162 18 186 36 186 66 C186 100 160 132 100 176 Z" fill="#d1495b"/>
+  <path d="M52 50 C42 56 38 68 42 80" stroke="#ffffff" stroke-width="9" fill="none" stroke-linecap="round" opacity="0.55"/>
+</svg>

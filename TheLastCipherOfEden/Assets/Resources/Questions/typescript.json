@@ -1,0 +1,957 @@
+{
+  "language": "TypeScript",
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which line makes a variable that can only hold a number?",
+      "code": "",
+      "choices": [
+        "let age = number 20;",
+        "int age = 20;",
+        "let number age = 20;",
+        "let age: number = 20;"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "In TypeScript the type comes after the name and a colon: let age: number = 20;"
+    },
+    {
+      "id": 2,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let n: number = 5;\nn = n * 2 + 1;\nconsole.log(n);",
+      "choices": [
+        "11",
+        "12",
+        "15",
+        "An error"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "Multiplication comes first: 5 * 2 = 10, then + 1 gives 11."
+    },
+    {
+      "id": 3,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "What is TypeScript?",
+      "code": "",
+      "choices": [
+        "A new language that browsers run instead of JavaScript",
+        "A tool that only checks spelling",
+        "JavaScript with types: it is checked first, then turned into JavaScript",
+        "A database language"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "TypeScript adds types to JavaScript. The compiler checks them and then writes plain JavaScript."
+    },
+    {
+      "id": 4,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which type holds only true or false?",
+      "code": "",
+      "choices": [
+        "bool",
+        "boolean",
+        "bit",
+        "truth"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "let done: boolean = false; can only be true or false."
+    },
+    {
+      "id": 5,
+      "difficulty": "Beginner",
+      "type": "CorrectLoop",
+      "text": "Which loop prints the numbers 0, 1, 2, 3, 4?",
+      "code": "",
+      "choices": [
+        "for (let i = 0; i < 5; i++)",
+        "for (let i = 1; i < 5; i++)",
+        "for (let i = 0; i <= 5; i++)",
+        "for (let i: 5)"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "It starts at 0 and keeps going while i is less than 5, so it stops after 4."
+    },
+    {
+      "id": 6,
+      "difficulty": "Beginner",
+      "type": "FindError",
+      "text": "This code does not compile. What is the error?",
+      "code": "let age: number = \"20\";\nconsole.log(age);",
+      "choices": [
+        "age must be written as Age",
+        "\"20\" is text (string), but age may only hold a number",
+        "number must be written as int",
+        "console.log cannot print numbers"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "The quotes make \"20\" a string. The compiler stops it: write let age: number = 20;"
+    },
+    {
+      "id": 7,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let s: string = \"Hi\";\nconsole.log(s.length);",
+      "choices": [
+        "Hi",
+        "1",
+        "3",
+        "2"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": ".length gives the number of characters in a string. \"Hi\" has 2."
+    },
+    {
+      "id": 8,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which file name ending is used for TypeScript code?",
+      "code": "",
+      "choices": [
+        ".js",
+        ".tsx only",
+        ".ts",
+        ".type"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "TypeScript files end in .ts. (.tsx is for TypeScript with React page markup.)"
+    },
+    {
+      "id": 9,
+      "difficulty": "Beginner",
+      "type": "CorrectDataStructure",
+      "text": "You want a list of names that can only hold text. Which line is correct?",
+      "code": "",
+      "choices": [
+        "let names: string = [\"Mia\", \"Leo\"];",
+        "let names: string[] = [\"Mia\", \"Leo\"];",
+        "let names: [] = string;",
+        "let names[]: string = [\"Mia\", \"Leo\"];"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "string[] means an array of strings."
+    },
+    {
+      "id": 10,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(10 % 4);",
+      "choices": [
+        "2.5",
+        "4",
+        "2",
+        "0"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "% gives the remainder: 10 divided by 4 is 2, remainder 2."
+    },
+    {
+      "id": 11,
+      "difficulty": "Beginner",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "function greet(name: string) {\n  console.log(\"Hi \" + name);\n}\ngreet();",
+      "choices": [
+        "greet() is called without the name it needs",
+        "function must be written as func",
+        "name must be a number",
+        "\"Hi \" + name is not allowed"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "greet needs one string. TypeScript stops a call that leaves it out: greet(\"Mia\");"
+    },
+    {
+      "id": 12,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let total: number = 0;\nfor (const n of [1, 2, 3]) total += n;\nconsole.log(total);",
+      "choices": [
+        "123",
+        "3",
+        "0",
+        "6"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "The loop adds 1, then 2, then 3 to total: 0 + 1 + 2 + 3 = 6."
+    },
+    {
+      "id": 13,
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "The file math.ts exports a function add. Which line uses it in another file?",
+      "code": "",
+      "choices": [
+        "include \"./math\";",
+        "import add from math;",
+        "import { add } from \"./math\";",
+        "require add from \"./math\";"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "import { name } from \"./file\"; takes one named export. ./ means the file is in the same folder."
+    },
+    {
+      "id": 14,
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "Which line lets other files import the function add?",
+      "code": "",
+      "choices": [
+        "public function add(a: number, b: number) {",
+        "export function add(a: number, b: number) {",
+        "share function add(a: number, b: number) {",
+        "global function add(a: number, b: number) {"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "export makes a function, class or type available to other files."
+    },
+    {
+      "id": 15,
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "This code does not compile in strict mode. Why?",
+      "code": "function len(s?: string) {\n  return s.length;\n}",
+      "choices": [
+        "The ? after s means s may be undefined, and undefined has no length",
+        "length must be length()",
+        "return cannot be used here",
+        "s must be called str"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "s?: string means s can be left out, so it may be undefined. Check first, or write s?.length."
+    },
+    {
+      "id": 16,
+      "difficulty": "Amateur",
+      "type": "CorrectDataStructure",
+      "text": "Every player has a name (text) and a score (number). Which TypeScript tool describes this shape?",
+      "code": "",
+      "choices": [
+        "interface Player { name: string; score: number; }",
+        "let Player = [string, number];",
+        "enum Player { name, score }",
+        "Player: object;"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "An interface lists the properties an object must have, and their types."
+    },
+    {
+      "id": 17,
+      "difficulty": "Amateur",
+      "type": "CorrectDataStructure",
+      "text": "You want to find a phone number quickly by the person's name. Which fits best?",
+      "code": "",
+      "choices": [
+        "string[]",
+        "Set<string>",
+        "number",
+        "Map<string, string>"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "A Map<string, string> stores key and value pairs: the name is the key and the number is the value."
+    },
+    {
+      "id": 18,
+      "difficulty": "Amateur",
+      "type": "CorrectLoop",
+      "text": "The program must ask for a guess at least once, and ask again until it is right. Which loop fits best?",
+      "code": "",
+      "choices": [
+        "for (let i = 0; i < 3; i++) { ... }",
+        "for (const g of guesses) { ... }",
+        "do { ... } while (guess !== secret);",
+        "if (guess !== secret) { ... }"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "A do-while loop always runs its body once before it checks the condition."
+    },
+    {
+      "id": 19,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "function show(v: number | string) {\n  if (typeof v === \"number\") return v * 2;\n  return v.toUpperCase();\n}\nconsole.log(show(4), show(\"hi\"));",
+      "choices": [
+        "8 HI",
+        "4 hi",
+        "8 hi",
+        "An error"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "v can be a number or a string. typeof checks which one it is: 4 is doubled, and \"hi\" becomes upper case."
+    },
+    {
+      "id": 20,
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "This function does not compile. Why?",
+      "code": "function add(a: number, b: number): number {\n  const sum = a + b;\n}",
+      "choices": [
+        "a and b cannot both be numbers",
+        "It promises to return a number, but it never returns",
+        "const cannot be used in a function",
+        "The : number must come before the name"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "The : number after ( ) is a promise to give back a number. Add: return sum;"
+    },
+    {
+      "id": 21,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "const p = { name: \"Mia\", age: 20 };\nconst { age } = p;\nconsole.log(age);",
+      "choices": [
+        "Mia",
+        "undefined",
+        "20",
+        "{ age: 20 }"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "const { age } = p; takes the age property out of p and puts it in a variable called age."
+    },
+    {
+      "id": 22,
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "Which line imports everything from ./math as one object called m?",
+      "code": "",
+      "choices": [
+        "import m from \"./math\";",
+        "import { m } from \"./math\";",
+        "import all as m from \"./math\";",
+        "import * as m from \"./math\";"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "import * as m gives you every export of the file inside m, for example m.add(1, 2)."
+    },
+    {
+      "id": 23,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "enum Level { Beginner, Amateur, Pro }\nconsole.log(Level.Pro);",
+      "choices": [
+        "Pro",
+        "2",
+        "3",
+        "undefined"
+      ],
+      "correctIndex": 1,
+      "hint": "Enum members are numbered from 0.",
+      "explanation": "An enum gives each name a number, starting from 0: Beginner = 0, Amateur = 1, Pro = 2."
+    },
+    {
+      "id": 24,
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "A map position (x, y) must always have exactly 2 numbers and must never change. Which type fits best?",
+      "code": "",
+      "choices": [
+        "number[]",
+        "type Point = readonly [number, number];",
+        "type Point = string;",
+        "any"
+      ],
+      "correctIndex": 1,
+      "hint": "A tuple has a fixed length. One extra word stops changes.",
+      "explanation": "[number, number] is a tuple of exactly two numbers, and readonly stops anyone from changing it."
+    },
+    {
+      "id": 25,
+      "difficulty": "Professional",
+      "type": "CorrectModule",
+      "text": "You only need the Player type from ./player, not any code. Which import is the best choice?",
+      "code": "",
+      "choices": [
+        "import type { Player } from \"./player\";",
+        "import { Player } = \"./player\";",
+        "import Player.type from \"./player\";",
+        "type Player = require(\"./player\");"
+      ],
+      "correctIndex": 0,
+      "hint": "Types do not exist when the program runs.",
+      "explanation": "import type brings in only the type. It is removed completely from the JavaScript output."
+    },
+    {
+      "id": 26,
+      "difficulty": "Professional",
+      "type": "CorrectLoop",
+      "text": "You want the sum of the array nums in one line, without writing a loop yourself. Which works?",
+      "code": "",
+      "choices": [
+        "nums.sum()",
+        "nums.map((s, n) => s + n)",
+        "nums.reduce((sum, n) => sum + n, 0)",
+        "nums.filter(n => n > 0)"
+      ],
+      "correctIndex": 2,
+      "hint": "One array method boils a whole array down to a single value.",
+      "explanation": "reduce() walks through the array and builds one result. Here it starts at 0 and adds each number."
+    },
+    {
+      "id": 27,
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "This code does not compile. Which change fixes it?",
+      "code": "interface Player {\n  name: string;\n  score: number;\n}\nconst p: Player = { name: \"Mia\", scor: 10 };",
+      "choices": [
+        "Remove the interface",
+        "Change score: number to scor: number in the interface only",
+        "Add : any after p",
+        "Spell the property correctly: score: 10"
+      ],
+      "correctIndex": 3,
+      "hint": "Compare the names in the object with the names in the interface.",
+      "explanation": "The object has scor, but Player has score. TypeScript catches the spelling mistake."
+    },
+    {
+      "id": 28,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "function first<T>(items: T[]): T {\n  return items[0];\n}\nconsole.log(first([\"a\", \"b\"]).toUpperCase());",
+      "choices": [
+        "a",
+        "A",
+        "B",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "hint": "The generic type T is worked out from the array you pass in.",
+      "explanation": "T becomes string, because the array holds strings. first() gives \"a\", and toUpperCase() makes it \"A\"."
+    },
+    {
+      "id": 29,
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "This should print 8 but prints 71. Why?",
+      "code": "const data: number = JSON.parse('\"7\"');\nconsole.log(data + 1);",
+      "choices": [
+        "JSON.parse always returns 0",
+        "+ 1 is not allowed after a number",
+        "Types are only checked when compiling: the real value is the text \"7\"",
+        "data must be declared with let"
+      ],
+      "correctIndex": 2,
+      "hint": "Do TypeScript types still exist when the program runs?",
+      "explanation": "JSON.parse gives back any, so the compiler trusts the : number. When the code runs, data is \"7\", and \"7\" + 1 is \"71\"."
+    },
+    {
+      "id": 30,
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "You count how many times each word appears, like { cat: 2, dog: 5 }. Which type describes it?",
+      "code": "",
+      "choices": [
+        "string[]",
+        "Record<string, number>",
+        "number[]",
+        "[string, number]"
+      ],
+      "correctIndex": 1,
+      "hint": "The type name means a table of keys and values.",
+      "explanation": "Record<string, number> is an object whose keys are strings and whose values are numbers."
+    },
+    {
+      "id": 31,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "type Shape =\n  | { kind: \"circle\"; r: number }\n  | { kind: \"square\"; s: number };\n\nfunction area(x: Shape): number {\n  return x.kind === \"circle\"\n    ? 3 * x.r * x.r\n    : x.s * x.s;\n}\nconsole.log(area({ kind: \"square\", s: 4 }));",
+      "choices": [
+        "12",
+        "48",
+        "An error",
+        "16"
+      ],
+      "correctIndex": 3,
+      "hint": "Look at kind: which branch of the ? : runs?",
+      "explanation": "kind tells TypeScript which shape it has. For a square it uses s * s = 4 * 4 = 16."
+    },
+    {
+      "id": 32,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "interface Cat { name: string }\ninterface Robot { name: string }\n\nconst c: Cat = { name: \"Tom\" };\nconst r: Robot = c;\nconsole.log(r.name);",
+      "choices": [
+        "Nothing: it does not compile, a Cat is not a Robot",
+        "undefined",
+        "Tom",
+        "Nothing: it crashes"
+      ],
+      "correctIndex": 2,
+      "hint": "TypeScript checks what an object has, not what it is called.",
+      "explanation": "TypeScript compares shapes, not names. Cat and Robot both have just name: string, so a Cat fits as a Robot."
+    },
+    {
+      "id": 33,
+      "difficulty": "Legend",
+      "type": "CorrectDataStructure",
+      "text": "Tasks are added all the time, and you must always take out the task with the smallest number first. Which is the most efficient?",
+      "code": "",
+      "choices": [
+        "An array sorted again after every push",
+        "A Set<number>",
+        "A binary heap (a priority queue)",
+        "A Record<string, number>"
+      ],
+      "correctIndex": 2,
+      "hint": "Sorting the whole array every time is slow. One tree-shaped structure always keeps the smallest item on top.",
+      "explanation": "A heap adds an item and removes the smallest one in logarithmic time. You write one or use a library."
+    },
+    {
+      "id": 34,
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This compiles, but crashes when it runs. Which change fixes it?",
+      "code": "const input: unknown = \"42\";\nconst n = input as number;\nconsole.log(n.toFixed(1));",
+      "choices": [
+        "Change unknown to any",
+        "Convert the value: const n = Number(input);",
+        "Write input as number as number",
+        "Remove .toFixed(1)"
+      ],
+      "correctIndex": 1,
+      "hint": "Does as change the value when the program runs?",
+      "explanation": "as number only tells the compiler to trust you. It does not change the value: n is still the text \"42\". Number(input) really turns it into a number."
+    },
+    {
+      "id": 35,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "const score: number | null = 0;\nconsole.log(score || 10, score ?? 10);",
+      "choices": [
+        "10 0",
+        "0 0",
+        "10 10",
+        "0 10"
+      ],
+      "correctIndex": 0,
+      "hint": "0 is false-like, but it is not null.",
+      "explanation": "|| replaces every false-like value, and 0 is false-like, so it gives 10. ?? replaces only null and undefined, so it keeps 0."
+    },
+    {
+      "id": 36,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let price: number = 4;\nconsole.log(price * 3 - 2);",
+      "choices": [
+        "10",
+        "4",
+        "12",
+        "6"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "Multiplication comes before subtraction: 4 * 3 = 12, then 12 - 2 = 10."
+    },
+    {
+      "id": 37,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which keyword creates a variable that cannot be given a new value later?",
+      "code": "",
+      "choices": [
+        "var",
+        "let",
+        "const",
+        "static"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "A const variable keeps the value it was given. let and var can be changed."
+    },
+    {
+      "id": 38,
+      "difficulty": "Beginner",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "let word: string = \"eden\";\nconsole.log(word.toUppercase());",
+      "choices": [
+        "The method is spelled toUpperCase, with a capital C",
+        "word must be a number",
+        "A string has no methods",
+        "console.log needs two values"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "TypeScript checks the names of methods. toUppercase does not exist; the right name is toUpperCase."
+    },
+    {
+      "id": 39,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "console.log(3 > 2 && 2 > 5);",
+      "choices": [
+        "true",
+        "false",
+        "1",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "&& is true only when both sides are true. 3 > 2 is true, but 2 > 5 is false."
+    },
+    {
+      "id": 40,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let city: string = \"Bangkok\";\nconsole.log(city.slice(0, 4));",
+      "choices": [
+        "Bang",
+        "Bangk",
+        "angk",
+        "Bangkok"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "slice(0, 4) takes the characters at positions 0, 1, 2 and 3, and stops before position 4."
+    },
+    {
+      "id": 41,
+      "difficulty": "Amateur",
+      "type": "CorrectLoop",
+      "text": "Which loop prints 10, 8, 6, 4, 2?",
+      "code": "",
+      "choices": [
+        "for (let i = 10; i > 0; i -= 2)",
+        "for (let i = 10; i >= 0; i -= 2)",
+        "for (let i = 2; i <= 10; i += 2)",
+        "for (let i = 10; i > 2; i -= 2)"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "It starts at 10, goes down by 2, and stops before 0. The second one also prints 0."
+    },
+    {
+      "id": 42,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "function greet(who: string = \"friend\") {\n  return \"Hi \" + who;\n}\nconsole.log(greet());",
+      "choices": [
+        "Hi undefined",
+        "Hi friend",
+        "Hi",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "who has a default value. greet() is called with nothing, so who is \"friend\"."
+    },
+    {
+      "id": 43,
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "let id: number | string = 5;\nid = true;",
+      "choices": [
+        "id can hold a number or a string, but not a boolean",
+        "| must be written as or",
+        "5 must be in quotes",
+        "let must be written as const"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "The type number | string allows only those two types. true is a boolean, so TypeScript stops it."
+    },
+    {
+      "id": 44,
+      "difficulty": "Amateur",
+      "type": "CorrectDataStructure",
+      "text": "You want a list that holds only numbers and must never be changed after it is made. Which type fits?",
+      "code": "",
+      "choices": [
+        "readonly number[]",
+        "number",
+        "any[]",
+        "string[]"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "readonly number[] is a list of numbers with no push(), pop() or other changes allowed."
+    },
+    {
+      "id": 45,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "const nums: number[] = [4, 1, 3];\nnums.sort((a, b) => a - b);\nconsole.log(nums.join(\" \"));",
+      "choices": [
+        "4 1 3",
+        "1 3 4",
+        "4 3 1",
+        "1,3,4"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "(a, b) => a - b sorts the numbers from the smallest to the largest, and join(\" \") puts spaces between them."
+    },
+    {
+      "id": 46,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "function get<T, K extends keyof T>(obj: T, key: K) {\n  return obj[key];\n}\nconst p = { title: \"Eden\", year: 2026 };\nconsole.log(get(p, \"year\") + 1);",
+      "choices": [
+        "2027",
+        "20261",
+        "Eden1",
+        "An error"
+      ],
+      "correctIndex": 0,
+      "hint": "get() gives back the value under that key, with its own type.",
+      "explanation": "get() returns the value stored under the key \"year\", which is the number 2026, and 2026 + 1 = 2027."
+    },
+    {
+      "id": 47,
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "interface Point {\n  readonly x: number;\n}\nconst pt: Point = { x: 1 };\npt.x = 2;",
+      "choices": [
+        "x is readonly, so it cannot be changed after the object is made",
+        "pt must be let, not const",
+        "Point must be a class",
+        "1 must be written as 1.0"
+      ],
+      "correctIndex": 0,
+      "hint": "Look at the word in front of x.",
+      "explanation": "readonly lets x be set only when the object is made. Changing it later is a compile error."
+    },
+    {
+      "id": 48,
+      "difficulty": "Professional",
+      "type": "CorrectModule",
+      "text": "The file shapes.ts has export default class Circle. Which line imports it?",
+      "code": "",
+      "choices": [
+        "import Circle from \"./shapes\";",
+        "import { Circle } from \"./shapes\";",
+        "import * from \"./shapes\";",
+        "require Circle from \"./shapes\";"
+      ],
+      "correctIndex": 0,
+      "hint": "A default export is imported differently from a named export.",
+      "explanation": "A default export is imported without curly braces, and you may give it any name."
+    },
+    {
+      "id": 49,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "interface Settings { volume: number; music: boolean }\nconst base: Settings = { volume: 5, music: true };\nconst change: Partial<Settings> = { volume: 9 };\nconst s = { ...base, ...change };\nconsole.log(s.volume, s.music);",
+      "choices": [
+        "5 true",
+        "9 true",
+        "9 undefined",
+        "5 false"
+      ],
+      "correctIndex": 1,
+      "hint": "When both objects have the same property, the one spread last wins.",
+      "explanation": "Partial makes every property optional. The later spread wins, so volume becomes 9 and music stays true."
+    },
+    {
+      "id": 50,
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "A function must accept only the values \"easy\", \"normal\" or \"hard\". Which type is the safest?",
+      "code": "",
+      "choices": [
+        "type Mode = \"easy\" | \"normal\" | \"hard\";",
+        "string",
+        "any",
+        "number"
+      ],
+      "correctIndex": 0,
+      "hint": "Only three exact pieces of text are allowed.",
+      "explanation": "A union of exact text values lets the compiler stop any other text, such as \"esay\"."
+    },
+    {
+      "id": 51,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "function isText(v: unknown): v is string {\n  return typeof v === \"string\";\n}\nconst items: unknown[] = [1, \"a\", true, \"bc\"];\nconst words = items.filter(isText);\nconsole.log(words.join(\"\").length);",
+      "choices": [
+        "3",
+        "4",
+        "2",
+        "An error"
+      ],
+      "correctIndex": 0,
+      "hint": "Only the items that pass isText() are kept.",
+      "explanation": "isText() keeps only the strings \"a\" and \"bc\". Joined, they are \"abc\", which has 3 characters."
+    },
+    {
+      "id": 52,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "class Ticket {\n  static count = 0;\n  readonly id: number;\n  constructor() {\n    this.id = ++Ticket.count;\n  }\n}\nnew Ticket();\nconst t = new Ticket();\nconsole.log(t.id, Ticket.count);",
+      "choices": [
+        "1 2",
+        "2 2",
+        "1 1",
+        "2 1"
+      ],
+      "correctIndex": 1,
+      "hint": "A static property belongs to the class, not to each object.",
+      "explanation": "count is static, so it is shared by every Ticket. The second ticket gets id 2, and count is also 2."
+    },
+    {
+      "id": 53,
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why does this function not compile?",
+      "code": "type Light = \"red\" | \"green\" | \"amber\";\nfunction next(l: Light): string {\n  switch (l) {\n    case \"red\": return \"green\";\n    case \"green\": return \"amber\";\n  }\n}",
+      "choices": [
+        "There is no case for \"amber\", so nothing may be returned",
+        "switch cannot be used with a string",
+        "Light must be an enum",
+        "return must use brackets"
+      ],
+      "correctIndex": 0,
+      "hint": "Which value of Light has no case?",
+      "explanation": "The function promises a string, but for \"amber\" no case matches and nothing is returned."
+    },
+    {
+      "id": 54,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "const pair = <A, B>(a: A, b: B): [B, A] => [b, a];\nconst [x, y] = pair(1, \"one\");\nconsole.log(typeof x, typeof y);",
+      "choices": [
+        "number string",
+        "string number",
+        "string string",
+        "number number"
+      ],
+      "correctIndex": 1,
+      "hint": "Look at the order of the return type: [B, A].",
+      "explanation": "pair() returns its values the other way round: [b, a]. So x is \"one\" and y is 1."
+    },
+    {
+      "id": 55,
+      "difficulty": "Legend",
+      "type": "CorrectDataStructure",
+      "text": "A cache must hold at most 100 entries and forget the entry used least recently. Which built-in structure helps most?",
+      "code": "",
+      "choices": [
+        "Map, because it keeps its keys in the order they were added",
+        "An object with number keys",
+        "A Set of the keys only",
+        "WeakMap"
+      ],
+      "correctIndex": 0,
+      "hint": "Deleting and adding a key again moves it to the end.",
+      "explanation": "A Map remembers the order of its keys. Deleting a key and setting it again moves it to the end; the first key is then the least recently used."
+    }
+  ],
+  "finalChallenge": {
+    "title": "The Last Cipher",
+    "description": "The Boss Bug has broken the program that prints the passcode of the cell. Find every wrong line and choose the right fix. You may make 3 mistakes.",
+    "lines": [
+      "interface Code {",
+      "  word: string;",
+      "  number: string;",
+      "}",
+      "",
+      "const cipher: number[] = [72, 79, 80, 69];",
+      "const chars: string = [];",
+      "for (let i = 0; i <= cipher.length; i++) {",
+      "  chars.push(String.fromCharCode(cipher[i]));",
+      "}",
+      "const word = chars.join();",
+      "let total: number = 1;",
+      "for (let n = 1; n <= 5; n++) total *= n;",
+      "const result: Code = { word, number: total };",
+      "console.log(result.word + \"-\" + result.number);"
+    ],
+    "errors": [
+      {
+        "line": 3,
+        "hint": "total is a number. Does the type of the number property match it?",
+        "fixChoices": [
+          "  number: any[];",
+          "  number?: string;",
+          "  number: number;",
+          "  number: Number[];"
+        ],
+        "correctFixIndex": 2,
+        "explanation": "Wrong type: total is a number, so the number property must have the type number."
+      },
+      {
+        "line": 7,
+        "hint": "push() is used on chars, but its type says it is one string.",
+        "fixChoices": [
+          "const chars: string[] = [];",
+          "const chars: string = \"\";",
+          "const chars = new Set<string>();",
+          "const chars: number[] = [];"
+        ],
+        "correctFixIndex": 0,
+        "explanation": "Wrong data structure: push() and join() need an array of strings, string[]."
+      },
+      {
+        "line": 8,
+        "hint": "The last index is length - 1. Does this loop stop in time?",
+        "fixChoices": [
+          "for (let i = 1; i <= cipher.length; i++) {",
+          "for (let i = 0; i < cipher.length; i++) {",
+          "for (let i = 1; i < cipher.length; i++) {",
+          "for (let i = 0; i < cipher.length - 1; i++) {"
+        ],
+        "correctFixIndex": 1,
+        "explanation": "Wrong loop: the last index is length - 1, so the loop must stop while i < cipher.length."
+      },
+      {
+        "line": 11,
+        "hint": "What does join() put between the letters when you give it nothing?",
+        "fixChoices": [
+          "const word = chars.join(\",\");",
+          "const word = chars.toString();",
+          "const word = chars.concat();",
+          "const word = chars.join(\"\");"
+        ],
+        "correctFixIndex": 3,
+        "explanation": "join() with nothing inside puts commas between the letters. join(\"\") joins them with nothing."
+      }
+    ],
+    "passcode": "HOPE-120"
+  }
+}

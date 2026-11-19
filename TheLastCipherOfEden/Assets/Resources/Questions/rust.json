@@ -1,0 +1,955 @@
+{
+  "language": "Rust",
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which line shows the text Hi on the screen?",
+      "code": "",
+      "choices": [
+        "print(\"Hi\");",
+        "console.log(\"Hi\");",
+        "println!(\"Hi\");",
+        "echo \"Hi\";"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "println! is a macro (the ! shows that) which prints the text and a new line."
+    },
+    {
+      "id": 2,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "println!(\"{}\", 10 - 2 * 3);",
+      "choices": [
+        "4",
+        "24",
+        "16",
+        "0"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "Multiplication comes before subtraction: 2 * 3 = 6, then 10 - 6 = 4. {} is where the value goes."
+    },
+    {
+      "id": 3,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which keyword creates a new variable in Rust?",
+      "code": "",
+      "choices": [
+        "var",
+        "let",
+        "dim",
+        "new"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "let x = 5; creates a variable called x."
+    },
+    {
+      "id": 4,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "You write let n = 42; without a type. Which type does Rust give n?",
+      "code": "",
+      "choices": [
+        "int",
+        "number",
+        "integer",
+        "i32"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "A whole number with no type written is an i32: a signed 32-bit integer."
+    },
+    {
+      "id": 5,
+      "difficulty": "Beginner",
+      "type": "CorrectLoop",
+      "text": "Which loop prints the numbers 0, 1, 2, 3, 4?",
+      "code": "",
+      "choices": [
+        "for i in 0..=5",
+        "for i in 1..5",
+        "for i in 0..5",
+        "for i in 0..4"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "0..5 goes from 0 up to, but not including, 5. (0..=5 would include 5.)"
+    },
+    {
+      "id": 6,
+      "difficulty": "Beginner",
+      "type": "FindError",
+      "text": "This code does not compile. What is the error?",
+      "code": "let x = 5;\nx = 6;\nprintln!(\"{}\", x);",
+      "choices": [
+        "x must be declared with let mut to be changed",
+        "6 is too big for x",
+        "println! needs two values",
+        "x must be written as X"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "Variables in Rust cannot be changed unless you say so: let mut x = 5;"
+    },
+    {
+      "id": 7,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let name = \"Eden\";\nprintln!(\"Hi {}!\", name);",
+      "choices": [
+        "Hi {}!",
+        "Hi name!",
+        "Hi Eden!",
+        "An error"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "The {} is replaced by the value after the comma, which is the text Eden."
+    },
+    {
+      "id": 8,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which symbol starts a one-line comment in Rust?",
+      "code": "",
+      "choices": [
+        "#",
+        "//",
+        "--",
+        ";;"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "Everything after // on a line is a comment."
+    },
+    {
+      "id": 9,
+      "difficulty": "Beginner",
+      "type": "CorrectDataStructure",
+      "text": "You do not know how many scores you will have, and you want to add more later. Which fits best?",
+      "code": "",
+      "choices": [
+        "let scores = [0; 3];",
+        "let scores = 0;",
+        "let scores = \"\";",
+        "let mut scores = Vec::new();"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "A Vec can grow: scores.push(90) adds a score. An array like [0; 3] always has exactly 3 items."
+    },
+    {
+      "id": 10,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "println!(\"{}\", 7 / 2);",
+      "choices": [
+        "3.5",
+        "4",
+        "3",
+        "3.0"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "Dividing two whole numbers gives a whole number. The part after the decimal point is dropped."
+    },
+    {
+      "id": 11,
+      "difficulty": "Beginner",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "let n: i32 = \"5\";\nprintln!(\"{}\", n);",
+      "choices": [
+        "i32 must be written as int",
+        "n is a reserved word",
+        "Numbers cannot be printed",
+        "\"5\" is text, but n must hold an i32 number"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "The quotes make \"5\" a string slice (&str). Write let n: i32 = 5; without quotes."
+    },
+    {
+      "id": 12,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let a = 5;\nlet a = a * 2;\nprintln!(\"{}\", a);",
+      "choices": [
+        "5",
+        "10",
+        "An error: a is declared twice",
+        "25"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "The second let makes a new a (shadowing) from the old a: 5 * 2 = 10."
+    },
+    {
+      "id": 13,
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "Which line lets you write HashMap without its full path?",
+      "code": "",
+      "choices": [
+        "use std::collections::HashMap;",
+        "import HashMap;",
+        "use std::HashMap;",
+        "#include <HashMap>"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "HashMap, HashSet, VecDeque and BinaryHeap are all in std::collections."
+    },
+    {
+      "id": 14,
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "You want to read a line that the user types. Which line brings in the module for this?",
+      "code": "",
+      "choices": [
+        "use std::input;",
+        "use std::io;",
+        "use std::read;",
+        "use std::console;"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "io::stdin().read_line(&mut text) reads one line. io stands for input and output."
+    },
+    {
+      "id": 15,
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "This code compiles, but what goes wrong when it runs?",
+      "code": "let v = vec![1, 2, 3];\nprintln!(\"{}\", v[3]);",
+      "choices": [
+        "It prints 3",
+        "It prints 0",
+        "It panics (stops with an error): index 3 does not exist, the last index is 2",
+        "It prints the whole vector"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "A vector of 3 items has the indexes 0, 1 and 2. Rust checks every index and panics at v[3]."
+    },
+    {
+      "id": 16,
+      "difficulty": "Amateur",
+      "type": "CorrectDataStructure",
+      "text": "You want to store visitor names with no duplicates. Which fits best?",
+      "code": "",
+      "choices": [
+        "Vec<String>",
+        "String",
+        "[String; 10]",
+        "HashSet<String>"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "A HashSet ignores a value that is already inside it, so every name is kept only once."
+    },
+    {
+      "id": 17,
+      "difficulty": "Amateur",
+      "type": "CorrectDataStructure",
+      "text": "You want to find a phone number quickly by the person's name. Which fits best?",
+      "code": "",
+      "choices": [
+        "Vec<String>",
+        "HashMap<String, String>",
+        "HashSet<String>",
+        "(String, String)"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "A HashMap stores key and value pairs: the name is the key and the number is the value."
+    },
+    {
+      "id": 18,
+      "difficulty": "Amateur",
+      "type": "CorrectLoop",
+      "text": "You must keep asking until the user types quit, and you will stop with break. Which loop fits best?",
+      "code": "",
+      "choices": [
+        "for i in 0..10 { ... }",
+        "for line in names { ... }",
+        "loop { ... }",
+        "if quit { ... }"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "loop runs forever until a break inside it stops it."
+    },
+    {
+      "id": 19,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let n = 7;\nlet s = match n {\n    1 => \"one\",\n    2..=9 => \"small\",\n    _ => \"big\",\n};\nprintln!(\"{}\", s);",
+      "choices": [
+        "one",
+        "small",
+        "big",
+        "7"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "match checks each pattern in order. 7 is inside 2..=9, so the result is small. _ catches everything else."
+    },
+    {
+      "id": 20,
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "let a = String::from(\"hi\");\nlet b = a;\nprintln!(\"{}\", a);",
+      "choices": [
+        "String::from is not allowed",
+        "b must be declared with mut",
+        "The text was moved into b, so a can no longer be used",
+        "println! cannot print a String"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "let b = a; moves the String to b. Only one variable owns it, so a is no longer valid. Use a.clone() to copy it."
+    },
+    {
+      "id": 21,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let t = (1, \"two\", 3.0);\nprintln!(\"{}\", t.1);",
+      "choices": [
+        "1",
+        "two",
+        "3",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "A tuple's items are numbered from 0. t.1 is the second item: \"two\"."
+    },
+    {
+      "id": 22,
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "You want random numbers, like a dice. What do you do in Rust?",
+      "code": "",
+      "choices": [
+        "use std::random;",
+        "import random",
+        "use std::math::rand;",
+        "Add the rand crate to Cargo.toml, then use rand::Rng;"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "Rust's standard library has no random numbers. The rand crate (a library package) adds them."
+    },
+    {
+      "id": 23,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "fn add(v: &mut Vec<i32>) {\n    v.push(4);\n}\n\n// in main:\nlet mut v = vec![1, 2, 3];\nadd(&mut v);\nprintln!(\"{}\", v.len());",
+      "choices": [
+        "3",
+        "An error",
+        "4",
+        "0"
+      ],
+      "correctIndex": 2,
+      "hint": "&mut means a borrow that is allowed to change the value.",
+      "explanation": "&mut v lends the vector to add() and allows changes, so the push(4) changes v itself."
+    },
+    {
+      "id": 24,
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "You need a queue where items are added at the back and removed from the front very often. Which is the most efficient choice?",
+      "code": "",
+      "choices": [
+        "VecDeque<i32>",
+        "Vec<i32> with remove(0)",
+        "[i32; 100]",
+        "String"
+      ],
+      "correctIndex": 0,
+      "hint": "Removing the first item of a Vec moves all the other items.",
+      "explanation": "VecDeque adds and removes at both ends quickly. Vec::remove(0) has to move every other item."
+    },
+    {
+      "id": 25,
+      "difficulty": "Professional",
+      "type": "CorrectModule",
+      "text": "You want println!(\"{}\", player) to work for your own Player struct. What do you implement?",
+      "code": "",
+      "choices": [
+        "impl Print for Player",
+        "#[derive(Print)]",
+        "impl std::io::Write for Player",
+        "impl std::fmt::Display for Player"
+      ],
+      "correctIndex": 3,
+      "hint": "The trait that {} uses is in std::fmt.",
+      "explanation": "{} uses the Display trait from std::fmt. ({:?} uses Debug, which #[derive(Debug)] can make for you.)"
+    },
+    {
+      "id": 26,
+      "difficulty": "Professional",
+      "type": "CorrectLoop",
+      "text": "You need both the position and the value of each item in nums. Which loop works?",
+      "code": "",
+      "choices": [
+        "for (i, v) in nums.iter().enumerate()",
+        "for i, v in nums",
+        "for (i, v) in nums.len()",
+        "for (v, i) in nums.index()"
+      ],
+      "correctIndex": 0,
+      "hint": "One iterator method gives pairs of (index, value).",
+      "explanation": "enumerate() gives (index, value) pairs."
+    },
+    {
+      "id": 27,
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "The code should print the sum of 1 to 10 but prints 45. Which line fixes it?",
+      "code": "let mut total = 0;\nfor i in 1..10 {\n    total += i;\n}\nprintln!(\"{}\", total);",
+      "choices": [
+        "let mut total = 1;",
+        "for i in 0..10 {",
+        "for i in 1..=10 {",
+        "total += i + 1;"
+      ],
+      "correctIndex": 2,
+      "hint": "Does the range include its last number?",
+      "explanation": "1..10 stops at 9. 1..=10 includes 10, giving 55."
+    },
+    {
+      "id": 28,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let v: Vec<i32> = (1..=4)\n    .filter(|x| x % 2 == 0)\n    .map(|x| x * 10)\n    .collect();\nprintln!(\"{:?}\", v);",
+      "choices": [
+        "[2, 4]",
+        "[20, 40]",
+        "[10, 20, 30, 40]",
+        "[10, 30]"
+      ],
+      "correctIndex": 1,
+      "hint": "First the filter, then the map.",
+      "explanation": "filter() keeps the even numbers 2 and 4. map() multiplies them by 10. collect() puts them in a Vec."
+    },
+    {
+      "id": 29,
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "This compiles, but panics when it runs. What is the better way?",
+      "code": "let n: i32 = \"abc\".parse().unwrap();\nprintln!(\"{}\", n);",
+      "choices": [
+        "Handle the error instead: \"abc\".parse().unwrap_or(0)",
+        "Change i32 to i64",
+        "Write parse::<String>()",
+        "Add mut to n"
+      ],
+      "correctIndex": 0,
+      "hint": "What does unwrap() do when the Result is an Err?",
+      "explanation": "parse() gives a Result, and \"abc\" is an Err. unwrap() panics on Err. unwrap_or(0) or match handles it."
+    },
+    {
+      "id": 30,
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Names must stay in alphabetical order by themselves as you add them, with no duplicates. Which fits best?",
+      "code": "",
+      "choices": [
+        "HashSet<String>",
+        "Vec<String>",
+        "BTreeSet<String>",
+        "VecDeque<String>"
+      ],
+      "correctIndex": 2,
+      "hint": "One set is built as a tree, which keeps its items in order.",
+      "explanation": "A BTreeSet keeps its items sorted and, like every set, keeps each one only once."
+    },
+    {
+      "id": 31,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let a: Option<i32> = Some(4);\nlet b: Option<i32> = None;\nlet x = a.map(|n| n * 2).unwrap_or(0);\nlet y = b.map(|n| n * 2).unwrap_or(0);\nprintln!(\"{} {}\", x, y);",
+      "choices": [
+        "8 0",
+        "8 None",
+        "4 0",
+        "An error"
+      ],
+      "correctIndex": 0,
+      "hint": "map() on None does nothing.",
+      "explanation": "map() only runs on Some: Some(4) becomes Some(8). None stays None. unwrap_or(0) gives the value, or 0 for None."
+    },
+    {
+      "id": 32,
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "let mut v = vec![1, 2, 3];\nlet first = &v[0];\nv.push(4);\nprintln!(\"{}\", first);",
+      "choices": [
+        "v must be an array",
+        "first borrows v, so v cannot be changed while first is still used",
+        "push() cannot add the number 4",
+        "&v[0] must be written as v.0"
+      ],
+      "correctIndex": 1,
+      "hint": "You cannot change something while a borrow of it is still in use.",
+      "explanation": "push() may move the vector's items to new memory, which would leave first pointing at nothing. The borrow checker stops this."
+    },
+    {
+      "id": 33,
+      "difficulty": "Legend",
+      "type": "CorrectDataStructure",
+      "text": "Tasks are added all the time, and you must always take out the task with the smallest number first. Which is the right tool?",
+      "code": "",
+      "choices": [
+        "A plain BinaryHeap<i32>",
+        "BinaryHeap<Reverse<i32>>",
+        "A Vec sorted after every push",
+        "HashSet<i32>"
+      ],
+      "correctIndex": 1,
+      "hint": "By default, BinaryHeap pops the largest item.",
+      "explanation": "A plain BinaryHeap gives the largest item first. Wrapping each item in Reverse turns the order around."
+    },
+    {
+      "id": 34,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let x: u8 = 250;\nprintln!(\"{}\", x.wrapping_add(10));",
+      "choices": [
+        "260",
+        "255",
+        "It panics",
+        "4"
+      ],
+      "correctIndex": 3,
+      "hint": "Think of a car's distance counter that rolls over to 0.",
+      "explanation": "A u8 holds 0 to 255. wrapping_add goes past 255 and starts again at 0: 250 + 10 = 260 - 256 = 4."
+    },
+    {
+      "id": 35,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print when main ends?",
+      "code": "struct D(&'static str);\nimpl Drop for D {\n    fn drop(&mut self) {\n        print!(\"{}\", self.0);\n    }\n}\n\n// in main:\nlet _a = D(\"A\");\nlet _b = D(\"B\");",
+      "choices": [
+        "AB",
+        "BA",
+        "Nothing",
+        "A"
+      ],
+      "correctIndex": 1,
+      "hint": "The last one created is the first one cleaned up.",
+      "explanation": "When main ends, its variables are dropped in reverse order: _b first, then _a."
+    },
+    {
+      "id": 36,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "println!(\"{}\", 10 % 3);",
+      "choices": [
+        "3",
+        "1",
+        "0",
+        "3.33"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "% gives the remainder of a division: 10 divided by 3 is 3, with 1 left over."
+    },
+    {
+      "id": 37,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let word = \"Eden\";\nprintln!(\"{}\", word.len());",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "Eden"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "len() gives the number of bytes in the text. Each of E, d, e and n is one byte."
+    },
+    {
+      "id": 38,
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which keyword creates a function in Rust?",
+      "code": "",
+      "choices": [
+        "def",
+        "func",
+        "fn",
+        "function"
+      ],
+      "correctIndex": 2,
+      "hint": "",
+      "explanation": "fn starts a function, for example: fn main() { ... }"
+    },
+    {
+      "id": 39,
+      "difficulty": "Beginner",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "let count = 5;\nprintln!(\"{}\", Count);",
+      "choices": [
+        "Rust is case-sensitive: Count is not the same as count",
+        "count must be a String",
+        "println! cannot print a number",
+        "5 must be written as 5.0"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "The variable is called count. Count with a capital C was never created."
+    },
+    {
+      "id": 40,
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "println!(\"{}\", 3 > 2 && 2 > 5);",
+      "choices": [
+        "true",
+        "false",
+        "1",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "&& is true only when both sides are true. 3 > 2 is true, but 2 > 5 is false."
+    },
+    {
+      "id": 41,
+      "difficulty": "Amateur",
+      "type": "CorrectLoop",
+      "text": "Which loop prints 10, 8, 6, 4, 2?",
+      "code": "",
+      "choices": [
+        "for i in (2..=10).rev().step_by(2)",
+        "for i in (0..10).rev().step_by(2)",
+        "for i in (2..10).step_by(2)",
+        "for i in 10..2"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "(2..=10).rev() counts down from 10 to 2, and step_by(2) takes every second number: 10, 8, 6, 4, 2."
+    },
+    {
+      "id": 42,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let s = String::from(\"Hello\");\nprintln!(\"{}\", s.to_uppercase());",
+      "choices": [
+        "hello",
+        "HELLO",
+        "Hello",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "to_uppercase() returns a new String with every letter in capitals."
+    },
+    {
+      "id": 43,
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "This code compiles, but what goes wrong when it runs?",
+      "code": "let v: Vec<i32> = Vec::new();\nlet first = v.first().unwrap();\nprintln!(\"{}\", first);",
+      "choices": [
+        "It prints 0",
+        "It panics: the vector is empty, so first() gives None and unwrap() fails",
+        "It prints None",
+        "It prints an empty line"
+      ],
+      "correctIndex": 1,
+      "hint": "",
+      "explanation": "first() returns None for an empty vector, and unwrap() on None stops the program with a panic."
+    },
+    {
+      "id": 44,
+      "difficulty": "Amateur",
+      "type": "CorrectDataStructure",
+      "text": "You want to keep one player's name and score together under one type called Player. Which is the best choice?",
+      "code": "",
+      "choices": [
+        "struct Player { name: String, score: u32 }",
+        "let player = [\"Ann\", 90];",
+        "enum Player",
+        "let player: i32;"
+      ],
+      "correctIndex": 0,
+      "hint": "",
+      "explanation": "A struct groups values of different types under names: player.name and player.score."
+    },
+    {
+      "id": 45,
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let v = vec![3, 7, 2];\nprintln!(\"{}\", v.iter().max().unwrap());",
+      "choices": [
+        "3",
+        "2",
+        "12",
+        "7"
+      ],
+      "correctIndex": 3,
+      "hint": "",
+      "explanation": "iter().max() finds the biggest item, 7. It gives an Option, and unwrap() takes the value out."
+    },
+    {
+      "id": 46,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let mut s = String::from(\"ab\");\ns.push('c');\ns.insert(0, 'z');\nprintln!(\"{}\", s);",
+      "choices": [
+        "abcz",
+        "zabc",
+        "abc",
+        "zab"
+      ],
+      "correctIndex": 1,
+      "hint": "Position 0 is the very start of the text.",
+      "explanation": "push('c') adds c at the end, and insert(0, 'z') puts z at the very start."
+    },
+    {
+      "id": 47,
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Why does this code not compile?",
+      "code": "fn show(s: String) {\n    println!(\"{}\", s);\n}\n\n// in main:\nlet t = String::from(\"hi\");\nshow(t);\nshow(t);",
+      "choices": [
+        "t was moved into the first show(), so it cannot be used again",
+        "show() must return a value",
+        "String::from needs two values",
+        "println! cannot print a String"
+      ],
+      "correctIndex": 0,
+      "hint": "Who owns the text after the first call?",
+      "explanation": "Passing a String moves it. After the first show(), t no longer owns the text. Lend it instead: show(&t)."
+    },
+    {
+      "id": 48,
+      "difficulty": "Professional",
+      "type": "CorrectModule",
+      "text": "You want to read the whole file data.txt into a String with one call. Which do you use?",
+      "code": "",
+      "choices": [
+        "std::fs::read_to_string(\"data.txt\")",
+        "std::io::stdin()",
+        "std::env::args()",
+        "std::file::open_text(\"data.txt\")"
+      ],
+      "correctIndex": 0,
+      "hint": "Look in the module for the file system.",
+      "explanation": "std::fs::read_to_string() opens the file, reads all of it and returns it as a String (inside a Result)."
+    },
+    {
+      "id": 49,
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let n = 15;\nlet s = match n {\n    x if x % 15 == 0 => \"both\",\n    x if x % 3 == 0 => \"three\",\n    _ => \"other\",\n};\nprintln!(\"{}\", s);",
+      "choices": [
+        "three",
+        "both",
+        "other",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "hint": "Which arm is checked first?",
+      "explanation": "The arms of a match are checked from the top. 15 can be divided by 15, so the first arm wins: \"both\"."
+    },
+    {
+      "id": 50,
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "You must count how many times each word appears in a text. Which structure fits best?",
+      "code": "",
+      "choices": [
+        "HashMap<String, u32>",
+        "Vec<String>",
+        "HashSet<String>",
+        "String"
+      ],
+      "correctIndex": 0,
+      "hint": "Each word must be linked to a number.",
+      "explanation": "A HashMap links each word (the key) to its count (the value) and finds it quickly."
+    },
+    {
+      "id": 51,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let total: i32 = (1..=4).map(|x| x * x).sum();\nprintln!(\"{}\", total);",
+      "choices": [
+        "10",
+        "30",
+        "16",
+        "20"
+      ],
+      "correctIndex": 1,
+      "hint": "Square each number first, then add them.",
+      "explanation": "map() squares each number from 1 to 4 (1, 4, 9, 16), and sum() adds them: 30."
+    },
+    {
+      "id": 52,
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why does this function not compile?",
+      "code": "fn longest(a: &str, b: &str) -> &str {\n    if a.len() > b.len() { a } else { b }\n}",
+      "choices": [
+        "Add a lifetime 'a that links the result to a and b",
+        "&str cannot be returned from a function",
+        "len() cannot be used on &str",
+        "if cannot give back a value"
+      ],
+      "correctIndex": 0,
+      "hint": "The compiler asks how long the returned reference stays valid.",
+      "explanation": "The result borrows from a or b, and Rust must know for how long. fn longest<'a>(a: &'a str, b: &'a str) -> &'a str says that."
+    },
+    {
+      "id": 53,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "use std::rc::Rc;\n\n// in main:\nlet a = Rc::new(5);\nlet b = Rc::clone(&a);\n{\n    let c = Rc::clone(&a);\n}\nprintln!(\"{}\", Rc::strong_count(&b));",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "correctIndex": 1,
+      "hint": "c only lives inside its own block.",
+      "explanation": "Each Rc::clone adds an owner. c is dropped at the end of its block, so only a and b are left: 2."
+    },
+    {
+      "id": 54,
+      "difficulty": "Legend",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "let n: Option<i32> = Some(3);\nlet r = n.map(|x| x * 2).filter(|x| *x > 10);\nprintln!(\"{:?}\", r);",
+      "choices": [
+        "Some(6)",
+        "None",
+        "6",
+        "Some(3)"
+      ],
+      "correctIndex": 1,
+      "hint": "What does filter() give back when the test fails?",
+      "explanation": "map() turns Some(3) into Some(6). filter() keeps it only if 6 > 10, which is false, so the result is None."
+    },
+    {
+      "id": 55,
+      "difficulty": "Legend",
+      "type": "CorrectDataStructure",
+      "text": "Several parts of a program, on one thread, must share one value, and all of them must be able to change it. Which type fits?",
+      "code": "",
+      "choices": [
+        "Rc<RefCell<T>>",
+        "Box<T>",
+        "&T",
+        "Vec<T>"
+      ],
+      "correctIndex": 0,
+      "hint": "One type shares ownership; another allows changes through a shared owner.",
+      "explanation": "Rc lets several owners share the value, and RefCell allows changes, checked while the program runs."
+    }
+  ],
+  "finalChallenge": {
+    "title": "The Last Cipher",
+    "description": "The Boss Bug has broken the program that prints the passcode of the cell. Find every wrong line and choose the right fix. You may make 3 mistakes.",
+    "lines": [
+      "use std::fmt::Writes;",
+      "",
+      "fn main() {",
+      "    let cipher = vec![72, 79, 80, 69];",
+      "    let word = String::new();",
+      "    for i in 0..=cipher.len() {",
+      "        word.push(cipher[i] as u8 as char);",
+      "    }",
+      "    let mut out = String::new();",
+      "    let code: u8 = 4 * 5 * 6 * 7;",
+      "    write!(out, \"{}-{}\", word, code).unwrap();",
+      "    println!(\"{}\", out);",
+      "}"
+    ],
+    "errors": [
+      {
+        "line": 1,
+        "hint": "write! into a String needs a trait from std::fmt. Check its exact name.",
+        "fixChoices": [
+          "use std::io::Writes;",
+          "use std::fmt;",
+          "import std::fmt::Write;",
+          "use std::fmt::Write;"
+        ],
+        "correctFixIndex": 3,
+        "explanation": "Wrong module: write! into a String needs the trait std::fmt::Write."
+      },
+      {
+        "line": 5,
+        "hint": "word.push() changes word. What must a Rust variable have before it can be changed?",
+        "fixChoices": [
+          "    let word = &mut String;",
+          "    let mut word = String::new();",
+          "    let mut word = Vec::new();",
+          "    let word: str = String::new();"
+        ],
+        "correctFixIndex": 1,
+        "explanation": "push() changes word, so it must be declared with let mut."
+      },
+      {
+        "line": 6,
+        "hint": "0..=len() includes len() itself. Is that a valid index?",
+        "fixChoices": [
+          "    for i in 1..cipher.len() {",
+          "    for i in 1..=cipher.len() {",
+          "    for i in 0..cipher.len() {",
+          "    for i in 0..cipher.len() - 1 {"
+        ],
+        "correctFixIndex": 2,
+        "explanation": "Wrong loop: 0..=len() also takes the index len(), which does not exist. 0..len() stops in time."
+      },
+      {
+        "line": 10,
+        "hint": "4 * 5 * 6 * 7 = 840. How big a number can a u8 hold?",
+        "fixChoices": [
+          "    let code: u32 = 4 * 5 * 6 * 7;",
+          "    let code: i8 = 4 * 5 * 6 * 7;",
+          "    let code: u8 = (4 * 5 * 6 * 7) as u8;",
+          "    let code: f32 = 4 * 5 * 6 * 7;"
+        ],
+        "correctFixIndex": 0,
+        "explanation": "Wrong type: a u8 holds at most 255, but 4 * 5 * 6 * 7 = 840. A u32 is big enough."
+      }
+    ],
+    "passcode": "HOPE-840"
+  }
+}

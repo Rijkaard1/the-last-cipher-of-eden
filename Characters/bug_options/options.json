@@ -1,0 +1,15 @@
+{
+  "title": "The Bugs: 4 Designs",
+  "subtitle": "The creatures that crawl into her cell. Below each: a Bug next to the Coder, at game size.",
+  "pair_height": 52,
+  "options": [
+    {"file": "bug_1_glitch.svg", "name": "The Glitch Beetle",
+     "text": "A round red beetle whose shell is breaking into pixels and 0s and 1s, like a glitch on a screen. Angry eyes and a jagged grin."},
+    {"file": "bug_2_byte_spider.svg", "name": "The Byte Spider",
+     "text": "A dark round body with gold circuit lines, one big red eye like a warning light, eight thin legs and two small fangs. The scariest."},
+    {"file": "bug_3_pixel.svg", "name": "The Pixel Bug",
+     "text": "A beetle made of square pixels, like an old 8-bit game: a bug in the code, drawn in code. Simple and easy to read when small."},
+    {"file": "bug_4_error.svg", "name": "The Error Ladybug",
+     "text": "A cheeky ladybug with see-through wings and a gold warning sign (!) on its back. One raised eyebrow and a grin with one fang."}
+  ]
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560">
+  <!-- Girl design 3: The Dreamer. A short black bob with a big red bow, a navy pinafore dress over a
+       cream blouse with gold buttons, red shoes, hugging a gold book with the cipher wheel on it. -->
+  <ellipse cx="200" cy="530" rx="96" ry="12" fill="#000000" opacity="0.28"/>
+
+  <!-- bob hair (behind the head) -->
+  <path d="M124 150 Q118 226 150 238 L250 238 Q282 226 276 150 Z" fill="#1a1412"/>
+
+  <!-- legs, socks and red shoes -->
+  <rect x="170" y="396" width="22" height="100" rx="9" fill="#e0ad80"/>
+  <rect x="208" y="396" width="22" height="100" rx="9" fill="#d9a678"/>
+  <rect x="168" y="462" width="26" height="40" rx="6" fill="#e8e2cf"/>
+  <rect x="206" y="462" width="26" height="40" rx="6" fill="#e8e2cf"/>
+  <path d="M158 500 Q160 492 176 492 L196 492 L196 522 L158 522 Z" fill="#d1495b"/>
+  <path d="M204 492 L224 492 Q240 492 242 500 L242 522 L204 522 Z" fill="#b83d4e"/>
+
+  <!-- blouse and navy pinafore -->
+  <path d="M142 254 Q200 234 258 254 L262 300 L138 300 Z" fill="#e8e2cf"/>
+  <path d="M152 270 L248 270 L278 412 Q200 428 122 412 Z" fill="#2e3763"/>
+  <path d="M164 270 L162 252 M236 270 L238 252" stroke="#2e3763" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="172" cy="282" r="4.5" fill="#c9a24b"/>
+  <circle cx="228" cy="282" r="4.5" fill="#c9a24b"/>
+  <path d="M126 400 Q200 414 274 400" stroke="#c9a24b" stroke-width="3" fill="none"/>
+  <!-- round collar -->
+  <path d="M176 242 Q178 262 200 258 Q222 262 224 242 Q200 252 176 242 Z" fill="#ffffff" opacity="0.85"/>
+
+  <!-- the book, hugged in both arms -->
+  <rect x="168" y="306" width="64" height="70" rx="5" fill="#c9a24b"/>
+  <rect x="226" y="308" width="6" height="66" fill="#a8853a"/>
+  <circle cx="198" cy="340" r="17" fill="#14182b"/>
+  <circle cx="198" cy="340" r="11" fill="none" stroke="#c9a24b" stroke-width="2"/>
+  <path d="M146 266 Q126 316 174 344" stroke="#e8e2cf" stroke-width="28" stroke-linecap="round" fill="none"/>
+  <path d="M254 266 Q274 316 226 344" stroke="#e8e2cf" stroke-width="28" stroke-linecap="round" fill="none"/>
+  <circle cx="178" cy="348" r="13" fill="#e8b88a"/>
+  <circle cx="222" cy="348" r="13" fill="#e8b88a"/>
+
+  <!-- neck -->
+  <rect x="190" y="210" width="20" height="34" rx="6" fill="#d9a678"/>
+
+  <!-- head -->
+  <circle cx="200" cy="150" r="72" fill="#e8b88a"/>
+  <!-- straight bangs -->
+  <path d="M128 152 Q120 82 200 78 Q280 82 272 152 Q272 132 264 126 Q200 116 136 126 Q128 132 128 152 Z" fill="#1a1412"/>
+  <!-- the big red bow -->
+  <path d="M242 92 L218 74 Q212 96 236 100 Z" fill="#d1495b"/>
+  <path d="M248 96 L270 76 Q282 98 254 104 Z" fill="#d1495b"/>
+  <circle cx="245" cy="97" r="7" fill="#b83d4e"/>
+  <!-- face -->
+  <path d="M164 141 Q175 137 186 140" stroke="#1a1412" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M214 140 Q225 137 236 141" stroke="#1a1412" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="176" cy="162" rx="7.5" ry="10.5" fill="#14182b"/>
+  <ellipse cx="224" cy="162" rx="7.5" ry="10.5" fill="#14182b"/>
+  <path d="M169 155 L163 150 M231 155 L237 150" stroke="#14182b" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="178.5" cy="158" r="2.8" fill="#ffffff"/>
+  <circle cx="226.5" cy="158" r="2.8" fill="#ffffff"/>
+  <ellipse cx="158" cy="184" rx="11" ry="6" fill="#d1495b" opacity="0.4"/>
+  <ellipse cx="242" cy="184" rx="11" ry="6" fill="#d1495b" opacity="0.4"/>
+  <path d="M188 190 Q200 200 212 190" stroke="#7a3b2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

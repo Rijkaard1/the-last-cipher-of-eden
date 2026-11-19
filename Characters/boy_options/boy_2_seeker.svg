@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560">
+  <!-- Design 2: The Cipher Seeker. A brave adventurer in a long navy coat with gold trim, a red scarf
+       blowing in the wind, a gold key round his neck and a cipher disc in his hand. -->
+  <ellipse cx="200" cy="530" rx="105" ry="12" fill="#000000" opacity="0.28"/>
+
+  <!-- legs and boots -->
+  <rect x="164" y="372" width="32" height="120" rx="12" fill="#3a2f2a"/>
+  <rect x="204" y="372" width="32" height="120" rx="12" fill="#332925"/>
+  <path d="M154 470 L198 470 L200 522 L148 522 Q146 500 154 470 Z" fill="#5a3b26"/>
+  <path d="M202 470 L246 470 Q254 500 252 522 L200 522 Z" fill="#4e3321"/>
+  <rect x="154" y="476" width="44" height="6" fill="#c9a24b"/>
+  <rect x="202" y="476" width="44" height="6" fill="#c9a24b"/>
+
+  <!-- shirt and belt between the open coat -->
+  <path d="M180 248 L220 248 L214 382 L186 382 Z" fill="#e8e2cf"/>
+  <rect x="182" y="360" width="36" height="12" fill="#5a3b26"/>
+  <rect x="194" y="358" width="12" height="16" rx="2" fill="none" stroke="#c9a24b" stroke-width="3"/>
+
+  <!-- left arm: fist on the hip -->
+  <path d="M146 262 Q110 304 150 342" stroke="#262d52" stroke-width="34" stroke-linecap="round" fill="none"/>
+  <circle cx="157" cy="342" r="14" fill="#e8b88a"/>
+
+  <!-- the long coat, open at the front, with gold trim -->
+  <path d="M140 250 Q166 236 182 246 L190 444 L116 446 Z" fill="#2e3763"/>
+  <path d="M260 250 Q234 236 218 246 L210 444 L284 446 Z" fill="#2e3763"/>
+  <path d="M182 246 L190 444 M218 246 L210 444" stroke="#c9a24b" stroke-width="4"/>
+  <path d="M116 446 L190 444 M210 444 L284 446" stroke="#c9a24b" stroke-width="4"/>
+  <circle cx="176" cy="290" r="4" fill="#c9a24b"/>
+  <circle cx="178" cy="320" r="4" fill="#c9a24b"/>
+  <circle cx="224" cy="290" r="4" fill="#c9a24b"/>
+  <circle cx="222" cy="320" r="4" fill="#c9a24b"/>
+
+  <!-- the gold key on a chain -->
+  <path d="M188 252 L200 292 L212 252" stroke="#c9a24b" stroke-width="2" fill="none"/>
+  <circle cx="200" cy="300" r="9" fill="none" stroke="#c9a24b" stroke-width="4"/>
+  <rect x="198" y="308" width="4" height="26" fill="#c9a24b"/>
+  <rect x="202" y="322" width="7" height="4" fill="#c9a24b"/>
+  <rect x="202" y="329" width="5" height="4" fill="#c9a24b"/>
+
+  <!-- right arm holding a cipher disc -->
+  <path d="M256 262 Q288 312 280 360" stroke="#2e3763" stroke-width="34" stroke-linecap="round" fill="none"/>
+  <circle cx="294" cy="384" r="22" fill="#14182b" stroke="#c9a24b" stroke-width="4"/>
+  <circle cx="294" cy="384" r="13" fill="none" stroke="#c9a24b" stroke-width="2"/>
+  <path d="M294 362 L294 368 M294 400 L294 406 M272 384 L278 384 M310 384 L316 384" stroke="#c9a24b" stroke-width="2"/>
+  <circle cx="280" cy="372" r="14" fill="#e8b88a"/>
+
+  <!-- neck and the red scarf, its end blowing to the side -->
+  <rect x="188" y="208" width="24" height="34" rx="6" fill="#d9a678"/>
+  <path d="M228 250 Q268 258 304 236 Q292 262 310 284 Q264 288 232 268 Z" fill="#b83d4e"/>
+  <path d="M162 236 Q200 262 238 236 L242 254 Q200 284 158 254 Z" fill="#d1495b"/>
+
+  <!-- head -->
+  <circle cx="129" cy="160" r="14" fill="#e0ad80"/>
+  <circle cx="271" cy="160" r="14" fill="#e0ad80"/>
+  <circle cx="200" cy="150" r="72" fill="#e8b88a"/>
+  <!-- side-swept hair -->
+  <path d="M126 158 Q112 78 194 70 Q268 68 275 146 Q262 108 222 98 Q246 122 198 130
+           Q210 112 186 108 Q148 110 126 158 Z" fill="#3b2a20"/>
+  <!-- face: determined -->
+  <path d="M161 136 L189 143" stroke="#3b2a20" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M211 143 L239 136" stroke="#3b2a20" stroke-width="5.5" stroke-linecap="round"/>
+  <ellipse cx="176" cy="161" rx="7" ry="9.5" fill="#14182b"/>
+  <ellipse cx="224" cy="161" rx="7" ry="9.5" fill="#14182b"/>
+  <circle cx="178.5" cy="157" r="2.6" fill="#ffffff"/>
+  <circle cx="226.5" cy="157" r="2.6" fill="#ffffff"/>
+  <path d="M186 190 Q204 198 218 186" stroke="#7a3b2e" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+</svg>

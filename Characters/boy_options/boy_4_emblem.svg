@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560">
+  <!-- Design 4: The Emblem. Gold line art inside cipher rings, drawn the same way as the logo:
+       thin gold lines on navy, no colours. He holds up the key to the cell. -->
+  <circle cx="200" cy="290" r="188" fill="#14182b" stroke="#c9a24b" stroke-width="6"/>
+  <circle cx="200" cy="290" r="172" fill="none" stroke="#c9a24b" stroke-width="2"/>
+  <!-- tick marks round the ring, like the cipher wheel -->
+  <g stroke="#c9a24b" stroke-width="3" stroke-linecap="round">
+    <path d="M200 112 L200 124"/><path d="M289 136 L283 146"/><path d="M354 201 L344 207"/>
+    <path d="M378 290 L366 290"/><path d="M354 379 L344 373"/><path d="M289 444 L283 434"/>
+    <path d="M200 468 L200 456"/><path d="M111 444 L117 434"/><path d="M46 379 L56 373"/>
+    <path d="M22 290 L34 290"/><path d="M46 201 L56 207"/><path d="M111 136 L117 146"/>
+  </g>
+
+  <g fill="#14182b" stroke="#c9a24b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- legs and shoes -->
+    <path d="M182 372 L180 432 M218 372 L220 432" fill="none"/>
+    <path d="M164 434 L184 434" fill="none"/>
+    <path d="M216 434 L236 434" fill="none"/>
+    <!-- left arm -->
+    <path d="M152 262 Q128 300 134 338" fill="none"/>
+    <circle cx="135" cy="346" r="8"/>
+    <!-- hoodie with straps of a backpack -->
+    <path d="M150 248 Q200 228 250 248 L262 372 Q200 384 138 372 Z"/>
+    <path d="M170 248 L174 330 M230 248 L226 330" fill="none" stroke-width="3"/>
+    <circle cx="200" cy="292" r="15"/>
+    <circle cx="200" cy="292" r="7" fill="none" stroke-width="3"/>
+    <!-- right arm raised, holding up the key -->
+    <path d="M250 256 Q286 236 292 200" fill="none"/>
+    <circle cx="292" cy="192" r="8"/>
+    <circle cx="292" cy="166" r="11" fill="none"/>
+    <path d="M292 155 L292 112 M292 120 L302 120 M292 130 L299 130" fill="none" stroke-width="4"/>
+    <!-- neck and head -->
+    <path d="M192 212 L192 232 M208 212 L208 232" fill="none"/>
+    <circle cx="200" cy="168" r="50"/>
+    <!-- spiky hair -->
+    <path d="M152 160 Q148 118 180 112 L188 96 L200 112 L212 94 L222 112 Q254 118 248 160
+             Q238 134 218 130 Q200 142 178 130 Q160 134 152 160 Z" fill="#c9a24b" stroke-width="3"/>
+  </g>
+  <!-- face -->
+  <circle cx="184" cy="172" r="5" fill="#c9a24b"/>
+  <circle cx="216" cy="172" r="5" fill="#c9a24b"/>
+  <path d="M188 192 Q200 200 212 192" stroke="#c9a24b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <!-- a little shine on the key -->
+  <path d="M308 104 L314 98 M312 116 L320 116 M304 96 L304 88" stroke="#f3d27a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
