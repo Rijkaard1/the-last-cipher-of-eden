@@ -295,27 +295,40 @@ namespace Eden.EditorTools
             hangingSpider.pivot = new Vector2(0.5f, 1f);
             hangingSpider.sizeDelta = new Vector2(230, 230);
             hangingSpider.anchoredPosition = new Vector2(0, -220);   // the top of its body meets the end of the thread
-            AddPicture(hangingSpider, evil);
+            AddPicture(hangingSpider, evil).raycastTarget = true;   // a tap sends it up its thread (ShooSpider)
             var swing = hanging.gameObject.AddComponent<IdleMotion>();
             swing.bob = 0f;
             swing.sway = 4f;
             swing.speed = 1.3f;
+            var climb = hanging.gameObject.AddComponent<ShooSpider>();
+            climb.away = Vector2.up;
+            climb.distance = 650f;
 
-            // Bottom corners: two peek in at a tilt and bob.
-            PeekingSpider(panel, "PeekingSpiderLeft", 0.075f, 0.15f, 18f, 1.0f, evil);
-            PeekingSpider(panel, "PeekingSpiderRight", 0.925f, 0.15f, -18f, 2.6f, evil);
+            // Bottom corners: two peek in at a tilt and bob; a tap sends them out of their corner.
+            PeekingSpider(panel, "PeekingSpiderLeft", 0.075f, 0.15f, 18f, 1.0f, evil, new Vector2(-1f, -1f));
+            PeekingSpider(panel, "PeekingSpiderRight", 0.925f, 0.15f, -18f, 2.6f, evil, new Vector2(1f, -1f));
         }
 
-        private static void PeekingSpider(Transform parent, string name, float x, float y, float angle, float phase, Sprite sprite)
+        /// <param name="shooAway">When not zero, the spider runs away in this direction when tapped (ShooSpider).</param>
+        private static void PeekingSpider(Transform parent, string name, float x, float y, float angle, float phase, Sprite sprite,
+                                          Vector2 shooAway = default)
         {
             var spider = Child(parent, name, x, y, 220, 220);
-            AddPicture(spider, sprite);
+            var picture = AddPicture(spider, sprite);
             var motion = spider.gameObject.AddComponent<IdleMotion>();
             motion.baseAngle = angle;
             motion.bob = 6f;
             motion.sway = 3f;
             motion.speed = 1.6f;
             motion.phase = phase;
+
+            if (shooAway != Vector2.zero)
+            {
+                picture.raycastTarget = true;
+                var shoo = spider.gameObject.AddComponent<ShooSpider>();
+                shoo.away = shooAway;
+                shoo.distance = 450f;
+            }
         }
 
         /// <summary>Her cell with 0 to 5 Byte Spiders on it (cell_0 to cell_5).</summary>

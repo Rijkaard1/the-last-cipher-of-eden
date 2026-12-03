@@ -21,7 +21,7 @@ Download the Windows game from the Releases page, unzip the whole folder and run
 | `TheLastCipherOfEden` | The Unity project (open it with Unity 6000.6.9f1); see its README |
 | `Characters` | All character drawings (SVG), design options and the scripts that make them |
 | `Logo`, `logo_final`, `logos` | The final logo and the logo ideas |
-| `The_Last_Cipher_of_Eden_How_It_Was_Built.pdf` | How the game was built and how it works |
+| `Game_Procedure.pdf` | How the game was built and how it works |
 | `The_Last_Cipher_of_Eden_Abstract*.pdf` | The report: Abstract and Chapter 1 |
 | `Eden_Design_Diagrams.md` / `.html` | Use case, sequence, activity and class diagrams (Mermaid) |
 | `Project_Track.md` / `.pdf` | What is done and what is left |
@@ -32,3 +32,8 @@ Download the Windows game from the Releases page, unzip the whole folder and run
 
 Open `TheLastCipherOfEden` in Unity and choose **Eden > Build Windows Game**.
 The game is written to `TheLastCipherOfEden/Build/Windows`.
+
+## Build the Android game
+
+Install **Android Build Support** for Unity 6000.6.9f1 in Unity Hub, then choose
+**Eden > Build Android Game (APK)**. The app is written to `TheLastCipherOfEden/Build/Android/TheLastCipherOfEden.apk`.

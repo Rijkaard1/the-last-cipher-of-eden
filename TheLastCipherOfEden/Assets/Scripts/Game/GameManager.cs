@@ -39,6 +39,9 @@ namespace Eden.Game
             }
             Instance = this;
             DontDestroyOnLoad(gameObject);
+
+            // On a phone the screen must not dim or lock while the player reads a question.
+            if (Application.isMobilePlatform) Screen.sleepTimeout = SleepTimeout.NeverSleep;
         }
 
         private void Update()

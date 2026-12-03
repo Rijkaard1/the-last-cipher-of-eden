@@ -27,7 +27,8 @@ namespace Eden.Game
         Hop,             // his small hop when he reaches the next stop
         Tension,         // the Professional scene: the hardest part begins now
         HintUnlock,      // the Professional scene: from now on there is a hint for every question
-        BattleWon        // the Overlord is beaten: a lone horn at the end of a hard battle fought alone
+        BattleWon,       // the Overlord is beaten: a lone horn at the end of a hard battle fought alone
+        SpiderScurry     // a Byte Spider on the language screen is tapped: its little legs skitter away
     }
 
     /// <summary>

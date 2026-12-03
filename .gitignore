@@ -12,3 +12,7 @@ __pycache__/
 
 # Unity rules for the game project are in TheLastCipherOfEden/.gitignore
 # (Library, Temp, Logs, obj, UserSettings, Build are not uploaded)
+
+# Presentation builder: installed packages and slide previews
+Presentation/node_modules/
+Presentation/render/

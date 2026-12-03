@@ -1,0 +1,13 @@
+{
+  "name": "eden-design-presentation",
+  "private": true,
+  "description": "Builds The Last Cipher of Eden design presentation (.pptx)",
+  "scripts": {
+    "build": "node build_deck.js"
+  },
+  "dependencies": {
+    "docx": "^9.16.2",
+    "pptxgenjs": "^3.12.0",
+    "sharp": "^0.33.0"
+  }
+}

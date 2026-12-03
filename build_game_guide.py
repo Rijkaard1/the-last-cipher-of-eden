@@ -1,5 +1,5 @@
 """
-Builds The_Last_Cipher_of_Eden_How_It_Was_Built.pdf: how the game was made (tools and languages, the code,
+Builds Game_Procedure.pdf: how the game was made (tools and languages, the code,
 the questions, the pictures, the sound) and everything the game does. Printed to PDF by Microsoft Edge.
 
 Run from the DTI413 Project folder:
@@ -12,7 +12,7 @@ import subprocess
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PDF = os.path.join(HERE, "The_Last_Cipher_of_Eden_How_It_Was_Built.pdf")
+PDF = os.path.join(HERE, "Game_Procedure.pdf")
 CHAR = os.path.join(HERE, "Characters")
 LOGO = os.path.join(HERE, "Logo", "eden_logo_256.png")
 EDGE = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",

@@ -17,3 +17,6 @@
 # Rules test build output
 Tools/**/bin/
 Tools/**/obj/
+
+# Android native build cache (made by the Android build)
+/.utmp/

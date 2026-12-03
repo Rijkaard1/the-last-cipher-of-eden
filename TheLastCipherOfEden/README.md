@@ -63,7 +63,7 @@ Story scenes (`StoryUI`, words in `GameText.ProfessionalScene` and `GameText.Bos
 |------|--------------|
 | Before the Professional level | The Coder, serious, explains that the last two levels are harder; then he smiles: a hint is available for every question |
 | After the Legend level | The happy Coder believes Eden is saved; the screen goes black and the Overlord speaks in the dark; the Overlord appears (evil grin) and talks with the panicking Coder; the shivering Coder asks the player for help; black again while the Overlord explains the final program; READY TO GO |
-| The final program | The Overlord peeks from the bottom-left corner, says he is watching, and warns after each mistake (`BossWatcher`) |
+| The final program | The Overlord peeks from the bottom-right corner, says he is watching, and warns after each mistake (`BossWatcher`) |
 | Victory | The confident Coder throws a white power ball; the injured Overlord gives the passcode; the Coder walks to her cell on the map, types the passcode, the cell opens; they hug under a red heart; the victory screen pops in |
 | Defeat (five Bugs, or the fourth wrong fix) | The Coder panics, then cries; the Overlord says she can never be saved; the game over or bad ending screen, with spider webs and Byte Spiders |
 
@@ -109,6 +109,7 @@ The pause screen is `PauseUI` (`Assets/Scripts/UI/PauseUI.cs`).
 | `cell_open` / `eden_saved` | Her cell opens / the fanfare: she is free |
 | `laugh` | The Coder and the girl laugh happily while they hug (a natural, breathy voice: her quick giggle, his lower laugh) |
 | `battle_won` | The Overlord is beaten: a lone horn over quiet strings and wind, minor turning to major at the end |
+| `spider_scurry` | A Byte Spider on the language screen is tapped: its little legs skitter away |
 | `defeat_scene` | A deep bell tolls when the defeat scene begins |
 | `girl_cry` | The girl cries on the game over and bad ending screens |
 | `music_main` | Menus, Beginner and Amateur: calm (loops) |
@@ -129,7 +130,8 @@ python Tools/SoundMaker/make_sounds.py
 It writes the WAV files to `Assets/Resources/Sounds`. To use a different sound, replace the WAV file
 with another one of the same name. The code is in `AudioManager` (`Assets/Scripts/Game/AudioManager.cs`).
 
-Pictures of every screen are in the `Screenshots` folder.
+Pictures of the screens (new look, 20 November 2026) are in the `Screenshots` folder; the pictures of the
+older look, before the characters were added, are in `Screenshots/Old_Look`.
 
 The scene is created by the menu command **Eden > Build Main Scene**
 (`Assets/Editor/EdenSceneBuilder.cs`). Running it again replaces `Main.unity`, so change the

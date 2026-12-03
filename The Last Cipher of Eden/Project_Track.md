@@ -2,7 +2,7 @@
 
 DTI413 Innovation Project, Kasem Bundit University
 
-Last updated: 19 November 2026
+Last updated: 3 December 2026
 
 Team: Paing Htoo Kyaw, Kaung Htoo Tint, Htin Lin Aung, Linn Thant
 
@@ -24,7 +24,7 @@ Team: Paing Htoo Kyaw, Kaung Htoo Tint, Htin Lin Aung, Linn Thant
 | Game: sound and music | Done and tested in Unity |
 | Game: characters | All chosen and in the game: briefing, language screen, questions, map, cell, story scenes, endings |
 | Game: story scenes and endings | Done and tested in Unity |
-| Windows build and player testing | Windows build done and played on our computer; other computers and student testing next |
+| Windows build and player testing | Done: tested on other computers, full screen and other screen sizes, and with students (20 November 2026) |
 
 The adventures for all 9 languages can be played from the main menu to the victory or defeat ending inside the
 Unity editor, with the characters, story scenes, sound and music.
@@ -125,6 +125,8 @@ Unity editor, with the characters, story scenes, sound and music.
 - [x] Briefing told by the characters: the sad Coder tells the story, the Coder explains how it works,
       the worried Coder and the Byte Spider (dropping on its thread) give the warning
 - [x] Language screen: three Byte Spiders grin evilly from the corners
+- [x] Tap (or click) a Byte Spider on the language screen and it runs away: the top one climbs up its thread,
+      the corner ones scurry out of their corners, then they creep back a few seconds later (`ShooSpider`, 3 December 2026)
 - [x] Bug counter: small Byte Spiders (full colour = a Bug in the cell, faint = empty)
 - [x] Wrong answer: the Byte Spider drops on its web: "Boy... be careful."
 - [x] Three correct in a row: the happy Coder rises from the corner and praises the player
@@ -153,8 +155,11 @@ Unity editor, with the characters, story scenes, sound and music.
 
 - [x] All test checklists played in Unity on 19 November 2026: everything works
 - [x] Played one language several times in Unity: the questions are mixed differently each time (19 November 2026)
-- [ ] Remove the test keys F7, F8, F9, F10, F11, F12 (only when the team says so)
-- [ ] Take new pictures of the screens for the report (the `Screenshots` folder shows the old look)
+- [ ] Remove the test keys F7, F8, F9, F10, F11, F12 (decided 20 November 2026: kept until demonstration day)
+- [x] New pictures of the screens for the report: 19 pictures in `TheLastCipherOfEden/Screenshots` (20 November 2026),
+      from the briefing to the victory screen; the old pictures are kept in `Screenshots/Old_Look`
+- [ ] Optional: new pictures of the screens not yet covered (main menu, How to Play, a question with code before it
+      is answered, a hint, choosing a fix in the final program, the defeat scene, game over and the bad ending)
 
 ### 3.2 Sound for the new scenes
 
@@ -188,10 +193,23 @@ Unity editor, with the characters, story scenes, sound and music.
       (starts full screen; Alt+Enter switches to a window that can be resized) (19 November 2026)
 - [x] Built the Windows version (`Build/Windows`, about 191 MB) and played it on our computer: it works well
       (19 November 2026)
-- [ ] Test it on another computer (copy the whole `Build/Windows` folder)
-- [ ] Note: the test keys F7 to F12 still work in this build until the team says to remove them
-- [ ] Check full screen and other screen sizes
-- [ ] Test with a few students and collect their opinions (needed for the report)
+- [x] Tested it on another computer (the whole `Build/Windows` folder copied) (20 November 2026)
+- [x] Checked full screen and other screen sizes (20 November 2026)
+- [x] Tested with students and collected their opinions (needed for Chapter 4) (20 November 2026)
+- Note: the test keys F7 to F12 still work in this build; they stay until demonstration day (see 3.1)
+
+### 3.5a Android version (for phones)
+
+- [x] Build menu added: in Unity, **Eden > Build Android Game (APK)** makes `Build/Android/TheLastCipherOfEden.apk`
+      (landscape only, kept clear of the camera cut-out, the logo as the app icon, 64-bit and 32-bit phones,
+      app ID `com.dti413.thelastcipherofeden`); the phone screen no longer dims during a question (2 December 2026)
+- [ ] Install **Android Build Support** (with OpenJDK and Android SDK & NDK Tools) in Unity Hub for 6000.6.9f1
+- [ ] Build the APK, install it on a phone and play it through: check the text size, the buttons and the Back
+      button (it opens the pause screen)
+- [ ] Optional: Google Play (one-time USD 25 developer account, an upload key, and a closed test with 12 testers
+      for 14 days before the public release)
+- [ ] Optional: iOS (needs a Mac with Xcode and the Apple Developer Program, USD 99 a year; the Exit button must be
+      hidden on iPhone)
 
 ### 3.6 Diagrams
 
@@ -215,9 +233,9 @@ Unity editor, with the characters, story scenes, sound and music.
 
 ## 4. Suggested order
 
-1. Windows build and testing with students (3.5)
-2. Remove the test keys and take new screen pictures, when the team says so (3.1)
-3. Write Chapters 2 to 5 with the updated diagrams (3.6, 3.7)
+1. Optional: the remaining screen pictures (3.1)
+2. Write Chapters 2 to 5 with the updated diagrams and the student results (3.6, 3.7)
+3. Remove the test keys after demonstration day (3.1)
 
 ---
 
@@ -253,3 +271,5 @@ dotnet run --project Tools/RulesTest
 Rebuild the game scene after a layout change: in Unity, menu **Eden > Build Main Scene**.
 
 Build the Windows game: in Unity, menu **Eden > Build Windows Game** (the folder opens when it is done).
+
+Build the Android game: in Unity, menu **Eden > Build Android Game (APK)** (needs Android Build Support).

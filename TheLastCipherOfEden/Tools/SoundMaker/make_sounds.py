@@ -776,9 +776,30 @@ def battle_won():
     save("battle_won", echo(b, 0.23, 0.3, 3), peak=0.8)
 
 
+def spider_scurry():
+    """A Byte Spider on the language screen is tapped and runs away: quick little legs skittering off,
+    fast at first, then fading and slowing into the distance."""
+    rng = random.Random(4131)   # its own random numbers, so the other sounds stay the same
+    seconds = 0.75
+    b = buffer(seconds)
+    t = 0.0
+    gap = 0.018
+    while t < seconds - 0.03:
+        far = t / seconds                       # 0 at the start, 1 when it is gone
+        loud = (1.0 - far) ** 1.6
+        # one tiny leg tap: a short, dry tick with a little body
+        add_noise(b, t, 0.012, 0.55 * loud, decay=0.0018)
+        add_tone(b, t, 0.014, rng.uniform(2300, 3400) * (1.0 - 0.25 * far), 0.22 * loud,
+                 attack=0.0005, decay=0.003, release=0.004)
+        # eight legs do not tap in step: uneven gaps, slowly getting longer as it gets away
+        t += gap * rng.uniform(0.55, 1.45)
+        gap *= 1.025
+    save("spider_scurry", b, peak=0.5)
+
+
 VOICES_AND_STORY = (overlord_laugh, overlord_growl, laugh, girl_cry, key_beep, access_granted,
                     cell_open, eden_saved, defeat_scene, power_ball,
-                    ball_throw, ball_hit, step, hop, tension, hint_unlock, battle_won)
+                    ball_throw, ball_hit, step, hop, tension, hint_unlock, battle_won, spider_scurry)
 
 
 if __name__ == "__main__":
