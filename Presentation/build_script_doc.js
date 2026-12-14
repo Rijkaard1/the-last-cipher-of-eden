@@ -44,14 +44,27 @@ const SPEAKERS = [
         "If he cannot fix the final program, or if he loses during one of the levels, the game is over.",
       ]],
       ["Slide 4. The Coder and the Girl of Eden", [
-        "These are our two heroes. The Coder is the player's guide. He has eight faces on one body, so he can show " +
-        "every feeling. The Girl of Eden is held prisoner by the Bugs, and the player sees her in her cell before " +
-        "every level.",
+        "Now let me introduce our two heroes. On the left is the Coder, the main character and the player's guide. " +
+        "He wears a gold hoodie with the cipher-wheel emblem of our logo, and he carries a laptop under his arm.",
+        "The Coder has eight faces on one body: normal, sad, worried, happy, serious, panicking, confident and " +
+        "crying. This lets him react to everything the player does. He tells the story in the briefing, praises the " +
+        "player after three correct answers in a row, walks along the Treasure Map after each level, and throws the " +
+        "white power ball at the Overlord at the end.",
+        "On the right is the Girl of Eden. She wears a gold headband and a cream dress, and she holds a red apple. " +
+        "She is held prisoner by the Bugs, and the player sees her in her cell before every level, so the player " +
+        "always knows what is at stake. When the game is won, her cell opens and the two of them hug under a red heart.",
       ]],
       ["Slide 5. The Byte Spider and the Overlord", [
-        "These are the enemies. The Byte Spider is one of the Bugs; it warns the player after a wrong answer. The " +
-        "Overlord is the Boss Bug, who gives the final program. We drew every character ourselves, in the colours of " +
-        "our logo.",
+        "These are the enemies. On the left is the Byte Spider, one of the Bugs that fill her cell. It has one red " +
+        "eye and gold circuit lines on its body. After every wrong answer, it drops down on its web and warns the " +
+        "player, and the small Byte Spiders in the bug counter show how many Bugs are in her cell. On the language " +
+        "screen, a Byte Spider even runs away when the player taps it.",
+        "On the right is the Overlord, the Boss Bug and the master of every Bug. He wears a crown of circuit spikes " +
+        "and has three red eyes. After the Legend level, he appears in the dark, gives the Coder the broken final " +
+        "program, and warns the player after each mistake. When the Coder wins, the power ball hits him, and the " +
+        "injured Overlord gives up the passcode.",
+        "We drew every character ourselves as SVG code, in the colours of our logo, so that they all look as if they " +
+        "belong to the same world.",
       ]],
     ],
     handover: "Now Kaung Htoo Tint will explain how the game is played.",
@@ -223,7 +236,7 @@ const children = [
   new Paragraph({ spacing: { before: 200, after: 120 }, children: [new TextRun({ text:
     `Times are the speaking time at a calm pace of ${WPM} words per minute (${totalWords} words in total); pauses and ` +
     "slide changes add about a minute. Each speaker's part " +
-    "starts on a new page, so it can be printed on its own (Speaker 3 has two pages). Each speaker moves to the next slide when starting a new " +
+    "starts on a new page, so it can be printed on its own (Speakers 1 and 3 have two pages each). Each speaker moves to the next slide when starting a new " +
     "slide section.", size: 22, color: MUTED })] }),
 ];
 
