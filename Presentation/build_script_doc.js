@@ -21,9 +21,11 @@ const SPEAKERS = [
     parts: [
       ["Slide 1. Title", [
         "Good morning, Ajarn, and good morning, everyone. We are Paing Htoo Kyaw, Kaung Htoo Tint, Htin Lin Aung " +
-        "and Linn Thant from Digital Technology Innovation.",
-        "Today we will present the design of our DTI413 project, The Last Cipher of Eden, a programming-language " +
-        "adventure quiz game for Windows, which we built with Unity 6 and C#.",
+        "and Linn Thant, students of Digital Technology Innovation in the Faculty of Science and Technology at " +
+        "Kasem Bundit University. Our project advisor is Ajarn Somchai Thangsathityangkul.",
+        "Today we will present the design of our DTI413 project for the academic year 2026, The Last Cipher of Eden. " +
+        "It is a programming-language adventure quiz game, which we built with Unity 6 and C#, and all of its art and " +
+        "sound were made by our team. It is played offline on Windows, and it also runs on Android phones.",
       ]],
       ["Slide 2. About the Game", [
         "The Last Cipher of Eden is a single-player game that is played offline. The player rescues the Girl of Eden " +
