@@ -1,66 +1,102 @@
 // Builds The Last Cipher of Eden design presentation (.pptx), 26 slides: intro, characters, game design,
 // screens grouped by stage, sounds you can play, system design and summary.
+//
+// Design system (the same on every slide):
+//   - white slides; header = small section label, title (28 pt), thin rule with a short gold accent
+//   - one card style: white, thin grey border, small round corners; light grey for inner panels
+//   - dark navy only where it means something: the code, the screenshots, the title and closing panels
+//   - one font (Calibri): title 28, card headings 18, body 15-16, captions 13-15, small labels 11-12
+//   - content always inside the same area: x 0.6 to 12.733, y 1.55 to 6.7
 const path = require("path");
+const fs = require("fs");
 const pptxgen = require("pptxgenjs");
 const { applyTheme } = require("./apply_theme.js");
 
 // Usage (inside this Presentation folder):  node build_deck.js [output.pptx]
 // Default output: The_Last_Cipher_of_Eden_Design.pptx in the DTI413 Project folder.
-// After building, run embed_fonts.ps1 so the game fonts travel with the file.
+// After building, run embed_fonts.ps1 so the game fonts (shown on "The Look") travel with the file.
 const OUT = process.argv[2] || path.join(__dirname, "..", "The_Last_Cipher_of_Eden_Design.pptx");
 const IMG = (n) => path.join(__dirname, "img", n + ".png");
 const sizeOf = require("./img/sizes.json");
+const SHOTS = path.join(__dirname, "..", "TheLastCipherOfEden", "Screenshots");
+const SOUNDS = path.join(__dirname, "..", "TheLastCipherOfEden", "Assets", "Resources", "Sounds");
+
+// ---------- colours ----------
+const NAVY = "14182B";    // text and dark panels
+const BLUE = "2E3763";    // subtitles
+const SLATE = "5B6275";   // secondary text
+const GOLD = "C9A24B";    // accents
+const GOLDDK = "8A6A22";  // gold text on white
+const RED = "C23B4E";     // danger text and fills
+const REDBG = "FBECEE";
+const GREEN = "3C8D5A";
+const GREENBG = "E8F3EC";
+const LIGHT = "F3F4F7";   // inner panels, table stripes
+const LINE = "DCE0E8";    // card borders, rules
+const WHITE = "FFFFFF";
+const FONT = "Calibri";
+const MONO = "JetBrains Mono";
 
 const THEME = {
-  name: "Eden Academic",
-  headFontFace: "Cambria",
-  bodyFontFace: "Calibri",
+  name: "Eden Professional",
+  headFontFace: FONT,
+  bodyFontFace: FONT,
   colors: {
-    dk1: "14182B", lt1: "FFFFFF", dk2: "2E3763", lt2: "F7F3E8",
-    accent1: "C9A24B", accent2: "D1495B", accent3: "2E3763",
-    accent4: "8A6A22", accent5: "3A2D52", accent6: "6B6F80",
-    hlink: "2E3763", folHlink: "3A2D52",
+    dk1: NAVY, lt1: WHITE, dk2: BLUE, lt2: LIGHT,
+    accent1: GOLD, accent2: "D1495B", accent3: BLUE,
+    accent4: GOLDDK, accent5: "3A2D52", accent6: SLATE,
+    hlink: BLUE, folHlink: "3A2D52",
   },
 };
-const BG = "F7F3E8";
+
+// ---------- the grid ----------
+const X0 = 0.6, XW = 12.133, X1 = X0 + XW;   // content left, width, right
+const Y0 = 1.55, Y1 = 6.7, YH = Y1 - Y0;      // content top, bottom, height
+const GAP = 0.25;
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5
 pres.title = "The Last Cipher of Eden - Game and System Design";
 pres.author = "Paing Htoo Kyaw, Kaung Htoo Tint, Htin Lin Aung, Linn Thant";
 pres.subject = "DTI413 Innovation Project";
-pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-const C = pres.SchemeColor;
-// named colours
-const NAVY = C.text1, BLUE = C.text2, WHITE = C.background1, GOLD = C.accent1, RED = C.accent2,
-  GOLDTXT = C.accent4, VIOLET = C.accent5, MUTED = C.accent6;
+pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
 
-const shadow = () => ({ type: "outer", color: "14182B", opacity: 0.12, blur: 8, offset: 2, angle: 90 });
-
-// ---------- layouts ----------
-pres.defineSlideMaster({
-  title: "EDEN_TITLE",
-  background: { color: BG },
-  objects: [],
-});
+pres.defineSlideMaster({ title: "EDEN_TITLE", background: { color: WHITE }, objects: [] });
 pres.defineSlideMaster({
   title: "EDEN_CONTENT",
-  background: { color: BG },
+  background: { color: WHITE },
   margin: [0.5, 0.6, 0.6, 0.6],
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 10.9, h: 0.85,
-        fontFace: THEME.headFontFace, fontSize: 32, bold: true, color: NAVY, valign: "middle", align: "left", margin: 0 },
+    { placeholder: { options: { name: "title", type: "title", x: X0, y: 0.52, w: 10.9, h: 0.62,
+        fontFace: FONT, fontSize: 28, bold: true, color: NAVY, valign: "middle", align: "left", margin: 0 },
       text: "Slide title" } },
-    { image: { x: 12.15, y: 0.42, w: 0.6, h: 0.6, path: IMG("eden_logo") } },
+    // the header rule: a thin grey line with a short gold accent at its start
+    { line: { x: X0, y: 1.27, w: XW, h: 0, line: { color: LINE, width: 1 } } },
+    { rect: { x: X0, y: 1.25, w: 0.9, h: 0.045, fill: { color: GOLD }, line: { color: GOLD, width: 0 } } },
+    { image: { x: 12.28, y: 0.55, w: 0.45, h: 0.45, path: IMG("eden_logo") } },
+    { line: { x: X0, y: 6.93, w: XW, h: 0, line: { color: LINE, width: 0.75 } } },
     { text: { text: "The Last Cipher of Eden  |  Game and System Design",
-      options: { x: 0.6, y: 7.0, w: 8, h: 0.3, fontSize: 10, color: MUTED, margin: 0, valign: "top" } } },
+      options: { x: X0, y: 7.0, w: 8, h: 0.28, fontFace: FONT, fontSize: 10, color: SLATE, margin: 0, valign: "top" } } },
   ],
-  slideNumber: { x: 12.15, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: MUTED, align: "right", margin: 0 },
+  slideNumber: { x: 12.133, y: 7.0, w: 0.6, h: 0.28, fontFace: FONT, fontSize: 10, color: SLATE, align: "right", margin: 0 },
 });
 
 // ---------- helpers ----------
+let SECTION = "Introduction";
+function section(name) { SECTION = name; pres.addSection({ title: name }); }
+function content(_, title) {
+  const s = pres.addSlide({ masterName: "EDEN_CONTENT", sectionTitle: SECTION });
+  s.addText(SECTION.toUpperCase(), { x: X0, y: 0.28, w: 8, h: 0.24, fontFace: FONT, fontSize: 11, bold: true,
+    color: GOLDDK, charSpacing: 2, margin: 0, valign: "middle", isTextBox: true });
+  s.addText(title, { placeholder: "title" });
+  return s;
+}
+function text(slide, t, x, y, w, h, o = {}) {
+  slide.addText(t, Object.assign({ x, y, w, h, fontFace: FONT, fontSize: 15, color: NAVY, margin: 0,
+    valign: "top", isTextBox: true }, o));
+}
 function img(slide, name, x, y, w, h, opts = {}) {
-  // fit inside the box, keep aspect ratio, centre (or bottom-align)
+  // fit inside the box, keep the aspect ratio, centre (or bottom-align)
   const [pw, ph] = sizeOf[name];
   const r = Math.min(w / pw, h / ph);
   const iw = pw * r, ih = ph * r;
@@ -68,45 +104,40 @@ function img(slide, name, x, y, w, h, opts = {}) {
   const iy = opts.bottom ? y + h - ih : y + (h - ih) / 2;
   slide.addImage({ path: IMG(name), x: ix, y: iy, w: iw, h: ih, altText: opts.alt || name, objectName: "pic_" + name });
 }
-function card(slide, x, y, w, h, name, fill) {
-  slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12,
-    fill: { color: fill || WHITE }, line: { color: fill || WHITE, width: 0 }, shadow: shadow(), objectName: name });
+// the one card style
+function card(slide, x, y, w, h, name) {
+  slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.06,
+    fill: { color: WHITE }, line: { color: LINE, width: 1 }, objectName: name });
 }
-function numberDot(slide, n, x, y, d = 0.42) {
-  slide.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: GOLD }, line: { color: GOLD, width: 0 }, objectName: "dot" + n });
-  slide.addText(String(n), { x, y, w: d, h: d, align: "center", valign: "middle", fontSize: 14, bold: true,
-    color: NAVY, margin: 0, isTextBox: true, fontFace: THEME.headFontFace });
+// an inner panel (light grey, no border)
+function panel(slide, x, y, w, h, name, color) {
+  slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.05,
+    fill: { color: color || LIGHT }, line: { color: color || LIGHT, width: 0 }, objectName: name });
 }
-// One size scale for every content slide: titles 32 (Cambria), headings 18 (Cambria bold), all body text 18
-// (Calibri), small labels in diagrams and captions 12 (Calibri), big numbers 40 (Cambria).
-const SIZE = { TITLE: 32, HEAD: 18, BODY: 18, SMALL: 12, STAT: 40 };
-function normalise(o) {
-  if (!o || o.placeholder) return o;
-  const fs = o.fontSize || SIZE.BODY;
-  if (o.fontFace === THEME.headFontFace) o.fontSize = fs >= 36 ? SIZE.STAT : SIZE.HEAD;
-  else o.fontSize = fs >= 14 ? SIZE.BODY : SIZE.SMALL;
-  return o;
+// a dark panel
+function dark(slide, x, y, w, h, name) {
+  slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.06,
+    fill: { color: NAVY }, line: { color: NAVY, width: 0 }, objectName: name });
 }
-let SECTION = "Introduction";
-function section(name) { SECTION = name; pres.addSection({ title: name }); }
-function content(_, title) {
-  const s = pres.addSlide({ masterName: "EDEN_CONTENT", sectionTitle: SECTION });
-  s.addText(title, { placeholder: "title" });
-  const add = s.addText.bind(s);
-  s.addText = (text, opts) => add(text, normalise(opts));
-  return s;
+// a card heading with a short gold underline
+function head(slide, t, x, y, w, o = {}) {
+  text(slide, t, x, y, w, 0.4, Object.assign({ fontSize: 18, bold: true, valign: "middle" }, o));
+  slide.addShape(pres.shapes.RECTANGLE, { x, y: y + 0.44, w: 0.45, h: 0.035, fill: { color: GOLD },
+    line: { color: GOLD, width: 0 }, objectName: "head_rule" });
 }
-
-// ---------- helpers for the new slides ----------
-const SHOTS = path.join(__dirname, "..", "TheLastCipherOfEden", "Screenshots");
-const SOUNDS = path.join(__dirname, "..", "TheLastCipherOfEden", "Assets", "Resources", "Sounds");
 function bullets(slide, items, x, y, w, h, o = {}) {
-  slide.addText(items.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < items.length - 1 } })),
-    { x, y, w, h, fontSize: SIZE.BODY, color: o.color || NAVY, valign: "top", margin: 0, paraSpaceAfter: 10, isTextBox: true });
+  slide.addText(items.map((t, i) => ({ text: t, options: { bullet: { indent: 16 }, breakLine: i < items.length - 1 } })),
+    Object.assign({ x, y, w, h, fontFace: FONT, fontSize: 16, color: NAVY, valign: "top", margin: 0,
+      paraSpaceAfter: 8, isTextBox: true }, o));
 }
-function heading(slide, text, x, y, w, color) {
-  slide.addText(text, { x, y, w, h: 0.4, fontSize: SIZE.HEAD, bold: true, color: color || NAVY,
-    fontFace: THEME.headFontFace, valign: "middle", margin: 0, isTextBox: true });
+function numberDot(slide, n, x, y, d = 0.4) {
+  slide.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: NAVY }, line: { color: NAVY, width: 0 }, objectName: "dot" + n });
+  text(slide, String(n), x, y, d, d, { align: "center", valign: "middle", fontSize: 14, bold: true, color: WHITE });
+}
+// a right-pointing chevron between steps
+function chevron(slide, cx, cy, name) {
+  slide.addShape(pres.shapes.CHEVRON, { x: cx - 0.09, y: cy - 0.12, w: 0.18, h: 0.24, fill: { color: GOLD },
+    line: { color: GOLD, width: 0 }, objectName: name || "chevron" });
 }
 
 section("Introduction");
@@ -115,33 +146,39 @@ section("Introduction");
 // =====================================================================
 {
   const s = pres.addSlide({ masterName: "EDEN_TITLE", sectionTitle: SECTION });
-  s.addText("DTI413 INNOVATION PROJECT", { x: 0.8, y: 1.0, w: 6.8, h: 0.4, fontSize: 14, bold: true,
-    color: GOLDTXT, charSpacing: 4, margin: 0, isTextBox: true });
-  s.addText([{ text: "The Last Cipher", options: { breakLine: true } }, { text: "of Eden" }], { x: 0.8, y: 1.45, w: 7.0, h: 1.9, fontSize: 50, bold: true,
-    color: NAVY, fontFace: THEME.headFontFace, valign: "top", margin: 0, isTextBox: true });
-  s.addText("Game and System Design", { x: 0.8, y: 3.3, w: 6.8, h: 0.6, fontSize: 26,
-    color: BLUE, fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
-  s.addText("A programming-language adventure quiz game for Windows, made with Unity 6 and C#",
-    { x: 0.8, y: 3.95, w: 6.6, h: 0.7, fontSize: 16, color: MUTED, margin: 0, isTextBox: true });
+  // right: navy panel with the logo and the two heroes
+  s.addShape(pres.shapes.RECTANGLE, { x: 8.2, y: 0, w: 5.133, h: 7.5, fill: { color: NAVY },
+    line: { color: NAVY, width: 0 }, objectName: "title_panel" });
+  img(s, "eden_logo", 9.2, 0.7, 3.1, 3.1, { alt: "The Cipher Wheel logo" });
+  img(s, "boy", 8.75, 4.0, 2.0, 3.0, { bottom: true, alt: "The Coder" });
+  img(s, "girl", 10.75, 4.0, 2.0, 3.0, { bottom: true, alt: "The Girl of Eden" });
+  s.addShape(pres.shapes.RECTANGLE, { x: 8.2, y: 7.0, w: 5.133, h: 0.06, fill: { color: GOLD },
+    line: { color: GOLD, width: 0 }, objectName: "title_panel_rule" });
 
+  // left: the title block
+  text(s, "DTI413 INNOVATION PROJECT", 0.8, 1.2, 6.8, 0.35, { fontSize: 13, bold: true, color: GOLDDK, charSpacing: 4,
+    valign: "middle" });
+  s.addText([{ text: "The Last Cipher", options: { breakLine: true } }, { text: "of Eden" }],
+    { x: 0.8, y: 1.65, w: 7.0, h: 1.9, fontFace: FONT, fontSize: 52, bold: true, color: NAVY, valign: "top", margin: 0,
+      lineSpacingMultiple: 0.9, isTextBox: true });
+  text(s, "Game and System Design", 0.8, 3.6, 6.8, 0.55, { fontSize: 26, color: BLUE, valign: "middle" });
+  text(s, "A programming-language adventure quiz game for Windows, made with Unity 6 and C#",
+    0.8, 4.2, 6.6, 0.7, { fontSize: 16, color: SLATE });
+  s.addShape(pres.shapes.RECTANGLE, { x: 0.8, y: 5.1, w: 0.9, h: 0.05, fill: { color: GOLD },
+    line: { color: GOLD, width: 0 }, objectName: "title_rule" });
   s.addText([
     { text: "Paing Htoo Kyaw", options: { breakLine: true } },
     { text: "Kaung Htoo Tint", options: { breakLine: true } },
     { text: "Htin Lin Aung", options: { breakLine: true } },
     { text: "Linn Thant" },
-  ], { x: 0.8, y: 4.9, w: 3.2, h: 1.3, fontSize: 15, color: NAVY, margin: 0, valign: "top", isTextBox: true,
-    paraSpaceAfter: 2 });
+  ], { x: 0.8, y: 5.4, w: 3.0, h: 1.3, fontFace: FONT, fontSize: 15, color: NAVY, margin: 0, valign: "top",
+    paraSpaceAfter: 2, isTextBox: true });
   s.addText([
     { text: "Digital Technology Innovation", options: { breakLine: true } },
     { text: "Faculty of Science and Technology", options: { breakLine: true } },
     { text: "Kasem Bundit University" },
-  ], { x: 4.2, y: 4.9, w: 3.6, h: 1.0, fontSize: 13, color: MUTED, margin: 0, valign: "top", isTextBox: true,
-    paraSpaceAfter: 2 });
-
-  // right side: logo and the two heroes
-  img(s, "eden_logo", 8.75, 0.75, 3.4, 3.4, { alt: "The Cipher Wheel logo" });
-  img(s, "boy", 8.35, 3.95, 2.2, 3.05, { bottom: true, alt: "The Coder" });
-  img(s, "girl", 10.45, 3.95, 2.2, 3.05, { bottom: true, alt: "The Girl of Eden" });
+  ], { x: 4.0, y: 5.4, w: 3.8, h: 1.0, fontFace: FONT, fontSize: 13, color: SLATE, margin: 0, valign: "top",
+    paraSpaceAfter: 2, isTextBox: true });
   s.addNotes("Introduce the team and the project: The Last Cipher of Eden, an adventure quiz game that teaches " +
     "programming languages. This presentation covers the game design first, then the system design.");
 }
@@ -151,27 +188,28 @@ section("Introduction");
 // =====================================================================
 {
   const s = content("", "About the Game");
-  const cy = 1.4, ch = 3.1;
-  card(s, 0.6, cy, 5.9, ch, "card_game");
-  heading(s, "The game", 0.95, cy + 0.25, 5.2, GOLDTXT);
-  bullets(s, ["A single-player 2D adventure quiz for Windows, played offline",
-    "Rescue the Girl of Eden by answering programming questions",
-    "Built with Unity 6 and C#; all art and sound made by our team"], 0.95, cy + 0.8, 5.25, 2.2);
-  card(s, 6.833, cy, 5.9, ch, "card_why");
-  heading(s, "Why we made it", 7.18, cy + 0.25, 5.2, RED);
-  bullets(s, ["Learning to program can feel dull and discouraging",
-    "A story with a clear goal keeps players motivated",
-    "Every answer matters: a mistake puts a Bug in her cell"], 7.18, cy + 0.8, 5.25, 2.2);
+  const cw = (XW - GAP) / 2, ch = 3.15;
+  [["The game", ["A single-player 2D adventure quiz for Windows, played offline",
+      "Rescue the Girl of Eden by answering programming questions",
+      "Built with Unity 6 and C#; all art and sound made by our team"]],
+   ["Why we made it", ["Learning to program can feel dull and discouraging",
+      "A story with a clear goal keeps players motivated",
+      "Every answer matters: a mistake puts a Bug in her cell"]]].forEach(([h, items], i) => {
+    const x = X0 + i * (cw + GAP);
+    card(s, x, Y0, cw, ch, i === 0 ? "card_game" : "card_why");
+    head(s, h, x + 0.35, Y0 + 0.3, cw - 0.7);
+    bullets(s, items, x + 0.35, Y0 + 1.0, cw - 0.7, ch - 1.15, { fontSize: 15 });
+  });
   const stats = [["9", "programming languages"], ["4", "levels, Beginner to Legend"],
     ["495", "questions, 55 per language"], ["9", "final programs to fix"]];
-  const sy = 4.8, sw = (12.133 - 0.9) / 4, sh = 1.95, gap = 0.3;
+  const sy = Y0 + ch + GAP, sh = Y1 - sy, sw = (XW - 3 * GAP) / 4;
   stats.forEach(([n, label], i) => {
-    const x = 0.6 + i * (sw + gap);
-    card(s, x, sy, sw, sh, "stat" + i, NAVY);
-    s.addText(n, { x, y: sy + 0.2, w: sw, h: 0.85, align: "center", fontSize: SIZE.STAT, bold: true, color: GOLD,
-      fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
-    s.addText(label, { x: x + 0.2, y: sy + 1.05, w: sw - 0.4, h: 0.7, align: "center", fontSize: SIZE.BODY,
-      color: WHITE, margin: 0, isTextBox: true });
+    const x = X0 + i * (sw + GAP);
+    card(s, x, sy, sw, sh, "stat" + i);
+    text(s, n, x, sy + 0.15, sw, 0.75, { align: "center", valign: "middle", fontSize: 42, bold: true });
+    s.addShape(pres.shapes.RECTANGLE, { x: x + sw / 2 - 0.25, y: sy + 0.97, w: 0.5, h: 0.04, fill: { color: GOLD },
+      line: { color: GOLD, width: 0 }, objectName: "stat_rule" + i });
+    text(s, label, x + 0.2, sy + 1.1, sw - 0.4, 0.45, { align: "center", valign: "middle", fontSize: 15, color: SLATE });
   });
   s.addNotes("The Last Cipher of Eden is a single-player, offline adventure quiz game for Windows. The player rescues " +
     "the Girl of Eden by answering programming questions in one of nine languages. Learning to program can feel dull, " +
@@ -190,16 +228,15 @@ section("Introduction");
     ["boss_evil", "The Overlord", "After four levels, the Boss Bug hands the Coder a broken program."],
     ["hug", "The rescue", "Fixing the program reveals the passcode that opens her cell."],
   ];
-  const y = 1.45, w = (12.133 - 0.9) / 4, h = 5.25, gap = 0.3;
-  beats.forEach(([pic, head, body], i) => {
-    const x = 0.6 + i * (w + gap);
-    card(s, x, y, w, h, "beat" + (i + 1));
-    img(s, pic, x + 0.25, y + 0.25, w - 0.5, 2.35, { alt: head });
-    numberDot(s, i + 1, x + 0.25, y + 2.85);
-    s.addText(head, { x: x + 0.8, y: y + 2.77, w: w - 1.0, h: 0.6, fontSize: 16, bold: true, color: NAVY,
-      fontFace: THEME.headFontFace, valign: "middle", margin: 0, isTextBox: true });
-    s.addText(body, { x: x + 0.25, y: y + 3.5, w: w - 0.5, h: 1.55, fontSize: 14, color: NAVY, valign: "top",
-      margin: 0, isTextBox: true });
+  const w = (XW - 3 * GAP) / 4;
+  beats.forEach(([pic, h, body], i) => {
+    const x = X0 + i * (w + GAP);
+    card(s, x, Y0, w, YH, "beat" + (i + 1));
+    panel(s, x + 0.15, Y0 + 0.15, w - 0.3, 2.55, "beat_pic" + (i + 1));
+    img(s, pic, x + 0.35, Y0 + 0.3, w - 0.7, 2.25, { alt: h });
+    numberDot(s, i + 1, x + 0.3, Y0 + 2.95);
+    text(s, h, x + 0.85, Y0 + 2.85, w - 1.1, 0.6, { fontSize: 17, bold: true, valign: "middle" });
+    text(s, body, x + 0.3, Y0 + 3.65, w - 0.6, 1.35, { fontSize: 15, color: SLATE });
   });
   s.addNotes("The story gives every question a purpose. The Coder's girlfriend, the Girl of Eden, is locked in the " +
     "Cipher Cage. Wrong answers add Bugs to her cell. After the Legend level the Overlord gives a broken program; " +
@@ -227,21 +264,23 @@ section("Characters");
   const titles = ["The Coder and the Girl of Eden", "The Byte Spider and the Overlord"];
   C2.forEach((pair, k) => {
     const s = content("", titles[k]);
-    const hw = (12.133 - 0.3) / 2;
+    const hw = (XW - GAP) / 2;
     pair.forEach((c, j) => {
-      const x = 0.6 + j * (hw + 0.3);
-      card(s, x, 1.4, hw, 5.35, "char_" + c.pic);
-      heading(s, c.name, x + 0.3, 1.6, hw - 0.6, GOLDTXT);
-      img(s, c.pic, x + 0.2, 2.1, 1.9, 2.85, { alt: c.name });
-      bullets(s, c.points, x + 2.3, 2.2, hw - 2.55, 2.75);
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 0.2, y: 5.1, w: hw - 0.4, h: 1.45, rectRadius: 0.08,
-        fill: { color: NAVY }, line: { color: NAVY, width: 0 }, objectName: "versions" });
-      const n = c.versions.length, vw = Math.min(1.1, (hw - 0.6) / n), vx0 = x + (hw - n * vw) / 2;
+      const x = X0 + j * (hw + GAP);
+      card(s, x, Y0, hw, YH, "char_" + c.pic);
+      head(s, c.name, x + 0.35, Y0 + 0.3, hw - 0.7);
+      img(s, c.pic, x + 0.3, Y0 + 0.95, 1.9, 2.45, { alt: c.name });
+      bullets(s, c.points, x + 2.45, Y0 + 1.05, hw - 2.8, 2.4);
+      // the versions strip
+      const vy = Y0 + 3.6, vh = YH - 3.6 - 0.2;
+      panel(s, x + 0.2, vy, hw - 0.4, vh, "versions");
+      const n = c.versions.length, vw = Math.min(1.15, (hw - 0.6) / n), vx0 = x + (hw - n * vw) / 2;
       c.versions.forEach(([pic, lab], i) => {
         const vx = vx0 + i * vw;
-        img(s, pic, vx + 0.04, 5.18, vw - 0.08, 0.95, { alt: c.name + ", " + lab });
-        s.addText(lab, { x: vx, y: 6.18, w: vw, h: 0.28, align: "center", fontSize: SIZE.SMALL, color: WHITE,
-          margin: 0, isTextBox: true });
+        // the web is drawn light for the game's dark screens, so it sits on a small navy tile
+        if (pic === "web") dark(s, vx + 0.1, vy + 0.1, vw - 0.2, 0.85, "web_tile");
+        img(s, pic, vx + 0.06, vy + 0.1, vw - 0.12, 0.85, { alt: c.name + ", " + lab });
+        text(s, lab, vx, vy + 1.0, vw, 0.28, { align: "center", fontSize: 12, color: SLATE });
       });
     });
     s.addNotes(pair.map((c) => c.name + ": " + c.points.join("; ") + ".").join(" ") +
@@ -263,46 +302,37 @@ section("Game Design");
     ["boss_evil", "Final Challenge", "Fix the Overlord's broken program"],
     ["hug", "Ending", "Victory, bad ending or game over"],
   ];
-  const y = 1.4, gap = 0.3, w = (12.133 - 5 * gap) / 6, h = 3.05;
-  steps.forEach(([pic, head, body], i) => {
-    const x = 0.6 + i * (w + gap);
-    card(s, x, y, w, h, "step" + (i + 1));
-    img(s, pic, x + 0.2, y + 0.2, w - 0.4, 1.2, { alt: head });
-    s.addText(head, { x: x + 0.15, y: y + 1.45, w: w - 0.3, h: 0.65, align: "center", fontSize: 15, bold: true,
-      color: NAVY, fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
-    s.addText(body, { x: x + 0.15, y: y + 2.15, w: w - 0.3, h: 0.8, align: "center", fontSize: 12, color: MUTED,
-      valign: "top", margin: 0, isTextBox: true });
-    if (i < 5) {
-      s.addShape(pres.shapes.ISOSCELES_TRIANGLE, { x: x + w + 0.06, y: y + h / 2 - 0.09, w: 0.18, h: 0.16, rotate: 90,
-        fill: { color: GOLD }, line: { color: GOLD, width: 0 }, objectName: "arrow" + i });
-    }
+  const sg = 0.3, w = (XW - 5 * sg) / 6, h = 2.85;
+  steps.forEach(([pic, hd, body], i) => {
+    const x = X0 + i * (w + sg);
+    card(s, x, Y0, w, h, "step" + (i + 1));
+    img(s, pic, x + 0.25, Y0 + 0.2, w - 0.5, 1.1, { alt: hd });
+    text(s, hd, x + 0.1, Y0 + 1.4, w - 0.2, 0.45, { align: "center", valign: "middle", fontSize: 15, bold: true });
+    text(s, body, x + 0.15, Y0 + 1.9, w - 0.3, 0.85, { align: "center", fontSize: 12, color: SLATE });
+    if (i < 5) chevron(s, x + w + sg / 2, Y0 + h / 2, "arrow" + i);
   });
 
   // inside one level
-  const ly = 4.75, lh = 2.0;
-  card(s, 0.6, ly, 12.133, lh, "level_loop", NAVY);
-  s.addText("Inside each level", { x: 0.9, y: ly + 0.25, w: 2.4, h: 0.4, fontSize: 16, bold: true, color: GOLD,
-    fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
-  s.addText("Repeat for every question, then the Treasure Map shows the way to the next level",
-    { x: 0.9, y: ly + 0.7, w: 2.4, h: 1.1, fontSize: 12, color: WHITE, valign: "top", margin: 0, isTextBox: true });
+  const ly = Y0 + h + GAP, lh = Y1 - ly;
+  panel(s, X0, ly, XW, lh, "level_loop");
+  text(s, "Inside each level", X0 + 0.3, ly + 0.3, 2.5, 0.4, { fontSize: 17, bold: true, valign: "middle" });
+  text(s, "Repeat for every question, then the Treasure Map shows the way to the next level",
+    X0 + 0.3, ly + 0.8, 2.5, 1.0, { fontSize: 12, color: SLATE });
   const loop = [["Warning card", "Type, time limit and her cell"], ["Question", "Code, 4 answers, timer, hint"],
     ["Result", "Right or wrong, with an explanation"], ["Treasure Map", "The Coder walks to the next stop"]];
-  const px0 = 3.6, pg = 0.45, pw = (12.433 - px0 - 3 * pg) / 4;
-  loop.forEach(([head, body], i) => {
+  const px0 = 3.55, pg = 0.45, pw = (X1 - 0.25 - px0 - 3 * pg) / 4, py = ly + 0.3, ph = 1.3;
+  loop.forEach(([hd, body], i) => {
     const x = px0 + i * (pw + pg);
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: ly + 0.35, w: pw, h: 1.3, rectRadius: 0.1,
-      fill: { color: BLUE }, line: { color: BLUE, width: 0 }, objectName: "loop" + i });
-    s.addText(head, { x: x + 0.15, y: ly + 0.5, w: pw - 0.3, h: 0.4, fontSize: 15, bold: true, color: GOLD,
-      align: "center", margin: 0, isTextBox: true });
-    s.addText(body, { x: x + 0.15, y: ly + 0.92, w: pw - 0.3, h: 0.6, fontSize: 12, color: WHITE, align: "center",
-      valign: "top", margin: 0, isTextBox: true });
+    card(s, x, py, pw, ph, "loop" + i);
+    text(s, hd, x + 0.1, py + 0.15, pw - 0.2, 0.4, { align: "center", valign: "middle", fontSize: 15, bold: true });
+    text(s, body, x + 0.15, py + 0.6, pw - 0.3, 0.6, { align: "center", fontSize: 12, color: SLATE });
     if (i < 3) {
-      s.addText(i === 2 ? "then" : "→", { x: x + pw, y: ly + 0.8, w: pg, h: 0.4, align: "center",
-        fontSize: i === 2 ? 11 : 18, color: GOLD, margin: 0, isTextBox: true });
+      text(s, i === 2 ? "then" : "→", x + pw, py + ph / 2 - 0.2, pg, 0.4, { align: "center", valign: "middle",
+        fontSize: i === 2 ? 11 : 18, bold: true, color: GOLDDK });
     }
   });
-  s.addText("next question ↺", { x: px0 + pw + pg, y: ly + 1.68, w: 2 * pw + pg, h: 0.25, align: "center",
-    fontSize: 11, color: GOLD, margin: 0, isTextBox: true });
+  text(s, "next question ↺", px0 + pw + pg, py + ph + 0.08, 2 * pw + pg, 0.25, { align: "center", fontSize: 11,
+    color: GOLDDK });
   s.addNotes("The whole game in one line: main menu, briefing, language choice, four levels, the final challenge and " +
     "one of three endings. Inside each level the same loop repeats: a warning card, the question with its timer, the " +
     "result, and after the last question the Treasure Map.");
@@ -313,38 +343,38 @@ section("Game Design");
 // =====================================================================
 {
   const s = content("Game Design", "Four Levels: Fewer Questions, Harder Ones");
-  const hdr = (t) => ({ text: t, options: { bold: true, color: GOLD, fill: { color: NAVY }, align: "center" } });
-  const cell = (t, o = {}) => ({ text: t, options: Object.assign({ align: "center" }, o) });
+  const hdr = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color: NAVY }, align: "center" } });
+  const stripe = (r) => (r % 2 === 0 ? LIGHT : WHITE);
+  const cell = (t, r, o = {}) => ({ text: t, options: Object.assign({ align: "center", fill: { color: stripe(r) } }, o) });
   const rows = [
     [hdr("Level"), hdr("Questions per play"), hdr("Question pool"), hdr("Time per question"), hdr("Hint")],
-    [cell("Beginner", { align: "left", bold: true }), cell("12"), cell("17"), cell("40 seconds"), cell("No")],
-    [cell("Amateur", { align: "left", bold: true }), cell("10"), cell("15"), cell("30 seconds"), cell("No")],
-    [cell("Professional", { align: "left", bold: true }), cell("8"), cell("13"), cell("25 seconds"), cell("One per question")],
-    [cell("Legend", { align: "left", bold: true }), cell("5"), cell("10"), cell("20 seconds"), cell("One per question")],
+    [cell("Beginner", 1, { align: "left", bold: true }), cell("12", 1), cell("17", 1), cell("40 seconds", 1), cell("No", 1)],
+    [cell("Amateur", 2, { align: "left", bold: true }), cell("10", 2), cell("15", 2), cell("30 seconds", 2), cell("No", 2)],
+    [cell("Professional", 3, { align: "left", bold: true }), cell("8", 3), cell("13", 3), cell("25 seconds", 3), cell("One per question", 3)],
+    [cell("Legend", 4, { align: "left", bold: true }), cell("5", 4), cell("10", 4), cell("20 seconds", 4), cell("One per question", 4)],
   ];
-  card(s, 0.6, 1.4, 7.6, 5.35, "levels_card");
-  s.addTable(rows, { x: 0.85, y: 1.65, w: 7.1, colW: [1.7, 1.3, 1.15, 1.35, 1.6], rowH: 0.7,
-    fontSize: SIZE.BODY, color: NAVY, fontFace: THEME.bodyFontFace, valign: "middle",
-    border: { type: "solid", pt: 0.75, color: "E2DCCB" }, fill: { color: "FFFFFF" }, margin: [0, 0.1, 0, 0.1] });
-  // key points under the table
-  s.addText([
-    { text: "35 questions, then the final challenge", options: { bullet: true, breakLine: true } },
-    { text: "Every play draws a new random mix", options: { bullet: true } },
-  ], { x: 0.85, y: 5.75, w: 7.1, h: 0.85, fontSize: 14, color: NAVY, valign: "top", margin: 0, paraSpaceAfter: 6,
-    isTextBox: true });
+  const lw = 7.65;
+  card(s, X0, Y0, lw, YH, "levels_card");
+  s.addTable(rows, { x: X0 + 0.3, y: Y0 + 0.3, w: lw - 0.6, colW: [1.65, 1.3, 1.15, 1.35, 1.6], rowH: [0.75, 0.62, 0.62, 0.62, 0.62],
+    fontFace: FONT, fontSize: 15, color: NAVY, valign: "middle",
+    border: { type: "solid", pt: 0.75, color: LINE }, margin: [0, 0.1, 0, 0.1] });
+  s.addShape(pres.shapes.LINE, { x: X0 + 0.3, y: Y0 + 3.75, w: lw - 0.6, h: 0, line: { color: LINE, width: 1 },
+    objectName: "levels_rule" });
+  bullets(s, ["35 questions, then the final challenge", "Every play draws a new random mix"],
+    X0 + 0.3, Y0 + 3.95, lw - 0.6, 1.0, { fontSize: 16 });
 
   // question types
-  card(s, 8.5, 1.4, 4.233, 5.35, "types_card", NAVY);
-  s.addText("Six question types", { x: 8.8, y: 1.65, w: 3.7, h: 0.45, fontSize: 18, bold: true, color: GOLD,
-    fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
+  const tx = X0 + lw + GAP, tw = X1 - tx;
+  card(s, tx, Y0, tw, YH, "types_card");
+  head(s, "Six question types", tx + 0.35, Y0 + 0.3, tw - 0.7);
   const types = ["Multiple choice", "Find the error", "Correct module or import", "Correct loop",
     "Correct data structure", "Quick question"];
   types.forEach((t, i) => {
-    const ty = 2.3 + i * 0.68;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.8, y: ty, w: 3.65, h: 0.52, rectRadius: 0.08,
-      fill: { color: BLUE }, line: { color: BLUE, width: 0 }, objectName: "type" + i });
-    s.addText(t, { x: 9.0, y: ty, w: 3.3, h: 0.52, fontSize: 14, color: WHITE, valign: "middle", margin: 0,
-      isTextBox: true });
+    const ty = Y0 + 1.0 + i * 0.66;
+    panel(s, tx + 0.3, ty, tw - 0.6, 0.54, "type" + i);
+    s.addShape(pres.shapes.RECTANGLE, { x: tx + 0.3, y: ty, w: 0.06, h: 0.54, fill: { color: GOLD },
+      line: { color: GOLD, width: 0 }, objectName: "type_mark" + i });
+    text(s, t, tx + 0.55, ty, tw - 1.0, 0.54, { fontSize: 15, valign: "middle" });
   });
   s.addNotes("The four levels are played in order. Each level asks fewer questions than the one before, but they are " +
     "harder and the time is shorter. Hints appear from the Professional level. Every level has five extra questions " +
@@ -356,34 +386,31 @@ section("Game Design");
 // =====================================================================
 {
   const s = content("Game Design", "The Bug Cell: Every Answer Matters");
-  // strip of the six cells
-  const cy = 1.4, ch = 2.55;
-  card(s, 0.6, cy, 12.133, ch, "cells_card");
-  const cw = (12.133 - 0.5) / 6;
+  const ch = 2.55;
+  card(s, X0, Y0, XW, ch, "cells_card");
+  const cw = (XW - 0.5) / 6;
   for (let n = 0; n <= 5; n++) {
-    const x = 0.85 + n * cw;
-    img(s, "cell_" + n, x + 0.15, cy + 0.15, cw - 0.3, 1.8, { alt: n + " Bugs in her cell" });
-    s.addText(n === 5 ? "5 Bugs: game over" : n === 1 ? "1 Bug" : n + " Bugs", { x, y: cy + 2.05, w: cw, h: 0.35,
-      align: "center", fontSize: 13, bold: n === 5, color: n === 5 ? RED : NAVY, margin: 0, isTextBox: true });
+    const x = X0 + 0.25 + n * cw;
+    img(s, "cell_" + n, x + 0.15, Y0 + 0.2, cw - 0.3, 1.75, { alt: n + " Bugs in her cell" });
+    text(s, n === 5 ? "5 Bugs: game over" : n === 1 ? "1 Bug" : n + " Bugs", x, Y0 + 2.05, cw, 0.32,
+      { align: "center", valign: "middle", fontSize: 13, bold: n === 5, color: n === 5 ? RED : NAVY });
   }
 
   // three rules
   const rules = [
     ["bug_evil", "Wrong answer or time up", "+1 Bug", "The Byte Spider drops down: \"Boy... be careful.\"", RED],
-    ["boy_happy", "Three correct in a row", "−1 Bug", "Only while a Bug is in the cell. The happy Coder praises the player.", GOLDTXT],
+    ["boy_happy", "Three correct in a row", "−1 Bug", "Only while a Bug is in the cell. The happy Coder praises the player.", GREEN],
     ["boy_cry", "Five Bugs in the cell", "Game over", "She can no longer be saved and all progress is lost.", RED],
   ];
-  const ry = 4.2, gap = 0.3, rw = (12.133 - 2 * gap) / 3, rh = 2.55;
-  rules.forEach(([pic, head, big, body, col], i) => {
-    const x = 0.6 + i * (rw + gap);
+  const ry = Y0 + ch + GAP, rh = Y1 - ry, rw = (XW - 2 * GAP) / 3;
+  rules.forEach(([pic, hd, big, body, col], i) => {
+    const x = X0 + i * (rw + GAP);
     card(s, x, ry, rw, rh, "rule" + i);
-    img(s, pic, x + 0.15, ry + 0.3, 1.05, 1.95, { alt: head });
-    s.addText(big, { x: x + 1.35, y: ry + 0.2, w: rw - 1.5, h: 0.4, fontSize: 26, bold: true, color: col,
-      fontFace: THEME.headFontFace, valign: "middle", margin: 0, isTextBox: true });
-    s.addText(head, { x: x + 1.35, y: ry + 0.65, w: rw - 1.5, h: 0.65, fontSize: 14, bold: true, color: NAVY,
-      valign: "top", margin: 0, isTextBox: true });
-    s.addText(body, { x: x + 1.35, y: ry + 1.4, w: rw - 1.5, h: 1.0, fontSize: 12, color: MUTED, valign: "top",
-      margin: 0, isTextBox: true });
+    panel(s, x + 0.15, ry + 0.15, 1.25, rh - 0.3, "rule_pic" + i);
+    img(s, pic, x + 0.25, ry + 0.3, 1.05, rh - 0.6, { alt: hd });
+    text(s, big, x + 1.6, ry + 0.25, rw - 1.8, 0.45, { fontSize: 24, bold: true, color: col, valign: "middle" });
+    text(s, hd, x + 1.6, ry + 0.75, rw - 1.8, 0.55, { fontSize: 15, bold: true });
+    text(s, body, x + 1.6, ry + 1.35, rw - 1.8, 0.85, { fontSize: 12, color: SLATE });
   });
   s.addNotes("The Bug cell replaces a plain score. Her cell is shown with the current number of Bugs, from zero to " +
     "five. A wrong answer adds a Bug; three correct answers in a row drive one out. Bugs stay from level to level, and " +
@@ -391,14 +418,12 @@ section("Game Design");
 }
 
 // ---------- diagram helpers ----------
-const GREEN = "3C8D5A";
 // straight segment; arrow at (x2, y2) when arrow is true
 function seg(slide, x1, y1, x2, y2, opt = {}) {
   const ln = { color: opt.color || NAVY, width: opt.width || 1.25 };
   if (opt.dash) ln.dashType = "dash";
   const x = Math.min(x1, x2), y = Math.min(y1, y2), w = Math.abs(x2 - x1), h = Math.abs(y2 - y1);
   const flipH = x2 < x1, flipV = y2 < y1;
-  // the shape's end point is bottom-right, mirrored by the flips
   if (opt.arrow) ln.endArrowType = "triangle";
   if (opt.startArrow) ln.beginArrowType = "triangle";
   slide.addShape(pres.shapes.LINE, { x, y, w, h, flipH, flipV, line: ln, objectName: opt.name || "line" });
@@ -410,21 +435,20 @@ function poly(slide, pts, opt = {}) {
       Object.assign({}, opt, { arrow: opt.arrow !== false && i === pts.length - 2 }));
   }
 }
-function box(slide, cx, cy, w, h, text, o = {}) {
-  slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx - w / 2, y: cy - h / 2, w, h, rectRadius: 0.08,
-    fill: { color: o.fill || WHITE }, line: { color: o.line || NAVY, width: 1 }, objectName: "box_" + text.slice(0, 12) });
-  slide.addText(text, { x: cx - w / 2 + 0.05, y: cy - h / 2, w: w - 0.1, h, align: "center", valign: "middle",
-    fontSize: o.size || 11, bold: !!o.bold, color: o.color || NAVY, margin: 0, isTextBox: true });
+function box(slide, cx, cy, w, h, t, o = {}) {
+  slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx - w / 2, y: cy - h / 2, w, h, rectRadius: 0.06,
+    fill: { color: o.fill || WHITE }, line: { color: o.line || NAVY, width: 1 }, objectName: "box_" + t.slice(0, 12) });
+  text(slide, t, cx - w / 2 + 0.05, cy - h / 2, w - 0.1, h, { align: "center", valign: "middle",
+    fontSize: o.size || 11, bold: !!o.bold, color: o.color || NAVY });
 }
-function diamond(slide, cx, cy, text, w = 1.15, h = 0.8) {
-  slide.addShape(pres.shapes.DIAMOND, { x: cx - w / 2, y: cy - h / 2, w, h, fill: { color: "FBF3DD" },
-    line: { color: GOLDTXT, width: 1 }, objectName: "dec_" + text.slice(0, 10) });
-  slide.addText(text, { x: cx - w / 2 + 0.12, y: cy - h / 2, w: w - 0.24, h, align: "center", valign: "middle",
-    fontSize: 10, bold: true, color: NAVY, margin: 0, isTextBox: true });
+function diamond(slide, cx, cy, t, w = 1.15, h = 0.8) {
+  slide.addShape(pres.shapes.DIAMOND, { x: cx - w / 2, y: cy - h / 2, w, h, fill: { color: "FBF5E6" },
+    line: { color: GOLDDK, width: 1 }, objectName: "dec_" + t.slice(0, 10) });
+  text(slide, t, cx - w / 2 + 0.12, cy - h / 2, w - 0.24, h, { align: "center", valign: "middle",
+    fontSize: 10, bold: true });
 }
-function label(slide, x, y, text, o = {}) {
-  slide.addText(text, { x, y, w: o.w || 0.45, h: 0.22, fontSize: 10, color: o.color || GOLDTXT, bold: true,
-    align: o.align || "left", margin: 0, isTextBox: true });
+function label(slide, x, y, t, o = {}) {
+  text(slide, t, x, y, o.w || 0.45, 0.22, { fontSize: 10, color: o.color || GOLDDK, bold: true, align: o.align || "left" });
 }
 
 // =====================================================================
@@ -433,68 +457,61 @@ function label(slide, x, y, text, o = {}) {
 {
   const s = content("Game Design", "The Final Challenge and Three Endings");
   // the program
-  const px = 0.6, py = 1.4, pw = 6.55, ph = 5.35;
-  card(s, px, py, pw, ph, "program_card", NAVY);
-  s.addText("The Overlord's broken program (Python)", { x: px + 0.3, y: py + 0.22, w: pw - 0.6, h: 0.4,
-    fontSize: 16, bold: true, color: GOLD, fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
+  const px = X0, py = Y0, pw = 6.55, ph = YH;
+  dark(s, px, py, pw, ph, "program_card");
+  text(s, "The Overlord's broken program (Python)", px + 0.3, py + 0.25, pw - 0.6, 0.4,
+    { fontSize: 16, bold: true, color: GOLD, valign: "middle" });
   const lines = ["import math", "", "cipher = [72, 79, 80, 69]", "", "def decode(numbers):", "    letters = ()",
     "    for n in range(numbers):", "        letters.append(chr(n))", "    return \"\".join(letters)", "",
     "code = math.factorial(7)", "print(decode(cipher) + \"-\" + code)"];
-  const ly0 = py + 0.8, lh = 0.3;
+  const ly0 = py + 0.85, lh = 0.3;
   lines.forEach((t, i) => {
     const y = ly0 + i * lh;
     const st = i === 0 ? "fixed" : i === 5 ? "hint" : null;
     if (st) s.addShape(pres.shapes.RECTANGLE, { x: px + 0.25, y, w: pw - 0.5, h: lh,
-      fill: { color: st === "fixed" ? GREEN : GOLD, transparency: 70 }, line: { color: NAVY, width: 0 }, objectName: "hl" + i });
-    s.addText(String(i + 1), { x: px + 0.3, y, w: 0.35, h: lh, fontSize: 12, color: MUTED, align: "right",
-      fontFace: "JetBrains Mono", valign: "middle", margin: 0, isTextBox: true });
-    if (t) s.addText(t, { x: px + 0.85, y, w: pw - 1.2, h: lh, fontSize: 12, color: WHITE, fontFace: "JetBrains Mono",
-      valign: "middle", margin: 0, isTextBox: true });
+      fill: { color: st === "fixed" ? GREEN : GOLD, transparency: 65 }, line: { color: NAVY, width: 0 }, objectName: "hl" + i });
+    text(s, String(i + 1), px + 0.3, y, 0.35, lh, { fontSize: 12, color: "8C93A8", align: "right", fontFace: MONO,
+      valign: "middle" });
+    if (t) text(s, t, px + 0.85, y, pw - 1.2, lh, { fontSize: 12, color: WHITE, fontFace: MONO, valign: "middle" });
   });
   // legend
-  const gy = py + ph - 0.62;
+  const gy = py + ph - 0.6;
+  s.addShape(pres.shapes.LINE, { x: px + 0.3, y: gy - 0.12, w: pw - 0.6, h: 0, line: { color: "39405C", width: 0.75 },
+    objectName: "legend_rule" });
   [[GREEN, "Fixed: the right fix turns the line green"], [GOLD, "Hint: the line turns gold with a clue"]].forEach(([c, t], i) => {
     const x = px + 0.3 + i * 3.1;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: gy + 0.06, w: 0.28, h: 0.22, rectRadius: 0.04, fill: { color: c },
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: gy + 0.08, w: 0.26, h: 0.2, rectRadius: 0.03, fill: { color: c },
       line: { color: c, width: 0 }, objectName: "leg" + i });
-    s.addText(t, { x: x + 0.38, y: gy, w: 2.65, h: 0.34, fontSize: 11, color: WHITE, valign: "middle", margin: 0, isTextBox: true });
+    text(s, t, x + 0.36, gy, 2.7, 0.36, { fontSize: 11, color: WHITE, valign: "middle" });
   });
 
   // rules
-  const rx = 7.45, rw = 12.733 - rx;
-  card(s, rx, 1.4, rw, 3.25, "rules_card");
-  s.addText("How to fix it", { x: rx + 0.3, y: 1.62, w: rw - 0.6, h: 0.4, fontSize: 18, bold: true, color: NAVY,
-    fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
-  s.addText([
-    { text: "Click a wrong line, then choose 1 of 4 fixes", options: { bullet: true, breakLine: true } },
-    { text: "3 wrong fixes allowed; the 4th ends the game", options: { bullet: true, breakLine: true } },
-    { text: "A line with no error adds a Bug", options: { bullet: true, breakLine: true } },
-    { text: "Fix them all to get the passcode", options: { bullet: true } },
-  ], { x: rx + 0.3, y: 2.1, w: rw - 0.55, h: 2.45, fontSize: 14, color: NAVY, valign: "top", margin: 0,
-    paraSpaceAfter: 6, isTextBox: true });
+  const rx = px + pw + GAP, rw = X1 - rx, rh = 2.95;
+  card(s, rx, Y0, rw, rh, "rules_card");
+  head(s, "How to fix it", rx + 0.35, Y0 + 0.3, rw - 0.7);
+  bullets(s, ["Click a wrong line, then choose 1 of 4 fixes", "3 wrong fixes allowed; the 4th ends the game",
+    "A line with no error adds a Bug", "Fix them all to get the passcode"], rx + 0.35, Y0 + 1.0, rw - 0.7, rh - 1.1,
+    { fontSize: 15, paraSpaceAfter: 6 });
 
   // endings
-  // the bad ending screen shows spider webs and a grinning Byte Spider (EdenSceneBuilder.DecorateDefeat)
   const ends = [["hug", "Victory", "Every error fixed", GREEN], ["bug_evil", "Bad ending", "The 4th wrong fix", RED],
     ["boy_cry", "Game over", "Five Bugs in her cell", RED]];
-  const ey = 4.9, eg = 0.25, ew = (rw - 2 * eg) / 3, eh = 1.85;
+  const ey = Y0 + rh + GAP, eh = Y1 - ey, ew = (rw - 2 * 0.2) / 3;
   ends.forEach(([pic, name, when, col], i) => {
-    const x = rx + i * (ew + eg);
+    const x = rx + i * (ew + 0.2);
     card(s, x, ey, ew, eh, "end" + i);
     if (pic === "bug_evil") {
-      // the web in the card's top-left corner, as on the defeat screens
-      // the web is drawn light for the game's dark screens, so it sits on a small navy corner here
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 0.15, y: ey + 0.15, w: ew - 0.3, h: 1.0, rectRadius: 0.08,
-        fill: { color: NAVY }, line: { color: NAVY, width: 0 }, objectName: "defeat_screen" });
+      // the bad ending screen shows spider webs and a grinning Byte Spider (EdenSceneBuilder.DecorateDefeat);
+      // the web is drawn light for the game's dark screens, so it sits on a small navy tile
+      dark(s, x + 0.15, ey + 0.15, ew - 0.3, 1.0, "defeat_screen");
       s.addImage({ path: IMG("web"), x: x + 0.15, y: ey + 0.15, w: 0.7, h: 0.7, altText: "Spider web", objectName: "pic_web" });
       img(s, pic, x + 0.3, ey + 0.2, ew - 0.6, 0.9, { alt: "A grinning Byte Spider" });
     } else {
-      img(s, pic, x + 0.2, ey + 0.12, ew - 0.4, 1.0, { alt: name });
+      panel(s, x + 0.15, ey + 0.15, ew - 0.3, 1.0, "end_pic" + i);
+      img(s, pic, x + 0.2, ey + 0.2, ew - 0.4, 0.9, { alt: name });
     }
-    s.addText(name, { x: x + 0.1, y: ey + 1.15, w: ew - 0.2, h: 0.32, align: "center", fontSize: 15, bold: true,
-      color: col, fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
-    s.addText(when, { x: x + 0.1, y: ey + 1.47, w: ew - 0.2, h: 0.3, align: "center", fontSize: 11, color: MUTED,
-      valign: "top", margin: 0, isTextBox: true });
+    text(s, name, x + 0.1, ey + 1.25, ew - 0.2, 0.32, { align: "center", valign: "middle", fontSize: 15, bold: true, color: col });
+    text(s, when, x + 0.1, ey + 1.57, ew - 0.2, 0.3, { align: "center", fontSize: 11, color: SLATE });
   });
   s.addNotes("After the Legend level the Overlord gives a program in the chosen language with several errors: a wrong " +
     "module, a wrong data structure, a wrong loop and a type error. The player clicks a line and chooses a fix. One free " +
@@ -504,16 +521,17 @@ function label(slide, x, y, text, o = {}) {
 
 section("Screens");
 // =====================================================================
-// Screens: 2 to 4 screenshots per slide, grouped by stage
+// Screens: 1 to 4 screenshots per slide, grouped by stage. Every screenshot has the same thin navy frame
+// and a caption; the whole group is centred in the content area.
 // =====================================================================
 {
   const RATIO = 977 / 1737;
   function shot(s, file, cap, x, y, w, capBox) {
     const h = w * RATIO;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x - 0.06, y: y - 0.06, w: w + 0.12, h: h + 0.12, rectRadius: 0.06,
-      fill: { color: NAVY }, line: { color: NAVY, width: 0 }, shadow: shadow(), objectName: "frame_" + file });
+    s.addShape(pres.shapes.RECTANGLE, { x: x - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08,
+      fill: { color: NAVY }, line: { color: NAVY, width: 0 }, objectName: "frame_" + file });
     s.addImage({ path: path.join(SHOTS, file + ".png"), x, y, w, h, altText: "Screenshot: " + cap, objectName: "shot_" + file });
-    s.addText(cap, Object.assign({ fontSize: SIZE.BODY, color: NAVY, valign: "top", margin: 0, isTextBox: true }, capBox));
+    text(s, cap, capBox.x, capBox.y, capBox.w, capBox.h, Object.assign({ fontSize: 15, color: NAVY }, capBox.o || {}));
     return h;
   }
   const groups = [
@@ -541,31 +559,27 @@ section("Screens");
     ["Victory: She Is Free", [["19_Victory_SheIsFree", "The passcode, the results, and Main Menu or Try Again"]],
       "The victory screen shows the passcode of the cell, the results of the adventure, and Main Menu or Try Again."],
   ];
+  const CAPGAP = 0.18, CAPH = 0.4;
   groups.forEach(([title, shots, notes]) => {
     const s = content("", title);
     const n = shots.length;
-    if (n === 1) {
-      const w = 8.4, x = (13.333 - w) / 2;
-      const h = shot(s, shots[0][0], shots[0][1], x, 1.45, w, { x, y: 1.45 + w * RATIO + 0.2, w, h: 0.45, align: "center" });
-    } else if (n === 2) {
-      const w = 5.85;
+    if (n <= 3) {
+      // one row, captions under the pictures
+      const g = n === 1 ? 0 : n === 2 ? 0.33 : 0.3;
+      let w = n === 1 ? 8.0 : (XW - (n - 1) * g) / n;
+      const block = w * RATIO + CAPGAP + CAPH;
+      const y = Y0 + (YH - block) / 2, x0 = X0 + (XW - (n * w + (n - 1) * g)) / 2;
       shots.forEach(([f, c], i) => {
-        const x = 0.66 + i * (w + 0.3);
-        const y = 1.4 + (5.4 - (w * RATIO + 1.0)) / 2; // centred in the space under the title
-        shot(s, f, c, x, y, w, { x, y: y + w * RATIO + 0.25, w, h: 0.75, align: "center" });
-      });
-    } else if (n === 3) {
-      const w = 3.8;
-      shots.forEach(([f, c], i) => {
-        const x = 0.66 + i * (w + 0.33);
-        const y = 1.4 + (5.4 - (w * RATIO + 1.0)) / 2; // centred in the space under the title
-        shot(s, f, c, x, y, w, { x, y: y + w * RATIO + 0.25, w, h: 0.75, align: "center" });
+        const x = x0 + i * (w + g);
+        shot(s, f, c, x, y, w, { x, y: y + w * RATIO + CAPGAP, w, h: CAPH, o: { align: "center", valign: "top" } });
       });
     } else {
-      const w = 3.75, cw = 1.95;
+      // two by two, captions to the right of each picture
+      const w = 4.15, cw = 1.55, cg = 0.2, g = XW - 2 * (w + cg + cw), rg = 0.4;
+      const h = w * RATIO, y0 = Y0 + (YH - (2 * h + rg)) / 2;
       shots.forEach(([f, c], i) => {
-        const x = 0.66 + (i % 2) * (w + 0.25 + cw + 0.3), y = 1.5 + Math.floor(i / 2) * 2.6;
-        shot(s, f, c, x, y, w, { x: x + w + 0.25, y, w: cw, h: w * RATIO, valign: "middle" });
+        const x = X0 + (i % 2) * (w + cg + cw + g), y = y0 + Math.floor(i / 2) * (h + rg);
+        shot(s, f, c, x, y, w, { x: x + w + cg, y, w: cw, h, o: { valign: "middle" } });
       });
     }
     s.addNotes(notes);
@@ -578,32 +592,33 @@ section("Look and Sound");
 // =====================================================================
 {
   const s = content("", "The Look");
-  card(s, 0.6, 1.4, 5.9, 3.2, "colours_card");
-  heading(s, "Colours from the logo", 0.9, 1.6, 5.3, GOLDTXT);
+  const cw = (XW - GAP) / 2, ch = 2.85;
+  card(s, X0, Y0, cw, ch, "colours_card");
+  head(s, "Colours from the logo", X0 + 0.35, Y0 + 0.3, cw - 0.7);
   const sw = [["14182B", "Night blue"], ["C9A24B", "Gold"], ["E8E2CF", "Paper"], ["D1495B", "Red"]];
+  const swW = (cw - 0.7) / 4;
   sw.forEach(([hex, name], i) => {
-    const x = 0.9 + i * 1.33;
-    s.addShape(pres.shapes.OVAL, { x: x + 0.2, y: 2.25, w: 0.9, h: 0.9, fill: { color: hex },
-      line: { color: "D9D2BE", width: 0.75 }, objectName: "swatch" + i });
-    s.addText(name, { x, y: 3.3, w: 1.3, h: 0.4, align: "center", fontSize: SIZE.BODY, bold: true, color: NAVY, margin: 0, isTextBox: true });
-    s.addText("#" + hex, { x, y: 3.72, w: 1.3, h: 0.3, align: "center", fontSize: SIZE.SMALL, color: MUTED, margin: 0, isTextBox: true });
+    const x = X0 + 0.35 + i * swW;
+    s.addShape(pres.shapes.OVAL, { x: x + (swW - 0.85) / 2, y: Y0 + 1.0, w: 0.85, h: 0.85, fill: { color: hex },
+      line: { color: LINE, width: 0.75 }, objectName: "swatch" + i });
+    text(s, name, x, Y0 + 2.0, swW, 0.35, { align: "center", valign: "middle", fontSize: 15, bold: true });
+    text(s, "#" + hex, x, Y0 + 2.38, swW, 0.28, { align: "center", valign: "middle", fontSize: 12, color: SLATE });
   });
-  card(s, 6.833, 1.4, 5.9, 3.2, "fonts_card");
-  heading(s, "Three fonts", 7.13, 1.6, 5.3, GOLDTXT);
+  const fx = X0 + cw + GAP;
+  card(s, fx, Y0, cw, ch, "fonts_card");
+  head(s, "Three fonts", fx + 0.35, Y0 + 0.3, cw - 0.7);
   [["Orbitron", "Titles"], ["Chakra Petch", "Text and buttons"], ["JetBrains Mono", "Code"]].forEach(([f, use], i) => {
-    const y = 2.2 + i * 0.7;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.13, y, w: 5.3, h: 0.55, rectRadius: 0.06, fill: { color: BG },
-      line: { color: BG, width: 0 }, objectName: "font" + i });
+    const y = Y0 + 1.0 + i * 0.62;
+    panel(s, fx + 0.35, y, cw - 0.7, 0.5, "font" + i);
     // the name is written in the font itself (installed from TheLastCipherOfEden/Assets/Fonts)
-    s.addText(f, { x: 7.3, y, w: 3.0, h: 0.55, fontSize: SIZE.BODY, bold: f === "Orbitron", color: NAVY, fontFace: f,
-      valign: "middle", margin: 0, isTextBox: true });
-    s.addText(use, { x: 10.3, y, w: 1.95, h: 0.55, fontSize: SIZE.BODY, color: MUTED, align: "right", valign: "middle",
-      margin: 0, isTextBox: true });
+    text(s, f, fx + 0.55, y, 3.0, 0.5, { fontSize: 17, bold: f === "Orbitron", fontFace: f, valign: "middle" });
+    text(s, use, fx + 3.4, y, cw - 3.95, 0.5, { fontSize: 15, color: SLATE, align: "right", valign: "middle" });
   });
-  card(s, 0.6, 4.85, 12.133, 1.9, "style_card");
-  heading(s, "Style", 0.9, 5.0, 11.5, GOLDTXT);
+  const sy = Y0 + ch + GAP;
+  card(s, X0, sy, XW, Y1 - sy, "style_card");
+  head(s, "Style", X0 + 0.35, sy + 0.25, 3);
   bullets(s, ["Round corners, gold frames and soft fades between screens", "The logo in the top-left corner of every screen",
-    "All art drawn as SVG code by our team"], 0.9, 5.45, 11.5, 1.25);
+    "All art drawn as SVG code by our team"], X0 + 0.35, sy + 0.88, XW - 0.7, Y1 - sy - 0.95, { paraSpaceAfter: 4 });
   s.addNotes("Every screen uses the colours of our logo: night blue, gold, paper and red. Titles use Orbitron, text " +
     "and buttons use Chakra Petch, and code uses JetBrains Mono. All the art was drawn by our team as SVG code.");
 }
@@ -611,8 +626,8 @@ section("Look and Sound");
 // =====================================================================
 // Sound effects (all 29, clickable) and music (4, clickable)
 // =====================================================================
+const cover = "data:image/png;base64," + fs.readFileSync(IMG("speaker")).toString("base64");
 {
-  const cover = "data:image/png;base64," + require("fs").readFileSync(IMG("speaker")).toString("base64");
   const fx = [
     ["Buttons and answers", [["click", "Click", "every button"], ["correct", "Correct", "a right answer or fix"],
       ["wrong", "Wrong", "a wrong answer or fix"], ["bug_out", "Bug out", "three correct in a row"],
@@ -630,49 +645,47 @@ section("Look and Sound");
       ["victory", "Victory", "the victory screen"]]],
   ];
   const s = content("", "Sound Effects: 29 Sounds Made by Our Script");
-  card(s, 0.6, 1.4, 12.133, 5.35, "fx_card");
-  const rowH = 0.95, y0 = 1.55, tw = 1.33;
+  card(s, X0, Y0, XW, YH, "fx_card");
+  const rowH = 0.88, y0 = Y0 + 0.2, tw = 1.3, ix = 3.35;
   fx.forEach(([group, items], r) => {
     const y = y0 + r * rowH;
-    if (r % 2 === 0) s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.75, y: y - 0.02, w: 11.833, h: rowH - 0.08,
-      rectRadius: 0.06, fill: { color: BG }, line: { color: BG, width: 0 }, objectName: "fxrow" + r });
-    s.addText(group, { x: 0.95, y, w: 2.2, h: rowH - 0.12, fontSize: SIZE.HEAD, bold: true, color: GOLDTXT,
-      fontFace: THEME.headFontFace, valign: "middle", margin: 0, isTextBox: true });
+    if (r % 2 === 0) panel(s, X0 + 0.2, y, XW - 0.4, rowH - 0.06, "fxrow" + r);
+    s.addShape(pres.shapes.RECTANGLE, { x: X0 + 0.2, y, w: 0.06, h: rowH - 0.06, fill: { color: GOLD },
+      line: { color: GOLD, width: 0 }, objectName: "fxmark" + r });
+    text(s, group, X0 + 0.45, y, 2.3, rowH - 0.06, { fontSize: 15, bold: true, valign: "middle" });
     items.forEach(([file, name], i) => {
-      const x = 3.25 + i * tw;
-      s.addMedia({ type: "audio", path: path.join(SOUNDS, file + ".wav"), x, y: y + 0.17, w: 0.48, h: 0.48, cover });
-      s.addText(name, { x: x + 0.53, y, w: tw - 0.58, h: rowH - 0.12, fontSize: SIZE.SMALL, bold: true, color: NAVY,
-        valign: "middle", margin: 0, isTextBox: true });
+      const x = ix + i * tw;
+      s.addMedia({ type: "audio", path: path.join(SOUNDS, file + ".wav"), x, y: y + (rowH - 0.06 - 0.44) / 2, w: 0.44, h: 0.44, cover });
+      text(s, name, x + 0.5, y, tw - 0.55, rowH - 0.06, { fontSize: 12, bold: true, valign: "middle" });
     });
   });
-  s.addText("Click a speaker icon during the slide show to hear the sound from the game.", { x: 0.95, y: 6.38, w: 11.5,
-    h: 0.3, fontSize: SIZE.SMALL, color: MUTED, margin: 0, isTextBox: true });
+  text(s, "Click a speaker icon during the slide show to hear the sound from the game.", X0 + 0.45, Y1 - 0.45, 11.0,
+    0.28, { fontSize: 12, color: SLATE, valign: "middle" });
   s.addNotes("All 29 sound effects were made by our own Python script, even the voices. " +
     fx.map(([g, items]) => g + ": " + items.map((t) => t[1] + " (" + t[2] + ")").join(", ")).join(". ") + ".");
 }
 {
-  const cover = "data:image/png;base64," + require("fs").readFileSync(IMG("speaker")).toString("base64");
   const s = content("", "Music: It Grows with the Difficulty");
-  card(s, 0.6, 1.4, 12.133, 5.35, "music_card");
+  card(s, X0, Y0, XW, YH, "music_card");
   const rows = [["music_main", "Calm", "Menus, Beginner and Amateur"], ["music_professional", "Steady", "The Professional level"],
     ["music_legend", "Dark", "The Legend level, faster"], ["music_boss", "Drums", "The final challenge, the most intense"]];
-  const y0 = 1.55, rh = 0.62;
-  s.addText("Music", { x: 1.75, y: y0, w: 3.2, h: 0.4, fontSize: SIZE.HEAD, bold: true, color: GOLDTXT,
-    fontFace: THEME.headFontFace, valign: "middle", margin: 0, isTextBox: true });
-  s.addText("When it plays", { x: 5.2, y: y0, w: 7.0, h: 0.4, fontSize: SIZE.HEAD, bold: true, color: GOLDTXT,
-    fontFace: THEME.headFontFace, valign: "middle", margin: 0, isTextBox: true });
+  const tx = X0 + 0.3, tw = XW - 0.6, hy = Y0 + 0.3, rh = 0.58, c1 = tx + 1.0, c2 = tx + 4.4;
+  panel(s, tx, hy, tw, 0.5, "music_head", NAVY);
+  text(s, "Music", c1, hy, 3.2, 0.5, { fontSize: 15, bold: true, color: WHITE, valign: "middle" });
+  text(s, "When it plays", c2, hy, 7.0, 0.5, { fontSize: 15, bold: true, color: WHITE, valign: "middle" });
   rows.forEach(([file, name, when], i) => {
-    const y = y0 + 0.5 + i * rh;
-    if (i % 2 === 0) s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.8, y: y - 0.04, w: 11.733, h: rh - 0.04,
-      rectRadius: 0.06, fill: { color: BG }, line: { color: BG, width: 0 }, objectName: "mrow" + i });
-    s.addMedia({ type: "audio", path: path.join(SOUNDS, file + ".wav"), x: 1.0, y: y + 0.02, w: 0.5, h: 0.5, cover });
-    s.addText(name, { x: 1.75, y, w: 3.3, h: rh - 0.08, fontSize: SIZE.BODY, bold: true, color: NAVY, valign: "middle", margin: 0, isTextBox: true });
-    s.addText(when, { x: 5.2, y, w: 7.2, h: rh - 0.08, fontSize: SIZE.BODY, color: NAVY, valign: "middle", margin: 0, isTextBox: true });
+    const y = hy + 0.58 + i * rh;
+    if (i % 2 === 1) panel(s, tx, y, tw, rh - 0.04, "mrow" + i);
+    s.addMedia({ type: "audio", path: path.join(SOUNDS, file + ".wav"), x: tx + 0.3, y: y + (rh - 0.04 - 0.44) / 2, w: 0.44, h: 0.44, cover });
+    text(s, name, c1, y, 3.3, rh - 0.04, { fontSize: 16, bold: true, valign: "middle" });
+    text(s, when, c2, y, 7.2, rh - 0.04, { fontSize: 16, valign: "middle" });
   });
+  s.addShape(pres.shapes.LINE, { x: tx, y: hy + 0.58 + 4 * rh + 0.15, w: tw, h: 0, line: { color: LINE, width: 1 },
+    objectName: "music_rule" });
   bullets(s, ["The music fades to the next piece when a level begins", "It becomes quieter while the game is paused",
-    "It stops on the ending screens"], 0.95, 4.75, 11.5, 1.5);
-  s.addText("Click a speaker icon during the slide show to hear the music.", { x: 0.95, y: 6.38, w: 11.5, h: 0.3,
-    fontSize: SIZE.SMALL, color: MUTED, margin: 0, isTextBox: true });
+    "It stops on the ending screens"], tx + 0.15, hy + 0.58 + 4 * rh + 0.35, tw - 0.3, 1.3);
+  text(s, "Click a speaker icon during the slide show to hear the music.", tx + 0.15, Y1 - 0.45, 11.0, 0.28,
+    { fontSize: 12, color: SLATE, valign: "middle" });
   s.addNotes("The music grows with the difficulty: calm for the menus, Beginner and Amateur, steadier for Professional, " +
     "darker and faster for Legend, and drums for the final challenge. All four pieces were made by our own script.");
 }
@@ -684,40 +697,38 @@ section("System Design");
 {
   const s = content("System Design", "Use Case Diagram");
   // system boundary
-  const bx = 2.55, by = 1.35, bw = 12.733 - bx, bh = 5.45;
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: by, w: bw, h: bh, rectRadius: 0.1, fill: { color: WHITE },
-    line: { color: NAVY, width: 1.25 }, shadow: shadow(), objectName: "system_boundary" });
-  s.addText("The Last Cipher of Eden", { x: bx + 0.2, y: by + 0.1, w: 4, h: 0.3, fontSize: 12, bold: true,
-    color: NAVY, margin: 0, isTextBox: true });
+  const bx = 2.55, by = Y0, bw = X1 - bx, bh = YH;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: by, w: bw, h: bh, rectRadius: 0.06, fill: { color: WHITE },
+    line: { color: NAVY, width: 1.25 }, objectName: "system_boundary" });
+  text(s, "The Last Cipher of Eden", bx + 0.2, by + 0.12, 4, 0.3, { fontSize: 12, bold: true, valign: "middle" });
   // legend
-  seg(s, 9.6, by + 0.25, 10.1, by + 0.25, { dash: true, color: NAVY, arrow: true, name: "legend_include" });
-  label(s, 10.15, by + 0.14, "include", { color: NAVY, w: 0.7 });
-  seg(s, 10.95, by + 0.25, 11.45, by + 0.25, { dash: true, color: GOLDTXT, arrow: true, name: "legend_extend" });
-  label(s, 11.5, by + 0.14, "extend", { w: 0.7 });
+  seg(s, 9.6, by + 0.27, 10.1, by + 0.27, { dash: true, color: NAVY, arrow: true, name: "legend_include" });
+  label(s, 10.15, by + 0.16, "include", { color: NAVY, w: 0.7 });
+  seg(s, 10.95, by + 0.27, 11.45, by + 0.27, { dash: true, color: GOLDDK, arrow: true, name: "legend_extend" });
+  label(s, 11.5, by + 0.16, "extend", { w: 0.7 });
 
   // actor
-  img(s, "boy", 0.75, 3.0, 1.2, 1.75, { alt: "Player" });
-  s.addText("Player", { x: 0.6, y: 4.8, w: 1.5, h: 0.35, align: "center", fontSize: 14, bold: true, color: NAVY,
-    margin: 0, isTextBox: true });
-  const ax = 2.0, ay = 3.9; // where the lines leave the actor
+  img(s, "boy", 0.75, 3.15, 1.2, 1.75, { alt: "Player" });
+  text(s, "Player", 0.6, 4.95, 1.5, 0.35, { align: "center", valign: "middle", fontSize: 14, bold: true });
+  const ax = 2.0, ay = 4.05; // where the lines leave the actor
 
   const A = ["Start Adventure", "Answer Question", "Fix Final Program", "Pause Game", "View How to Play",
     "Resume Game", "Turn Sound On or Off", "Try Again", "Return to Main Menu", "Exit Game"];
-  const aX = 3.35, aW = 2.85, aH = 0.4, aY0 = 1.85, aStep = 0.48;
+  const aX = 3.35, aW = 2.85, aH = 0.4, aY0 = 2.05, aStep = 0.46;
   const aY = (i) => aY0 + i * aStep;
   A.forEach((t, i) => {
-    seg(s, ax, ay, aX, aY(i) + aH / 2, { color: MUTED, width: 0.75, name: "assoc" + i });
+    seg(s, ax, ay, aX, aY(i) + aH / 2, { color: "9AA0B0", width: 0.75, name: "assoc" + i });
   });
+  const ucFill = "EEF1F7";
   A.forEach((t, i) => {
-    s.addShape(pres.shapes.OVAL, { x: aX, y: aY(i), w: aW, h: aH, fill: { color: "EEF3FB" },
+    s.addShape(pres.shapes.OVAL, { x: aX, y: aY(i), w: aW, h: aH, fill: { color: ucFill },
       line: { color: BLUE, width: 1 }, objectName: "uc_" + i });
-    s.addText(t, { x: aX, y: aY(i), w: aW, h: aH, align: "center", valign: "middle", fontSize: 11, color: NAVY,
-      margin: 0, isTextBox: true });
+    text(s, t, aX, aY(i), aW, aH, { align: "center", valign: "middle", fontSize: 11 });
   });
 
   const B = ["Read Story and Briefing", "Choose Programming Language", "View Question Warning", "Receive Map Reward",
     "Use Hint", "Watch Story Scene", "Leave Adventure"];
-  const bX = 8.6, bW = 3.6, bY0 = 1.95, bStep = 0.7;
+  const bX = 8.6, bW = 3.6, bY0 = 2.15, bStep = 0.68;
   const bY = (i) => bY0 + i * bStep;
   // relations: [A index, B index, kind]  include: A -> B ; extend: B -> A
   const rel = [[0, 0, "inc"], [0, 1, "inc"], [1, 2, "inc"], [1, 3, "ext"], [1, 4, "ext"], [2, 4, "ext"],
@@ -725,13 +736,12 @@ section("System Design");
   rel.forEach(([a, b, k], i) => {
     const x1 = aX + aW, y1 = aY(a) + aH / 2, x2 = bX, y2 = bY(b) + aH / 2;
     if (k === "inc") seg(s, x1, y1, x2, y2, { dash: true, color: NAVY, arrow: true, name: "include" + i });
-    else seg(s, x2, y2, x1, y1, { dash: true, color: GOLDTXT, arrow: true, name: "extend" + i });
+    else seg(s, x2, y2, x1, y1, { dash: true, color: GOLDDK, arrow: true, name: "extend" + i });
   });
   B.forEach((t, i) => {
-    s.addShape(pres.shapes.OVAL, { x: bX, y: bY(i), w: bW, h: aH, fill: { color: "EEF3FB" },
+    s.addShape(pres.shapes.OVAL, { x: bX, y: bY(i), w: bW, h: aH, fill: { color: ucFill },
       line: { color: BLUE, width: 1 }, objectName: "uc_b" + i });
-    s.addText(t, { x: bX, y: bY(i), w: bW, h: aH, align: "center", valign: "middle", fontSize: 11, color: NAVY,
-      margin: 0, isTextBox: true });
+    text(s, t, bX, bY(i), bW, aH, { align: "center", valign: "middle", fontSize: 11 });
   });
   s.addNotes("The player is the only actor and uses ten use cases directly. Start Adventure always includes the " +
     "briefing and the language choice; Answer Question always includes the warning card. Use Hint and Receive Map " +
@@ -744,9 +754,10 @@ section("System Design");
 // =====================================================================
 {
   const s = content("System Design", "Activity Diagram: The Whole Game");
-  card(s, 0.6, 1.35, 12.133, 5.45, "activity_card");
+  card(s, X0, 1.5, XW, Y1 - 1.5, "activity_card");
+  const D = 0.1; // the whole diagram sits this much lower than in the first design, under the new header
   // row 1: setup
-  const r1 = 1.85, bh = 0.5;
+  const r1 = 1.85 + D, bh = 0.5;
   s.addShape(pres.shapes.OVAL, { x: 0.95, y: r1 - 0.15, w: 0.3, h: 0.3, fill: { color: NAVY }, line: { color: NAVY, width: 0 },
     objectName: "start_node" });
   const row1 = [["Main menu", 2.45], ["Briefing", 4.45], ["Choose 1 of 9 languages", 6.65], ["Bugs = 0, level = Beginner", 9.25]];
@@ -761,7 +772,7 @@ section("System Design");
   });
 
   // row 2: one level
-  const r2 = 3.55;
+  const r2 = 3.55 + D;
   const X = { draw: 1.75, ask: 3.75, correct: 5.55, streak: 7.3, more: 9.05, map: 10.6, legend: 11.95 };
   box(s, X.draw, r2, 1.6, 0.62, "Draw this level's questions at random");
   box(s, X.ask, r2, 1.65, 0.62, "Warning card, question and timer");
@@ -771,7 +782,7 @@ section("System Design");
   box(s, X.map, r2, 1.2, 0.62, "Treasure Map");
   diamond(s, X.legend, r2, "Legend done?", 1.15, 0.85);
   // row 1 -> draw
-  poly(s, [[9.25, r1 + bh / 2], [9.25, 2.45], [X.draw, 2.45], [X.draw, r2 - 0.31]]);
+  poly(s, [[9.25, r1 + bh / 2], [9.25, 2.45 + D], [X.draw, 2.45 + D], [X.draw, r2 - 0.31]]);
   seg(s, X.draw + 0.8, r2, X.ask - 0.825, r2, { arrow: true });
   seg(s, X.ask + 0.825, r2, X.correct - 0.575, r2, { arrow: true });
   seg(s, X.correct + 0.575, r2, X.streak - 0.8, r2, { arrow: true });
@@ -781,16 +792,16 @@ section("System Design");
   label(s, X.more + 0.65, r2 - 0.25, "No");
   seg(s, X.map + 0.6, r2, X.legend - 0.575, r2, { arrow: true });
   // more questions? yes -> back to ask
-  poly(s, [[X.more, r2 - 0.425], [X.more, 2.85], [X.ask, 2.85], [X.ask, r2 - 0.31]]);
-  label(s, X.more + 0.08, 2.9, "Yes");
+  poly(s, [[X.more, r2 - 0.425], [X.more, 2.85 + D], [X.ask, 2.85 + D], [X.ask, r2 - 0.31]]);
+  label(s, X.more + 0.08, 2.9 + D, "Yes");
   // legend? no -> next level -> draw
-  poly(s, [[X.legend, r2 - 0.425], [X.legend, 2.65], [X.draw + 0.3, 2.65], [X.draw + 0.3, r2 - 0.31]]);
-  label(s, X.legend + 0.08, 2.75, "No");
-  s.addText("next level", { x: 10.4, y: 2.42, w: 1.1, h: 0.22, fontSize: 10, color: MUTED, align: "center", margin: 0, isTextBox: true });
+  poly(s, [[X.legend, r2 - 0.425], [X.legend, 2.65 + D], [X.draw + 0.3, 2.65 + D], [X.draw + 0.3, r2 - 0.31]]);
+  label(s, X.legend + 0.08, 2.75 + D, "No");
+  text(s, "next level", 10.4, 2.42 + D, 1.1, 0.22, { fontSize: 10, color: SLATE, align: "center" });
 
   // wrong branch
-  const r2b = 4.65;
-  box(s, X.correct, r2b, 1.4, 0.5, "+1 Bug", { fill: "FBE9EB", line: RED, color: RED, bold: true });
+  const r2b = 4.65 + D;
+  box(s, X.correct, r2b, 1.4, 0.5, "+1 Bug", { fill: REDBG, line: RED, color: RED, bold: true });
   seg(s, X.correct, r2 + 0.4, X.correct, r2b - 0.25, { arrow: true });
   label(s, X.correct + 0.08, r2 + 0.42, "No");
   diamond(s, X.more, r2b, "5 Bugs?", 1.15, 0.75);
@@ -802,7 +813,7 @@ section("System Design");
   label(s, X.more + 0.62, r2b - 0.25, "Yes");
 
   // row 3: final challenge (right to left)
-  const r3 = 5.95;
+  const r3 = 5.95 + D;
   poly(s, [[X.legend + 0.575, r2], [12.55, r2], [12.55, r3], [11.55, r3]]);
   label(s, 12.1, r2 + 0.55, "Yes", { align: "right", w: 0.4 });
   box(s, 10.75, r3, 1.6, 0.55, "The Overlord in the dark");
@@ -810,9 +821,9 @@ section("System Design");
   box(s, 8.0, r3, 2.0, 0.55, "Fix the program (3 mistakes allowed)");
   seg(s, 7.0, r3, 6.3, r3, { arrow: true });
   diamond(s, 5.7, r3, "Result?", 1.15, 0.75);
-  box(s, 3.3, r3 - 0.42, 2.2, 0.36, "Victory: the cell opens", { fill: "E6F2EA", line: GREEN, color: GREEN, bold: true, size: 10 });
-  box(s, 3.3, r3, 2.2, 0.36, "Bad ending: 4th wrong fix", { fill: "FBE9EB", line: RED, color: RED, bold: true, size: 10 });
-  box(s, 3.3, r3 + 0.42, 2.2, 0.36, "Game over: 5 Bugs", { fill: "FBE9EB", line: RED, color: RED, bold: true, size: 10 });
+  box(s, 3.3, r3 - 0.42, 2.2, 0.36, "Victory: the cell opens", { fill: GREENBG, line: GREEN, color: GREEN, bold: true, size: 10 });
+  box(s, 3.3, r3, 2.2, 0.36, "Bad ending: 4th wrong fix", { fill: REDBG, line: RED, color: RED, bold: true, size: 10 });
+  box(s, 3.3, r3 + 0.42, 2.2, 0.36, "Game over: 5 Bugs", { fill: REDBG, line: RED, color: RED, bold: true, size: 10 });
   poly(s, [[5.125, r3], [4.75, r3], [4.75, r3 - 0.42], [4.4, r3 - 0.42]]);
   seg(s, 4.75, r3, 4.4, r3, { arrow: true });
   poly(s, [[4.75, r3], [4.75, r3 + 0.42], [4.4, r3 + 0.42]]);
@@ -829,16 +840,16 @@ section("System Design");
 // =====================================================================
 {
   const s = content("System Design", "Sequence Diagram: Answering a Question");
-  card(s, 0.6, 1.35, 12.133, 5.45, "sequence_card");
+  card(s, X0, 1.5, XW, Y1 - 1.5, "sequence_card");
   const names = ["Player", "QuestionUI", "GameManager", "GameSession", "BugCell"];
   const X = names.map((_, i) => 1.75 + i * 2.45);
-  const hy = 1.55, hh = 0.48, top = hy + hh, bottom = 6.6;
+  const hy = 1.7, hh = 0.46, top = hy + hh, bottom = 6.4;
   names.forEach((n, i) => {
-    seg(s, X[i], top, X[i], bottom, { dash: true, color: "B8B2A2", width: 1, name: "lifeline" + i });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: X[i] - 0.9, y: hy, w: 1.8, h: hh, rectRadius: 0.08,
+    seg(s, X[i], top, X[i], bottom, { dash: true, color: "B5BAC6", width: 1, name: "lifeline" + i });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: X[i] - 0.9, y: hy, w: 1.8, h: hh, rectRadius: 0.06,
       fill: { color: i === 0 ? GOLD : NAVY }, line: { color: i === 0 ? GOLD : NAVY, width: 0 }, objectName: "head_" + n });
-    s.addText(n, { x: X[i] - 0.9, y: hy, w: 1.8, h: hh, align: "center", valign: "middle", fontSize: 13, bold: true,
-      color: i === 0 ? NAVY : GOLD, margin: 0, isTextBox: true });
+    text(s, n, X[i] - 0.9, hy, 1.8, hh, { align: "center", valign: "middle", fontSize: 13, bold: true,
+      color: i === 0 ? NAVY : WHITE });
   });
   // [from, to, text, return?]
   const msgs = [
@@ -854,19 +865,18 @@ section("System Design");
     [2, 1, "AnswerResolved(result)", true],
     [1, 0, "Result, explanation, reaction", true],
   ];
-  const y0 = 2.5, step = 0.38;
+  const y0 = 2.6, step = 0.36;
   msgs.forEach(([a, b, t, ret], i) => {
     const y = y0 + i * step;
-    seg(s, X[a], y, X[b], y, { arrow: true, dash: !!ret, color: ret ? GOLDTXT : NAVY, width: 1.25, name: "msg" + i });
+    seg(s, X[a], y, X[b], y, { arrow: true, dash: !!ret, color: ret ? GOLDDK : NAVY, width: 1.25, name: "msg" + i });
     const lx = Math.min(X[a], X[b]), lw = Math.abs(X[b] - X[a]);
-    s.addText(t, { x: lx + 0.05, y: y - 0.25, w: lw - 0.1, h: 0.22, align: "center", fontSize: 11,
-      color: ret ? GOLDTXT : NAVY, margin: 0, isTextBox: true });
+    text(s, t, lx + 0.05, y - 0.25, lw - 0.1, 0.22, { align: "center", fontSize: 11, color: ret ? GOLDDK : NAVY });
   });
   // legend
-  seg(s, 7.0, 6.55, 7.4, 6.55, { arrow: true, color: NAVY, name: "leg_call" });
-  label(s, 7.5, 6.44, "call", { color: NAVY, w: 0.4 });
-  seg(s, 7.95, 6.55, 8.35, 6.55, { arrow: true, dash: true, color: GOLDTXT, name: "leg_return" });
-  label(s, 8.45, 6.44, "reply", { w: 0.5 });
+  seg(s, 7.0, 6.52, 7.4, 6.52, { arrow: true, color: NAVY, name: "leg_call" });
+  label(s, 7.5, 6.41, "call", { color: NAVY, w: 0.4 });
+  seg(s, 7.95, 6.52, 8.35, 6.52, { arrow: true, dash: true, color: GOLDDK, name: "leg_return" });
+  label(s, 8.45, 6.41, "reply", { w: 0.5 });
   s.addNotes("This is the core loop of the game. The screen never changes the rules itself: QuestionUI passes the " +
     "player's choice to the GameManager, which asks the GameSession to check it. The GameSession updates the BugCell " +
     "and sends back an AnswerResult, and the GameManager tells the screens with the AnswerResolved event. The design " +
@@ -886,53 +896,50 @@ section("System Design");
     ["Game rules", "Assets/Scripts/Core", ["GameRules", "GameSession", "BugCell", "CountdownTimer", "QuestionBank",
       "FinalChallenge", "Question"], "Plain C# with no Unity code, so it can be tested alone", 2],
   ];
-  const y = 1.4, h = 3.65, gap = 0.75;
-  const ws = [4.2, 2.8, 3.633];
-  let x = 0.6;
+  const y = Y0, h = 3.6, gap = 0.75, bandH = 0.9;
+  const ws = [4.2, 2.8, X1 - X0 - 4.2 - 2.8 - 2 * gap];
+  let x = X0;
   const xs = [];
-  cols.forEach(([head, folder, classes, job, nc], i) => {
+  cols.forEach(([hd, folder, classes, job, nc], i) => {
     const w = ws[i];
     xs.push([x, w]);
-    card(s, x, y, w, h, "layer" + i, i === 1 ? NAVY : WHITE);
-    const tc = i === 1 ? GOLD : NAVY, sc = i === 1 ? "C9CCD8" : MUTED;
-    s.addText(head, { x: x + 0.25, y: y + 0.2, w: w - 0.5, h: 0.4, fontSize: 18, bold: true, color: tc,
-      fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
-    s.addText(folder, { x: x + 0.25, y: y + 0.6, w: w - 0.5, h: 0.28, fontSize: 11, color: sc, fontFace: "JetBrains Mono",
-      margin: 0, isTextBox: true });
+    card(s, x, y, w, h, "layer" + i);
+    // navy header band (square bottom edge drawn over the rounded card top)
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: bandH, rectRadius: 0.06, fill: { color: NAVY },
+      line: { color: NAVY, width: 0 }, objectName: "layer_band" + i });
+    s.addShape(pres.shapes.RECTANGLE, { x, y: y + bandH - 0.1, w, h: 0.1, fill: { color: NAVY },
+      line: { color: NAVY, width: 0 }, objectName: "layer_band_edge" + i });
+    text(s, hd, x + 0.25, y + 0.12, w - 0.5, 0.4, { fontSize: 18, bold: true, color: WHITE, valign: "middle" });
+    text(s, folder, x + 0.25, y + 0.52, w - 0.5, 0.28, { fontSize: 11, color: "C9CCD8", fontFace: MONO, valign: "middle" });
     const cw = (w - 0.5 - (nc - 1) * 0.15) / nc;
     classes.forEach((c, k) => {
-      const cx = x + 0.25 + (k % nc) * (cw + 0.15), cy = y + 1.05 + Math.floor(k / nc) * 0.42;
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx, y: cy, w: cw, h: 0.34, rectRadius: 0.06,
-        fill: { color: i === 1 ? BLUE : "EEF3FB" }, line: { color: i === 1 ? BLUE : "EEF3FB", width: 0 }, objectName: "cls_" + c });
-      s.addText(c, { x: cx, y: cy, w: cw, h: 0.34, align: "center", valign: "middle", fontSize: 11,
-        color: i === 1 ? WHITE : NAVY, fontFace: "JetBrains Mono", margin: 0, isTextBox: true });
+      const cx = x + 0.25 + (k % nc) * (cw + 0.15), cy = y + bandH + 0.2 + Math.floor(k / nc) * 0.42;
+      panel(s, cx, cy, cw, 0.34, "cls_" + c);
+      text(s, c, cx, cy, cw, 0.34, { align: "center", valign: "middle", fontSize: 11, fontFace: MONO });
     });
-    s.addText(job, { x: x + 0.25, y: y + h - 0.95, w: w - 0.5, h: 0.8, fontSize: 12, color: i === 1 ? WHITE : NAVY,
-      valign: "bottom", margin: 0, isTextBox: true });
+    text(s, job, x + 0.25, y + h - 0.85, w - 0.5, 0.7, { fontSize: 12, color: SLATE, valign: "bottom" });
     x += w + gap;
   });
   // arrows between the layers
   const [ux, uw] = xs[0], [gx, gw] = xs[1], [cx2] = xs[2];
-  seg(s, ux + uw + 0.08, 2.55, gx - 0.08, 2.55, { arrow: true, color: NAVY, width: 1.5, name: "clicks" });
-  label(s, ux + uw, 2.25, "clicks", { color: NAVY, w: gap, align: "center" });
-  seg(s, gx - 0.08, 3.45, ux + uw + 0.08, 3.45, { arrow: true, color: GOLDTXT, width: 1.5, name: "events" });
-  label(s, ux + uw, 3.5, "events", { w: gap, align: "center" });
-  seg(s, gx + gw + 0.08, 3.0, cx2 - 0.08, 3.0, { arrow: true, color: NAVY, width: 1.5, name: "runs" });
-  label(s, gx + gw, 2.7, "runs", { color: NAVY, w: gap, align: "center" });
+  seg(s, ux + uw + 0.08, 2.75, gx - 0.08, 2.75, { arrow: true, color: NAVY, width: 1.5, name: "clicks" });
+  label(s, ux + uw, 2.45, "clicks", { color: NAVY, w: gap, align: "center" });
+  seg(s, gx - 0.08, 3.6, ux + uw + 0.08, 3.6, { arrow: true, color: GOLDDK, width: 1.5, name: "events" });
+  label(s, ux + uw, 3.65, "events", { w: gap, align: "center" });
+  seg(s, gx + gw + 0.08, 3.15, cx2 - 0.08, 3.15, { arrow: true, color: NAVY, width: 1.5, name: "runs" });
+  label(s, gx + gw, 2.85, "runs", { color: NAVY, w: gap, align: "center" });
 
   // three design rules
   const rules = [["One place for the numbers", "GameRules.cs holds every rule value: 5 Bugs, 3 in a row, the time limits"],
     ["One place for the words", "GameText.cs holds every line the player reads, all in formal English"],
     ["The scene is built by code", "EdenSceneBuilder.cs creates every screen, so the layout stays consistent"]];
-  const ry = 5.3, rw = (12.133 - 2 * 0.3) / 3, rh = 1.45;
-  rules.forEach(([head, body], i) => {
-    const rx = 0.6 + i * (rw + 0.3);
+  const ry = y + h + GAP, rw = (XW - 2 * GAP) / 3, rh = Y1 - ry;
+  rules.forEach(([hd, body], i) => {
+    const rx = X0 + i * (rw + GAP);
     card(s, rx, ry, rw, rh, "design_rule" + i);
     numberDot(s, i + 1, rx + 0.25, ry + 0.25);
-    s.addText(head, { x: rx + 0.8, y: ry + 0.15, w: rw - 1.0, h: 0.65, fontSize: 15, bold: true, color: NAVY,
-      fontFace: THEME.headFontFace, valign: "middle", margin: 0, isTextBox: true });
-    s.addText(body, { x: rx + 0.25, y: ry + 0.85, w: rw - 0.5, h: 0.55, fontSize: 12, color: MUTED, valign: "top",
-      margin: 0, isTextBox: true });
+    text(s, hd, rx + 0.8, ry + 0.2, rw - 1.0, 0.5, { fontSize: 15, bold: true, valign: "middle" });
+    text(s, body, rx + 0.25, ry + 0.8, rw - 0.5, 0.6, { fontSize: 12, color: SLATE });
   });
   s.addNotes("The code has 26 C# scripts in three layers. The game rules are plain C# with no Unity code, so a small " +
     "rules test checks them without opening Unity. The GameManager runs the rules and raises events; the screens " +
@@ -946,50 +953,41 @@ section("System Design");
 {
   const s = content("System Design", "The Question Bank: 495 Questions, All Checked");
   // pipeline
-  const py = 1.4, ph = 1.6;
-  card(s, 0.6, py, 12.133, ph, "pipeline", NAVY);
+  const ph = 1.45;
   const steps = [["Write", "A Python script for each language"], ["Check", "Run every answer with the real compiler"],
     ["Save", "The JSON file, only if every check passes"], ["Play", "QuestionBank shuffles each level and draws 12, 10, 8 or 5"]];
-  const sg = 0.45, sw = (12.133 - 0.5 - 3 * sg) / 4;
-  steps.forEach(([head, body], i) => {
-    const x = 0.85 + i * (sw + sg);
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: py + 0.25, w: sw, h: ph - 0.5, rectRadius: 0.08,
-      fill: { color: BLUE }, line: { color: BLUE, width: 0 }, objectName: "pipe" + i });
-    s.addText(head, { x: x + 0.15, y: py + 0.35, w: sw - 0.3, h: 0.38, fontSize: 16, bold: true, color: GOLD,
-      align: "center", fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
-    s.addText(body, { x: x + 0.15, y: py + 0.75, w: sw - 0.3, h: 0.55, fontSize: i % 2 === 0 && i < 3 ? 11 : 12, color: WHITE, align: "center",
-      valign: "top", margin: 0, isTextBox: true });
-    if (i < 3) s.addText("→", { x: x + sw, y: py + 0.55, w: sg, h: 0.4, align: "center", fontSize: 20, color: GOLD,
-      margin: 0, isTextBox: true });
+  const sg = 0.45, sw = (XW - 3 * sg) / 4;
+  steps.forEach(([hd, body], i) => {
+    const x = X0 + i * (sw + sg);
+    card(s, x, Y0, sw, ph, "pipe" + i);
+    s.addShape(pres.shapes.RECTANGLE, { x, y: Y0, w: 0.07, h: ph, fill: { color: GOLD }, line: { color: GOLD, width: 0 },
+      objectName: "pipe_mark" + i });
+    text(s, hd, x + 0.3, Y0 + 0.2, sw - 0.5, 0.4, { fontSize: 17, bold: true, valign: "middle" });
+    text(s, body, x + 0.3, Y0 + 0.65, sw - 0.5, 0.7, { fontSize: 12, color: SLATE });
+    if (i < 3) text(s, "→", x + sw, Y0 + ph / 2 - 0.22, sg, 0.44, { align: "center", valign: "middle", fontSize: 20,
+      bold: true, color: GOLDDK });
   });
 
   // languages grid
   const langs = [["Python", "Python"], ["Java", "javac (JDK 25)"], ["C#", ".NET 11 compiler"], ["JavaScript", "Node.js"],
     ["TypeScript", "tsc (strict) and Node.js"], ["C++", "g++ (C++20)"], ["Rust", "rustc (edition 2021)"],
     ["SQL", "SQLite"], ["PHP", "PHP 8.5"]];
-  const gy = 3.3, gx = 0.6, tw = (7.4 - 2 * 0.2) / 3, th = 1.0;
+  const gy = Y0 + ph + GAP, gg = 0.2, gw = 7.45, tw = (gw - 2 * gg) / 3, th = (Y1 - gy - 2 * gg) / 3;
   langs.forEach(([n, chk], i) => {
-    const x = gx + (i % 3) * (tw + 0.2), y = gy + Math.floor(i / 3) * (th + 0.2);
+    const x = X0 + (i % 3) * (tw + gg), y = gy + Math.floor(i / 3) * (th + gg);
     card(s, x, y, tw, th, "lang_" + n);
-    s.addText(n, { x: x + 0.2, y: y + 0.15, w: tw - 0.4, h: 0.38, fontSize: 16, bold: true, color: NAVY,
-      fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
-    s.addText("55 questions, checked with " + chk, { x: x + 0.2, y: y + 0.52, w: tw - 0.4, h: 0.4, fontSize: 11,
-      color: MUTED, valign: "top", margin: 0, isTextBox: true });
+    text(s, n, x + 0.2, y + 0.15, tw - 0.4, 0.38, { fontSize: 16, bold: true, valign: "middle" });
+    text(s, "55 questions, checked with " + chk, x + 0.2, y + 0.55, tw - 0.4, th - 0.65, { fontSize: 11, color: SLATE });
   });
 
   // what the checker tests
-  const cx = 8.3, cw = 12.733 - cx;
-  card(s, cx, gy, cw, 3.4, "checks_card");
-  s.addText("What the checker tests", { x: cx + 0.3, y: gy + 0.2, w: cw - 0.6, h: 0.4, fontSize: 16, bold: true,
-    color: NAVY, fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
-  s.addText([
-    { text: "\"What does this print?\" code really prints the marked answer", options: { bullet: true, breakLine: true } },
-    { text: "\"Does not compile\" code really fails", options: { bullet: true, breakLine: true } },
-    { text: "The fixed final program prints the passcode; no single wrong fix does", options: { bullet: true, breakLine: true } },
-    { text: "4 different answers, an explanation, and hints from Professional up", options: { bullet: true, breakLine: true } },
-    { text: "Every snippet fits the code box on screen", options: { bullet: true } },
-  ], { x: cx + 0.3, y: gy + 0.7, w: cw - 0.55, h: 2.55, fontSize: 12, color: NAVY, valign: "top", margin: 0,
-    paraSpaceAfter: 5, isTextBox: true });
+  const cx = X0 + gw + GAP, cw = X1 - cx;
+  card(s, cx, gy, cw, Y1 - gy, "checks_card");
+  head(s, "What the checker tests", cx + 0.3, gy + 0.25, cw - 0.6, { fontSize: 16 });
+  bullets(s, ["\"What does this print?\" code really prints the marked answer", "\"Does not compile\" code really fails",
+    "The fixed final program prints the passcode; no single wrong fix does",
+    "4 different answers, an explanation, and hints from Professional up", "Every snippet fits the code box on screen"],
+    cx + 0.3, gy + 0.9, cw - 0.55, Y1 - gy - 1.0, { fontSize: 12, paraSpaceAfter: 5 });
   s.addNotes("The questions are data, not code. For each of the nine languages a Python script lists the 55 questions " +
     "and the final program, runs every code answer with the real compiler or runtime, and writes the JSON file only " +
     "when every check passes. In the game, QuestionLoader reads the file and QuestionBank draws a new random mix for " +
@@ -1002,19 +1000,19 @@ section("Summary");
 // =====================================================================
 {
   const s = content("", "Summary");
-  card(s, 0.6, 1.4, 7.3, 5.35, "summary_card");
-  heading(s, "What we built", 0.95, 1.6, 6.7, GOLDTXT);
+  const lw = 7.35;
+  card(s, X0, Y0, lw, YH, "summary_card");
+  head(s, "What we built", X0 + 0.4, Y0 + 0.35, lw - 0.8);
   const built = ["A complete adventure quiz game in 9 languages", "495 questions, every answer checked",
     "4 characters, story scenes and 33 sounds", "Tested on other computers and with students"];
-  s.addText(built.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < built.length - 1 } })),
-    { x: 0.95, y: 2.3, w: 6.7, h: 4.1, fontSize: SIZE.BODY, color: NAVY, valign: "top", margin: 0, paraSpaceAfter: 30,
-      isTextBox: true });
-  card(s, 8.2, 1.4, 4.533, 5.35, "thanks_card", NAVY);
-  img(s, "hug", 8.6, 1.6, 3.733, 2.9, { alt: "The Coder and the Girl of Eden" });
-  s.addText("Thank you", { x: 8.4, y: 4.7, w: 4.133, h: 0.8, align: "center", fontSize: SIZE.STAT, bold: true, color: GOLD,
-    fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
-  s.addText("Any questions?", { x: 8.4, y: 5.6, w: 4.133, h: 0.5, align: "center", fontSize: SIZE.BODY, color: WHITE,
-    margin: 0, isTextBox: true });
+  bullets(s, built, X0 + 0.4, Y0 + 1.15, lw - 0.8, YH - 1.4, { fontSize: 18, paraSpaceAfter: 24 });
+  const tx = X0 + lw + GAP, tw = X1 - tx;
+  dark(s, tx, Y0, tw, YH, "thanks_card");
+  img(s, "hug", tx + 0.4, Y0 + 0.3, tw - 0.8, 2.9, { alt: "The Coder and the Girl of Eden" });
+  s.addShape(pres.shapes.RECTANGLE, { x: tx + tw / 2 - 0.4, y: Y0 + 3.45, w: 0.8, h: 0.045, fill: { color: GOLD },
+    line: { color: GOLD, width: 0 }, objectName: "thanks_rule" });
+  text(s, "Thank you", tx + 0.2, Y0 + 3.6, tw - 0.4, 0.8, { align: "center", valign: "middle", fontSize: 40, bold: true, color: GOLD });
+  text(s, "Any questions?", tx + 0.2, Y0 + 4.4, tw - 0.4, 0.5, { align: "center", valign: "middle", fontSize: 18, color: WHITE });
   s.addNotes("To sum up: the game is complete in nine languages, with 495 checked questions, four characters, story " +
     "scenes and 33 sounds, and it has been tested on other computers and with students. Thank you for your attention; we are happy to answer your questions.");
 }

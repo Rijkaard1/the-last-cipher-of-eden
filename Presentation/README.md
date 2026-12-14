@@ -1,11 +1,17 @@
 # Design Presentation
 
 The script that builds `The_Last_Cipher_of_Eden_Design.pptx` (in the DTI413 Project folder):
-the game and system design deck, 26 slides with speaker notes, light academic style: intro, the four characters
+the game and system design deck, 26 slides with speaker notes: intro, the four characters
 (two per slide), game design, the screenshots grouped by stage (`TheLastCipherOfEden/Screenshots`), the look, sound
 effects and music you can click to play (`TheLastCipherOfEden/Assets/Resources/Sounds`), system design and summary.
-Every slide uses the same sizes: titles 32 pt Cambria, headings 18 pt Cambria, body text 18 pt Calibri, small labels
-12 pt Calibri (the `SIZE` scale in `build_deck.js`).
+
+Design (redesigned 14 December 2026, same words and notes as before): white slides; every content slide has the
+same header (a small section label, the title, a thin rule with a short gold accent) and footer; one card style
+(white, thin grey border); navy only for the code, the screenshots and the title and closing panels; one font,
+Calibri: titles 28 pt, card headings 18 pt, body 15-16 pt, captions and labels 11-13 pt. All content sits in the
+same area (the `X0`, `XW`, `Y0`, `Y1` grid at the top of `build_deck.js`).
+
+The deck and builder from before the redesign are kept in `backup/`.
 
 `build_script_doc.js` makes `The_Last_Cipher_of_Eden_Presentation_Script.docx`, the 4-speaker spoken script.
 

@@ -16,3 +16,6 @@ __pycache__/
 # Presentation builder: installed packages and slide previews
 Presentation/node_modules/
 Presentation/render/
+
+# Local copies of the deck and builder from before the redesign (the old version is in the git history)
+Presentation/backup/
