@@ -32,6 +32,9 @@ const SPEAKERS = [
         "by answering programming questions. We made it because learning to program can feel dull, and a story with " +
         "a clear goal keeps players motivated.",
         "The game has nine languages, four levels, four hundred and ninety-five questions and nine final programs.",
+        "Before publishing, we tested every part of the game. We played and checked every sound in Unity with a " +
+        "sound checklist. A rules test and the real compilers checked all the questions. We played every screen and " +
+        "ending with test checklists, and we tested the builds on other computers, on an Android phone and with students.",
       ]],
       ["Slide 3. The Story", [
         "In Eden, a world built from code, the Bugs have taken the girl that the Coder loves. She waits in the Cipher " +

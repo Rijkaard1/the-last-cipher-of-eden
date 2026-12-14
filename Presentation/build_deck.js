@@ -204,17 +204,22 @@ section("Introduction");
 // =====================================================================
 {
   const s = content("", "About the Game");
-  const cw = (XW - GAP) / 2, ch = 3.15;
+  // three cards: the game, why we made it, and how we tested it before publishing
+  const cw = (XW - 2 * GAP) / 3, ch = 3.35;
   [["The game", ["A single-player 2D adventure quiz for Windows, played offline",
       "Rescue the Girl of Eden by answering programming questions",
       "Built with Unity 6 and C#; all art and sound made by our team"]],
    ["Why we made it", ["Learning to program can feel dull and discouraging",
       "A story with a clear goal keeps players motivated",
-      "Every answer matters: a mistake puts a Bug in her cell"]]].forEach(([h, items], i) => {
+      "Every answer matters: a mistake puts a Bug in her cell"]],
+   ["How we tested it", ["Every sound played and checked in Unity with a sound checklist",
+      "A rules test and the real compilers check all 495 questions",
+      "Every screen and ending played through with test checklists",
+      "Builds tested on other computers, on Android and with students"]]].forEach(([h, items], i) => {
     const x = X0 + i * (cw + GAP);
-    card(s, x, Y0, cw, ch, i === 0 ? "card_game" : "card_why");
-    head(s, h, x + 0.35, Y0 + 0.3, cw - 0.7);
-    bullets(s, items, x + 0.35, Y0 + 1.0, cw - 0.7, ch - 1.15, { fontSize: 15 });
+    card(s, x, Y0, cw, ch, ["card_game", "card_why", "card_tested"][i]);
+    head(s, h, x + 0.3, Y0 + 0.3, cw - 0.6);
+    bullets(s, items, x + 0.3, Y0 + 0.95, cw - 0.55, ch - 1.05, { fontSize: 14, paraSpaceAfter: 6 });
   });
   const stats = [["9", "programming languages"], ["4", "levels, Beginner to Legend"],
     ["495", "questions, 55 per language"], ["9", "final programs to fix"]];
@@ -222,15 +227,17 @@ section("Introduction");
   stats.forEach(([n, label], i) => {
     const x = X0 + i * (sw + GAP);
     card(s, x, sy, sw, sh, "stat" + i);
-    text(s, n, x, sy + 0.15, sw, 0.75, { align: "center", valign: "middle", fontSize: 42, bold: true });
-    s.addShape(pres.shapes.RECTANGLE, { x: x + sw / 2 - 0.25, y: sy + 0.97, w: 0.5, h: 0.04, fill: { color: GOLD },
+    text(s, n, x, sy + 0.1, sw, 0.7, { align: "center", valign: "middle", fontSize: 40, bold: true });
+    s.addShape(pres.shapes.RECTANGLE, { x: x + sw / 2 - 0.25, y: sy + 0.86, w: 0.5, h: 0.04, fill: { color: GOLD },
       line: { color: GOLD, width: 0 }, objectName: "stat_rule" + i });
-    text(s, label, x + 0.2, sy + 1.1, sw - 0.4, 0.45, { align: "center", valign: "middle", fontSize: 15, color: SLATE });
+    text(s, label, x + 0.2, sy + 0.97, sw - 0.4, 0.45, { align: "center", valign: "middle", fontSize: 15, color: SLATE });
   });
   s.addNotes("The Last Cipher of Eden is a single-player, offline adventure quiz game for Windows. The player rescues " +
     "the Girl of Eden by answering programming questions in one of nine languages. Learning to program can feel dull, " +
     "so we placed every question inside a story with a clear goal. The game has 9 languages, 4 levels, 495 questions " +
-    "and 9 final programs.");
+    "and 9 final programs. Before publishing, we tested every part: every sound was played and checked in Unity, a " +
+    "rules test and the real compilers checked all the questions, every screen and ending was played through with " +
+    "test checklists, and the builds were tested on other computers, on Android and with students.");
 }
 
 // =====================================================================
