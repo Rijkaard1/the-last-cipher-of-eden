@@ -20,26 +20,28 @@ const SPEAKERS = [
     name: "Paing Htoo Kyaw", slides: "Slides 1 to 5", topic: "Introduction, story and characters",
     parts: [
       ["Slide 1. Title", [
-        "Good morning, Ajarn, and good morning, everyone. We are Paing Htoo Kyaw, Kaung Htoo Tint, Htin Lin Aung " +
-        "and Linn Thant, students of Digital Technology Innovation in the Faculty of Science and Technology at " +
-        "Kasem Bundit University. Our project advisor is Ajarn Somchai Thangsathityangkul.",
-        "Today we will present the design of our DTI413 project for the academic year 2026, The Last Cipher of Eden. " +
-        "It is a programming-language adventure quiz game, which we built with Unity 6 and C#, and all of its art and " +
-        "sound were made by our team. It is played offline on Windows, and it also runs on Android phones.",
+        "Good afternoon, Ajarn. Today we will present our project, a game called The Last Cipher of Eden. The game " +
+        "is played offline, and it runs on Windows and Android, but not yet on macOS or iOS.",
+        "We made this game because learning programming languages in the usual, formal way can be boring. Our game " +
+        "makes learning fun and fresh, so learners do not get bored easily and stay interested. So, let us get started.",
       ]],
       ["Slide 2. About the Game", [
-        "The Last Cipher of Eden is a single-player game that is played offline. The player rescues the Girl of Eden " +
-        "by answering programming questions. We made it because learning to program can feel dull, and a story with " +
-        "a clear goal keeps players motivated.",
-        "The game has nine languages, four levels, four hundred and ninety-five questions and nine final programs.",
+        "The Last Cipher of Eden is a 2D adventure game in which the player helps the Coder, the main character, by " +
+        "solving programming questions at every level. There are four levels of difficulty: Beginner, Amateur, " +
+        "Professional and Legend. As the difficulty increases, the number of questions and the time allowed for each " +
+        "question decrease.",
+        "There are nine languages: Python, C++, Java, JavaScript, PHP, TypeScript, C#, SQL and Rust. Each language has " +
+        "fifty-five questions, which are shuffled in every play, so there are four hundred and ninety-five questions " +
+        "in total. After the Legend level, the player must fix the final program.",
         "Before publishing, we tested every part of the game. We played and checked every sound in Unity with a " +
         "sound checklist. A rules test and the real compilers checked all the questions. We played every screen and " +
         "ending with test checklists, and we tested the builds on other computers, on an Android phone and with students.",
       ]],
       ["Slide 3. The Story", [
-        "In Eden, a world built from code, the Bugs have taken the girl that the Coder loves. She waits in the Cipher " +
-        "Cage, and every wrong answer lets one more Bug in. After four levels, the Overlord gives the Coder a broken " +
-        "program. Fixing it reveals the passcode that opens her cell.",
+        "Let me now present the story. It is about a boy called the Coder, who wants to save the girl he loves, the " +
+        "Girl of Eden. She is locked in a cell by the Byte Spiders, the Bugs led by the Overlord.",
+        "First, the Coder must pass every level. Then he moves on to the final program, and fixing it wins the game. " +
+        "If he cannot fix the final program, or if he loses during one of the levels, the game is over.",
       ]],
       ["Slide 4. The Coder and the Girl of Eden", [
         "These are our two heroes. The Coder is the player's guide. He has eight faces on one body, so he can show " +
