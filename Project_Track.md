@@ -2,7 +2,7 @@
 
 DTI413 Innovation Project, Kasem Bundit University
 
-Last updated: 3 December 2026
+Last updated: 6 December 2026
 
 Team: Paing Htoo Kyaw, Kaung Htoo Tint, Htin Lin Aung, Linn Thant
 
@@ -13,8 +13,7 @@ Team: Paing Htoo Kyaw, Kaung Htoo Tint, Htin Lin Aung, Linn Thant
 | Part | Status |
 |------|--------|
 | Report: Abstract | Done |
-| Report: Chapter 1 | Done (advisor's name, academic year, budget and timeline still to confirm) |
-| Report: Chapters 2 to 5 | Not started |
+| Report: Chapter 1 | Done and reviewed (confirmed 6 December 2026) |
 | Design diagrams (use case, sequence, activity, class) | Done and updated to match the finished game |
 | Logo | Done |
 | Game: rules | Done and tested (rules test: all checks pass) |
@@ -25,6 +24,7 @@ Team: Paing Htoo Kyaw, Kaung Htoo Tint, Htin Lin Aung, Linn Thant
 | Game: characters | All chosen and in the game: briefing, language screen, questions, map, cell, story scenes, endings |
 | Game: story scenes and endings | Done and tested in Unity |
 | Windows build and player testing | Done: tested on other computers, full screen and other screen sizes, and with students (20 November 2026) |
+| Android build and phone testing | Done: APK built; tested on Android (confirmed 6 December 2026) |
 
 The adventures for all 9 languages can be played from the main menu to the victory or defeat ending inside the
 Unity editor, with the characters, story scenes, sound and music.
@@ -195,7 +195,7 @@ Unity editor, with the characters, story scenes, sound and music.
       (19 November 2026)
 - [x] Tested it on another computer (the whole `Build/Windows` folder copied) (20 November 2026)
 - [x] Checked full screen and other screen sizes (20 November 2026)
-- [x] Tested with students and collected their opinions (needed for Chapter 4) (20 November 2026)
+- [x] Tested with students and collected their opinions (20 November 2026)
 - Note: the test keys F7 to F12 still work in this build; they stay until demonstration day (see 3.1)
 
 ### 3.5a Android version (for phones)
@@ -203,9 +203,9 @@ Unity editor, with the characters, story scenes, sound and music.
 - [x] Build menu added: in Unity, **Eden > Build Android Game (APK)** makes `Build/Android/TheLastCipherOfEden.apk`
       (landscape only, kept clear of the camera cut-out, the logo as the app icon, 64-bit and 32-bit phones,
       app ID `com.dti413.thelastcipherofeden`); the phone screen no longer dims during a question (2 December 2026)
-- [ ] Install **Android Build Support** (with OpenJDK and Android SDK & NDK Tools) in Unity Hub for 6000.6.9f1
-- [ ] Build the APK, install it on a phone and play it through: check the text size, the buttons and the Back
-      button (it opens the pause screen)
+- [x] Android Build Support installed for Unity 6000.6.9f1; Android build succeeded
+- [x] APK built at `Build/Android/TheLastCipherOfEden.apk`
+- [x] Tested on Android (confirmed by the project owner on 6 December 2026)
 - [ ] Optional: Google Play (one-time USD 25 developer account, an upload key, and a closed test with 12 testers
       for 14 days before the public release)
 - [ ] Optional: iOS (needs a Mac with Xcode and the Apple Developer Program, USD 99 a year; the Exit button must be
@@ -221,12 +221,6 @@ Unity editor, with the characters, story scenes, sound and music.
 
 ### 3.7 Report
 
-- [ ] Confirm the advisor's name and the academic year in Chapter 1
-- [ ] Confirm the budget and the timeline in Chapter 1
-- [ ] Chapter 2
-- [ ] Chapter 3
-- [ ] Chapter 4 (uses the student test results from 3.5)
-- [ ] Chapter 5
 - [ ] Put the final diagrams, the character page and new screen pictures into the report
 
 ---
@@ -234,7 +228,7 @@ Unity editor, with the characters, story scenes, sound and music.
 ## 4. Suggested order
 
 1. Optional: the remaining screen pictures (3.1)
-2. Write Chapters 2 to 5 with the updated diagrams and the student results (3.6, 3.7)
+2. Export the diagrams and add the final diagrams, character page and screen pictures to the report (3.6, 3.7)
 3. Remove the test keys after demonstration day (3.1)
 
 ---
