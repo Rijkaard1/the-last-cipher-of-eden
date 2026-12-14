@@ -146,39 +146,55 @@ section("Introduction");
 // =====================================================================
 {
   const s = pres.addSlide({ masterName: "EDEN_TITLE", sectionTitle: SECTION });
-  // right: navy panel with the logo and the two heroes
-  s.addShape(pres.shapes.RECTANGLE, { x: 8.2, y: 0, w: 5.133, h: 7.5, fill: { color: NAVY },
-    line: { color: NAVY, width: 0 }, objectName: "title_panel" });
-  img(s, "eden_logo", 9.2, 0.7, 3.1, 3.1, { alt: "The Cipher Wheel logo" });
-  img(s, "boy", 8.75, 4.0, 2.0, 3.0, { bottom: true, alt: "The Coder" });
-  img(s, "girl", 10.75, 4.0, 2.0, 3.0, { bottom: true, alt: "The Girl of Eden" });
-  s.addShape(pres.shapes.RECTANGLE, { x: 8.2, y: 7.0, w: 5.133, h: 0.06, fill: { color: GOLD },
-    line: { color: GOLD, width: 0 }, objectName: "title_panel_rule" });
+  // the game logo in the top-right corner, in the same place as on every other slide
+  s.addImage({ path: IMG("eden_logo"), x: 12.28, y: 0.55, w: 0.45, h: 0.45, altText: "The Cipher Wheel logo",
+    objectName: "pic_eden_logo" });
+  // a thin gold line along the bottom edge
+  s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 7.44, w: 13.333, h: 0.06, fill: { color: GOLD },
+    line: { color: GOLD, width: 0 }, objectName: "title_bottom_rule" });
 
-  // left: the title block
+  // the title block
   text(s, "DTI413 INNOVATION PROJECT", 0.8, 1.2, 6.8, 0.35, { fontSize: 13, bold: true, color: GOLDDK, charSpacing: 4,
     valign: "middle" });
   s.addText([{ text: "The Last Cipher", options: { breakLine: true } }, { text: "of Eden" }],
     { x: 0.8, y: 1.65, w: 7.0, h: 1.9, fontFace: FONT, fontSize: 52, bold: true, color: NAVY, valign: "top", margin: 0,
       lineSpacingMultiple: 0.9, isTextBox: true });
-  text(s, "Game and System Design", 0.8, 3.6, 6.8, 0.55, { fontSize: 26, color: BLUE, valign: "middle" });
+  text(s, "Game and System Design", 0.8, 3.35, 6.8, 0.55, { fontSize: 26, color: BLUE, valign: "middle" });
   text(s, "A programming-language adventure quiz game for Windows, made with Unity 6 and C#",
-    0.8, 4.2, 6.6, 0.7, { fontSize: 16, color: SLATE });
-  s.addShape(pres.shapes.RECTANGLE, { x: 0.8, y: 5.1, w: 0.9, h: 0.05, fill: { color: GOLD },
+    0.8, 3.95, 6.6, 0.7, { fontSize: 16, color: SLATE });
+  s.addShape(pres.shapes.RECTANGLE, { x: 0.8, y: 4.85, w: 0.9, h: 0.05, fill: { color: GOLD },
     line: { color: GOLD, width: 0 }, objectName: "title_rule" });
-  s.addText([
-    { text: "Paing Htoo Kyaw", options: { breakLine: true } },
-    { text: "Kaung Htoo Tint", options: { breakLine: true } },
-    { text: "Htin Lin Aung", options: { breakLine: true } },
-    { text: "Linn Thant" },
-  ], { x: 0.8, y: 5.4, w: 3.0, h: 1.3, fontFace: FONT, fontSize: 15, color: NAVY, margin: 0, valign: "top",
-    paraSpaceAfter: 2, isTextBox: true });
-  s.addText([
-    { text: "Digital Technology Innovation", options: { breakLine: true } },
-    { text: "Faculty of Science and Technology", options: { breakLine: true } },
-    { text: "Kasem Bundit University" },
-  ], { x: 4.0, y: 5.4, w: 3.8, h: 1.0, fontFace: FONT, fontSize: 13, color: SLATE, margin: 0, valign: "top",
-    paraSpaceAfter: 2, isTextBox: true });
+  // the team, with student IDs
+  text(s, "PROJECT TEAM", 0.8, 5.1, 3.0, 0.28, { fontSize: 11, bold: true, color: GOLDDK, charSpacing: 2, valign: "middle" });
+  [["Paing Htoo Kyaw", "24-07024-04711"], ["Kaung Htoo Tint", "24-07024-04707"], ["Htin Lin Aung", "24-07024-04612"],
+   ["Linn Thant", "24-07024-03222"]].forEach(([name, id], i) => {
+    const y = 5.45 + i * 0.32;
+    text(s, name, 0.8, y, 2.4, 0.3, { fontSize: 15, valign: "middle" });
+    text(s, "ID " + id, 3.25, y, 2.4, 0.3, { fontSize: 13, color: SLATE, valign: "middle" });
+  });
+
+  // right: the project at a glance
+  const gx = 7.55, gy = 1.2, gw = 13.333 - 0.6 - gx, gh = 5.85;
+  card(s, gx, gy, gw, gh, "glance_card");
+  head(s, "Project at a glance", gx + 0.35, gy + 0.3, gw - 0.7);
+  const facts = [
+    ["Project advisor", "Ajarn Somchai Thangsathityangkul"],
+    ["Program", "Digital Technology Innovation"],
+    ["Faculty", "Faculty of Science and Technology"],
+    ["University", "Kasem Bundit University"],
+    ["Academic year", "2026"],
+    ["Built with", "Unity 6 and C#; all art and sound made by our team"],
+    ["Platforms", "Windows (offline) and Android"],
+    ["Content", "9 programming languages, 4 levels, 495 questions"],
+  ];
+  const fy0 = gy + 1.0, fh = 0.58, lx = gx + 0.35, lw = 1.55, vx = lx + lw + 0.15, vw = gx + gw - 0.35 - vx;
+  facts.forEach(([k, v], i) => {
+    const y = fy0 + i * fh;
+    if (i > 0) s.addShape(pres.shapes.LINE, { x: lx, y, w: gw - 0.7, h: 0, line: { color: LINE, width: 0.75 },
+      objectName: "glance_rule" + i });
+    text(s, k, lx, y, lw, fh, { fontSize: 12, bold: true, color: SLATE, valign: "middle" });
+    text(s, v, vx, y, vw, fh, { fontSize: 14, valign: "middle" });
+  });
   s.addNotes("Introduce the team and the project: The Last Cipher of Eden, an adventure quiz game that teaches " +
     "programming languages. This presentation covers the game design first, then the system design.");
 }
