@@ -647,14 +647,15 @@ section("Look and Sound");
 }
 
 // =====================================================================
-// Sound effects (all 29, clickable) and music (4, clickable)
+// Sound effects (all 30, clickable) and music (4, clickable)
 // =====================================================================
 const cover = "data:image/png;base64," + fs.readFileSync(IMG("speaker")).toString("base64");
 {
   const fx = [
     ["Buttons and answers", [["click", "Click", "every button"], ["correct", "Correct", "a right answer or fix"],
       ["wrong", "Wrong", "a wrong answer or fix"], ["bug_out", "Bug out", "three correct in a row"],
-      ["level_complete", "Level done", "the map after a level"]]],
+      ["level_complete", "Level done", "the map after a level"],
+      ["spider_scurry", "Spider scurry", "a Byte Spider on the language screen is tapped"]]],
     ["The timer", [["clock_tick", "Tick", "every second"], ["clock_tock", "Tock", "between the ticks"],
       ["tick", "Last seconds", "the last 5 seconds"], ["time_up", "Time up", "the time runs out"]]],
     ["Story and defeat", [["tension", "Tension", "the Professional scene"], ["hint_unlock", "Hints", "hints are unlocked"],
@@ -667,7 +668,7 @@ const cover = "data:image/png;base64," + fs.readFileSync(IMG("speaker")).toStrin
       ["cell_open", "Cell opens", "the door opens"], ["eden_saved", "Eden saved", "she is free"], ["laugh", "Laugh", "they hug"],
       ["victory", "Victory", "the victory screen"]]],
   ];
-  const s = content("", "Sound Effects: 29 Sounds Made by Our Script");
+  const s = content("", "Sound Effects: 30 Sounds Made by Our Script");
   card(s, X0, Y0, XW, YH, "fx_card");
   const rowH = 0.88, y0 = Y0 + 0.2, tw = 1.3, ix = 3.35;
   fx.forEach(([group, items], r) => {
@@ -684,7 +685,7 @@ const cover = "data:image/png;base64," + fs.readFileSync(IMG("speaker")).toStrin
   });
   text(s, "Click a speaker icon during the slide show to hear the sound from the game.", X0 + 0.45, Y1 - 0.45, 11.0,
     0.28, { fontSize: 12, color: SLATE, valign: "middle" });
-  s.addNotes("All 29 sound effects were made by our own Python script, even the voices. " +
+  s.addNotes("All 30 sound effects were made by our own Python script, even the voices. " +
     fx.map(([g, items]) => g + ": " + items.map((t) => t[1] + " (" + t[2] + ")").join(", ")).join(". ") + ".");
 }
 {
@@ -964,7 +965,7 @@ section("System Design");
     text(s, hd, rx + 0.8, ry + 0.2, rw - 1.0, 0.5, { fontSize: 15, bold: true, valign: "middle" });
     text(s, body, rx + 0.25, ry + 0.8, rw - 0.5, 0.6, { fontSize: 12, color: SLATE });
   });
-  s.addNotes("The code has 26 C# scripts in three layers. The game rules are plain C# with no Unity code, so a small " +
+  s.addNotes("The code has 28 C# scripts in three layers. The game rules are plain C# with no Unity code, so a small " +
     "rules test checks them without opening Unity. The GameManager runs the rules and raises events; the screens " +
     "listen to those events and send the player's clicks back. Every number is in GameRules.cs and every word in " +
     "GameText.cs. The full class diagrams are in Eden_Design_Diagrams.md.");
@@ -1027,7 +1028,7 @@ section("Summary");
   card(s, X0, Y0, lw, YH, "summary_card");
   head(s, "What we built", X0 + 0.4, Y0 + 0.35, lw - 0.8);
   const built = ["A complete adventure quiz game in 9 languages", "495 questions, every answer checked",
-    "4 characters, story scenes and 33 sounds", "Tested on other computers and with students"];
+    "4 characters, story scenes and 34 sounds", "Tested on other computers and with students"];
   bullets(s, built, X0 + 0.4, Y0 + 1.15, lw - 0.8, YH - 1.4, { fontSize: 18, paraSpaceAfter: 24 });
   const tx = X0 + lw + GAP, tw = X1 - tx;
   dark(s, tx, Y0, tw, YH, "thanks_card");
@@ -1037,7 +1038,7 @@ section("Summary");
   text(s, "Thank you", tx + 0.2, Y0 + 3.6, tw - 0.4, 0.8, { align: "center", valign: "middle", fontSize: 40, bold: true, color: GOLD });
   text(s, "Any questions?", tx + 0.2, Y0 + 4.4, tw - 0.4, 0.5, { align: "center", valign: "middle", fontSize: 18, color: WHITE });
   s.addNotes("To sum up: the game is complete in nine languages, with 495 checked questions, four characters, story " +
-    "scenes and 33 sounds, and it has been tested on other computers and with students. Thank you for your attention; we are happy to answer your questions.");
+    "scenes and 34 sounds, and it has been tested on other computers and with students. Thank you for your attention; we are happy to answer your questions.");
 }
 (async () => {
   await pres.writeFile({ fileName: OUT });

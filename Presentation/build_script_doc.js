@@ -132,7 +132,7 @@ const SPEAKERS = [
         "JetBrains Mono for code.",
       ]],
       ["Slide 19. Sound Effects", [
-        "The game has twenty-nine sound effects, for the buttons, the answers, the timer, the story and the battle. " +
+        "The game has thirty sound effects, for the buttons, the answers, the timer, the story and the battle. " +
         "Our own Python script made every one of them, even the voices, so nothing was downloaded. Let us listen to " +
         "a few of them.",
       ]],
@@ -159,7 +159,7 @@ const SPEAKERS = [
         "GameManager, the GameSession checks it and updates the BugCell, and the result returns to the screen.",
       ]],
       ["Slide 24. Class Design", [
-        "Our code has twenty-six C# scripts in three layers: the screens, the game manager and the game rules. The " +
+        "Our code has twenty-eight C# scripts in three layers: the screens, the game manager and the game rules. The " +
         "rules are plain C# without Unity, so we can test them on their own. Every number is in GameRules.cs, and " +
         "every word is in GameText.cs.",
       ]],
@@ -170,7 +170,7 @@ const SPEAKERS = [
       ]],
       ["Slide 26. Summary", [
         "To sum up, we built a complete adventure quiz game in nine languages, with four hundred and ninety-five " +
-        "checked questions, four characters, story scenes and thirty-three sounds, and we have tested it on other " +
+        "checked questions, four characters, story scenes and thirty-four sounds, and we have tested it on other " +
         "computers and with students.",
         "Thank you for your attention. We are happy to answer your questions.",
       ]],
