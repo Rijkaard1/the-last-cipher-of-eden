@@ -15,6 +15,29 @@ The deck and builder from before the redesign are kept in `backup/`.
 
 `build_script_doc.js` makes `The_Last_Cipher_of_Eden_Presentation_Script.docx`, the 4-speaker spoken script.
 
+## The short deck: Design_Eden.pptx
+
+`build_design_eden.js` makes `Design_Eden.pptx`, a 6-slide version: the title, the project in brief, the use case,
+sequence and activity diagrams, and the summary. It has the game's own look: night-blue slides in a thin gold
+frame, the logo in the top-left corner, gold Orbitron titles, Chakra Petch text and gold-edged panels; the
+diagrams are the same as in the long deck, recoloured for the dark background.
+`build_design_eden_script.js` makes `Design_Eden_Script.docx`, its spoken script (about 9 minutes):
+
+| Speaker | Slides |
+|---------|--------|
+| Paing Htoo Kyaw | 1-2 (introduction) and 6 (summary) |
+| Kaung Htoo Tint | 3, the use case diagram |
+| Htin Lin Aung | 4, the sequence diagram |
+| Linn Thant | 5, the activity diagram |
+
+```
+node build_design_eden.js
+powershell -ExecutionPolicy Bypass -File embed_fonts.ps1 ..\Design_Eden.pptx
+node build_design_eden_script.js
+```
+
+The second command embeds Orbitron and Chakra Petch, so the deck looks the same on a computer without them.
+
 | File | What it is |
 |------|------------|
 | `build_deck.js` | Draws every slide (text, cards, diagrams, speaker notes) |
