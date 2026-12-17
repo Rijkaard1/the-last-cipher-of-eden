@@ -1,0 +1,21 @@
+flowchart TD
+    FromB(("Q")) --> Warn["Warning card: type, time limit, her cell"]
+    Warn --> Ask["Show question and start the timer"]
+    Ask --> HintQ{"Professional or Legend?"}
+    HintQ -- "Yes" --> Hint["One hint is available"]
+    HintQ -- "No" --> Wait
+    Hint --> Wait["Player answers or time runs out"]
+    Wait --> Correct{"Answer correct?"}
+    Correct -- "Yes" --> StreakUp["streak = streak + 1"]
+    StreakUp --> Streak3{"streak = 3 and bugs > 0?"}
+    Streak3 -- "Yes" --> Remove["Remove 1 bug, streak = 0, the Coder praises the player"]
+    Streak3 -- "No" --> More
+    Remove --> More
+    Correct -- "No or time up" --> AddBug["Add 1 bug, streak = 0, a Byte Spider drops"]
+    AddBug --> Five{"bugs = 5?"}
+    Five -- "Yes" --> Over["Defeat scene, game over: all progress lost"]
+    Five -- "No" --> More
+    More{"More questions in this level?"}
+    More -- "Yes" --> Warn
+    More -- "No" --> ToM(("M"))
+    Over --> ToE(("E"))

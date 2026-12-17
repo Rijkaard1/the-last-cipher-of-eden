@@ -1,0 +1,12 @@
+flowchart TD
+    FromA(("B")) --> Draw["Draw this level's questions at random: 12, 10, 8 or 5 of 17, 15, 13 or 10"]
+    Draw --> Intro["Level introduction with her cell"]
+    Intro --> ToQ(("Q"))
+    FromQ(("M")) --> Map["Treasure Map: the Coder walks to the next stop"]
+    Map --> Last{"Legend level completed?"}
+    Last -- "No" --> NextL["Go to the next level"]
+    NextL --> ProQ{"Next level is Professional?"}
+    ProQ -- "Yes" --> ProScene["Story scene: the serious Coder explains the last levels"]
+    ProQ -- "No" --> Draw
+    ProScene --> Draw
+    Last -- "Yes" --> ToC(("C"))

@@ -2,7 +2,7 @@
 
 DTI413 Innovation Project, Kasem Bundit University
 
-Last updated: 6 December 2026
+Last updated: 17 December 2026
 
 Team: Paing Htoo Kyaw, Kaung Htoo Tint, Htin Lin Aung, Linn Thant
 
@@ -217,7 +217,12 @@ Unity editor, with the characters, story scenes, sound and music.
       with Mermaid): use case (17 use cases), sequence diagrams for the start, a question, the final challenge
       with the endings, and pause; the whole-game activity diagram; two class diagrams (the game rules, and the
       screens) drawn from the real code
-- [ ] Export each diagram as a picture for the report (mermaid.live, Actions > PNG)
+- [x] Every diagram as a sharp picture for the report: `Diagrams/png` (8 diagrams, plus the activity diagram in 5 stages
+      and the class diagrams in 5 views), drawn from the Mermaid code by `Diagrams/render_diagrams.js` (17 December 2026)
+- [x] `Eden_Design_Diagrams.docx`: a Word document with the diagrams only, 52 pages, each diagram with a full
+      explanation (how to read it, every step or element in tables, the code it describes); the class diagrams were
+      checked against the C# code, and `ShooSpider`, the `SpiderScurry` sound and four fields of `Beat` were added to them
+      (17 December 2026)
 
 ### 3.7 Report
 
@@ -240,7 +245,7 @@ Unity editor, with the characters, story scenes, sound and music.
 | This track (Markdown and PDF) | `Project_Track.md`, `Project_Track.pdf` (copies in `The Last Cipher of Eden`) |
 | Report PDFs | `The_Last_Cipher_of_Eden_Abstract.pdf`, `The_Last_Cipher_of_Eden_Abstract_Chapter1.pdf` |
 | Report template | `Cooking_Game_EN.docx` |
-| Diagrams | `Eden_Design_Diagrams.md` (Mermaid code), `Eden_Design_Diagrams.html` (preview) |
+| Diagrams | `Eden_Design_Diagrams.md` (Mermaid code), `Eden_Design_Diagrams.html` (preview), `Eden_Design_Diagrams.docx` (the diagrams with full explanations; made by `Diagrams/build_diagrams_doc.js`) |
 | Logo files | `Logo` |
 | Characters (chosen designs on one page) | `Characters/Eden_Characters.html` (copy in `The Last Cipher of Eden`) |
 | Character drawings and their scripts | `Characters` (SVG drawings; `export_png.py` makes the PNGs for Unity) |

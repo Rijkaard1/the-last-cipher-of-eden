@@ -1,0 +1,18 @@
+flowchart TD
+    FromB(("C")) --> Boss["Story scene: the Overlord in the dark"]
+    Boss --> Prog["Show the program with errors, mistakes = 0, one free hint"]
+    Prog --> Pick["Player clicks a line (or uses the hint)"]
+    Pick --> HasErr{"Does the line have an error?"}
+    HasErr -- "No" --> FinalBug["Add 1 bug to the cell"]
+    FinalBug --> Five2{"bugs = 5?"}
+    Five2 -- "Yes" --> ToOver(("E"))
+    Five2 -- "No" --> Pick
+    HasErr -- "Yes" --> Fix["Player chooses one of 4 fixes"]
+    Fix --> FixOK{"Fix correct?"}
+    FixOK -- "No" --> Mist["mistakes = mistakes + 1"]
+    Mist --> Over3{"mistakes > 3?"}
+    Over3 -- "No" --> Pick
+    Over3 -- "Yes" --> ToBad(("F"))
+    FixOK -- "Yes" --> AllFixed{"All errors fixed?"}
+    AllFixed -- "No" --> Pick
+    AllFixed -- "Yes" --> ToWin(("G"))

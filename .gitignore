@@ -19,3 +19,7 @@ Presentation/render/
 
 # Local copies of the deck and builder from before the redesign (the old version is in the git history)
 Presentation/backup/
+
+# Diagram document builder: installed packages and temporary files
+Diagrams/node_modules/
+Diagrams/_tmp/

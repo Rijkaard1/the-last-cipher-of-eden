@@ -1,0 +1,11 @@
+flowchart TD
+    FromGame(("E")) --> Over["Defeat scene, game over: all progress lost"]
+    FromMist(("F")) --> Bad["Defeat scene, bad ending: the cipher is sealed"]
+    FromFix(("G")) --> Battle["The power ball hits the Overlord; he gives the passcode"]
+    Battle --> Rescue["The map to her cell; in the Firewall Dungeon the passcode opens the cell; the hug"]
+    Rescue --> Win["Victory screen"]
+    Over --> EndChoice{"Main Menu or Try Again?"}
+    Bad --> EndChoice
+    Win --> EndChoice
+    EndChoice -- "Main Menu" --> ToA1(("A1"))
+    EndChoice -- "Try Again" --> ToA2(("A2"))

@@ -1,0 +1,13 @@
+{
+  "name": "eden-design-diagrams",
+  "private": true,
+  "description": "Builds Eden_Design_Diagrams.docx: the design diagrams as pictures, with full explanations",
+  "scripts": {
+    "render": "node render_diagrams.js",
+    "build": "node build_diagrams_doc.js"
+  },
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "^11.4.2",
+    "docx": "^9.16.2"
+  }
+}

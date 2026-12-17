@@ -622,9 +622,13 @@
         +Speaker speaker
         +Face coder
         +bool overlord
+        +bool overlordHurt
         +bool dark
+        +bool shiver
         +Picture picture
         +Ball ball
+        +bool typePasscode
+        +bool heart
         +bool castle
         +Cue[] sounds
     }
@@ -638,6 +642,15 @@
     class SoundToggle
     class IdleMotion
     class PopIn
+
+    class ShooSpider {
+        +Vector2 away
+        +float distance
+        +float runTime
+        +Vector2 hideTime
+        +float returnTime
+        +OnPointerClick(eventData) void
+    }
 
     class GameText {
         &lt;&lt;static&gt;&gt;
@@ -681,6 +694,7 @@
         Tension
         HintUnlock
         BattleWon
+        SpiderScurry
     }
 
     GameManager &quot;1&quot; --&gt; &quot;1&quot; GameSession : runs the rules
@@ -705,6 +719,8 @@
     StoryUI ..&gt; AudioManager : plays the scene sounds
     AudioManager --&gt; Sfx
     SoundToggle ..&gt; AudioManager : Sound On/Off
+    ShooSpider ..&gt; AudioManager : plays SpiderScurry
+    ShooSpider ..&gt; IdleMotion : pauses it while the spider runs away
     StoryUI ..&gt; GameText : formal words
     QuestionUI ..&gt; GameText
     FinalUI ..&gt; GameText

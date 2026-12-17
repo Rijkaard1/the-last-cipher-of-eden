@@ -1,0 +1,14 @@
+flowchart TD
+    Start(("Start")) --> Menu["Show main menu"]
+    E1(("A1")) --> Menu
+    Menu --> Choice{"Player selects"}
+    Choice -- "How to Play" --> Help["Show instructions"]
+    Help --> Menu
+    Choice -- "Sound On/Off" --> Sound["Turn sound on or off (saved)"]
+    Sound --> Menu
+    Choice -- "Exit" --> Quit(("End"))
+    Choice -- "Start Adventure" --> Brief["Briefing: the story, how it works, the warning"]
+    Brief --> Lang["Player chooses 1 of 9 languages"]
+    Lang --> Init["Bugs = 0, streak = 0, level = Beginner"]
+    E2(("A2")) --> Init
+    Init --> ToB(("B"))

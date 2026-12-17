@@ -23,7 +23,8 @@ Download the Windows game from the Releases page, unzip the whole folder and run
 | `Logo`, `logo_final`, `logos` | The final logo and the logo ideas |
 | `Game_Procedure.pdf` | How the game was built and how it works |
 | `The_Last_Cipher_of_Eden_Abstract*.pdf` | The report: Abstract and Chapter 1 |
-| `Eden_Design_Diagrams.md` / `.html` | Use case, sequence, activity and class diagrams (Mermaid) |
+| `Eden_Design_Diagrams.md` / `.html` / `.docx` | Use case, sequence, activity and class diagrams: the Mermaid code, a page that draws them, and a Word document that explains each one in full |
+| `Diagrams` | The scripts that draw the diagram pictures and build the Word document (`node render_diagrams.js`, `node build_diagrams_doc.js`) |
 | `Project_Track.md` / `.pdf` | What is done and what is left |
 | `*_Test.md` | The test checklists played in Unity |
 | `*.py` in this folder | Scripts that make the report PDFs, the logo and the diagram preview |

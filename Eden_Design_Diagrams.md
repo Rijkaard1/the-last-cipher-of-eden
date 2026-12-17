@@ -672,9 +672,13 @@ classDiagram
         +Speaker speaker
         +Face coder
         +bool overlord
+        +bool overlordHurt
         +bool dark
+        +bool shiver
         +Picture picture
         +Ball ball
+        +bool typePasscode
+        +bool heart
         +bool castle
         +Cue[] sounds
     }
@@ -688,6 +692,15 @@ classDiagram
     class SoundToggle
     class IdleMotion
     class PopIn
+
+    class ShooSpider {
+        +Vector2 away
+        +float distance
+        +float runTime
+        +Vector2 hideTime
+        +float returnTime
+        +OnPointerClick(eventData) void
+    }
 
     class GameText {
         <<static>>
@@ -731,6 +744,7 @@ classDiagram
         Tension
         HintUnlock
         BattleWon
+        SpiderScurry
     }
 
     GameManager "1" --> "1" GameSession : runs the rules
@@ -755,11 +769,14 @@ classDiagram
     StoryUI ..> AudioManager : plays the scene sounds
     AudioManager --> Sfx
     SoundToggle ..> AudioManager : Sound On/Off
+    ShooSpider ..> AudioManager : plays SpiderScurry
+    ShooSpider ..> IdleMotion : pauses it while the spider runs away
     StoryUI ..> GameText : formal words
     QuestionUI ..> GameText
     FinalUI ..> GameText
 ```
 
 Small helpers not drawn with links: `SoundToggle` (a Sound On/Off button), `IdleMotion` (gentle breathing
-of the characters), `PopIn` (a screen part that pops in). `Sfx` lists all 29 sound effects of `AudioManager.cs`:
+of the characters), `PopIn` (a screen part that pops in). `ShooSpider` makes a Byte Spider on the language screen
+run away when it is tapped and creep back a few seconds later. `Sfx` lists all 30 sound effects of `AudioManager.cs`:
 each one is a WAV file of the same name (for example `BattleWon` is `battle_won.wav`).
