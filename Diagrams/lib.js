@@ -28,7 +28,7 @@ function runs(text, base = {}) {
   });
 }
 function p(text, o = {}) {
-  return new D.Paragraph({ spacing: { after: o.after ?? 120, line: 288 }, alignment: o.align, keepNext: o.keepNext,
+  return new D.Paragraph({ spacing: { after: o.after ?? 120, line: 288 }, alignment: o.align, keepNext: o.keepNext, keepLines: o.keepNext,
     children: runs(text, { size: o.size || 21, color: o.color || NAVY }) });
 }
 function bullets(items, o = {}) {
@@ -38,6 +38,7 @@ function bullets(items, o = {}) {
 function h1(text) {
   return new D.Paragraph({ heading: D.HeadingLevel.HEADING_1, pageBreakBefore: true, children: [new D.TextRun(text)] });
 }
+const h1nb = (text) => new D.Paragraph({ heading: D.HeadingLevel.HEADING_1, children: [new D.TextRun(text)] });
 const h2pb = (text) => new D.Paragraph({ heading: D.HeadingLevel.HEADING_2, pageBreakBefore: true, children: [new D.TextRun(text)] });
 const h3pb = (text) => new D.Paragraph({ heading: D.HeadingLevel.HEADING_3, pageBreakBefore: true, children: [new D.TextRun(text)] });
 const h2 = (text) => new D.Paragraph({ heading: D.HeadingLevel.HEADING_2, children: [new D.TextRun(text)] });
@@ -123,6 +124,7 @@ function figureBeside(name, captionText, sideChildren, o = {}) {
   const noBorders = { top: none, bottom: none, left: none, right: none };
   return [new D.Table({
     width: { size: total, type: D.WidthType.DXA }, columnWidths: [left, total - left],
+    borders: { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none },
     rows: [new D.TableRow({ cantSplit: true, children: [
       new D.TableCell({ borders: noBorders, width: { size: left, type: D.WidthType.DXA }, margins: { top: 0, bottom: 0, left: 0, right: 160 },
         children: [new D.Paragraph({ alignment: D.AlignmentType.CENTER, spacing: { after: 40 }, children: [image(name, "portrait", { maxWmm: (left / MM) - 4, maxHmm: o.maxHmm || 190, alt: captionText })] }),
@@ -133,5 +135,5 @@ function figureBeside(name, captionText, sideChildren, o = {}) {
   }), new D.Paragraph({ spacing: { after: 80 }, children: [] })];
 }
 
-module.exports = { D, p, bullets, h1, h2, h3, h2pb, h3pb, note, caption, table, figure, figureBeside, runs, figures, PAGE, MM,
+module.exports = { D, p, bullets, h1, h1nb, h2, h3, h2pb, h3pb, note, caption, table, figure, figureBeside, runs, figures, PAGE, MM,
   NAVY, BLUE, GOLD, GOLDLINE, SLATE, LINE, LIGHT, WHITE, RED, GREEN, FONT, MONO };

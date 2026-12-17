@@ -219,10 +219,10 @@ Unity editor, with the characters, story scenes, sound and music.
       screens) drawn from the real code
 - [x] Every diagram as a sharp picture for the report: `Diagrams/png` (8 diagrams, plus the activity diagram in 5 stages
       and the class diagrams in 5 views), drawn from the Mermaid code by `Diagrams/render_diagrams.js` (17 December 2026)
-- [x] `Eden_Design_Diagrams.docx`: a Word document with the diagrams only, 52 pages, each diagram with a full
-      explanation (how to read it, every step or element in tables, the code it describes); the class diagrams were
-      checked against the C# code, and `ShooSpider`, the `SpiderScurry` sound and four fields of `Beat` were added to them
-      (17 December 2026)
+- [x] `Eden_Design_Diagrams.docx`: a Word document with the diagrams only, 26 pages, each diagram with a short
+      explanation (a full 52-page version with step-by-step tables is kept in `Diagrams/full_version`); the class
+      diagrams were checked against the C# code, and `ShooSpider`, the `SpiderScurry` sound and four fields of `Beat`
+      were added to them (17 December 2026)
 
 ### 3.7 Report
 
