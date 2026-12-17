@@ -1,7 +1,6 @@
-# Re-saves the presentation in PowerPoint with its fonts embedded (Orbitron, Chakra Petch,
-# JetBrains Mono, Cambria), so it looks the same on a computer that does not have them.
+# Re-saves the presentation in PowerPoint with its fonts embedded (Orbitron and Chakra Petch), so it looks the same on a computer that does not have them.
 # Usage:  powershell -ExecutionPolicy Bypass -File embed_fonts.ps1 [deck.pptx]
-param([string]$Deck = (Join-Path $PSScriptRoot "..\The_Last_Cipher_of_Eden_Design.pptx"))
+param([string]$Deck = (Join-Path $PSScriptRoot "..\Design_Eden.pptx"))
 $Deck = (Resolve-Path $Deck).Path
 $tmp = Join-Path $env:TEMP "eden_embed_fonts.pptx"
 if (Test-Path $tmp) { Remove-Item $tmp -Force }
