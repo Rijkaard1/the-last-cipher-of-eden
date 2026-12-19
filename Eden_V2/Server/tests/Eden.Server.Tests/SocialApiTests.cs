@@ -67,16 +67,29 @@ public sealed class SocialApiTests(RunFixture fx) : IClassFixture<RunFixture>
                 """, ("p", p.Id), ("r", region));
     }
 
-    private static readonly Lazy<Dictionary<int, int>> ShippedCorrect = new(() =>
-        QuestionFileReader.ReadFolder(ContentFixture.ContentFolder).Languages.Single(l => l.Language == "python").Questions.ToDictionary(q => q.Id, q => int.Parse(q.CorrectJson)));
+    private static readonly Lazy<Dictionary<int, string>> ShippedCorrect = new(() =>
+        QuestionFileReader.ReadFolder(ContentFixture.ContentFolder).Languages.Single(l => l.Language == "python").Questions.ToDictionary(q => q.Id, q => q.CorrectJson));
 
-    private static object A(int seq, int qid, int? given, int ms, string? powerUp = null) => new { seq, questionId = qid, given, timeMs = ms, usedHint = false, powerUp };
+    /// <summary>The answer of a shipped question: the index of a choice, or the order of the lines for a question to put in order.</summary>
+    private static object ShippedGiven(int id, bool right)
+    {
+        var json = ShippedCorrect.Value[id];
+        if (json.StartsWith('['))
+        {
+            var order = System.Text.Json.JsonSerializer.Deserialize<int[]>(json)!;
+            return right ? order : order.Reverse().ToArray();
+        }
+        var index = int.Parse(json);
+        return right ? index : (index + 1) % 4;
+    }
+
+    private static object A(int seq, int qid, object? given, int ms, string? powerUp = null) => new { seq, questionId = qid, given, timeMs = ms, usedHint = false, powerUp };
 
     /// <summary>The questions of a set answered rightly or wrongly (the synthetic questions have the right answer 1, the shipped ones are read from the files).</summary>
     private static IEnumerable<object> Answers(IEnumerable<int> ids, bool right = true, int ms = 5000) =>
-        ids.Select((id, i) => A(i + 1, id, id >= 1000 ? (right ? 1 : 0) : (right ? ShippedCorrect.Value[id] : (ShippedCorrect.Value[id] + 1) % 4), ms));
+        ids.Select((id, i) => A(i + 1, id, id >= 1000 ? (right ? 1 : 0) : ShippedGiven(id, right), ms));
 
-    private static int RightAnswer(int id) => id >= 1000 ? 1 : ShippedCorrect.Value[id];
+    private static object RightAnswer(int id) => id >= 1000 ? 1 : ShippedGiven(id, true);
 
     private static Dictionary<string, object?> RunBody(string mode, IEnumerable<object> answers, string result = "finished", Guid? duelId = null, Guid? classId = null, int durationSeconds = 600) => new()
     {

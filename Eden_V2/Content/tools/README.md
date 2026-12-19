@@ -28,6 +28,8 @@ What it does:
   is marked *review*: a person reads it. The modes `stdout`, `sql`, `compile_fails`, `runtime_fails`, `substitute` (fill in the
   blank, or replace a line), `order` (put the lines in order) and `review` are described at the top of the script.
 
+Writing new questions (step Q6) is described in `../authoring/README.md`.
+
 Other scripts (step Q4):
 
 * `resort_questions.py` put the questions into the region and topic slots of `../plan/blueprint.json` and balanced the place of the correct answer (`--dry-run` shows what it would do; a second run changes nothing; the log is `../plan/resort_log.json`).

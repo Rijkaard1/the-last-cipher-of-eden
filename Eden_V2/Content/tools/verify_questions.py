@@ -28,6 +28,8 @@ Entries of Content/verify/<language>.json  ("checks": { "<question id>": { ... }
                                                 fill in the blank / replace a line: put each choice in place of `find`;
                                                 the correct choice must give `expected` (or only run when it is omitted);
                                                 each wrong choice must fail or give another output
+    {"mode": "template", "template": "for i in ...\n{choice}", "expected": "1 2"}
+                                                the choices are pieces of code: put each choice into the template
     {"mode": "order", "expected": "5"}          put the lines in the correct order and run them
     {"mode": "review", "by": "name"}            no program can check it; a person has read it
 
@@ -181,10 +183,11 @@ def check_file_rules(lang, questions):
             if abs(share - 0.25) > slack:
                 out.append(Issue("warning", lang, None, "position",
                                  f"the correct answer is {letter} in {share:.0%} of the questions (about 25% is wanted, plus or minus {slack:.0%})"))
-        longest = sum(1 for q in mc if len(q["choices"][q["correctIndex"]]) == max(len(c) for c in q["choices"]))
+        # strictly longer than every other choice (equal lengths, as in 10 and 15, are not a hint)
+        longest = sum(1 for q in mc if len(q["choices"][q["correctIndex"]]) > max(len(c) for i, c in enumerate(q["choices"]) if i != q["correctIndex"]))
         if longest / n > 0.35:
             out.append(Issue("warning", lang, None, "longest-choice",
-                             f"the correct answer is also the longest choice in {longest / n:.0%} of the questions (about 25% is wanted)"))
+                             f"the correct answer is strictly the longest choice in {longest / n:.0%} of the questions (more than 35%; chance alone gives about 25%)"))
     seen = {}
     for q in questions:
         key = (q.get("text", "").strip().lower(), (q.get("code") or "").strip())
@@ -620,6 +623,14 @@ def check_program(lang, q, entry, cache):
         if res.ran_ok:
             return fail("program", "the code runs without a failure, but the question says it crashes")
         return "pass", issues
+
+    if mode == "template":
+        # the choices are pieces of code: put each one into the program text of the entry
+        template = entry.get("template", "")
+        if "{choice}" not in template:
+            return fail("program", "the template has no {choice}")
+        mode, entry = "substitute", {**entry, "find": "{choice}"}
+        code = template
 
     if mode == "substitute":
         find = entry.get("find", "___")

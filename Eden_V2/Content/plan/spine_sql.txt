@@ -1,0 +1,276 @@
+# Spine of the question bank, profile 'sql' (step Q5). One line for each question of the SQL file.
+# Format: R<region>-<number> | topic | type | difficulty | concept.   Run: python spine.py check
+#
+# The tables of the examples are always the same small ones, so that the player learns them:
+#   players(id, name, score, team)   1 Mia 90 Red / 2 Leo 75 Blue / 3 Ana 90 Red / 4 Tom NULL Blue   (shown in a comment above the query)
+#   teams(name, base)                Red Mars / Blue Moon
+# Meaning of the types in SQL: correct_loop = choose the right combination of conditions or clauses (AND, OR, LIMIT);
+# correct_data_structure = choose the right column type, key or table design; correct_module = choose the right function or statement;
+# predict_output = the rows or the value that the query returns; order_lines = put the clauses or statements in order.
+# [close_choices] means that the four answers differ by one letter or symbol (3 characters at most); it is for the Typo Moth.
+
+
+
+# ---- Region 0: Prologue (Eden Village) ----
+R0-01 | sql_select | quick | 1 | Recall: the keyword that reads data from a table.
+R0-02 | sql_select | quick | 1 | Recall: the word that names a table in a query (FROM).
+R0-03 | sql_select | quick | 1 | Recall: what a table, a row and a column are.
+R0-04 | sql_select | quick | 1 | Recall: the symbol that starts a one-line comment in SQL.
+R0-05 | sql_select | multiple_choice | 1 | Choose the query that shows every column of the table players.
+R0-06 | sql_select | multiple_choice | 1 | Choose the query that shows only the column name of the table players.
+R0-07 | sql_select | multiple_choice | 1 | Choose the meaning of the star in SELECT * FROM players.
+R0-08 | sql_select | multiple_choice | 1 | Choose the word that keeps only the rows that match a condition (WHERE).
+R0-09 | sql_select | predict_output | 1 | Predict the rows returned by SELECT name FROM players for a table of four rows.
+R0-10 | sql_select | predict_output | 1 | Predict the rows returned by a query with a simple WHERE on the score column.
+
+# ---- Region 1: Garden Gate ----
+R1-01 | sql_select | quick | 1 | Recall: the order of the keywords in a simple query (SELECT, FROM, WHERE).
+R1-02 | sql_select | quick | 1 | Recall: what a primary key is.
+R1-03 | sql_select | quick | 1 | Recall: the symbol that ends a statement (the semicolon).
+R1-04 | sql_select | quick | 1 | Recall: the comparison operator that means not equal (<> or !=).
+R1-05 | sql_select | quick | 1 | Recall: the quotation marks that surround a text value (single quotes).
+R1-06 | sql_select | quick | 1 | Recall: the value that stands for a missing entry (NULL).
+R1-07 | sql_select | multiple_choice | 1 | Choose the query that lists the names and the scores of all players. [close_choices]
+R1-08 | sql_select | multiple_choice | 1 | Choose the query that shows only the players of the Red team. [close_choices]
+R1-09 | sql_select | multiple_choice | 1 | Choose the query that shows the players whose score is more than 80. [close_choices]
+R1-10 | sql_select | multiple_choice | 1 | Choose the query that shows the players whose score is 80 or less. [close_choices]
+R1-11 | sql_select | multiple_choice | 1 | Choose the query that shows the player with the id 3. [close_choices]
+R1-12 | sql_select | multiple_choice | 1 | Choose the query that shows the names that start with the letter M (LIKE 'M%'). [close_choices]
+R1-13 | sql_select | multiple_choice | 1 | Choose the difference between a column name and a text value in a condition. [close_choices]
+R1-14 | sql_select | multiple_choice | 1 | Choose what happens when the column name in a query is spelled wrongly (an error).
+R1-15 | sql_select | multiple_choice | 1 | Choose the query that lists the table in a readable order of columns (name first, then score).
+R1-16 | sql_select | multiple_choice | 1 | Choose why the star is convenient but a list of columns is clearer.
+R1-17 | sql_select | multiple_choice | 1 | Choose the data type that fits a name, and the one that fits a score.
+R1-18 | sql_select | multiple_choice | 1 | Choose what a table with no rows returns for SELECT * (an empty result).
+R1-19 | sql_select | fill_blank | 1 | Fill in the blank with the keyword that names the table in a query. [close_choices]
+R1-20 | sql_select | fill_blank | 1 | Fill in the blank with the column name to show only the team.
+R1-21 | sql_select | fill_blank | 1 | Fill in the blank with the operator in WHERE score ___ 90 to find the players with exactly 90. [close_choices]
+R1-22 | sql_select | fill_blank | 1 | Fill in the blank with the text value of the team Blue, written in quotation marks. [close_choices]
+R1-23 | sql_select | fill_blank | 1 | Fill in the blank with the keyword that keeps only some rows. [close_choices]
+R1-24 | sql_select | fill_blank | 1 | Fill in the blank with the pattern that finds names that end with the letter a. [close_choices]
+R1-25 | sql_select | fill_blank | 2 | Fill in the blank with the condition that finds the players whose score is missing (IS NULL).
+R1-26 | sql_select | fill_blank | 2 | Fill in the blank with the operator that finds the scores from 70 to 90 (BETWEEN).
+R1-27 | sql_select | correct_module | 2 | Choose the function or keyword that counts the rows of a table (COUNT).
+R1-28 | sql_select | correct_module | 2 | Choose the statement that creates a table with an id and a name.
+R1-29 | sql_select | predict_output | 2 | Predict the rows returned by a query that selects one column with a WHERE on text.
+R1-30 | sql_select | predict_output | 2 | Predict the rows returned by a query with a comparison of two numbers.
+R1-31 | sql_select | predict_output | 2 | Predict the number of rows returned by a query with a LIKE pattern.
+R1-32 | sql_select | predict_output | 2 | Predict the rows returned by a query on a column that contains a NULL (the NULL row is not matched by a comparison).
+R1-33 | sql_select | predict_output | 2 | Predict the value returned by SELECT COUNT(*) on a small table.
+R1-34 | sql_select | predict_output | 2 | Predict the rows returned by a query that uses the not equal operator.
+R1-35 | sql_select | predict_output | 2 | Predict the rows returned by a query with an IN list of three values.
+R1-36 | sql_select | predict_output | 2 | Predict the rows returned by a query with BETWEEN (both ends are included).
+R1-37 | sql_select | find_error | 2 | Find the error: FROM is spelled wrongly.
+R1-38 | sql_select | find_error | 2 | Find the error: a text value is written without quotation marks.
+R1-39 | sql_select | find_error | 2 | Find the error: the condition compares a column with NULL using the equals sign.
+R1-40 | sql_select | find_error | 2 | Find the error: the keywords are in the wrong order, with WHERE before FROM.
+
+# ---- Region 2: River of Loops ----
+R2-01 | sql_order | quick | 1 | Recall: the keyword that sorts the rows of a result (ORDER BY).
+R2-02 | sql_order | multiple_choice | 1 | Choose the query that sorts the players by score from the highest to the lowest.
+R2-03 | sql_order | multiple_choice | 1 | Choose the order of the rows when two players have the same score and a second sort column is given.
+R2-04 | sql_order | multiple_choice | 1 | Choose what LIMIT 3 does to a result.
+R2-05 | sql_order | multiple_choice | 1 | Choose the default direction of ORDER BY (ascending).
+R2-06 | sql_order | multiple_choice | 2 | Choose the query that shows the three best players (ORDER BY score DESC LIMIT 3).
+R2-07 | sql_order | fill_blank | 2 | Fill in the blank with the keyword that reverses the order (DESC).
+R2-08 | sql_order | fill_blank | 2 | Fill in the blank with the column that breaks a tie in the order.
+R2-09 | sql_order | fill_blank | 2 | Fill in the blank with the number of rows to skip in a query with OFFSET.
+R2-10 | sql_order | fill_blank | 2 | Fill in the blank with the clause that keeps only the first row of a sorted result.
+R2-11 | sql_order | correct_loop | 2 | Choose the combination of conditions that finds players of the Red team with a score of 80 or more.
+R2-12 | sql_order | correct_loop | 2 | Choose the combination of conditions that finds players from the Red team or the Blue team (the use of OR).
+R2-13 | sql_order | predict_output | 2 | Predict the rows returned by a query sorted by score descending.
+R2-14 | sql_order | predict_output | 2 | Predict the rows returned by a query sorted by name.
+R2-15 | sql_order | predict_output | 2 | Predict the rows returned by a query with ORDER BY and LIMIT 2.
+R2-16 | sql_order | predict_output | 2 | Predict the rows returned by a query with two sort columns.
+R2-17 | sql_order | predict_output | 2 | Predict the rows returned by a query sorted in the descending order when a NULL is in the column.
+R2-18 | sql_order | predict_output | 2 | Predict the row returned after ORDER BY with OFFSET 1.
+R2-19 | sql_order | find_error | 3 | Find the error: ORDER is written without BY.
+R2-20 | sql_order | find_error | 3 | Find the error: LIMIT is written before ORDER BY.
+R2-21 | sql_select | quick | 1 | Recall: the keyword that joins two conditions so that both must be true (AND).
+R2-22 | sql_select | multiple_choice | 2 | Choose which rows a query returns when its condition uses AND and one side is false.
+R2-23 | sql_select | multiple_choice | 2 | Choose the rows a query returns when its condition uses OR.
+R2-24 | sql_select | multiple_choice | 2 | Choose the meaning of NOT in a condition.
+R2-25 | sql_select | multiple_choice | 2 | Choose the difference between AND and OR when both are used without brackets (AND is worked out first).
+R2-26 | sql_select | multiple_choice | 2 | Choose the shortest condition that is equal to score >= 70 AND score <= 90 (BETWEEN).
+R2-27 | sql_select | fill_blank | 2 | Fill in the blank with the keyword that makes both conditions necessary.
+R2-28 | sql_select | fill_blank | 2 | Fill in the blank with the keyword that makes one of two conditions enough.
+R2-29 | sql_select | fill_blank | 2 | Fill in the blank with the brackets that make an OR condition work first.
+R2-30 | sql_select | fill_blank | 2 | Fill in the blank with the keyword that reverses a condition.
+R2-31 | sql_select | correct_loop | 2 | Choose the right combination for a list of teams, using IN instead of repeated OR conditions.
+R2-32 | sql_select | correct_loop | 2 | Choose the right condition for players whose name is not Mia and whose score is above 70.
+R2-33 | sql_select | predict_output | 2 | Predict the rows returned by a query that uses AND.
+R2-34 | sql_select | predict_output | 2 | Predict the rows returned by a query that uses OR.
+R2-35 | sql_select | predict_output | 3 | Predict the rows returned by a query that uses AND, OR and no brackets (the order of operations).
+R2-36 | sql_select | predict_output | 3 | Predict the rows returned by a query that uses NOT IN.
+R2-37 | sql_select | find_error | 3 | Find the error: AND and OR are mixed without brackets, so the query returns a wrong row.
+R2-38 | sql_select | find_error | 3 | Find the error: two conditions are written without AND or OR between them.
+R2-39 | sql_select | find_error | 3 | Find the error: the column name is repeated on both sides of OR in a way that is always true.
+R2-40 | sql_select | find_error | 3 | Find the error: a condition tests two values in one comparison, as in score = 80 OR 90.
+
+# ---- Region 3: Library of Functions ----
+R3-01 | sql_functions | multiple_choice | 2 | Choose the function that gives the number of characters of a text (LENGTH).
+R3-02 | sql_functions | multiple_choice | 2 | Choose the function that changes a text to capital letters (UPPER).
+R3-03 | sql_functions | multiple_choice | 2 | Choose the function that joins two texts (the || operator or CONCAT).
+R3-04 | sql_functions | multiple_choice | 2 | Choose the function that takes a part of a text (SUBSTR).
+R3-05 | sql_functions | multiple_choice | 2 | Choose the function that rounds a number (ROUND).
+R3-06 | sql_functions | multiple_choice | 2 | Choose the function that gives the current date (the name depends on the system; use a common one).
+R3-07 | sql_functions | fill_blank | 2 | Fill in the blank with the function that gives the length of the name.
+R3-08 | sql_functions | fill_blank | 2 | Fill in the blank with the operator that joins the name and the team with a dash.
+R3-09 | sql_functions | fill_blank | 2 | Fill in the blank with the number of decimal places in ROUND(score, ___).
+R3-10 | sql_functions | fill_blank | 2 | Fill in the blank with the function that replaces a word in a text (REPLACE).
+R3-11 | sql_functions | correct_module | 3 | Choose the right function for the task: remove the spaces at the start and end of a text (TRIM).
+R3-12 | sql_functions | correct_module | 3 | Choose the right function for the task: show NULL as the number 0 (COALESCE or IFNULL).
+R3-13 | sql_functions | correct_data_structure | 3 | Choose the right type for a column that stores a price with two decimals (DECIMAL).
+R3-14 | sql_functions | correct_data_structure | 3 | Choose the right type for a column that stores a date.
+R3-15 | sql_functions | correct_data_structure | 3 | Choose the right type for a column that stores true or false.
+R3-16 | sql_functions | predict_output | 3 | Predict the value of UPPER(name) for a given row.
+R3-17 | sql_functions | predict_output | 3 | Predict the value of LENGTH applied to a text with spaces.
+R3-18 | sql_functions | predict_output | 3 | Predict the value of ROUND on a number such as 3.14159.
+R3-19 | sql_functions | predict_output | 3 | Predict the value of SUBSTR(name, 1, 2).
+R3-20 | sql_functions | predict_output | 3 | Predict the value of COALESCE on a column that contains NULL.
+R3-21 | sql_functions | predict_output | 3 | Predict the rows returned when a function is used in the WHERE condition.
+R3-22 | sql_functions | find_error | 3 | Find the error: a function name is spelled wrongly.
+R3-23 | sql_functions | find_error | 3 | Find the error: the number of arguments of a function is wrong.
+R3-24 | sql_functions | find_error | 3 | Find the error: a text function is applied to a number column without conversion, and the result is not as expected.
+R3-25 | sql_select | multiple_choice | 2 | Choose the keyword that removes repeated rows (DISTINCT).
+R3-26 | sql_select | multiple_choice | 2 | Choose how many rows SELECT DISTINCT team returns for a table with two teams.
+R3-27 | sql_select | fill_blank | 3 | Fill in the blank with the keyword that removes duplicate teams.
+R3-28 | sql_select | fill_blank | 3 | Fill in the blank with the alias keyword that gives a result column a new name (AS).
+R3-29 | sql_select | correct_data_structure | 3 | Choose the right way to show each team only once together with a short alias.
+R3-30 | sql_select | predict_output | 3 | Predict the rows returned by SELECT DISTINCT on a column with repeated values.
+R3-31 | sql_select | predict_output | 3 | Predict the column names of a result that uses AS.
+R3-32 | sql_select | find_error | 3 | Find the error: DISTINCT is written after the column name instead of before it.
+R3-33 | order_lines | order_lines | 3 | Put the clauses in order: SELECT, FROM, WHERE, ORDER BY (a four-line query).
+R3-34 | order_lines | order_lines | 3 | Put the clauses in order: SELECT DISTINCT, FROM, WHERE, ORDER BY, LIMIT.
+R3-35 | order_lines | order_lines | 4 | Put the clauses in order: SELECT with a function, FROM, WHERE, ORDER BY.
+R3-36 | order_lines | order_lines | 4 | Put the statements in order: CREATE TABLE, INSERT a row, SELECT the row.
+R3-37 | order_lines | order_lines | 4 | Put the clauses in order of a query with an alias: SELECT, AS, FROM, WHERE, ORDER BY.
+R3-38 | order_lines | order_lines | 4 | Put the statements in order: INSERT two rows, then SELECT with ORDER BY.
+R3-39 | order_lines | order_lines | 4 | Put the clauses in order of a query that shows the three best scores (SELECT, FROM, ORDER BY, LIMIT).
+R3-40 | order_lines | order_lines | 4 | Put the clauses in order of a query that uses a function in SELECT, a WHERE filter, ORDER BY and LIMIT.
+
+# ---- Region 4: Tower of Objects ----
+R4-01 | sql_joins | multiple_choice | 2 | Choose why data is split into several tables (to avoid repeating information).
+R4-02 | sql_joins | multiple_choice | 2 | Choose what a foreign key is.
+R4-03 | sql_joins | multiple_choice | 2 | Choose what a JOIN does to the rows of two tables (it pairs rows that share a value).
+R4-04 | sql_joins | multiple_choice | 2 | Choose the difference between INNER JOIN and LEFT JOIN (rows without a match).
+R4-05 | sql_joins | multiple_choice | 2 | Choose the condition that links players to teams (ON players.team = teams.name).
+R4-06 | sql_joins | multiple_choice | 2 | Choose the result of an INNER JOIN when one player has no matching team.
+R4-07 | sql_joins | multiple_choice | 3 | Choose which table is kept in full by a LEFT JOIN.
+R4-08 | sql_joins | multiple_choice | 3 | Choose what happens when the same column name exists in both tables (the table name must be written before it).
+R4-09 | sql_joins | fill_blank | 3 | Fill in the blank with the keyword that starts a join.
+R4-10 | sql_joins | fill_blank | 3 | Fill in the blank with the keyword that introduces the joining condition.
+R4-11 | sql_joins | fill_blank | 3 | Fill in the blank with the table name before a column that exists in both tables.
+R4-12 | sql_joins | fill_blank | 3 | Fill in the blank with the join type that keeps every player, even without a team.
+R4-13 | sql_joins | fill_blank | 3 | Fill in the blank with the alias that shortens a table name in a join.
+R4-14 | sql_joins | fill_blank | 3 | Fill in the blank with the second table in a query that shows each player with the base of the team.
+R4-15 | sql_joins | correct_data_structure | 3 | Choose the table design where each team has one row and each player has the id of the team.
+R4-16 | sql_joins | correct_data_structure | 3 | Choose the key that links an order to the customer who made it.
+R4-17 | sql_joins | correct_module | 3 | Choose the join that answers: which players have no team (LEFT JOIN with a NULL check).
+R4-18 | sql_joins | predict_output | 3 | Predict the rows returned by an INNER JOIN of two small tables.
+R4-19 | sql_joins | predict_output | 3 | Predict the number of rows returned by an INNER JOIN where one team has two players.
+R4-20 | sql_joins | predict_output | 3 | Predict the rows returned by a LEFT JOIN where one row has no match (NULL columns appear).
+R4-21 | sql_joins | predict_output | 3 | Predict the rows returned by a join with a WHERE condition on the second table.
+R4-22 | sql_joins | predict_output | 3 | Predict the rows returned by a join of three tables.
+R4-23 | sql_joins | predict_output | 3 | Predict the rows returned by a join with ORDER BY.
+R4-24 | sql_joins | predict_output | 4 | Predict the rows returned by a join that uses aliases.
+R4-25 | sql_joins | find_error | 4 | Find the error: the ON condition is missing, so every row is paired with every row.
+R4-26 | sql_joins | find_error | 4 | Find the error: the column is ambiguous because both tables have it and no table name is written.
+R4-27 | sql_joins | find_error | 4 | Find the error: the join links the wrong columns, so the result is empty.
+R4-28 | sql_joins | find_error | 4 | Find the error: a WHERE condition on the second table cancels the effect of a LEFT JOIN.
+R4-29 | sql_joins | order_lines | 4 | Put the clauses in order: SELECT, FROM, JOIN, ON, WHERE (a five-line query).
+R4-30 | sql_joins | order_lines | 4 | Put the clauses in order: SELECT, FROM, LEFT JOIN, ON, ORDER BY.
+R4-31 | sql_select | multiple_choice | 3 | Choose the filter that shows only the Red team players (WHERE with a text value, after a join).
+R4-32 | sql_select | multiple_choice | 3 | Choose the way to show the name and the base of a team in one result (two columns from two tables).
+R4-33 | sql_select | fill_blank | 3 | Fill in the blank with the column that is used for sorting after a join.
+R4-34 | sql_select | fill_blank | 3 | Fill in the blank with the keyword that renames a joined column in the result.
+R4-35 | sql_select | correct_data_structure | 3 | Choose the column type of a foreign key that points to an integer primary key.
+R4-36 | sql_select | correct_data_structure | 3 | Choose the table design for a many-to-many link between players and games (a third table).
+R4-37 | sql_select | correct_module | 3 | Choose the statement that lists all the tables of the database that use a given key.
+R4-38 | sql_select | predict_output | 4 | Predict the rows returned by a join that selects two columns with the same name (the aliases tell them apart).
+R4-39 | sql_select | find_error | 4 | Find the error: an alias is defined in SELECT but used in the WHERE clause of the same query.
+R4-40 | sql_select | find_error | 4 | Find the error: the same table is used twice in a query with no alias.
+
+# ---- Region 5: Data Tunnels ----
+R5-01 | sql_aggregates | multiple_choice | 2 | Choose what an aggregate function does (it turns many rows into one value).
+R5-02 | sql_aggregates | multiple_choice | 2 | Choose which function gives the sum, which gives the average, and which gives the highest value.
+R5-03 | sql_aggregates | multiple_choice | 2 | Choose what COUNT(*) counts and what COUNT(column) counts (it skips NULL).
+R5-04 | sql_aggregates | multiple_choice | 2 | Choose how aggregate functions treat NULL values.
+R5-05 | sql_aggregates | multiple_choice | 3 | Choose what GROUP BY does (it forms groups of rows with the same value).
+R5-06 | sql_aggregates | fill_blank | 3 | Fill in the blank with the aggregate function that gives the average score.
+R5-07 | sql_aggregates | fill_blank | 3 | Fill in the blank with the column used in GROUP BY to count the players of each team.
+R5-08 | sql_aggregates | fill_blank | 3 | Fill in the blank with the keyword that filters the groups, not the rows (HAVING).
+R5-09 | sql_aggregates | fill_blank | 3 | Fill in the blank with the alias of a computed column.
+R5-10 | sql_aggregates | correct_data_structure | 3 | Choose the right column type or design for a column that stores a count that is never negative.
+R5-11 | sql_aggregates | correct_data_structure | 3 | Choose the right way to store a running total (a computed value in a query, not a stored column).
+R5-12 | sql_aggregates | correct_loop | 3 | Choose the right combination of GROUP BY and HAVING to find teams with more than one player.
+R5-13 | sql_aggregates | predict_output | 3 | Predict the value returned by SUM on a column with a NULL.
+R5-14 | sql_aggregates | predict_output | 3 | Predict the value returned by AVG on a column with a NULL (the NULL is skipped).
+R5-15 | sql_aggregates | predict_output | 3 | Predict the rows returned by GROUP BY with COUNT(*).
+R5-16 | sql_aggregates | predict_output | 3 | Predict the rows returned by GROUP BY with SUM.
+R5-17 | sql_aggregates | predict_output | 3 | Predict the rows returned by GROUP BY with HAVING.
+R5-18 | sql_aggregates | predict_output | 3 | Predict the value returned by MIN and MAX on a text column.
+R5-19 | sql_aggregates | find_error | 4 | Find the error: a column that is not in GROUP BY and not in an aggregate function is selected.
+R5-20 | sql_aggregates | find_error | 4 | Find the error: WHERE is used with an aggregate function, where HAVING is needed.
+R5-21 | sql_aggregates | find_error | 4 | Find the error: HAVING is written before GROUP BY.
+R5-22 | sql_aggregates | find_error | 4 | Find the error: COUNT(column) is used to count all rows but the column contains NULL.
+R5-23 | sql_aggregates | find_error | 4 | Find the error: AVG is used on a text column.
+R5-24 | sql_aggregates | order_lines | 4 | Put the clauses in order: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY.
+R5-25 | sql_subqueries | multiple_choice | 3 | Choose what a subquery is (a query inside another query).
+R5-26 | sql_subqueries | multiple_choice | 3 | Choose where a subquery can appear (in WHERE, in FROM, or in SELECT).
+R5-27 | sql_subqueries | multiple_choice | 3 | Choose what a subquery that returns one value allows (a comparison with the value).
+R5-28 | sql_subqueries | fill_blank | 3 | Fill in the blank with the keyword that tests membership of a list that a subquery returns (IN).
+R5-29 | sql_subqueries | fill_blank | 3 | Fill in the blank with the brackets that surround the subquery.
+R5-30 | sql_subqueries | correct_data_structure | 3 | Choose the design that is better: a subquery for the highest score, or a repeated manual number.
+R5-31 | sql_subqueries | correct_data_structure | 3 | Choose the query that finds players with a score above the average (a subquery with AVG).
+R5-32 | sql_subqueries | correct_loop | 3 | Choose the right combination for: the teams that have at least one player with a score above 85.
+R5-33 | sql_subqueries | predict_output | 4 | Predict the value returned by a subquery that selects the highest score.
+R5-34 | sql_subqueries | predict_output | 4 | Predict the rows returned by a query that uses WHERE score > (SELECT AVG(score) ...).
+R5-35 | sql_subqueries | predict_output | 4 | Predict the rows returned by a query that uses IN with a subquery.
+R5-36 | sql_subqueries | predict_output | 4 | Predict the rows returned by a query that uses NOT IN with a subquery.
+R5-37 | sql_subqueries | find_error | 4 | Find the error: a subquery returns more than one value where one is expected.
+R5-38 | sql_subqueries | find_error | 4 | Find the error: the subquery is missing its brackets.
+R5-39 | sql_subqueries | find_error | 4 | Find the error: the subquery selects two columns where one is needed for IN.
+R5-40 | sql_subqueries | order_lines | 4 | Put the clauses in order: the outer SELECT, WHERE, the inner SELECT, its FROM, its condition.
+
+# ---- Region 6: Bug Fortress ----
+R6-01 | sql_modify | multiple_choice | 3 | Choose what UPDATE does and why it needs a WHERE clause.
+R6-02 | sql_modify | multiple_choice | 3 | Choose what happens when DELETE has no WHERE clause (every row is removed).
+R6-03 | sql_modify | multiple_choice | 3 | Choose the difference between DELETE and DROP TABLE.
+R6-04 | sql_modify | multiple_choice | 3 | Choose what a transaction is, and what ROLLBACK does.
+R6-05 | sql_modify | fill_blank | 4 | Fill in the blank with the keyword that lists the new values in an UPDATE (SET).
+R6-06 | sql_modify | fill_blank | 4 | Fill in the blank with the condition that changes only the player with the id 2.
+R6-07 | sql_modify | fill_blank | 4 | Fill in the blank with the keyword that adds a row (INSERT INTO ... VALUES).
+R6-08 | sql_modify | correct_module | 4 | Choose the right statement for the task: remove one player by id (DELETE FROM with a WHERE).
+R6-09 | sql_modify | correct_data_structure | 4 | Choose the right constraint that stops a player from being saved without a name (NOT NULL).
+R6-10 | sql_modify | predict_output | 4 | Predict the table after an UPDATE with a WHERE condition that matches two rows.
+R6-11 | sql_modify | predict_output | 4 | Predict the table after a DELETE with a WHERE condition.
+R6-12 | sql_modify | predict_output | 4 | Predict the number of rows after an INSERT and a DELETE.
+R6-13 | sql_modify | predict_output | 4 | Predict what happens when an INSERT breaks a UNIQUE constraint (an error, and the row is not added).
+R6-14 | sql_modify | find_error | 4 | Find the error: an UPDATE has no WHERE clause, so every row changes.
+R6-15 | sql_modify | find_error | 4 | Find the error: an INSERT lists three columns but gives two values.
+R6-16 | sql_modify | find_error | 4 | Find the error: a text value in an INSERT is written without quotation marks.
+R6-17 | sql_modify | find_error | 4 | Find the error: a DELETE removes the wrong rows because of a misplaced condition.
+R6-18 | sql_modify | order_lines | 4 | Put the statements in order: BEGIN, UPDATE, check the result, COMMIT.
+R6-19 | sql_security | multiple_choice | 3 | Choose what an SQL injection is.
+R6-20 | sql_security | multiple_choice | 3 | Choose the safe way to put user input into a query (a parameter, not joined text).
+R6-21 | sql_security | multiple_choice | 3 | Choose why a constraint in the table is safer than a check only in the program.
+R6-22 | sql_security | multiple_choice | 3 | Choose what the principle of least privilege means for a database user.
+R6-23 | sql_security | fill_blank | 4 | Fill in the blank with the placeholder of a parameterised query.
+R6-24 | sql_security | fill_blank | 4 | Fill in the blank with the constraint that keeps values in a range (CHECK).
+R6-25 | sql_security | correct_module | 4 | Choose the right statement to give a user the right to read a table only (GRANT SELECT).
+R6-26 | sql_security | predict_output | 4 | Predict the query text that results when the input ' OR '1'='1 is joined into a login query.
+R6-27 | sql_security | predict_output | 4 | Predict the rows returned by a login query that was joined with a quote character in the user name.
+R6-28 | sql_security | find_error | 4 | Find the error: a query is built by joining a text typed by the user into the SQL.
+R6-29 | sql_security | find_error | 4 | Find the error: a password is stored as plain text in a column.
+R6-30 | sql_security | find_error | 4 | Find the error: the application connects with an administrator account for every request.
+R6-31 | sql_security | find_error | 4 | Find the error: a table has no primary key, so duplicate rows can be inserted.
+R6-32 | sql_security | order_lines | 4 | Put the steps in order: receive the input, check it, use a parameter in the query, run the query.
+R6-33 | fixing_code | fill_blank | 4 | Fill in the blank with the keyword that repairs a broken statement: UPDATE players ___ score = 5.
+R6-34 | fixing_code | correct_data_structure | 4 | Choose the table design that fixes a program storing a list of teams in one text column.
+R6-35 | fixing_code | predict_output | 4 | Predict the output of a repaired query after the broken condition was corrected.
+R6-36 | fixing_code | predict_output | 4 | Predict the output of a repaired query after the missing JOIN condition was added.
+R6-37 | fixing_code | find_error | 4 | Find the error: the first line of a short script creates a table with a misspelt type.
+R6-38 | fixing_code | find_error | 4 | Find the error: the second line of a short script inserts a text into a number column.
+R6-39 | fixing_code | find_error | 4 | Find the error: the third line of a short script selects a column that does not exist.
+R6-40 | fixing_code | find_error | 4 | Find the error: the last line of a short script uses WHERE with an aggregate function.

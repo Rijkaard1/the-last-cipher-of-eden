@@ -1,0 +1,5061 @@
+{
+ "note": "Made by spine.py check from spine_general.txt and spine_sql.txt. Do not edit by hand.",
+ "general": [
+  {
+   "id": "R0-01",
+   "region": 0,
+   "topic": "printing",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the name of the statement or function that shows text on the screen.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-02",
+   "region": 0,
+   "topic": "printing",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the symbol or word that starts a comment, which the computer ignores.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-03",
+   "region": 0,
+   "topic": "printing",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the statement that displays the greeting Hello, Eden on the screen.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-04",
+   "region": 0,
+   "topic": "printing",
+   "type": "predict_output",
+   "difficulty": 1,
+   "concept": "Predict the output of one print statement with a short text in quotation marks.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-05",
+   "region": 0,
+   "topic": "variables",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the word or symbol that stores a value under a name (creates a variable).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-06",
+   "region": 0,
+   "topic": "variables",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the line that stores the number 7 in a variable called level.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-07",
+   "region": 0,
+   "topic": "variables",
+   "type": "predict_output",
+   "difficulty": 1,
+   "concept": "Predict the output of a program that stores a number in a variable and then prints the variable.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-08",
+   "region": 0,
+   "topic": "conditions",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the keyword that starts a decision (the word if, or its equivalent).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-09",
+   "region": 0,
+   "topic": "conditions",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the correct way to write: if the score is greater than 10, print Pass.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-10",
+   "region": 0,
+   "topic": "conditions",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Given a condition that is false, choose which of two printed messages appears (the if part or the else part).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-01",
+   "region": 1,
+   "topic": "variables",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the rule for a valid variable name (it may not start with a digit or contain a space).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-02",
+   "region": 1,
+   "topic": "variables",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: what the equals sign does in an assignment (it stores the value on its right in the name on its left).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-03",
+   "region": 1,
+   "topic": "variables",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the valid variable name from four names, where the wrong ones start with a digit, contain a space or use a reserved word.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-04",
+   "region": 1,
+   "topic": "variables",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose what happens to the old value when a variable is assigned a new value.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-05",
+   "region": 1,
+   "topic": "variables",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the best name for a variable that stores a player's score (clear and spelled correctly).",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-06",
+   "region": 1,
+   "topic": "variables",
+   "type": "fill_blank",
+   "difficulty": 1,
+   "concept": "Fill in the blank to assign the value 10 to a variable called lives.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-07",
+   "region": 1,
+   "topic": "variables",
+   "type": "fill_blank",
+   "difficulty": 1,
+   "concept": "Fill in the blank so that the program adds 5 to an existing variable.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-08",
+   "region": 1,
+   "topic": "variables",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output after a variable is changed twice and then printed (the last value wins).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-09",
+   "region": 1,
+   "topic": "variables",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output of a program that copies one variable into another and then changes the first one.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-10",
+   "region": 1,
+   "topic": "variables",
+   "type": "find_error",
+   "difficulty": 2,
+   "concept": "Find the error: the program uses a variable name that was spelled differently (or in a different case) when it was created.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-11",
+   "region": 1,
+   "topic": "data_types",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the name of the type for whole numbers.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-12",
+   "region": 1,
+   "topic": "data_types",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the name of the type for text.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-13",
+   "region": 1,
+   "topic": "data_types",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the data type of the value 3.5 from four type names that look alike.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-14",
+   "region": 1,
+   "topic": "data_types",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the data type of the value \"42\" in quotation marks (it is text, not a number).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-15",
+   "region": 1,
+   "topic": "data_types",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the data type of the value true.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-16",
+   "region": 1,
+   "topic": "data_types",
+   "type": "fill_blank",
+   "difficulty": 1,
+   "concept": "Fill in the blank with the type name that fits a variable holding a whole number.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-17",
+   "region": 1,
+   "topic": "data_types",
+   "type": "fill_blank",
+   "difficulty": 1,
+   "concept": "Fill in the blank with a conversion function that turns the text \"5\" into the number 5.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-18",
+   "region": 1,
+   "topic": "data_types",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output when a number and a text that looks like a number are both printed.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-19",
+   "region": 1,
+   "topic": "data_types",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output of a conversion that turns a decimal number into a whole number (the decimal part is lost).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-20",
+   "region": 1,
+   "topic": "data_types",
+   "type": "find_error",
+   "difficulty": 2,
+   "concept": "Find the error: a text and a number are joined without converting the number first.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-21",
+   "region": 1,
+   "topic": "arithmetic",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the operator that gives the remainder of a division.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-22",
+   "region": 1,
+   "topic": "arithmetic",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the result of 8 + 2 * 3, where the multiplication comes first.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-23",
+   "region": 1,
+   "topic": "arithmetic",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the result of integer division, such as 9 divided by 2, where the decimal part is dropped.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-24",
+   "region": 1,
+   "topic": "arithmetic",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the expression that is equal to 15 percent of the variable total.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-25",
+   "region": 1,
+   "topic": "arithmetic",
+   "type": "fill_blank",
+   "difficulty": 1,
+   "concept": "Fill in the blank with the operator that gives the remainder of 17 divided 5.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-26",
+   "region": 1,
+   "topic": "arithmetic",
+   "type": "fill_blank",
+   "difficulty": 1,
+   "concept": "Fill in the blank with the brackets that make the addition happen before the multiplication.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-27",
+   "region": 1,
+   "topic": "arithmetic",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the shorthand operator that adds 1 to a variable.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-28",
+   "region": 1,
+   "topic": "arithmetic",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output of an expression that mixes addition, multiplication and brackets.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-29",
+   "region": 1,
+   "topic": "arithmetic",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output of a remainder operation such as 14 % 4.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-30",
+   "region": 1,
+   "topic": "arithmetic",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output of a division that gives a decimal result (or a whole result in an integer language).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-31",
+   "region": 1,
+   "topic": "arithmetic",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output of x += 3 followed by x *= 2.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-32",
+   "region": 1,
+   "topic": "arithmetic",
+   "type": "find_error",
+   "difficulty": 2,
+   "concept": "Find the error: the average of two numbers is wrong because the brackets are missing.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-33",
+   "region": 1,
+   "topic": "printing",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the symbol that marks the end of a text, or the quotation marks that surround a text.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-34",
+   "region": 1,
+   "topic": "printing",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the statement that prints the text Score: and then a number, as one line.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-35",
+   "region": 1,
+   "topic": "printing",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose how to print two values on the same line separated by a space.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-36",
+   "region": 1,
+   "topic": "printing",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the statement that prints an empty line.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-37",
+   "region": 1,
+   "topic": "printing",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank to print the value of a variable together with a text label.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-38",
+   "region": 1,
+   "topic": "printing",
+   "type": "correct_module",
+   "difficulty": 2,
+   "concept": "Choose the correct import or header that is needed before a certain printing or maths function can be used.",
+   "tags": [],
+   "rust": "a use line or a macro"
+  },
+  {
+   "id": "R1-39",
+   "region": 1,
+   "topic": "printing",
+   "type": "correct_module",
+   "difficulty": 2,
+   "concept": "Choose the correct function or method for reading a line of text typed by the user (or the nearest equivalent).",
+   "tags": [],
+   "rust": "reading from standard input"
+  },
+  {
+   "id": "R1-40",
+   "region": 1,
+   "topic": "printing",
+   "type": "find_error",
+   "difficulty": 2,
+   "concept": "Find the error: the closing quotation mark of a text is missing in a print statement.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-01",
+   "region": 2,
+   "topic": "conditions",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the word that means the other branch of an if statement.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-02",
+   "region": 2,
+   "topic": "conditions",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the comparison operator that means equal to (not the assignment operator).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-03",
+   "region": 2,
+   "topic": "conditions",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the comparison operator that means not equal to.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-04",
+   "region": 2,
+   "topic": "conditions",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the result of a comparison with two numbers, such as 5 >= 5.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-05",
+   "region": 2,
+   "topic": "conditions",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the result of combining two conditions with and, where one of them is false.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-06",
+   "region": 2,
+   "topic": "conditions",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the result of combining two conditions with or, where one of them is true.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-07",
+   "region": 2,
+   "topic": "conditions",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the comparison operator in: if the age is 18 or more.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-08",
+   "region": 2,
+   "topic": "conditions",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the keyword that joins two conditions so that both must be true.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-09",
+   "region": 2,
+   "topic": "conditions",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the keyword for a second condition checked after the first one failed (else if, elif).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-10",
+   "region": 2,
+   "topic": "conditions",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the operator that reverses a condition (not, !).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-11",
+   "region": 2,
+   "topic": "conditions",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output of an if and else statement with a number on the border (equal to the limit).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-12",
+   "region": 2,
+   "topic": "conditions",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output of an if, else if and else chain with three branches.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-13",
+   "region": 2,
+   "topic": "conditions",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output of a program with nested if statements.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-14",
+   "region": 2,
+   "topic": "conditions",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output when two conditions are joined with and and one is false.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-15",
+   "region": 2,
+   "topic": "conditions",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output of a condition that uses the remainder operator to test for an even number.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-16",
+   "region": 2,
+   "topic": "conditions",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: a single equals sign is used in a condition where a comparison is needed.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-17",
+   "region": 2,
+   "topic": "conditions",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: the branches of an else if chain are in the wrong order, so a later branch is never reached.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-18",
+   "region": 2,
+   "topic": "conditions",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: a condition compares a text with a number, so it is never true.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-19",
+   "region": 2,
+   "topic": "loops",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: what a loop does.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-20",
+   "region": 2,
+   "topic": "loops",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose how many times a loop runs when it counts from 0 up to, but not including, 4.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-21",
+   "region": 2,
+   "topic": "loops",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the last value that a counting loop prints (the end of the range is not included in some languages).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-22",
+   "region": 2,
+   "topic": "loops",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the loop that is best when the number of repetitions is known in advance.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-23",
+   "region": 2,
+   "topic": "loops",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose what the keyword that stops a loop early does (break).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-24",
+   "region": 2,
+   "topic": "loops",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose what the keyword that skips to the next round does (continue).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-25",
+   "region": 2,
+   "topic": "loops",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank to make a loop count from 1 to 5.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-26",
+   "region": 2,
+   "topic": "loops",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the condition that makes a while loop stop after three rounds.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-27",
+   "region": 2,
+   "topic": "loops",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the line that changes the counter so that a while loop does not run forever.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-28",
+   "region": 2,
+   "topic": "loops",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the step value that makes a loop count down by 2.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-29",
+   "region": 2,
+   "topic": "loops",
+   "type": "correct_loop",
+   "difficulty": 2,
+   "concept": "Choose the loop that prints the even numbers from 2 to 10.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-30",
+   "region": 2,
+   "topic": "loops",
+   "type": "correct_loop",
+   "difficulty": 2,
+   "concept": "Choose the loop that adds the numbers from 1 to 5 into a total.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-31",
+   "region": 2,
+   "topic": "loops",
+   "type": "correct_loop",
+   "difficulty": 2,
+   "concept": "Choose the loop that visits each item of a list without using an index.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-32",
+   "region": 2,
+   "topic": "loops",
+   "type": "correct_loop",
+   "difficulty": 2,
+   "concept": "Choose the loop that repeats until the user types the right password (the number of rounds is not known).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-33",
+   "region": 2,
+   "topic": "loops",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output of a loop that prints the counter on each round.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-34",
+   "region": 2,
+   "topic": "loops",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the final value of a total that is increased inside a loop.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-35",
+   "region": 2,
+   "topic": "loops",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the output of a loop that contains a continue statement.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-36",
+   "region": 2,
+   "topic": "loops",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of a loop that stops with a break statement.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-37",
+   "region": 2,
+   "topic": "loops",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of two nested loops that print a small pattern.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-38",
+   "region": 2,
+   "topic": "loops",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: a while loop never changes its counter, so it never ends.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-39",
+   "region": 2,
+   "topic": "loops",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: a loop is off by one, so the last item is missed.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-40",
+   "region": 2,
+   "topic": "loops",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: the total is set to zero inside the loop, so it is reset on every round.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-01",
+   "region": 3,
+   "topic": "functions",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose what the keyword that creates a function does, and what its name is followed by.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-02",
+   "region": 3,
+   "topic": "functions",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the difference between a parameter and an argument.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-03",
+   "region": 3,
+   "topic": "functions",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose what happens when a function has no return statement (nothing, or a null value, is given back).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-04",
+   "region": 3,
+   "topic": "functions",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the keyword that gives a value back from a function.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-05",
+   "region": 3,
+   "topic": "functions",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the parameter list of a function that adds two numbers.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-06",
+   "region": 3,
+   "topic": "functions",
+   "type": "correct_module",
+   "difficulty": 3,
+   "concept": "Choose the module or header that provides random numbers.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-07",
+   "region": 3,
+   "topic": "functions",
+   "type": "correct_module",
+   "difficulty": 3,
+   "concept": "Choose the function that gives the largest of several numbers (a built-in or library function).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-08",
+   "region": 3,
+   "topic": "functions",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of a function that doubles its argument, called twice.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-09",
+   "region": 3,
+   "topic": "functions",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of a function that has a default value for a parameter, called without an argument.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-10",
+   "region": 3,
+   "topic": "functions",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of a function that changes a local variable with the same name as a global variable.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-11",
+   "region": 3,
+   "topic": "functions",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: a function prints its result but the caller expects a value to be returned.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-12",
+   "region": 3,
+   "topic": "functions",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: a function is called with the wrong number of arguments.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-13",
+   "region": 3,
+   "topic": "strings",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the result of reading the length of a text.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-14",
+   "region": 3,
+   "topic": "strings",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the result of changing a text to capital letters.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-15",
+   "region": 3,
+   "topic": "strings",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the index (or slice) that gives the first character of a text.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-16",
+   "region": 3,
+   "topic": "strings",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the method that removes spaces at the beginning and the end of a text.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-17",
+   "region": 3,
+   "topic": "strings",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the method that replaces one word of a text with another.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-18",
+   "region": 3,
+   "topic": "strings",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of taking a slice or substring of a text.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-19",
+   "region": 3,
+   "topic": "strings",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of joining two texts with a separator or of splitting a text at spaces.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-20",
+   "region": 3,
+   "topic": "strings",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of searching for a word inside a text (the index, or true or false).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-21",
+   "region": 3,
+   "topic": "strings",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: the program tries to change one character of a text that cannot be changed.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-22",
+   "region": 3,
+   "topic": "strings",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: an index that is too large is used on a text.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-23",
+   "region": 3,
+   "topic": "collections",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the value at index 0 of a list (the first item).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-24",
+   "region": 3,
+   "topic": "collections",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the length of a list after an item has been added.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-25",
+   "region": 3,
+   "topic": "collections",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose what the method that removes the last item of a list returns or does.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-26",
+   "region": 3,
+   "topic": "collections",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the method or function that adds an item at the end of a list.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-27",
+   "region": 3,
+   "topic": "collections",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the structure for a list of items that must stay in order and can be changed.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-28",
+   "region": 3,
+   "topic": "collections",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the structure that stores each value only once.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-29",
+   "region": 3,
+   "topic": "collections",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the structure that finds a value by its name (a key).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-30",
+   "region": 3,
+   "topic": "collections",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the structure that cannot be changed after it is made, such as a fixed pair of coordinates.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-31",
+   "region": 3,
+   "topic": "collections",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output after items are added to and removed from a list.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-32",
+   "region": 3,
+   "topic": "collections",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of a loop that prints each item of a list with its index.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-33",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 3,
+   "concept": "Put the lines in order: create a variable, read it in a condition, print a message (a three-line program).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-34",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 3,
+   "concept": "Put the lines in order: define a function, call it, print its result.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-35",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the lines in order: create an empty list, add two items in a loop, print the list.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-36",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the lines in order: ask for a name, build a greeting text, print the greeting.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-37",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the lines in order: set a total to zero, add values in a loop, print the total after the loop.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-38",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the lines in order: define a function with a parameter, return a changed value, print the result of a call.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-39",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the lines in order: create a list, sort it, print the first item.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-40",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the lines in order: set a counter, repeat while the counter is below a limit, change the counter, print the final value.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-01",
+   "region": 4,
+   "topic": "classes",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the difference between a class (the plan) and an object (one thing made from the plan).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-02",
+   "region": 4,
+   "topic": "classes",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose what the constructor of a class does and when it runs.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-03",
+   "region": 4,
+   "topic": "classes",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose what the keyword for the current object (self, this) refers to inside a method.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-04",
+   "region": 4,
+   "topic": "classes",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the keyword that creates a new object from a class.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-05",
+   "region": 4,
+   "topic": "classes",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the constructor line that stores a name in a field.",
+   "tags": [],
+   "rust": "a function new inside an impl block"
+  },
+  {
+   "id": "R4-06",
+   "region": 4,
+   "topic": "classes",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the call of a method on an object, written with a dot.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-07",
+   "region": 4,
+   "topic": "classes",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the best way to model a player who has a name, a score and a level (one class with three fields).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-08",
+   "region": 4,
+   "topic": "classes",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of a class whose constructor sets two fields and whose method prints one of them.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-09",
+   "region": 4,
+   "topic": "classes",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output after a method increases a field of an object, called twice.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-10",
+   "region": 4,
+   "topic": "classes",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output when two objects of the same class are created and only one is changed.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-11",
+   "region": 4,
+   "topic": "classes",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a method forgets the keyword for the current object and refers to a field as if it were a local variable.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-12",
+   "region": 4,
+   "topic": "classes",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: an object is used before it was created with the constructor.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-13",
+   "region": 4,
+   "topic": "classes",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the lines in order: define a class, give it a constructor, create an object from it.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-14",
+   "region": 4,
+   "topic": "classes",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the lines in order: create an object, call a method that changes it, print a field.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-15",
+   "region": 4,
+   "topic": "inheritance",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose what inheritance means (a class takes over the fields and methods of another class).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-16",
+   "region": 4,
+   "topic": "inheritance",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose which class is the parent (base class) in a given pair such as Animal and Dog.",
+   "tags": [],
+   "rust": "a trait and a struct that implements it"
+  },
+  {
+   "id": "R4-17",
+   "region": 4,
+   "topic": "inheritance",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose what the keyword for the parent class (super, base, parent) is used for.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-18",
+   "region": 4,
+   "topic": "inheritance",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose the best example of an is-a relationship, and the best example of a has-a relationship.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-19",
+   "region": 4,
+   "topic": "inheritance",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the syntax that makes a class inherit from another class.",
+   "tags": [],
+   "rust": "impl Trait for Type"
+  },
+  {
+   "id": "R4-20",
+   "region": 4,
+   "topic": "inheritance",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the call of the parent constructor inside the child constructor.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-21",
+   "region": 4,
+   "topic": "inheritance",
+   "type": "correct_module",
+   "difficulty": 3,
+   "concept": "Choose the code that overrides a method of the parent class in the child class.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-22",
+   "region": 4,
+   "topic": "inheritance",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output when a child class does not override a method of the parent (the parent version runs).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-23",
+   "region": 4,
+   "topic": "inheritance",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output when a child class overrides a method and an object of the child is used.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-24",
+   "region": 4,
+   "topic": "inheritance",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of a list of objects of different child classes whose methods are all called (polymorphism).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-25",
+   "region": 4,
+   "topic": "inheritance",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a child class overrides a method but with a different name, so the parent method still runs.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-26",
+   "region": 4,
+   "topic": "inheritance",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a child constructor does not call the parent constructor, so a parent field is never set.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-27",
+   "region": 4,
+   "topic": "encapsulation",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose the meaning of encapsulation (keeping the data of an object inside the object and controlling access to it).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-28",
+   "region": 4,
+   "topic": "encapsulation",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose the meaning of a private field (it can be used only inside its class).",
+   "tags": [],
+   "rust": "items are private unless marked pub"
+  },
+  {
+   "id": "R4-29",
+   "region": 4,
+   "topic": "encapsulation",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose the reason for a getter method instead of a public field.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-30",
+   "region": 4,
+   "topic": "encapsulation",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the keyword that makes a field private.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-31",
+   "region": 4,
+   "topic": "encapsulation",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the setter body that refuses a negative score.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-32",
+   "region": 4,
+   "topic": "encapsulation",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the call of a getter method on an object.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-33",
+   "region": 4,
+   "topic": "encapsulation",
+   "type": "correct_module",
+   "difficulty": 3,
+   "concept": "Choose the correct module, annotation or import that a class needs for a given feature (for example a list type used inside a class).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-34",
+   "region": 4,
+   "topic": "encapsulation",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the best way to store the items of an inventory inside a class (a list field, not many separate fields).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-35",
+   "region": 4,
+   "topic": "encapsulation",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the best way to give each object its own list of items (create the list in the constructor, not in the class body).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-36",
+   "region": 4,
+   "topic": "encapsulation",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the best data structure to count the objects created from a class (a shared counter, not an instance field).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-37",
+   "region": 4,
+   "topic": "encapsulation",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output of code that tries to read a private field from outside the class (what the language does).",
+   "tags": [],
+   "rust": "the compiler refuses a private field"
+  },
+  {
+   "id": "R4-38",
+   "region": 4,
+   "topic": "encapsulation",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output when a setter changes a field and a getter reads it back.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-39",
+   "region": 4,
+   "topic": "encapsulation",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a field that should be private is public, so code outside the class changes it to an invalid value.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-40",
+   "region": 4,
+   "topic": "encapsulation",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a setter does not check its argument, so the object can reach an invalid state.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-01",
+   "region": 5,
+   "topic": "sorting",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the number of swaps or comparisons needed to sort a very small list (three items) with a simple method.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-02",
+   "region": 5,
+   "topic": "sorting",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose which of two sorted lists shows the result of sorting the same numbers in descending order.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-03",
+   "region": 5,
+   "topic": "sorting",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the call of the built-in sort on a list.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-04",
+   "region": 5,
+   "topic": "sorting",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the comparison that makes a bubble sort swap two neighbours.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-05",
+   "region": 5,
+   "topic": "sorting",
+   "type": "correct_loop",
+   "difficulty": 3,
+   "concept": "Choose the loop that makes one pass of a bubble sort through the list.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-06",
+   "region": 5,
+   "topic": "sorting",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the list after one pass of a bubble sort.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-07",
+   "region": 5,
+   "topic": "sorting",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of sorting a list of texts (capital letters before lower-case letters in most languages).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-08",
+   "region": 5,
+   "topic": "sorting",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of sorting a list of numbers with a custom key (sort by the absolute value).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-09",
+   "region": 5,
+   "topic": "sorting",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a sort loop swaps the wrong items, so the list is not sorted.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-10",
+   "region": 5,
+   "topic": "sorting",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the lines in order: find the smallest item, swap it with the first position, repeat for the rest (selection sort steps).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-11",
+   "region": 5,
+   "topic": "searching",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose why a binary search needs a sorted list.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-12",
+   "region": 5,
+   "topic": "searching",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the number of steps a linear search needs in the worst case for a list of 100 items, compared with a binary search.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-13",
+   "region": 5,
+   "topic": "searching",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the line that moves the lower bound after the middle item was too small.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-14",
+   "region": 5,
+   "topic": "searching",
+   "type": "correct_loop",
+   "difficulty": 3,
+   "concept": "Choose the loop that searches a list for a target and stops at the first match.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-15",
+   "region": 5,
+   "topic": "searching",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of a linear search that returns the index of a target in a list.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-16",
+   "region": 5,
+   "topic": "searching",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of a binary search on a small sorted list (the indexes that are visited).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-17",
+   "region": 5,
+   "topic": "searching",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the middle index is computed wrongly, so the binary search misses an item.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-18",
+   "region": 5,
+   "topic": "searching",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the lines in order: set the bounds, find the middle, compare, move a bound (the body of a binary search).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-19",
+   "region": 5,
+   "topic": "errors",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose the name of the error that happens when a program divides by zero.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-20",
+   "region": 5,
+   "topic": "errors",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose what the try and catch (or try and except) construct does.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-21",
+   "region": 5,
+   "topic": "errors",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the keyword that handles an error in a try block.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-22",
+   "region": 5,
+   "topic": "errors",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the output of a try and catch around a division by zero, with a message printed in the handler.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-23",
+   "region": 5,
+   "topic": "errors",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output of a try, catch and finally, in which the finally part always runs.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-24",
+   "region": 5,
+   "topic": "errors",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the handler catches the wrong kind of error, so the program still crashes.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-25",
+   "region": 5,
+   "topic": "errors",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the handler is empty, so the error is hidden and the program continues with a wrong value.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-26",
+   "region": 5,
+   "topic": "errors",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a program converts a text typed by the user to a number without handling the error for a text that is not a number.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-27",
+   "region": 5,
+   "topic": "errors",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the program reads a file that does not exist and does not handle the failure.",
+   "tags": [],
+   "rust": "unwrap on a Result that is an error"
+  },
+  {
+   "id": "R5-28",
+   "region": 5,
+   "topic": "errors",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: an error is raised (thrown) but the message is not helpful because the name of the problem is missing.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-29",
+   "region": 5,
+   "topic": "data_handling",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose how to read a whole text file safely (open, read, close, or a construct that closes it automatically).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-30",
+   "region": 5,
+   "topic": "data_handling",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose the way to write a line to the end of a text file without erasing the old content (the append mode).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-31",
+   "region": 5,
+   "topic": "data_handling",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the mode that opens a file for reading.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-32",
+   "region": 5,
+   "topic": "data_handling",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the call that splits a line of a comma-separated file into its parts.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-33",
+   "region": 5,
+   "topic": "data_handling",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the best structure to count how often each word appears in a text (a dictionary or map).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-34",
+   "region": 5,
+   "topic": "data_handling",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the best structure for records that have a name and a score (a list of objects or a list of dictionaries).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-35",
+   "region": 5,
+   "topic": "data_handling",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the best structure for a lookup of a player by id (a map from the id to the player).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-36",
+   "region": 5,
+   "topic": "data_handling",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the best structure to remove the duplicate entries of a list while keeping the information (a set).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-37",
+   "region": 5,
+   "topic": "data_handling",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output of code that counts words in a list with a dictionary.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-38",
+   "region": 5,
+   "topic": "data_handling",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output of code that groups numbers into even and odd lists.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-39",
+   "region": 5,
+   "topic": "data_handling",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output of code that reads comma-separated text and sums one column.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-40",
+   "region": 5,
+   "topic": "data_handling",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a dictionary or map is changed while a loop is going through it.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-01",
+   "region": 6,
+   "topic": "debugging",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose the first step of debugging when a program gives a wrong result (reproduce it and read the error message).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-02",
+   "region": 6,
+   "topic": "debugging",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose what a stack trace (error report) shows (where the error happened and the calls that led to it).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-03",
+   "region": 6,
+   "topic": "debugging",
+   "type": "fill_blank",
+   "difficulty": 4,
+   "concept": "Fill in the blank with the statement that prints the value of a variable to check it while debugging.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-04",
+   "region": 6,
+   "topic": "debugging",
+   "type": "fill_blank",
+   "difficulty": 4,
+   "concept": "Fill in the blank with the assert (or check) that stops the program when a value is not what it should be.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-05",
+   "region": 6,
+   "topic": "debugging",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output of a loop that has an off-by-one mistake in its range.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-06",
+   "region": 6,
+   "topic": "debugging",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output of a function that changes a list that was passed in (the caller sees the change).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-07",
+   "region": 6,
+   "topic": "debugging",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output of code with a variable that is shadowed inside a block.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-08",
+   "region": 6,
+   "topic": "debugging",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a comparison uses the assignment operator in a condition.",
+   "tags": [],
+   "rust": "the compiler refuses the types"
+  },
+  {
+   "id": "R6-09",
+   "region": 6,
+   "topic": "debugging",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the wrong variable is returned from a function, so the result is the old value.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-10",
+   "region": 6,
+   "topic": "debugging",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the loop condition is never false because the variable is not changed.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-11",
+   "region": 6,
+   "topic": "debugging",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: integer division is used where a decimal result is needed, so the average is wrong.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-12",
+   "region": 6,
+   "topic": "debugging",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the program changes a list while it goes through it, so some items are skipped.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-13",
+   "region": 6,
+   "topic": "debugging",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the lines in order: describe the bug, find the cause with a print or a debugger, fix it, run the test again.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-14",
+   "region": 6,
+   "topic": "debugging",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the lines in order: write a failing test, change the code, run the test, see it pass.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-15",
+   "region": 6,
+   "topic": "security",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose why a password must never be stored as plain text.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-16",
+   "region": 6,
+   "topic": "security",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose the safest way to build a database query from user input (a parameter or placeholder, not text joining).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-17",
+   "region": 6,
+   "topic": "security",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose what an injection attack is (input that is treated as code).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-18",
+   "region": 6,
+   "topic": "security",
+   "type": "fill_blank",
+   "difficulty": 4,
+   "concept": "Fill in the blank with the placeholder that keeps user input out of a query text.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-19",
+   "region": 6,
+   "topic": "security",
+   "type": "correct_module",
+   "difficulty": 4,
+   "concept": "Choose the correct module or function for hashing a password (a hash function made for passwords, not a plain checksum).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-20",
+   "region": 6,
+   "topic": "security",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output when user input that contains a quotation mark is joined into a query text (the query changes).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-21",
+   "region": 6,
+   "topic": "security",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a program prints a secret (an API key) into a log file.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-22",
+   "region": 6,
+   "topic": "security",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a program trusts a number typed by the user as an array index without checking its range.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-23",
+   "region": 6,
+   "topic": "advanced",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose what a lambda (an anonymous function) is.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-24",
+   "region": 6,
+   "topic": "advanced",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose what a recursive function needs to stop (a base case).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-25",
+   "region": 6,
+   "topic": "advanced",
+   "type": "fill_blank",
+   "difficulty": 4,
+   "concept": "Fill in the blank with the base case of a recursive function that counts down.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-26",
+   "region": 6,
+   "topic": "advanced",
+   "type": "fill_blank",
+   "difficulty": 4,
+   "concept": "Fill in the blank with the expression that builds a new list by transforming each item (a comprehension, map or select).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-27",
+   "region": 6,
+   "topic": "advanced",
+   "type": "correct_module",
+   "difficulty": 4,
+   "concept": "Choose the module, library or feature that fits the task: measuring how long a piece of code takes.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-28",
+   "region": 6,
+   "topic": "advanced",
+   "type": "correct_data_structure",
+   "difficulty": 4,
+   "concept": "Choose the data structure for a queue of jobs where the oldest job is handled first.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-29",
+   "region": 6,
+   "topic": "advanced",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output of a recursive function that computes a factorial for a small number.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-30",
+   "region": 6,
+   "topic": "advanced",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output of a function that is passed to another function as an argument.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-31",
+   "region": 6,
+   "topic": "advanced",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output of a generator or iterator that gives three values one at a time (or of a closure that remembers a counter).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-32",
+   "region": 6,
+   "topic": "advanced",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a recursive function has no base case, so it ends with a stack overflow.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-33",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose which of several changes fixes a program that prints Hello, World with a spelling mistake in the function name.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-34",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "fill_blank",
+   "difficulty": 4,
+   "concept": "Fill in the blank with the missing line that makes a broken function return the sum of its list.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-35",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "correct_data_structure",
+   "difficulty": 4,
+   "concept": "Choose the correct data structure for the fix: a program that looks up a score for a name in a list of pairs should use a map instead.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-36",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output of a program after one wrong line was repaired.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-37",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the first line of a short program imports a module with the wrong name.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-38",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the second line of a short program mixes a text and a number without a conversion.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-39",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the loop line of a short program walks over a number instead of a list.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-40",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the last line of a short program does not print the result that the function returns.",
+   "tags": [],
+   "rust": ""
+  }
+ ],
+ "sql": [
+  {
+   "id": "R0-01",
+   "region": 0,
+   "topic": "sql_select",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the keyword that reads data from a table.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-02",
+   "region": 0,
+   "topic": "sql_select",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the word that names a table in a query (FROM).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-03",
+   "region": 0,
+   "topic": "sql_select",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: what a table, a row and a column are.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-04",
+   "region": 0,
+   "topic": "sql_select",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the symbol that starts a one-line comment in SQL.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-05",
+   "region": 0,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the query that shows every column of the table players.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-06",
+   "region": 0,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the query that shows only the column name of the table players.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-07",
+   "region": 0,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the meaning of the star in SELECT * FROM players.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-08",
+   "region": 0,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the word that keeps only the rows that match a condition (WHERE).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-09",
+   "region": 0,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 1,
+   "concept": "Predict the rows returned by SELECT name FROM players for a table of four rows.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R0-10",
+   "region": 0,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 1,
+   "concept": "Predict the rows returned by a query with a simple WHERE on the score column.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-01",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the order of the keywords in a simple query (SELECT, FROM, WHERE).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-02",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: what a primary key is.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-03",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the symbol that ends a statement (the semicolon).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-04",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the comparison operator that means not equal (<> or !=).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-05",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the quotation marks that surround a text value (single quotes).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-06",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the value that stands for a missing entry (NULL).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-07",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the query that lists the names and the scores of all players.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-08",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the query that shows only the players of the Red team.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-09",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the query that shows the players whose score is more than 80.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-10",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the query that shows the players whose score is 80 or less.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-11",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the query that shows the player with the id 3.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-12",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the query that shows the names that start with the letter M (LIKE 'M%').",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-13",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the difference between a column name and a text value in a condition.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-14",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose what happens when the column name in a query is spelled wrongly (an error).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-15",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the query that lists the table in a readable order of columns (name first, then score).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-16",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose why the star is convenient but a list of columns is clearer.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-17",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the data type that fits a name, and the one that fits a score.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-18",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose what a table with no rows returns for SELECT * (an empty result).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-19",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 1,
+   "concept": "Fill in the blank with the keyword that names the table in a query.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-20",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 1,
+   "concept": "Fill in the blank with the column name to show only the team.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-21",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 1,
+   "concept": "Fill in the blank with the operator in WHERE score ___ 90 to find the players with exactly 90.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-22",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 1,
+   "concept": "Fill in the blank with the text value of the team Blue, written in quotation marks.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-23",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 1,
+   "concept": "Fill in the blank with the keyword that keeps only some rows.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-24",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 1,
+   "concept": "Fill in the blank with the pattern that finds names that end with the letter a.",
+   "tags": [
+    "close_choices"
+   ],
+   "rust": ""
+  },
+  {
+   "id": "R1-25",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the condition that finds the players whose score is missing (IS NULL).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-26",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the operator that finds the scores from 70 to 90 (BETWEEN).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-27",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "correct_module",
+   "difficulty": 2,
+   "concept": "Choose the function or keyword that counts the rows of a table (COUNT).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-28",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "correct_module",
+   "difficulty": 2,
+   "concept": "Choose the statement that creates a table with an id and a name.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-29",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the rows returned by a query that selects one column with a WHERE on text.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-30",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the rows returned by a query with a comparison of two numbers.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-31",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the number of rows returned by a query with a LIKE pattern.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-32",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the rows returned by a query on a column that contains a NULL (the NULL row is not matched by a comparison).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-33",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the value returned by SELECT COUNT(*) on a small table.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-34",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the rows returned by a query that uses the not equal operator.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-35",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the rows returned by a query with an IN list of three values.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-36",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the rows returned by a query with BETWEEN (both ends are included).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-37",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "find_error",
+   "difficulty": 2,
+   "concept": "Find the error: FROM is spelled wrongly.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-38",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "find_error",
+   "difficulty": 2,
+   "concept": "Find the error: a text value is written without quotation marks.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-39",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "find_error",
+   "difficulty": 2,
+   "concept": "Find the error: the condition compares a column with NULL using the equals sign.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R1-40",
+   "region": 1,
+   "topic": "sql_select",
+   "type": "find_error",
+   "difficulty": 2,
+   "concept": "Find the error: the keywords are in the wrong order, with WHERE before FROM.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-01",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the keyword that sorts the rows of a result (ORDER BY).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-02",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the query that sorts the players by score from the highest to the lowest.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-03",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the order of the rows when two players have the same score and a second sort column is given.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-04",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose what LIMIT 3 does to a result.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-05",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "multiple_choice",
+   "difficulty": 1,
+   "concept": "Choose the default direction of ORDER BY (ascending).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-06",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the query that shows the three best players (ORDER BY score DESC LIMIT 3).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-07",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the keyword that reverses the order (DESC).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-08",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the column that breaks a tie in the order.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-09",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the number of rows to skip in a query with OFFSET.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-10",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the clause that keeps only the first row of a sorted result.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-11",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "correct_loop",
+   "difficulty": 2,
+   "concept": "Choose the combination of conditions that finds players of the Red team with a score of 80 or more.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-12",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "correct_loop",
+   "difficulty": 2,
+   "concept": "Choose the combination of conditions that finds players from the Red team or the Blue team (the use of OR).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-13",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the rows returned by a query sorted by score descending.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-14",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the rows returned by a query sorted by name.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-15",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the rows returned by a query with ORDER BY and LIMIT 2.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-16",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the rows returned by a query with two sort columns.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-17",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the rows returned by a query sorted in the descending order when a NULL is in the column.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-18",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the row returned after ORDER BY with OFFSET 1.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-19",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: ORDER is written without BY.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-20",
+   "region": 2,
+   "topic": "sql_order",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: LIMIT is written before ORDER BY.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-21",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "quick",
+   "difficulty": 1,
+   "concept": "Recall: the keyword that joins two conditions so that both must be true (AND).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-22",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose which rows a query returns when its condition uses AND and one side is false.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-23",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the rows a query returns when its condition uses OR.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-24",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the meaning of NOT in a condition.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-25",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the difference between AND and OR when both are used without brackets (AND is worked out first).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-26",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the shortest condition that is equal to score >= 70 AND score <= 90 (BETWEEN).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-27",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the keyword that makes both conditions necessary.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-28",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the keyword that makes one of two conditions enough.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-29",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the brackets that make an OR condition work first.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-30",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the keyword that reverses a condition.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-31",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "correct_loop",
+   "difficulty": 2,
+   "concept": "Choose the right combination for a list of teams, using IN instead of repeated OR conditions.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-32",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "correct_loop",
+   "difficulty": 2,
+   "concept": "Choose the right condition for players whose name is not Mia and whose score is above 70.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-33",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the rows returned by a query that uses AND.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-34",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 2,
+   "concept": "Predict the rows returned by a query that uses OR.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-35",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the rows returned by a query that uses AND, OR and no brackets (the order of operations).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-36",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the rows returned by a query that uses NOT IN.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-37",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: AND and OR are mixed without brackets, so the query returns a wrong row.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-38",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: two conditions are written without AND or OR between them.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-39",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: the column name is repeated on both sides of OR in a way that is always true.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R2-40",
+   "region": 2,
+   "topic": "sql_select",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: a condition tests two values in one comparison, as in score = 80 OR 90.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-01",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the function that gives the number of characters of a text (LENGTH).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-02",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the function that changes a text to capital letters (UPPER).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-03",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the function that joins two texts (the || operator or CONCAT).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-04",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the function that takes a part of a text (SUBSTR).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-05",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the function that rounds a number (ROUND).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-06",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the function that gives the current date (the name depends on the system; use a common one).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-07",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the function that gives the length of the name.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-08",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the operator that joins the name and the team with a dash.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-09",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the number of decimal places in ROUND(score, ___).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-10",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "fill_blank",
+   "difficulty": 2,
+   "concept": "Fill in the blank with the function that replaces a word in a text (REPLACE).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-11",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "correct_module",
+   "difficulty": 3,
+   "concept": "Choose the right function for the task: remove the spaces at the start and end of a text (TRIM).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-12",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "correct_module",
+   "difficulty": 3,
+   "concept": "Choose the right function for the task: show NULL as the number 0 (COALESCE or IFNULL).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-13",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the right type for a column that stores a price with two decimals (DECIMAL).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-14",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the right type for a column that stores a date.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-15",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the right type for a column that stores true or false.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-16",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the value of UPPER(name) for a given row.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-17",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the value of LENGTH applied to a text with spaces.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-18",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the value of ROUND on a number such as 3.14159.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-19",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the value of SUBSTR(name, 1, 2).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-20",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the value of COALESCE on a column that contains NULL.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-21",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the rows returned when a function is used in the WHERE condition.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-22",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: a function name is spelled wrongly.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-23",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: the number of arguments of a function is wrong.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-24",
+   "region": 3,
+   "topic": "sql_functions",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: a text function is applied to a number column without conversion, and the result is not as expected.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-25",
+   "region": 3,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the keyword that removes repeated rows (DISTINCT).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-26",
+   "region": 3,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose how many rows SELECT DISTINCT team returns for a table with two teams.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-27",
+   "region": 3,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the keyword that removes duplicate teams.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-28",
+   "region": 3,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the alias keyword that gives a result column a new name (AS).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-29",
+   "region": 3,
+   "topic": "sql_select",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the right way to show each team only once together with a short alias.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-30",
+   "region": 3,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the rows returned by SELECT DISTINCT on a column with repeated values.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-31",
+   "region": 3,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the column names of a result that uses AS.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-32",
+   "region": 3,
+   "topic": "sql_select",
+   "type": "find_error",
+   "difficulty": 3,
+   "concept": "Find the error: DISTINCT is written after the column name instead of before it.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-33",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 3,
+   "concept": "Put the clauses in order: SELECT, FROM, WHERE, ORDER BY (a four-line query).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-34",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 3,
+   "concept": "Put the clauses in order: SELECT DISTINCT, FROM, WHERE, ORDER BY, LIMIT.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-35",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the clauses in order: SELECT with a function, FROM, WHERE, ORDER BY.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-36",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the statements in order: CREATE TABLE, INSERT a row, SELECT the row.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-37",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the clauses in order of a query with an alias: SELECT, AS, FROM, WHERE, ORDER BY.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-38",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the statements in order: INSERT two rows, then SELECT with ORDER BY.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-39",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the clauses in order of a query that shows the three best scores (SELECT, FROM, ORDER BY, LIMIT).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R3-40",
+   "region": 3,
+   "topic": "order_lines",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the clauses in order of a query that uses a function in SELECT, a WHERE filter, ORDER BY and LIMIT.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-01",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose why data is split into several tables (to avoid repeating information).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-02",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose what a foreign key is.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-03",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose what a JOIN does to the rows of two tables (it pairs rows that share a value).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-04",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the difference between INNER JOIN and LEFT JOIN (rows without a match).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-05",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the condition that links players to teams (ON players.team = teams.name).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-06",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose the result of an INNER JOIN when one player has no matching team.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-07",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose which table is kept in full by a LEFT JOIN.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-08",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose what happens when the same column name exists in both tables (the table name must be written before it).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-09",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the keyword that starts a join.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-10",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the keyword that introduces the joining condition.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-11",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the table name before a column that exists in both tables.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-12",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the join type that keeps every player, even without a team.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-13",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the alias that shortens a table name in a join.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-14",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the second table in a query that shows each player with the base of the team.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-15",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the table design where each team has one row and each player has the id of the team.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-16",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the key that links an order to the customer who made it.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-17",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "correct_module",
+   "difficulty": 3,
+   "concept": "Choose the join that answers: which players have no team (LEFT JOIN with a NULL check).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-18",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the rows returned by an INNER JOIN of two small tables.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-19",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the number of rows returned by an INNER JOIN where one team has two players.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-20",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the rows returned by a LEFT JOIN where one row has no match (NULL columns appear).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-21",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the rows returned by a join with a WHERE condition on the second table.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-22",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the rows returned by a join of three tables.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-23",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the rows returned by a join with ORDER BY.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-24",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the rows returned by a join that uses aliases.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-25",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the ON condition is missing, so every row is paired with every row.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-26",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the column is ambiguous because both tables have it and no table name is written.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-27",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the join links the wrong columns, so the result is empty.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-28",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a WHERE condition on the second table cancels the effect of a LEFT JOIN.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-29",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the clauses in order: SELECT, FROM, JOIN, ON, WHERE (a five-line query).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-30",
+   "region": 4,
+   "topic": "sql_joins",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the clauses in order: SELECT, FROM, LEFT JOIN, ON, ORDER BY.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-31",
+   "region": 4,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose the filter that shows only the Red team players (WHERE with a text value, after a join).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-32",
+   "region": 4,
+   "topic": "sql_select",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose the way to show the name and the base of a team in one result (two columns from two tables).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-33",
+   "region": 4,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the column that is used for sorting after a join.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-34",
+   "region": 4,
+   "topic": "sql_select",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the keyword that renames a joined column in the result.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-35",
+   "region": 4,
+   "topic": "sql_select",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the column type of a foreign key that points to an integer primary key.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-36",
+   "region": 4,
+   "topic": "sql_select",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the table design for a many-to-many link between players and games (a third table).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-37",
+   "region": 4,
+   "topic": "sql_select",
+   "type": "correct_module",
+   "difficulty": 3,
+   "concept": "Choose the statement that lists all the tables of the database that use a given key.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-38",
+   "region": 4,
+   "topic": "sql_select",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the rows returned by a join that selects two columns with the same name (the aliases tell them apart).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-39",
+   "region": 4,
+   "topic": "sql_select",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: an alias is defined in SELECT but used in the WHERE clause of the same query.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R4-40",
+   "region": 4,
+   "topic": "sql_select",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the same table is used twice in a query with no alias.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-01",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose what an aggregate function does (it turns many rows into one value).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-02",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose which function gives the sum, which gives the average, and which gives the highest value.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-03",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose what COUNT(*) counts and what COUNT(column) counts (it skips NULL).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-04",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "multiple_choice",
+   "difficulty": 2,
+   "concept": "Choose how aggregate functions treat NULL values.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-05",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose what GROUP BY does (it forms groups of rows with the same value).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-06",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the aggregate function that gives the average score.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-07",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the column used in GROUP BY to count the players of each team.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-08",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the keyword that filters the groups, not the rows (HAVING).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-09",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the alias of a computed column.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-10",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the right column type or design for a column that stores a count that is never negative.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-11",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the right way to store a running total (a computed value in a query, not a stored column).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-12",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "correct_loop",
+   "difficulty": 3,
+   "concept": "Choose the right combination of GROUP BY and HAVING to find teams with more than one player.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-13",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the value returned by SUM on a column with a NULL.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-14",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the value returned by AVG on a column with a NULL (the NULL is skipped).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-15",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the rows returned by GROUP BY with COUNT(*).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-16",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the rows returned by GROUP BY with SUM.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-17",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the rows returned by GROUP BY with HAVING.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-18",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "predict_output",
+   "difficulty": 3,
+   "concept": "Predict the value returned by MIN and MAX on a text column.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-19",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a column that is not in GROUP BY and not in an aggregate function is selected.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-20",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: WHERE is used with an aggregate function, where HAVING is needed.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-21",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: HAVING is written before GROUP BY.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-22",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: COUNT(column) is used to count all rows but the column contains NULL.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-23",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: AVG is used on a text column.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-24",
+   "region": 5,
+   "topic": "sql_aggregates",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the clauses in order: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-25",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose what a subquery is (a query inside another query).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-26",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose where a subquery can appear (in WHERE, in FROM, or in SELECT).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-27",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose what a subquery that returns one value allows (a comparison with the value).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-28",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the keyword that tests membership of a list that a subquery returns (IN).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-29",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "fill_blank",
+   "difficulty": 3,
+   "concept": "Fill in the blank with the brackets that surround the subquery.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-30",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the design that is better: a subquery for the highest score, or a repeated manual number.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-31",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "correct_data_structure",
+   "difficulty": 3,
+   "concept": "Choose the query that finds players with a score above the average (a subquery with AVG).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-32",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "correct_loop",
+   "difficulty": 3,
+   "concept": "Choose the right combination for: the teams that have at least one player with a score above 85.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-33",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the value returned by a subquery that selects the highest score.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-34",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the rows returned by a query that uses WHERE score > (SELECT AVG(score) ...).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-35",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the rows returned by a query that uses IN with a subquery.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-36",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the rows returned by a query that uses NOT IN with a subquery.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-37",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a subquery returns more than one value where one is expected.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-38",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the subquery is missing its brackets.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-39",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the subquery selects two columns where one is needed for IN.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R5-40",
+   "region": 5,
+   "topic": "sql_subqueries",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the clauses in order: the outer SELECT, WHERE, the inner SELECT, its FROM, its condition.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-01",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose what UPDATE does and why it needs a WHERE clause.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-02",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose what happens when DELETE has no WHERE clause (every row is removed).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-03",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose the difference between DELETE and DROP TABLE.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-04",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose what a transaction is, and what ROLLBACK does.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-05",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "fill_blank",
+   "difficulty": 4,
+   "concept": "Fill in the blank with the keyword that lists the new values in an UPDATE (SET).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-06",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "fill_blank",
+   "difficulty": 4,
+   "concept": "Fill in the blank with the condition that changes only the player with the id 2.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-07",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "fill_blank",
+   "difficulty": 4,
+   "concept": "Fill in the blank with the keyword that adds a row (INSERT INTO ... VALUES).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-08",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "correct_module",
+   "difficulty": 4,
+   "concept": "Choose the right statement for the task: remove one player by id (DELETE FROM with a WHERE).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-09",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "correct_data_structure",
+   "difficulty": 4,
+   "concept": "Choose the right constraint that stops a player from being saved without a name (NOT NULL).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-10",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the table after an UPDATE with a WHERE condition that matches two rows.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-11",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the table after a DELETE with a WHERE condition.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-12",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the number of rows after an INSERT and a DELETE.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-13",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict what happens when an INSERT breaks a UNIQUE constraint (an error, and the row is not added).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-14",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: an UPDATE has no WHERE clause, so every row changes.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-15",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: an INSERT lists three columns but gives two values.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-16",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a text value in an INSERT is written without quotation marks.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-17",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a DELETE removes the wrong rows because of a misplaced condition.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-18",
+   "region": 6,
+   "topic": "sql_modify",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the statements in order: BEGIN, UPDATE, check the result, COMMIT.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-19",
+   "region": 6,
+   "topic": "sql_security",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose what an SQL injection is.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-20",
+   "region": 6,
+   "topic": "sql_security",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose the safe way to put user input into a query (a parameter, not joined text).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-21",
+   "region": 6,
+   "topic": "sql_security",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose why a constraint in the table is safer than a check only in the program.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-22",
+   "region": 6,
+   "topic": "sql_security",
+   "type": "multiple_choice",
+   "difficulty": 3,
+   "concept": "Choose what the principle of least privilege means for a database user.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-23",
+   "region": 6,
+   "topic": "sql_security",
+   "type": "fill_blank",
+   "difficulty": 4,
+   "concept": "Fill in the blank with the placeholder of a parameterised query.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-24",
+   "region": 6,
+   "topic": "sql_security",
+   "type": "fill_blank",
+   "difficulty": 4,
+   "concept": "Fill in the blank with the constraint that keeps values in a range (CHECK).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-25",
+   "region": 6,
+   "topic": "sql_security",
+   "type": "correct_module",
+   "difficulty": 4,
+   "concept": "Choose the right statement to give a user the right to read a table only (GRANT SELECT).",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-26",
+   "region": 6,
+   "topic": "sql_security",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the query text that results when the input ' OR '1'='1 is joined into a login query.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-27",
+   "region": 6,
+   "topic": "sql_security",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the rows returned by a login query that was joined with a quote character in the user name.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-28",
+   "region": 6,
+   "topic": "sql_security",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a query is built by joining a text typed by the user into the SQL.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-29",
+   "region": 6,
+   "topic": "sql_security",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a password is stored as plain text in a column.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-30",
+   "region": 6,
+   "topic": "sql_security",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the application connects with an administrator account for every request.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-31",
+   "region": 6,
+   "topic": "sql_security",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: a table has no primary key, so duplicate rows can be inserted.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-32",
+   "region": 6,
+   "topic": "sql_security",
+   "type": "order_lines",
+   "difficulty": 4,
+   "concept": "Put the steps in order: receive the input, check it, use a parameter in the query, run the query.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-33",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "fill_blank",
+   "difficulty": 4,
+   "concept": "Fill in the blank with the keyword that repairs a broken statement: UPDATE players ___ score = 5.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-34",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "correct_data_structure",
+   "difficulty": 4,
+   "concept": "Choose the table design that fixes a program storing a list of teams in one text column.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-35",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output of a repaired query after the broken condition was corrected.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-36",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "predict_output",
+   "difficulty": 4,
+   "concept": "Predict the output of a repaired query after the missing JOIN condition was added.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-37",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the first line of a short script creates a table with a misspelt type.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-38",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the second line of a short script inserts a text into a number column.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-39",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the third line of a short script selects a column that does not exist.",
+   "tags": [],
+   "rust": ""
+  },
+  {
+   "id": "R6-40",
+   "region": 6,
+   "topic": "fixing_code",
+   "type": "find_error",
+   "difficulty": 4,
+   "concept": "Find the error: the last line of a short script uses WHERE with an aggregate function.",
+   "tags": [],
+   "rust": ""
+  }
+ ]
+}

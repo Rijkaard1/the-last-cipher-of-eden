@@ -183,6 +183,13 @@ class ProgramTests(unittest.TestCase):
         self.assertEqual(program(twin, {"mode": "substitute", "find": "___"}), ("fail", ["ambiguous"]))
         self.assertEqual(program(q, {"mode": "substitute", "find": "###"})[0], "fail")
 
+    def test_the_choices_are_pieces_of_code(self):
+        q = mc(code="", choices=("for i in range(3): print(i)", "for i in range(1, 3): print(i)", "for i in range(4): print(i)", "print(3)"), correct=0)
+        entry = {"mode": "template", "template": "{choice}", "expected": "0 1 2"}
+        self.assertEqual(program(q, entry)[0], "pass")
+        self.assertEqual(program({**q, "correctIndex": 2}, entry)[0], "fail")
+        self.assertEqual(program(q, {"mode": "template", "template": "no marker"})[0], "fail")
+
     def test_put_the_lines_in_order(self):
         q = {"id": 3, "type": "OrderLines", "text": "Put the lines in order.", "lines": ["print(a + 1)", "a = 2"], "correctOrder": [1, 0], "hint": "h", "explanation": "e"}
         self.assertEqual(program(q, {"mode": "order", "expected": "3"})[0], "pass")
@@ -243,7 +250,7 @@ class FilesTests(unittest.TestCase):
             ids = {str(q["id"]) for q in (vq.load_questions(lang) or [])}
             for key, entry in vq.load_entries(lang).items():
                 self.assertIn(key, ids, f"{lang}: entry {key}")
-                self.assertIn(entry["mode"], {"stdout", "sql", "compile_fails", "runtime_fails", "substitute", "order", "review"})
+                self.assertIn(entry["mode"], {"stdout", "sql", "compile_fails", "runtime_fails", "substitute", "template", "order", "review"})
 
 
 if __name__ == "__main__":

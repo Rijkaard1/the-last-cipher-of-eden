@@ -58,6 +58,8 @@ public sealed class ContentFixture : IAsyncLifetime
 public sealed class ContentApiTests(ContentFixture fx) : IClassFixture<ContentFixture>
 {
     private static readonly string Folder = ContentFixture.ContentFolder;
+    private static readonly Lazy<ContentPackage> Shipped = new(() => QuestionFileReader.ReadFolder(Folder));
+    private static int ShippedCount(string language) => Shipped.Value.Languages.Single(l => l.Language == language).Questions.Count;
 
     private async Task<T> Scalar<T>(string sql, params (string Name, object Value)[] args)
     {
@@ -78,7 +80,7 @@ public sealed class ContentApiTests(ContentFixture fx) : IClassFixture<ContentFi
     // ---- the import when the server starts ----------------------------------------------------------------------------------------
 
     [FactIfDb]
-    public async Task The_server_imported_the_495_questions_and_the_9_final_programs_when_it_started()
+    public async Task The_server_imported_all_the_shipped_questions_and_the_9_final_programs_when_it_started()
     {
         await fx.WipeAsync();
         using (var server = new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
@@ -86,8 +88,8 @@ public sealed class ContentApiTests(ContentFixture fx) : IClassFixture<ContentFi
             b.UseEnvironment("Testing");
             b.UseSetting("ConnectionStrings:Default", PlayerFixture.Connection!);   // migrations and the content import are on by default
         })) server.CreateClient();
-        Assert.Equal(495, await Scalar<int>("SELECT count(*)::int FROM questions"));
-        Assert.Equal(55, await Scalar<int>("SELECT count(*)::int FROM questions q JOIN languages l ON l.id = q.language_id WHERE l.code = 'python'"));
+        Assert.Equal(Shipped.Value.QuestionCount, await Scalar<int>("SELECT count(*)::int FROM questions"));
+        Assert.Equal(ShippedCount("python"), await Scalar<int>("SELECT count(*)::int FROM questions q JOIN languages l ON l.id = q.language_id WHERE l.code = 'python'"));
         Assert.Equal(9, await Scalar<int>("SELECT count(*)::int FROM programs WHERE kind = 'final'"));
         Assert.Equal(0, await Scalar<int>("SELECT count(*)::int FROM questions WHERE content_version <> 1 OR NOT active"));
         Assert.Equal("HOPE-5040", await Scalar<string>("SELECT p.passcode FROM programs p JOIN languages l ON l.id = p.language_id WHERE l.code = 'python'"));
@@ -102,8 +104,8 @@ public sealed class ContentApiTests(ContentFixture fx) : IClassFixture<ContentFi
         var package = QuestionFileReader.ReadFolder(Folder);
         var report = await new ContentImporter(fx.Data!).ImportAsync(package, ContentImporter.ReadManifest(Folder));
         Assert.Equal(0, report.Changed);
-        Assert.All(report.Languages, l => Assert.Equal(55, l.Unchanged));
-        Assert.Equal(495, await Scalar<int>("SELECT count(*)::int FROM questions"));
+        Assert.All(report.Languages, l => Assert.Equal(ShippedCount(l.Language), l.Unchanged));
+        Assert.Equal(Shipped.Value.QuestionCount, await Scalar<int>("SELECT count(*)::int FROM questions"));
     }
 
     [FactIfDb]
@@ -126,7 +128,7 @@ public sealed class ContentApiTests(ContentFixture fx) : IClassFixture<ContentFi
         Assert.Equal(7, only.GetProperty("id").GetInt32());
         Assert.EndsWith("(corrected)", only.GetProperty("explanation").GetString());
         Assert.Equal(JsonValueKind.Null, since1.GetProperty("finalChallenge").ValueKind);   // the program did not change
-        Assert.Equal(55, (await Get("/content/questions/java")).GetProperty("questions").GetArrayLength());
+        Assert.Equal(ShippedCount("java"), (await Get("/content/questions/java")).GetProperty("questions").GetArrayLength());
     }
 
     [FactIfDb]
@@ -138,14 +140,14 @@ public sealed class ContentApiTests(ContentFixture fx) : IClassFixture<ContentFi
         file.Questions.RemoveAll(q => q.Id == 55);
         await new ContentImporter(fx.Data!).ImportAsync(package, new ContentManifest { ContentVersion = 3 }, deactivateMissing: true);
 
-        Assert.Equal(55, await Scalar<int>("SELECT count(*)::int FROM questions q JOIN languages l ON l.id = q.language_id WHERE l.code = 'rust'"));   // still there
+        Assert.Equal(ShippedCount("rust"), await Scalar<int>("SELECT count(*)::int FROM questions q JOIN languages l ON l.id = q.language_id WHERE l.code = 'rust'"));   // still there
         Assert.False(await Scalar<bool>("SELECT active FROM questions q JOIN languages l ON l.id = q.language_id WHERE l.code = 'rust' AND source_id = 55"));
 
         await Release("rust");
         var slice = await Get("/content/questions/rust?since=2");
         Assert.Equal(55, Assert.Single(slice.GetProperty("removed").EnumerateArray().ToList()).GetInt32());
         Assert.Equal(0, slice.GetProperty("questions").GetArrayLength());
-        Assert.Equal(54, (await Get("/content/questions/rust")).GetProperty("questions").GetArrayLength());
+        Assert.Equal(ShippedCount("rust") - 1, (await Get("/content/questions/rust")).GetProperty("questions").GetArrayLength());
 
         // putting it back switches it on again
         await new ContentImporter(fx.Data!).ImportAsync(QuestionFileReader.ReadFolder(Folder), new ContentManifest { ContentVersion = 4 });
@@ -198,8 +200,8 @@ public sealed class ContentApiTests(ContentFixture fx) : IClassFixture<ContentFi
         Assert.Equal("python", body.GetProperty("language").GetString());
         Assert.Equal(0, body.GetProperty("since").GetInt32());
         var questions = body.GetProperty("questions").EnumerateArray().ToList();
-        Assert.Equal(55, questions.Count);
-        Assert.Equal(Enumerable.Range(1, 55), questions.Select(q => q.GetProperty("id").GetInt32()));
+        Assert.Equal(ShippedCount("python"), questions.Count);
+        Assert.Equal(Shipped.Value.Languages.Single(l => l.Language == "python").Questions.Select(q => q.Id).OrderBy(x => x), questions.Select(q => q.GetProperty("id").GetInt32()));
 
         var q5 = questions.Single(q => q.GetProperty("id").GetInt32() == 5);
         Assert.Equal("CorrectLoop", q5.GetProperty("type").GetString());
@@ -224,11 +226,16 @@ public sealed class ContentApiTests(ContentFixture fx) : IClassFixture<ContentFi
         foreach (var code in ContentCatalog.LanguageCodes)
         {
             var body = await Get("/content/questions/" + code);
-            Assert.Equal(55, body.GetProperty("questions").GetArrayLength());
+            Assert.Equal(ShippedCount(code), body.GetProperty("questions").GetArrayLength());
             Assert.All(body.GetProperty("questions").EnumerateArray(), q =>
             {
-                var choices = q.GetProperty("choices").GetArrayLength();
-                Assert.InRange(q.GetProperty("correctIndex").GetInt32(), 0, choices - 1);
+                if (q.GetProperty("type").GetString() == "OrderLines")
+                    Assert.Equal(q.GetProperty("lines").GetArrayLength(), q.GetProperty("correctOrder").GetArrayLength());   // lines to put in order have no choices
+                else
+                {
+                    var choices = q.GetProperty("choices").GetArrayLength();
+                    Assert.InRange(q.GetProperty("correctIndex").GetInt32(), 0, choices - 1);
+                }
                 Assert.False(string.IsNullOrWhiteSpace(q.GetProperty("explanation").GetString()));
             });
             Assert.True(body.GetProperty("finalChallenge").GetProperty("errors").GetArrayLength() >= 3);
@@ -311,7 +318,7 @@ public sealed class ContentUnlockAllTests
         });
         var response = await factory.CreateClient().GetAsync("/api/v1/content/questions/cpp");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Equal(55, (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("questions").GetArrayLength());
+        Assert.Equal(QuestionFileReader.ReadFolder(ContentFixture.ContentFolder).Languages.Single(l => l.Language == "cpp").Questions.Count, (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("questions").GetArrayLength());
     }
 }
 

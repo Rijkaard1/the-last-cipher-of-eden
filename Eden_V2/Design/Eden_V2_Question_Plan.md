@@ -102,7 +102,7 @@ Each question names the language only through its code, so a student can see how
 
 1. **Formal English**, including the explanation and hint (the game text rule).
 2. Exactly **one correct choice**; no "all of the above".
-3. Four choices, all of similar length; the correct one is the longest in no more than about a quarter of the questions.
+3. Four choices, all of similar length; the correct one is strictly the longest choice in no more than 35% of the questions of a file (chance alone gives about 25%; equal lengths do not count).
 4. The correct answer is placed in A, B, C, D equally often in each file (25% each, plus or minus 3%).
 5. Wrong choices must be mistakes a student really makes, not jokes.
 6. Every question has an **explanation** (one or two sentences) and a **hint**. The hint must help without giving the answer.
@@ -144,8 +144,8 @@ topic statistics comparable.
 | Q2 | Importer: accept `FillBlank` and `PredictOutput` (D2); add the Typo Moth marker `tags` (D3). **Done 19 Dec 2026** (migration 005) | Server change, tests |
 | Q3 | Write the checker `verify_questions.py` (in `Content/tools`) and the `verify` files. **Done 19 Dec 2026**: 249 of the 495 old questions are checked by running their code, with no error; the other 246 are marked review | Checker passes on the old questions |
 | Q4 | Re-sort the reusable questions by topic and fix their quality (answer positions, length, hints). **Done 19 Dec 2026**: 483 of 495 questions sit in a planned slot, the answers are balanced (25% each), every question has a hint; the longest-choice bias of the old questions (44 to 60%) is left, because the new questions dilute it (section 7, rule 3) | Files updated |
-| Q5 | Write the spine for the 250 slots | `Content/plan/spine.md` |
-| Q6 | **Wave 1**: Python, then Java and C# (about 600 new questions) | 3 languages released |
+| Q5 | Write the spine for the 250 slots. **Done 19 Dec 2026**: `Content/plan/spine_general.txt` and `spine_sql.txt` (250 concept slots each, checked against the blueprint by `spine.py`; 12 slots of region 1 are marked `close_choices` for the Typo Moth) | `Content/plan/spine_*.txt` |
+| Q6 | **Wave 1**: Python, then Java and C# (about 600 new questions). **Python done 19 Dec 2026** (198 new questions, 52 old ones placed in slots; every slot filled; 165 questions checked by running their code); Java and C# to do | 3 languages released |
 | Q7 | **Wave 2**: JavaScript, TypeScript, PHP (about 600) | released |
 | Q8 | **Wave 3**: C++, Rust, SQL (about 590) | released |
 | Q9 | Code Fixer programs (270) and Scorpion programs (27) | released with each wave |

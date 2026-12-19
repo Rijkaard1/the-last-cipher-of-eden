@@ -64,11 +64,14 @@ def main():
         detail.append((lang, rows))
         for q in qs:
             type_have[TYPE_FILE_TO_BP.get(q["type"], q["type"])] += 1
+            quality["hint"] += bool(q.get("hint"))
+            if q["type"] == "OrderLines":   # no choices: not counted for the place or the length of the answer
+                quality["hint_questions"] += 1
+                continue
             quality["questions"] += 1
             quality[f"correctIndex{q['correctIndex']}"] += 1
-            quality["hint"] += bool(q.get("hint"))
             ch = q["choices"]
-            quality["correct_is_longest"] += len(ch[q["correctIndex"]]) == max(map(len, ch))
+            quality["correct_is_longest"] += len(ch[q["correctIndex"]]) > max(l for i, l in enumerate(map(len, ch)) if i != q["correctIndex"])
     w(f"| **All 9** |  | **{grand_have}** | **{grand_need}** | **{grand_reuse}** | **{grand_resort}** | **{grand_need - grand_resort}** |\n")
     w("Both usable numbers are upper bounds: each question still has to be reread against the quality rules, and a question moved to another region may need a harder or easier wording.\n")
     w("## Per region and language (have / usable / target)\n")
@@ -89,8 +92,8 @@ def main():
     n = quality["questions"] or 1
     w("## Quality of the questions that exist\n")
     w(f"- Position of the correct answer (A to D): {', '.join(f'{c}: {quality[f'correctIndex{i}'] * 100 // n}%' for i, c in enumerate('ABCD'))} (even would be 25% each)")
-    w(f"- Correct answer is also the longest choice: {quality['correct_is_longest'] * 100 // n}% (chance alone is about 25%)")
-    w(f"- Questions with a hint: {quality['hint'] * 100 // n}%")
+    w(f"- Correct answer is strictly the longest choice: {quality['correct_is_longest'] * 100 // n}% (more than 35% is a warning; chance alone is about 25%)")
+    w(f"- Questions with a hint: {quality['hint'] * 100 // (n + quality['hint_questions'])}%")
     open(os.path.join(HERE, "coverage_report.md"), "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
     print("\n".join(out))
 

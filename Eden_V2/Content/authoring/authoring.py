@@ -1,0 +1,54 @@
+"""Helpers to write the questions of one language slot by slot (step Q6 of the question plan).
+
+A file such as python/r4.py says, for each slot of the spine, the question for that slot:
+
+    from authoring import Q, OL
+    Q("R4-01", "Which statement describes a class?", right="A plan for making objects", wrong=["...", "...", "..."],
+      hint="...", why="...")
+
+`build.py <language>` reads every file of the folder, puts the old questions into their slots (assign_old.py), writes
+the new ones into ../questions/<language>.json (ids 100 + region * 100 + slot number) and the verify entries into
+../verify/<language>.json. The correct answer is given first; build.py moves it to a place that keeps A to D equally used.
+After a build run  python ../tools/verify_questions.py --lang <language>.
+"""
+import re
+
+FILE_TYPE = {"quick": "QuickQuestion", "multiple_choice": "MultipleChoice", "fill_blank": "FillBlank", "predict_output": "PredictOutput",
+             "find_error": "FindError", "correct_module": "CorrectModule", "correct_loop": "CorrectLoop",
+             "correct_data_structure": "CorrectDataStructure", "order_lines": "OrderLines"}
+DIFFICULTY_NAME = {1: "Beginner", 2: "Amateur", 3: "Professional", 4: "Legend"}
+ITEMS = {}
+
+
+def _add(item):
+    if item["slot"] in ITEMS:
+        raise ValueError(f"the slot {item['slot']} is written twice")
+    ITEMS[item["slot"]] = item
+
+
+def Q(slot, text, right, wrong, hint, why, code="", out=None, verify=None, find=None, d=None, tags=None):
+    """One question with choices.
+    right, wrong   the correct choice and the three wrong ones
+    hint, why      the hint and the explanation (formal English)
+    code           the code box ('___' marks the blank of a fill-in-the-blank question)
+    out            the output of the program when the blank is filled with the correct choice (fill_blank, and find_error with find)
+    find           find_error that asks for the fixing line: the buggy line in the code that the choices replace
+    verify         an entry for Content/verify/<language>.json, when the text does not decide it (see tools/verify_questions.py)
+    d              the difficulty, when it is not the one of the slot"""
+    _add({"slot": slot, "kind": "choice", "text": text, "right": right, "wrong": list(wrong), "hint": hint, "why": why, "code": code,
+          "out": out, "verify": verify, "find": find, "d": d, "tags": tags or []})
+
+
+def OL(slot, text, lines, hint, why, out=None, verify=None, d=None):
+    """A question that asks to put lines in order. `lines` are written in the CORRECT order; build.py scrambles them.
+    out is the output of the program when the lines are in the correct order; for steps that are not a program give
+    verify={"mode": "review", "by": "name"}."""
+    _add({"slot": slot, "kind": "order", "text": text, "lines": list(lines), "hint": hint, "why": why, "out": out, "verify": verify, "d": d})
+
+
+def type_name(slot_type):
+    return FILE_TYPE[slot_type]
+
+
+def clean(text):
+    return re.sub(r"\s+$", "", text.replace("\r", ""))

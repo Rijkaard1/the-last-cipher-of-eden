@@ -64,7 +64,7 @@ public sealed class OnlineApiTests(RunFixture fx) : IClassFixture<RunFixture>
             """, ("p", p.Id), ("r", region));
     });
 
-    private static object A(int seq, int qid, int? given, int ms, string? powerUp = null) => new { seq, questionId = qid, given, timeMs = ms, usedHint = false, powerUp };
+    private static object A(int seq, int qid, object? given, int ms, string? powerUp = null) => new { seq, questionId = qid, given, timeMs = ms, usedHint = false, powerUp };
 
     private static Dictionary<string, object?> RunBody(Guid id, string mode, int? region, string result, IEnumerable<object> answers, int band = 0, int? bugs = null, string? dailyDate = null, int durationSeconds = 600) => new()
     {
@@ -335,12 +335,25 @@ public sealed class OnlineApiTests(RunFixture fx) : IClassFixture<RunFixture>
     }
 
     // ---------------------------------------------------------------------------------------------------------------- the Daily Challenge
-    private static readonly Lazy<Dictionary<int, int>> ShippedCorrect = new(() =>
-        QuestionFileReader.ReadFolder(ContentFixture.ContentFolder).Languages.Single(l => l.Language == "python").Questions.ToDictionary(q => q.Id, q => int.Parse(q.CorrectJson)));
+    private static readonly Lazy<Dictionary<int, string>> ShippedCorrect = new(() =>
+        QuestionFileReader.ReadFolder(ContentFixture.ContentFolder).Languages.Single(l => l.Language == "python").Questions.ToDictionary(q => q.Id, q => q.CorrectJson));
+
+    /// <summary>The answer of a shipped question: the index of a choice, or the order of the lines for a question to put in order.</summary>
+    private static object ShippedGiven(int id, bool right)
+    {
+        var json = ShippedCorrect.Value[id];
+        if (json.StartsWith('['))
+        {
+            var order = System.Text.Json.JsonSerializer.Deserialize<int[]>(json)!;
+            return right ? order : order.Reverse().ToArray();
+        }
+        var index = int.Parse(json);
+        return right ? index : (index + 1) % 4;
+    }
 
     /// <summary>The questions of the Daily Challenge answered rightly (the synthetic questions have the right answer 1, the shipped ones are read from the files).</summary>
     private static IEnumerable<object> DailyAnswers(IEnumerable<int> ids, int ms = 5000, bool right = true) =>
-        ids.Select((id, i) => A(i + 1, id, id >= 1000 ? (right ? 1 : 0) : (right ? ShippedCorrect.Value[id] : (ShippedCorrect.Value[id] + 1) % 4), ms));
+        ids.Select((id, i) => A(i + 1, id, id >= 1000 ? (right ? 1 : 0) : ShippedGiven(id, right), ms));
 
     private static string Today() => DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7)).ToString("yyyy-MM-dd");
 

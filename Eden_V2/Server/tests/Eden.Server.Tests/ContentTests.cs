@@ -200,13 +200,19 @@ public class ShippedContentTests
     private static readonly Lazy<ContentPackage> Package = new(() => QuestionFileReader.ReadFolder(Folder));
 
     [Fact]
-    public void The_495_questions_and_9_final_programs_are_read_without_an_error()
+    public void The_shipped_questions_and_9_final_programs_are_read_without_an_error()
     {
         Assert.False(Package.Value.HasErrors, string.Join("\n", Package.Value.Issues.Where(i => i.IsError)));
         Assert.Equal(9, Package.Value.Languages.Count);
-        Assert.Equal(495, Package.Value.QuestionCount);
+        Assert.True(Package.Value.QuestionCount >= 495);   // the 495 of version 1 and the new questions of the waves
         Assert.All(Package.Value.Languages, l => Assert.NotNull(l.FinalChallenge));
-        Assert.All(Package.Value.Languages, l => Assert.Equal(Enumerable.Range(1, 55), l.Questions.Select(q => q.Id).OrderBy(x => x)));
+        Assert.All(Package.Value.Languages, l =>
+        {
+            var ids = l.Questions.Select(q => q.Id).ToList();
+            Assert.Equal(ids.Count, ids.Distinct().Count());
+            Assert.All(Enumerable.Range(1, 55), id => Assert.Contains(id, ids));   // the questions of version 1 keep their ids
+            Assert.All(ids, id => Assert.InRange(id, 1, 999));   // the ids from 1000 are the synthetic questions of the tests
+        });
         Assert.DoesNotContain(Package.Value.Issues, i => !i.IsError);   // formal English: no contraction
     }
 

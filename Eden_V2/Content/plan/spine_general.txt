@@ -1,0 +1,281 @@
+# Spine of the question bank, profile 'general' (step Q5). One line for each question of one language.
+# Format: R<region>-<number> | topic | type | difficulty | concept.   Run: python spine.py check
+#
+# How to use a slot: write one question for the slot in the syntax of your language (Python, Java, C#, JavaScript, TypeScript,
+# PHP, C++ or Rust). The concept says WHAT is tested, not the wording. The topic, the type and the difficulty must stay as written.
+# [close_choices] means that the four answers must differ by one letter or symbol (3 characters at most); it is for the Typo Moth.
+#
+# Notes for the languages that differ:
+#   Rust:        regions 0 to 3 are the same ideas. In region 4, classes are structs with an impl block, inheritance is a trait that
+#                a struct implements, and encapsulation is privacy (items are private unless marked pub; fields are private).
+#                In region 5 the topic 'errors' uses Result, the question mark operator and unwrap. A [rust: ...] note on a slot
+#                gives the exact change.
+#   JavaScript, TypeScript, PHP: types are dynamic or optional. A slot about a type is about the value (typeof, gettype, an annotation).
+#   C++, Java, C#: the same ideas, with the types written in the code. In C++ the "module" is a header (#include).
+#   Python: a "module" is an import. A "switch" is not asked in regions 0 to 3.
+
+
+
+# ---- Region 0: Prologue (Eden Village) ----
+R0-01 | printing | quick | 1 | Recall: the name of the statement or function that shows text on the screen.
+R0-02 | printing | quick | 1 | Recall: the symbol or word that starts a comment, which the computer ignores.
+R0-03 | printing | multiple_choice | 1 | Choose the statement that displays the greeting Hello, Eden on the screen.
+R0-04 | printing | predict_output | 1 | Predict the output of one print statement with a short text in quotation marks.
+R0-05 | variables | quick | 1 | Recall: the word or symbol that stores a value under a name (creates a variable).
+R0-06 | variables | multiple_choice | 1 | Choose the line that stores the number 7 in a variable called level.
+R0-07 | variables | predict_output | 1 | Predict the output of a program that stores a number in a variable and then prints the variable.
+R0-08 | conditions | quick | 1 | Recall: the keyword that starts a decision (the word if, or its equivalent).
+R0-09 | conditions | multiple_choice | 1 | Choose the correct way to write: if the score is greater than 10, print Pass.
+R0-10 | conditions | multiple_choice | 1 | Given a condition that is false, choose which of two printed messages appears (the if part or the else part).
+
+# ---- Region 1: Garden Gate ----
+R1-01 | variables | quick | 1 | Recall: the rule for a valid variable name (it may not start with a digit or contain a space).
+R1-02 | variables | quick | 1 | Recall: what the equals sign does in an assignment (it stores the value on its right in the name on its left).
+R1-03 | variables | multiple_choice | 1 | Choose the valid variable name from four names, where the wrong ones start with a digit, contain a space or use a reserved word. [close_choices]
+R1-04 | variables | multiple_choice | 1 | Choose what happens to the old value when a variable is assigned a new value.
+R1-05 | variables | multiple_choice | 1 | Choose the best name for a variable that stores a player's score (clear and spelled correctly). [close_choices]
+R1-06 | variables | fill_blank | 1 | Fill in the blank to assign the value 10 to a variable called lives. [close_choices]
+R1-07 | variables | fill_blank | 1 | Fill in the blank so that the program adds 5 to an existing variable.
+R1-08 | variables | predict_output | 2 | Predict the output after a variable is changed twice and then printed (the last value wins).
+R1-09 | variables | predict_output | 2 | Predict the output of a program that copies one variable into another and then changes the first one.
+R1-10 | variables | find_error | 2 | Find the error: the program uses a variable name that was spelled differently (or in a different case) when it was created.
+R1-11 | data_types | quick | 1 | Recall: the name of the type for whole numbers.
+R1-12 | data_types | quick | 1 | Recall: the name of the type for text.
+R1-13 | data_types | multiple_choice | 1 | Choose the data type of the value 3.5 from four type names that look alike. [close_choices]
+R1-14 | data_types | multiple_choice | 1 | Choose the data type of the value "42" in quotation marks (it is text, not a number).
+R1-15 | data_types | multiple_choice | 1 | Choose the data type of the value true.
+R1-16 | data_types | fill_blank | 1 | Fill in the blank with the type name that fits a variable holding a whole number. [close_choices]
+R1-17 | data_types | fill_blank | 1 | Fill in the blank with a conversion function that turns the text "5" into the number 5.
+R1-18 | data_types | predict_output | 2 | Predict the output when a number and a text that looks like a number are both printed.
+R1-19 | data_types | predict_output | 2 | Predict the output of a conversion that turns a decimal number into a whole number (the decimal part is lost).
+R1-20 | data_types | find_error | 2 | Find the error: a text and a number are joined without converting the number first.
+R1-21 | arithmetic | quick | 1 | Recall: the operator that gives the remainder of a division.
+R1-22 | arithmetic | multiple_choice | 1 | Choose the result of 8 + 2 * 3, where the multiplication comes first. [close_choices]
+R1-23 | arithmetic | multiple_choice | 1 | Choose the result of integer division, such as 9 divided by 2, where the decimal part is dropped. [close_choices]
+R1-24 | arithmetic | multiple_choice | 1 | Choose the expression that is equal to 15 percent of the variable total. [close_choices]
+R1-25 | arithmetic | fill_blank | 1 | Fill in the blank with the operator that gives the remainder of 17 divided 5. [close_choices]
+R1-26 | arithmetic | fill_blank | 1 | Fill in the blank with the brackets that make the addition happen before the multiplication. [close_choices]
+R1-27 | arithmetic | fill_blank | 2 | Fill in the blank with the shorthand operator that adds 1 to a variable. [close_choices]
+R1-28 | arithmetic | predict_output | 2 | Predict the output of an expression that mixes addition, multiplication and brackets.
+R1-29 | arithmetic | predict_output | 2 | Predict the output of a remainder operation such as 14 % 4.
+R1-30 | arithmetic | predict_output | 2 | Predict the output of a division that gives a decimal result (or a whole result in an integer language).
+R1-31 | arithmetic | predict_output | 2 | Predict the output of x += 3 followed by x *= 2.
+R1-32 | arithmetic | find_error | 2 | Find the error: the average of two numbers is wrong because the brackets are missing.
+R1-33 | printing | quick | 1 | Recall: the symbol that marks the end of a text, or the quotation marks that surround a text.
+R1-34 | printing | multiple_choice | 1 | Choose the statement that prints the text Score: and then a number, as one line. [close_choices]
+R1-35 | printing | multiple_choice | 1 | Choose how to print two values on the same line separated by a space. [close_choices]
+R1-36 | printing | multiple_choice | 1 | Choose the statement that prints an empty line. [close_choices]
+R1-37 | printing | fill_blank | 2 | Fill in the blank to print the value of a variable together with a text label. [close_choices]
+R1-38 | printing | correct_module | 2 | Choose the correct import or header that is needed before a certain printing or maths function can be used. [rust: a use line or a macro]
+R1-39 | printing | correct_module | 2 | Choose the correct function or method for reading a line of text typed by the user (or the nearest equivalent). [rust: reading from standard input]
+R1-40 | printing | find_error | 2 | Find the error: the closing quotation mark of a text is missing in a print statement.
+
+# ---- Region 2: River of Loops ----
+R2-01 | conditions | quick | 1 | Recall: the word that means the other branch of an if statement.
+R2-02 | conditions | multiple_choice | 1 | Choose the comparison operator that means equal to (not the assignment operator).
+R2-03 | conditions | multiple_choice | 1 | Choose the comparison operator that means not equal to.
+R2-04 | conditions | multiple_choice | 1 | Choose the result of a comparison with two numbers, such as 5 >= 5.
+R2-05 | conditions | multiple_choice | 1 | Choose the result of combining two conditions with and, where one of them is false.
+R2-06 | conditions | multiple_choice | 2 | Choose the result of combining two conditions with or, where one of them is true.
+R2-07 | conditions | fill_blank | 2 | Fill in the blank with the comparison operator in: if the age is 18 or more.
+R2-08 | conditions | fill_blank | 2 | Fill in the blank with the keyword that joins two conditions so that both must be true.
+R2-09 | conditions | fill_blank | 2 | Fill in the blank with the keyword for a second condition checked after the first one failed (else if, elif).
+R2-10 | conditions | fill_blank | 2 | Fill in the blank with the operator that reverses a condition (not, !).
+R2-11 | conditions | predict_output | 2 | Predict the output of an if and else statement with a number on the border (equal to the limit).
+R2-12 | conditions | predict_output | 2 | Predict the output of an if, else if and else chain with three branches.
+R2-13 | conditions | predict_output | 2 | Predict the output of a program with nested if statements.
+R2-14 | conditions | predict_output | 2 | Predict the output when two conditions are joined with and and one is false.
+R2-15 | conditions | predict_output | 2 | Predict the output of a condition that uses the remainder operator to test for an even number.
+R2-16 | conditions | find_error | 3 | Find the error: a single equals sign is used in a condition where a comparison is needed.
+R2-17 | conditions | find_error | 3 | Find the error: the branches of an else if chain are in the wrong order, so a later branch is never reached.
+R2-18 | conditions | find_error | 3 | Find the error: a condition compares a text with a number, so it is never true.
+R2-19 | loops | quick | 1 | Recall: what a loop does.
+R2-20 | loops | multiple_choice | 2 | Choose how many times a loop runs when it counts from 0 up to, but not including, 4.
+R2-21 | loops | multiple_choice | 2 | Choose the last value that a counting loop prints (the end of the range is not included in some languages).
+R2-22 | loops | multiple_choice | 2 | Choose the loop that is best when the number of repetitions is known in advance.
+R2-23 | loops | multiple_choice | 2 | Choose what the keyword that stops a loop early does (break).
+R2-24 | loops | multiple_choice | 2 | Choose what the keyword that skips to the next round does (continue).
+R2-25 | loops | fill_blank | 2 | Fill in the blank to make a loop count from 1 to 5.
+R2-26 | loops | fill_blank | 2 | Fill in the blank with the condition that makes a while loop stop after three rounds.
+R2-27 | loops | fill_blank | 2 | Fill in the blank with the line that changes the counter so that a while loop does not run forever.
+R2-28 | loops | fill_blank | 2 | Fill in the blank with the step value that makes a loop count down by 2.
+R2-29 | loops | correct_loop | 2 | Choose the loop that prints the even numbers from 2 to 10.
+R2-30 | loops | correct_loop | 2 | Choose the loop that adds the numbers from 1 to 5 into a total.
+R2-31 | loops | correct_loop | 2 | Choose the loop that visits each item of a list without using an index.
+R2-32 | loops | correct_loop | 2 | Choose the loop that repeats until the user types the right password (the number of rounds is not known).
+R2-33 | loops | predict_output | 2 | Predict the output of a loop that prints the counter on each round.
+R2-34 | loops | predict_output | 2 | Predict the final value of a total that is increased inside a loop.
+R2-35 | loops | predict_output | 2 | Predict the output of a loop that contains a continue statement.
+R2-36 | loops | predict_output | 3 | Predict the output of a loop that stops with a break statement.
+R2-37 | loops | predict_output | 3 | Predict the output of two nested loops that print a small pattern.
+R2-38 | loops | find_error | 3 | Find the error: a while loop never changes its counter, so it never ends.
+R2-39 | loops | find_error | 3 | Find the error: a loop is off by one, so the last item is missed.
+R2-40 | loops | find_error | 3 | Find the error: the total is set to zero inside the loop, so it is reset on every round.
+
+# ---- Region 3: Library of Functions ----
+R3-01 | functions | multiple_choice | 2 | Choose what the keyword that creates a function does, and what its name is followed by.
+R3-02 | functions | multiple_choice | 2 | Choose the difference between a parameter and an argument.
+R3-03 | functions | multiple_choice | 2 | Choose what happens when a function has no return statement (nothing, or a null value, is given back).
+R3-04 | functions | fill_blank | 2 | Fill in the blank with the keyword that gives a value back from a function.
+R3-05 | functions | fill_blank | 2 | Fill in the blank with the parameter list of a function that adds two numbers.
+R3-06 | functions | correct_module | 3 | Choose the module or header that provides random numbers.
+R3-07 | functions | correct_module | 3 | Choose the function that gives the largest of several numbers (a built-in or library function).
+R3-08 | functions | predict_output | 3 | Predict the output of a function that doubles its argument, called twice.
+R3-09 | functions | predict_output | 3 | Predict the output of a function that has a default value for a parameter, called without an argument.
+R3-10 | functions | predict_output | 3 | Predict the output of a function that changes a local variable with the same name as a global variable.
+R3-11 | functions | find_error | 3 | Find the error: a function prints its result but the caller expects a value to be returned.
+R3-12 | functions | find_error | 3 | Find the error: a function is called with the wrong number of arguments.
+R3-13 | strings | multiple_choice | 2 | Choose the result of reading the length of a text.
+R3-14 | strings | multiple_choice | 2 | Choose the result of changing a text to capital letters.
+R3-15 | strings | fill_blank | 2 | Fill in the blank with the index (or slice) that gives the first character of a text.
+R3-16 | strings | fill_blank | 2 | Fill in the blank with the method that removes spaces at the beginning and the end of a text.
+R3-17 | strings | fill_blank | 3 | Fill in the blank with the method that replaces one word of a text with another.
+R3-18 | strings | predict_output | 3 | Predict the output of taking a slice or substring of a text.
+R3-19 | strings | predict_output | 3 | Predict the output of joining two texts with a separator or of splitting a text at spaces.
+R3-20 | strings | predict_output | 3 | Predict the output of searching for a word inside a text (the index, or true or false).
+R3-21 | strings | find_error | 3 | Find the error: the program tries to change one character of a text that cannot be changed.
+R3-22 | strings | find_error | 3 | Find the error: an index that is too large is used on a text.
+R3-23 | collections | multiple_choice | 2 | Choose the value at index 0 of a list (the first item).
+R3-24 | collections | multiple_choice | 2 | Choose the length of a list after an item has been added.
+R3-25 | collections | multiple_choice | 2 | Choose what the method that removes the last item of a list returns or does.
+R3-26 | collections | fill_blank | 3 | Fill in the blank with the method or function that adds an item at the end of a list.
+R3-27 | collections | correct_data_structure | 3 | Choose the structure for a list of items that must stay in order and can be changed.
+R3-28 | collections | correct_data_structure | 3 | Choose the structure that stores each value only once.
+R3-29 | collections | correct_data_structure | 3 | Choose the structure that finds a value by its name (a key).
+R3-30 | collections | correct_data_structure | 3 | Choose the structure that cannot be changed after it is made, such as a fixed pair of coordinates.
+R3-31 | collections | predict_output | 3 | Predict the output after items are added to and removed from a list.
+R3-32 | collections | predict_output | 3 | Predict the output of a loop that prints each item of a list with its index.
+R3-33 | order_lines | order_lines | 3 | Put the lines in order: create a variable, read it in a condition, print a message (a three-line program).
+R3-34 | order_lines | order_lines | 3 | Put the lines in order: define a function, call it, print its result.
+R3-35 | order_lines | order_lines | 4 | Put the lines in order: create an empty list, add two items in a loop, print the list.
+R3-36 | order_lines | order_lines | 4 | Put the lines in order: ask for a name, build a greeting text, print the greeting.
+R3-37 | order_lines | order_lines | 4 | Put the lines in order: set a total to zero, add values in a loop, print the total after the loop.
+R3-38 | order_lines | order_lines | 4 | Put the lines in order: define a function with a parameter, return a changed value, print the result of a call.
+R3-39 | order_lines | order_lines | 4 | Put the lines in order: create a list, sort it, print the first item.
+R3-40 | order_lines | order_lines | 4 | Put the lines in order: set a counter, repeat while the counter is below a limit, change the counter, print the final value.
+
+# ---- Region 4: Tower of Objects ----
+R4-01 | classes | multiple_choice | 2 | Choose the difference between a class (the plan) and an object (one thing made from the plan).
+R4-02 | classes | multiple_choice | 2 | Choose what the constructor of a class does and when it runs.
+R4-03 | classes | multiple_choice | 2 | Choose what the keyword for the current object (self, this) refers to inside a method.
+R4-04 | classes | fill_blank | 3 | Fill in the blank with the keyword that creates a new object from a class.
+R4-05 | classes | fill_blank | 3 | Fill in the blank with the constructor line that stores a name in a field. [rust: a function new inside an impl block]
+R4-06 | classes | fill_blank | 3 | Fill in the blank with the call of a method on an object, written with a dot.
+R4-07 | classes | correct_data_structure | 3 | Choose the best way to model a player who has a name, a score and a level (one class with three fields).
+R4-08 | classes | predict_output | 3 | Predict the output of a class whose constructor sets two fields and whose method prints one of them.
+R4-09 | classes | predict_output | 3 | Predict the output after a method increases a field of an object, called twice.
+R4-10 | classes | predict_output | 3 | Predict the output when two objects of the same class are created and only one is changed.
+R4-11 | classes | find_error | 4 | Find the error: a method forgets the keyword for the current object and refers to a field as if it were a local variable.
+R4-12 | classes | find_error | 4 | Find the error: an object is used before it was created with the constructor.
+R4-13 | classes | order_lines | 4 | Put the lines in order: define a class, give it a constructor, create an object from it.
+R4-14 | classes | order_lines | 4 | Put the lines in order: create an object, call a method that changes it, print a field.
+R4-15 | inheritance | multiple_choice | 2 | Choose what inheritance means (a class takes over the fields and methods of another class).
+R4-16 | inheritance | multiple_choice | 2 | Choose which class is the parent (base class) in a given pair such as Animal and Dog. [rust: a trait and a struct that implements it]
+R4-17 | inheritance | multiple_choice | 2 | Choose what the keyword for the parent class (super, base, parent) is used for.
+R4-18 | inheritance | multiple_choice | 3 | Choose the best example of an is-a relationship, and the best example of a has-a relationship.
+R4-19 | inheritance | fill_blank | 3 | Fill in the blank with the syntax that makes a class inherit from another class. [rust: impl Trait for Type]
+R4-20 | inheritance | fill_blank | 3 | Fill in the blank with the call of the parent constructor inside the child constructor.
+R4-21 | inheritance | correct_module | 3 | Choose the code that overrides a method of the parent class in the child class.
+R4-22 | inheritance | predict_output | 3 | Predict the output when a child class does not override a method of the parent (the parent version runs).
+R4-23 | inheritance | predict_output | 3 | Predict the output when a child class overrides a method and an object of the child is used.
+R4-24 | inheritance | predict_output | 3 | Predict the output of a list of objects of different child classes whose methods are all called (polymorphism).
+R4-25 | inheritance | find_error | 4 | Find the error: a child class overrides a method but with a different name, so the parent method still runs.
+R4-26 | inheritance | find_error | 4 | Find the error: a child constructor does not call the parent constructor, so a parent field is never set.
+R4-27 | encapsulation | multiple_choice | 3 | Choose the meaning of encapsulation (keeping the data of an object inside the object and controlling access to it).
+R4-28 | encapsulation | multiple_choice | 3 | Choose the meaning of a private field (it can be used only inside its class). [rust: items are private unless marked pub]
+R4-29 | encapsulation | multiple_choice | 3 | Choose the reason for a getter method instead of a public field.
+R4-30 | encapsulation | fill_blank | 3 | Fill in the blank with the keyword that makes a field private.
+R4-31 | encapsulation | fill_blank | 3 | Fill in the blank with the setter body that refuses a negative score.
+R4-32 | encapsulation | fill_blank | 3 | Fill in the blank with the call of a getter method on an object.
+R4-33 | encapsulation | correct_module | 3 | Choose the correct module, annotation or import that a class needs for a given feature (for example a list type used inside a class).
+R4-34 | encapsulation | correct_data_structure | 3 | Choose the best way to store the items of an inventory inside a class (a list field, not many separate fields).
+R4-35 | encapsulation | correct_data_structure | 3 | Choose the best way to give each object its own list of items (create the list in the constructor, not in the class body).
+R4-36 | encapsulation | correct_data_structure | 3 | Choose the best data structure to count the objects created from a class (a shared counter, not an instance field).
+R4-37 | encapsulation | predict_output | 4 | Predict the output of code that tries to read a private field from outside the class (what the language does). [rust: the compiler refuses a private field]
+R4-38 | encapsulation | predict_output | 4 | Predict the output when a setter changes a field and a getter reads it back.
+R4-39 | encapsulation | find_error | 4 | Find the error: a field that should be private is public, so code outside the class changes it to an invalid value.
+R4-40 | encapsulation | find_error | 4 | Find the error: a setter does not check its argument, so the object can reach an invalid state.
+
+# ---- Region 5: Data Tunnels ----
+R5-01 | sorting | multiple_choice | 2 | Choose the number of swaps or comparisons needed to sort a very small list (three items) with a simple method.
+R5-02 | sorting | multiple_choice | 2 | Choose which of two sorted lists shows the result of sorting the same numbers in descending order.
+R5-03 | sorting | fill_blank | 3 | Fill in the blank with the call of the built-in sort on a list.
+R5-04 | sorting | fill_blank | 3 | Fill in the blank with the comparison that makes a bubble sort swap two neighbours.
+R5-05 | sorting | correct_loop | 3 | Choose the loop that makes one pass of a bubble sort through the list.
+R5-06 | sorting | predict_output | 3 | Predict the list after one pass of a bubble sort.
+R5-07 | sorting | predict_output | 3 | Predict the output of sorting a list of texts (capital letters before lower-case letters in most languages).
+R5-08 | sorting | predict_output | 3 | Predict the output of sorting a list of numbers with a custom key (sort by the absolute value).
+R5-09 | sorting | find_error | 4 | Find the error: a sort loop swaps the wrong items, so the list is not sorted.
+R5-10 | sorting | order_lines | 4 | Put the lines in order: find the smallest item, swap it with the first position, repeat for the rest (selection sort steps).
+R5-11 | searching | multiple_choice | 2 | Choose why a binary search needs a sorted list.
+R5-12 | searching | multiple_choice | 2 | Choose the number of steps a linear search needs in the worst case for a list of 100 items, compared with a binary search.
+R5-13 | searching | fill_blank | 3 | Fill in the blank with the line that moves the lower bound after the middle item was too small.
+R5-14 | searching | correct_loop | 3 | Choose the loop that searches a list for a target and stops at the first match.
+R5-15 | searching | predict_output | 3 | Predict the output of a linear search that returns the index of a target in a list.
+R5-16 | searching | predict_output | 3 | Predict the output of a binary search on a small sorted list (the indexes that are visited).
+R5-17 | searching | find_error | 4 | Find the error: the middle index is computed wrongly, so the binary search misses an item.
+R5-18 | searching | order_lines | 4 | Put the lines in order: set the bounds, find the middle, compare, move a bound (the body of a binary search).
+R5-19 | errors | multiple_choice | 3 | Choose the name of the error that happens when a program divides by zero.
+R5-20 | errors | multiple_choice | 3 | Choose what the try and catch (or try and except) construct does.
+R5-21 | errors | fill_blank | 3 | Fill in the blank with the keyword that handles an error in a try block.
+R5-22 | errors | predict_output | 3 | Predict the output of a try and catch around a division by zero, with a message printed in the handler.
+R5-23 | errors | predict_output | 4 | Predict the output of a try, catch and finally, in which the finally part always runs.
+R5-24 | errors | find_error | 4 | Find the error: the handler catches the wrong kind of error, so the program still crashes.
+R5-25 | errors | find_error | 4 | Find the error: the handler is empty, so the error is hidden and the program continues with a wrong value.
+R5-26 | errors | find_error | 4 | Find the error: a program converts a text typed by the user to a number without handling the error for a text that is not a number.
+R5-27 | errors | find_error | 4 | Find the error: the program reads a file that does not exist and does not handle the failure. [rust: unwrap on a Result that is an error]
+R5-28 | errors | find_error | 4 | Find the error: an error is raised (thrown) but the message is not helpful because the name of the problem is missing.
+R5-29 | data_handling | multiple_choice | 3 | Choose how to read a whole text file safely (open, read, close, or a construct that closes it automatically).
+R5-30 | data_handling | multiple_choice | 3 | Choose the way to write a line to the end of a text file without erasing the old content (the append mode).
+R5-31 | data_handling | fill_blank | 3 | Fill in the blank with the mode that opens a file for reading.
+R5-32 | data_handling | fill_blank | 3 | Fill in the blank with the call that splits a line of a comma-separated file into its parts.
+R5-33 | data_handling | correct_data_structure | 3 | Choose the best structure to count how often each word appears in a text (a dictionary or map).
+R5-34 | data_handling | correct_data_structure | 3 | Choose the best structure for records that have a name and a score (a list of objects or a list of dictionaries).
+R5-35 | data_handling | correct_data_structure | 3 | Choose the best structure for a lookup of a player by id (a map from the id to the player).
+R5-36 | data_handling | correct_data_structure | 3 | Choose the best structure to remove the duplicate entries of a list while keeping the information (a set).
+R5-37 | data_handling | predict_output | 4 | Predict the output of code that counts words in a list with a dictionary.
+R5-38 | data_handling | predict_output | 4 | Predict the output of code that groups numbers into even and odd lists.
+R5-39 | data_handling | predict_output | 4 | Predict the output of code that reads comma-separated text and sums one column.
+R5-40 | data_handling | find_error | 4 | Find the error: a dictionary or map is changed while a loop is going through it.
+
+# ---- Region 6: Bug Fortress ----
+R6-01 | debugging | multiple_choice | 3 | Choose the first step of debugging when a program gives a wrong result (reproduce it and read the error message).
+R6-02 | debugging | multiple_choice | 3 | Choose what a stack trace (error report) shows (where the error happened and the calls that led to it).
+R6-03 | debugging | fill_blank | 4 | Fill in the blank with the statement that prints the value of a variable to check it while debugging.
+R6-04 | debugging | fill_blank | 4 | Fill in the blank with the assert (or check) that stops the program when a value is not what it should be.
+R6-05 | debugging | predict_output | 4 | Predict the output of a loop that has an off-by-one mistake in its range.
+R6-06 | debugging | predict_output | 4 | Predict the output of a function that changes a list that was passed in (the caller sees the change).
+R6-07 | debugging | predict_output | 4 | Predict the output of code with a variable that is shadowed inside a block.
+R6-08 | debugging | find_error | 4 | Find the error: a comparison uses the assignment operator in a condition. [rust: the compiler refuses the types]
+R6-09 | debugging | find_error | 4 | Find the error: the wrong variable is returned from a function, so the result is the old value.
+R6-10 | debugging | find_error | 4 | Find the error: the loop condition is never false because the variable is not changed.
+R6-11 | debugging | find_error | 4 | Find the error: integer division is used where a decimal result is needed, so the average is wrong.
+R6-12 | debugging | find_error | 4 | Find the error: the program changes a list while it goes through it, so some items are skipped.
+R6-13 | debugging | order_lines | 4 | Put the lines in order: describe the bug, find the cause with a print or a debugger, fix it, run the test again.
+R6-14 | debugging | order_lines | 4 | Put the lines in order: write a failing test, change the code, run the test, see it pass.
+R6-15 | security | multiple_choice | 3 | Choose why a password must never be stored as plain text.
+R6-16 | security | multiple_choice | 3 | Choose the safest way to build a database query from user input (a parameter or placeholder, not text joining).
+R6-17 | security | multiple_choice | 3 | Choose what an injection attack is (input that is treated as code).
+R6-18 | security | fill_blank | 4 | Fill in the blank with the placeholder that keeps user input out of a query text.
+R6-19 | security | correct_module | 4 | Choose the correct module or function for hashing a password (a hash function made for passwords, not a plain checksum).
+R6-20 | security | predict_output | 4 | Predict the output when user input that contains a quotation mark is joined into a query text (the query changes).
+R6-21 | security | find_error | 4 | Find the error: a program prints a secret (an API key) into a log file.
+R6-22 | security | find_error | 4 | Find the error: a program trusts a number typed by the user as an array index without checking its range.
+R6-23 | advanced | multiple_choice | 3 | Choose what a lambda (an anonymous function) is.
+R6-24 | advanced | multiple_choice | 3 | Choose what a recursive function needs to stop (a base case).
+R6-25 | advanced | fill_blank | 4 | Fill in the blank with the base case of a recursive function that counts down.
+R6-26 | advanced | fill_blank | 4 | Fill in the blank with the expression that builds a new list by transforming each item (a comprehension, map or select).
+R6-27 | advanced | correct_module | 4 | Choose the module, library or feature that fits the task: measuring how long a piece of code takes.
+R6-28 | advanced | correct_data_structure | 4 | Choose the data structure for a queue of jobs where the oldest job is handled first.
+R6-29 | advanced | predict_output | 4 | Predict the output of a recursive function that computes a factorial for a small number.
+R6-30 | advanced | predict_output | 4 | Predict the output of a function that is passed to another function as an argument.
+R6-31 | advanced | predict_output | 4 | Predict the output of a generator or iterator that gives three values one at a time (or of a closure that remembers a counter).
+R6-32 | advanced | find_error | 4 | Find the error: a recursive function has no base case, so it ends with a stack overflow.
+R6-33 | fixing_code | multiple_choice | 3 | Choose which of several changes fixes a program that prints Hello, World with a spelling mistake in the function name.
+R6-34 | fixing_code | fill_blank | 4 | Fill in the blank with the missing line that makes a broken function return the sum of its list.
+R6-35 | fixing_code | correct_data_structure | 4 | Choose the correct data structure for the fix: a program that looks up a score for a name in a list of pairs should use a map instead.
+R6-36 | fixing_code | predict_output | 4 | Predict the output of a program after one wrong line was repaired.
+R6-37 | fixing_code | find_error | 4 | Find the error: the first line of a short program imports a module with the wrong name.
+R6-38 | fixing_code | find_error | 4 | Find the error: the second line of a short program mixes a text and a number without a conversion.
+R6-39 | fixing_code | find_error | 4 | Find the error: the loop line of a short program walks over a number instead of a list.
+R6-40 | fixing_code | find_error | 4 | Find the error: the last line of a short program does not print the result that the function returns.
