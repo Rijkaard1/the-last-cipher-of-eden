@@ -4776,5 +4776,604 @@
       }
     ],
     "passcode": "HOPE-1296"
-  }
+  },
+  "fixerPrograms": [
+    {
+      "title": "The Short Count",
+      "description": "This program should print the sum of the numbers from 1 to 5. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "int total = 0;",
+        "for (int i = 1; i < 5; i++) {",
+        "    total += i;",
+        "}",
+        "Console.WriteLine(total);"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "for (int i = 2; i <= 5; i++) {",
+            "for (int i = 0; i < 5; i++) {",
+            "for (int i = 1; i <= 6; i++) {",
+            "for (int i = 1; i <= 5; i++) {"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The condition i < 5 stops the loop before the number 5 is added. The condition must allow the value 5, which is written i <= 5.",
+          "hint": "Count the numbers that the loop visits. Is the number 5 one of them?"
+        }
+      ]
+    },
+    {
+      "title": "The Missing Semicolon",
+      "description": "This program should print the word Hot, because the temperature is above 30. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "int temperature = 31;",
+        "if (temperature > 30) {",
+        "    Console.WriteLine(\"Hot\")",
+        "} else {",
+        "    Console.WriteLine(\"Mild\");",
+        "}"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "    Console.WriteLine(\"Hot\");",
+            "    Console.WriteLine(\"Hot\";",
+            "    Console.WriteLine(\"Hot\"):",
+            "    Console.WriteLine('Hot');"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "Every statement in C# ends with a semicolon. Without it, the compiler cannot find the end of the statement.",
+          "hint": "Look at the end of the line. What symbol finishes a statement in C#?"
+        }
+      ]
+    },
+    {
+      "title": "The Wrong Type",
+      "description": "This program should print the total price of three items that cost 12 each. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "int price = 12;",
+        "int quantity = 3;",
+        "string total = price * quantity;",
+        "Console.WriteLine(\"Total: \" + total);"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "int total = price + quantity;",
+            "int total = price * quantity;",
+            "int total = price / quantity;",
+            "int total = price * Quantity;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The product of two int values is an int. A string variable cannot hold a number, so the compiler refuses the line.",
+          "hint": "What type does the expression price * quantity have? The variable on the left must be able to hold it."
+        }
+      ]
+    },
+    {
+      "title": "The Letter Case",
+      "description": "This program should print the word Accepted, because the answer is Yes in any combination of capital and small letters. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "string answer = \"Yes\";",
+        "if (answer == \"yes\") {",
+        "    Console.WriteLine(\"Accepted\");",
+        "} else {",
+        "    Console.WriteLine(\"Refused\");",
+        "}"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "if (answer.ToLower() == \"Yes\") {",
+            "if (answer.ToUpper() == \"yes\") {",
+            "if (answer.ToLower() == \"yes\") {",
+            "if (answer.ToLower = \"yes\") {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The operator == compares the letters exactly, so Yes and yes are different. The method ToLower() changes the answer to small letters before the comparison.",
+          "hint": "The text has a capital letter. Which method makes both texts use the same kind of letters?"
+        }
+      ]
+    },
+    {
+      "title": "The Missing Return",
+      "description": "This program should print the double of 21. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "static int Doubled(int number) {",
+        "    number * 2;",
+        "}",
+        "",
+        "Console.WriteLine(Doubled(21));"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "    return number * 2;",
+            "    return number + 2;",
+            "    return;",
+            "    return number * 2"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "A method with the result type int must give a value back with the keyword return. The expression alone is not a statement, so the compiler refuses it.",
+          "hint": "How does a method hand its result to the line that called it?"
+        }
+      ]
+    },
+    {
+      "title": "The Even Numbers",
+      "description": "This program should print how many even numbers the array holds. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "int[] numbers = {1, 2, 3, 4, 5, 6, 8};",
+        "int count = 0;",
+        "foreach (int n : numbers) {",
+        "    if (n % 2 = 0) {",
+        "        count++;",
+        "    }",
+        "}",
+        "Console.WriteLine(count);"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "foreach (n in numbers) {",
+            "foreach (int n = numbers) {",
+            "foreach (int n in numbers) {",
+            "foreach (int n; numbers) {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "C# uses the keyword in between the variable and the collection of a foreach loop. The colon belongs to other languages.",
+          "hint": "Which keyword joins the variable and the collection in a foreach loop?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "    if (n % 2 == 1) {",
+            "    if (n % 2 == 0) {",
+            "    if (n / 2 == 0) {",
+            "    if (n % 2 != 0) {"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "A single equals sign assigns a value, and the result is not a bool. A condition must compare two values with a double equals sign.",
+          "hint": "Which operator compares two values, and which operator stores a value?"
+        }
+      ]
+    },
+    {
+      "title": "The Fruit Prices",
+      "description": "This program should print the total of the prices of the dictionary. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "var prices = new Dictionary<string, int>();",
+        "prices.put(\"apple\", 3);",
+        "prices.Add(\"pear\", 5);",
+        "int total = 0;",
+        "foreach (string fruit in prices.Keys) {",
+        "    total += fruit;",
+        "}",
+        "Console.WriteLine(total);"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "prices.Set(\"apple\", 3);",
+            "prices.Add(\"apple\");",
+            "prices.Add(3, \"apple\");",
+            "prices.Add(\"apple\", 3);"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "A Dictionary has no method put(). The method Add() stores a value under a key, in the order key and then value. C# method names start with a capital letter.",
+          "hint": "Which method of a Dictionary adds a key together with its value? Check the first letter."
+        },
+        {
+          "line": 6,
+          "fixChoices": [
+            "    total += prices[fruit];",
+            "    total += prices;",
+            "    total += fruit.Length;",
+            "    total = prices[fruit];"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The loop variable fruit is the key, which is a string. The price is read with prices[fruit].",
+          "hint": "Is fruit the key or the value? Which expression reads the value that belongs to a key?"
+        }
+      ]
+    },
+    {
+      "title": "The Countdown",
+      "description": "This program should print the numbers 3, 2 and 1, and then the word Liftoff. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "int count = 3;",
+        "while (count >= 0) {",
+        "    Console.WriteLine(count);",
+        "    count -= 2;",
+        "}",
+        "Console.WriteLine(\"Liftoff\");"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "while (count < 3) {",
+            "while (count > 1) {",
+            "while (count > 0) {",
+            "while (count > 3) {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The condition count >= 0 is still true when the count is 0, so the program prints 0 as well. The loop must stop before 0.",
+          "hint": "The program prints one number too many. Which comparison is false when the count is 0?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "    count -= 3;",
+            "    count--;",
+            "    count /= 2;",
+            "    count -= 1.5;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "Each round must reduce the count by exactly 1. A step of 2 skips the number 2.",
+          "hint": "The program skips a number. By how much must the count fall in each round?"
+        }
+      ]
+    },
+    {
+      "title": "The Robot Class",
+      "description": "This program should print the sentence I am Zed. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "class Robot {",
+        "    private string name;",
+        "    public Robot(string name) {",
+        "        name = name;",
+        "    }",
+        "    public string Speak() {",
+        "        return \"I am \" + Name;",
+        "    }",
+        "}",
+        "var bot = new Robot(\"Zed\");",
+        "Console.WriteLine(bot.Speak());"
+      ],
+      "errors": [
+        {
+          "line": 4,
+          "fixChoices": [
+            "        this.name == name;",
+            "        this.name = this.name;",
+            "        name = this.name;",
+            "        this.name = name;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "Inside the constructor, the parameter name hides the field name. The line copies the parameter to itself, so the field stays empty. The prefix this. selects the field.",
+          "hint": "The program prints only the words I am. Which name on the left side of the line must be the field of the object?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "        return \"I am \" + this;",
+            "        return \"I am \" + name();",
+            "        return \"I am \" + name;",
+            "        return \"I am \" + name.Length;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "C# is case sensitive. The field is called name, with a small letter, so Name is an unknown variable.",
+          "hint": "Compare the spelling of the name on this line with the field in line 2, letter by letter."
+        }
+      ]
+    },
+    {
+      "title": "The Safe Division",
+      "description": "This program should print the results of two integer divisions, and print 0 when the divisor is 0. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "static int Divide(int a, int b) {",
+        "    try {",
+        "        return a % b;",
+        "    } catch (NullReferenceException) {",
+        "        return 0;",
+        "    }",
+        "}",
+        "Console.WriteLine(Divide(11, 4));",
+        "Console.WriteLine(Divide(5, 0));"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "        return a / b;",
+            "        return a * b;",
+            "        return b / a;",
+            "        return a - b;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The operator % gives the remainder of the division, which is 3 for 11 and 4. The operator / gives the quotient, which is 2.",
+          "hint": "The first line prints 3, but 11 divided by 4 gives 2 with a remainder. Which operator gives the quotient?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "    } catch (IOException) {",
+            "    } catch (DivideByZeroException) {",
+            "    } catch (FormatException) {",
+            "    } catch (IndexOutOfRangeException) {"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "Dividing an int by 0 throws a DivideByZeroException. A catch block handles only the exception that it names.",
+          "hint": "Which exception does C# throw when an integer is divided by 0?"
+        }
+      ]
+    },
+    {
+      "title": "The Word Counter",
+      "description": "This program should count how often each word appears and print the number for the word the. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "string sentence = \"the cat and the dog\";",
+        "string[] words = sentence.Split;",
+        "var counts = new Dictionary<string, int>();",
+        "foreach (string word in words) {",
+        "    counts[word] = counts[word] + 1;",
+        "}",
+        "Console.WriteLine(counts[the]);"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "string[] words = sentence.Split(\"\");",
+            "string[] words = sentence.Trim();",
+            "string[] words = sentence.Split(',');",
+            "string[] words = sentence.Split(' ');"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "A method is run only when it is called with round brackets and its arguments. The method Split() needs the character at which the sentence is cut, here a space.",
+          "hint": "At which character must the sentence be cut to give single words, and what must follow the name of a method?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "    counts[word] = counts.GetValueOrDefault(word) + 2;",
+            "    counts[word] = counts.GetValueOrDefault(word, 1) + 1;",
+            "    counts[word] = 1;",
+            "    counts[word] = counts.GetValueOrDefault(word, 0) + 1;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The first time a word appears, counts[word] throws a KeyNotFoundException, because the key does not exist yet. The method GetValueOrDefault() can give 0 instead.",
+          "hint": "What should the dictionary answer when a word has not been counted yet?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "Console.WriteLine(counts.Count);",
+            "Console.WriteLine(counts[\"The\"]);",
+            "Console.WriteLine(counts[\"the\"]);",
+            "Console.WriteLine(counts('the'));"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "Without quotation marks, the is read as the name of a variable, which does not exist. The key is the string \"the\".",
+          "hint": "Is the key a variable or a text? Check how the words were stored."
+        }
+      ]
+    },
+    {
+      "title": "The Sorted Scores",
+      "description": "This program should print the best score and the average score of the array. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "int[] scores = {70, 95, 82, 64};",
+        "Array.Sort(scores);",
+        "int best = scores[scores.Length];",
+        "double average = scores.Sum() / 4;",
+        "Console.WriteLine(best + \" \" + average);"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "int best = scores[scores.Length - 1];",
+            "int best = scores[0];",
+            "int best = scores[1];",
+            "int best = scores[scores.Length - 2];"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The valid indexes of an array run from 0 to Length - 1, so scores[scores.Length] is outside of the array. After the sort, the best score is the last item.",
+          "hint": "The array has four items. What is the number of the last index?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "double average = scores.Sum() / 3.0;",
+            "double average = scores.Sum() / 4.0;",
+            "double average = scores.Sum() / 5.0;",
+            "double average = scores.Max() / 4.0;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "Dividing an int by an int gives an int, so 311 / 4 is 77 and the decimal part is lost. A divisor of 4.0 makes the division exact.",
+          "hint": "The average should have a decimal part. What type must one of the two numbers of the division have?"
+        }
+      ]
+    },
+    {
+      "title": "The Fibonacci Fix",
+      "description": "This program should print the first seven numbers of the Fibonacci sequence. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "static List<int> Fibonacci(int n) {",
+        "    int a = 1, b = 1;",
+        "    var result = new List<int>();",
+        "    for (int i = 0; i < n - 1; i++) {",
+        "        result.Add(a);",
+        "        int next = a + b;",
+        "        a = next;",
+        "        b = next;",
+        "    }",
+        "    return result;",
+        "}",
+        "Console.WriteLine(string.Join(\", \", Fibonacci(7)));"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "    int a = 0, b = 2;",
+            "    int a = 0, b = 0;",
+            "    int a = 1, b = 0;",
+            "    int a = 0, b = 1;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The sequence starts with 0 and 1. Starting with 1 and 1 gives a list that has no 0 at the beginning.",
+          "hint": "Which two numbers begin the Fibonacci sequence?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "    for (int i = 0; i <= n; i++) {",
+            "    for (int i = 0; i < n; i++) {",
+            "    for (int i = 1; i < n; i++) {",
+            "    for (int i = 0; i > n; i++) {"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The loop must run n times to add n numbers. The condition i < n - 1 runs one time too few.",
+          "hint": "The list has six items, but seven are needed. How many rounds does the loop give?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "        a = 0;",
+            "        a = a + b;",
+            "        a = b;",
+            "        a = next + b;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The first number of the next pair must become the old b. If a receives next, both variables hold the same number and the sequence grows too fast.",
+          "hint": "After each round, which old variable must become the new a?"
+        }
+      ]
+    },
+    {
+      "title": "The Stack of Plates",
+      "description": "This program should push two plates on a stack, take the top plate and print it with the number of plates left. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "class Stack {",
+        "    public List<string> Items = new List<string>;",
+        "    public void Push(string item) => Items.Append(item);",
+        "    public string Pop() {",
+        "        string top = Items[0];",
+        "        Items.RemoveAt(Items.Count - 1);",
+        "        return top;",
+        "    }",
+        "}",
+        "var stack = new Stack();",
+        "stack.Push(\"A\");",
+        "stack.Push(\"B\");",
+        "Console.WriteLine(stack.Pop() + \" \" + stack.Items.Count);"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "    public List<string> Items = new List<string>();",
+            "    public List<string> Items = null;",
+            "    public List<string> Items = new List<int>();",
+            "    public List<string> Items = new string[0];"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "A new object is created with the type name followed by round brackets, which call the constructor. Without the brackets, the compiler cannot read the line.",
+          "hint": "Compare the line with a call of a method. What follows the name of the type?"
+        },
+        {
+          "line": 3,
+          "fixChoices": [
+            "    public void Push(string item) => Items = item;",
+            "    public void Push(string item) => Items.Push(item);",
+            "    public void Push(string item) => Items.Insert(0, item);",
+            "    public void Push(string item) => Items.Add(item);"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The method Append() of LINQ does not change the list. It only describes a new sequence, which is thrown away. The method Add() changes the list.",
+          "hint": "The stack stays empty. Which List method really adds an item to the list?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "        string top = Items[Items.Count - 1];",
+            "        string top = Items[Items.Count];",
+            "        string top = Items.Last;",
+            "        string top = Items[Items.Count - 2];"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "A stack gives back the item that was added last. The index 0 is the first item, so the last index, Count - 1, is needed.",
+          "hint": "Which plate lies on the top of the stack: the first one or the last one?"
+        }
+      ]
+    },
+    {
+      "title": "The Factorial List",
+      "description": "This program should print the factorials of the numbers 1 to 5. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "static long Factorial(int n) {",
+        "    if (n <= 1) {",
+        "        return 0;",
+        "    }",
+        "    return n + Factorial(n - 1);",
+        "}",
+        "for (int i = 0; i <= 5; i++) {",
+        "    Console.Write(Factorial(i) + \" \");",
+        "}"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "        return -1;",
+            "        return 2;",
+            "        return 1;",
+            "        return 10;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The factorial of 1 is 1. The recursion ends with this value, and every other result is built from it by multiplication. A base of 0 makes every result 0.",
+          "hint": "Which value must the smallest case give back so that the multiplications do not become 0?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "    return n * Factorial(n);",
+            "    return n * Factorial(n - 1);",
+            "    return Factorial(n - 1);",
+            "    return n * Factorial(n - 2);"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "A factorial multiplies the number by the factorial of the next smaller number. Adding the numbers gives a different sequence.",
+          "hint": "The factorial of 4 is 4 times the factorial of 3. Which operator does the line need?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "for (int i = 2; i <= 5; i++) {",
+            "for (int i = 1; i < 5; i++) {",
+            "for (int i = 1; i <= 6; i++) {",
+            "for (int i = 1; i <= 5; i++) {"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The loop starts at 0, so it prints the factorial of 0 as well. The numbers 1 to 5 need a loop that starts at 1.",
+          "hint": "Write down the numbers that the loop visits. Which of them is wrong?"
+        }
+      ]
+    }
+  ]
 }
