@@ -23,13 +23,26 @@ The online server for version 2 (ASP.NET Core Web API, PostgreSQL, hosted on Ren
 | `tools/Eden.Tools.Backup` | The command line tool: `backup`, `inspect`, `restore` (see `DEPLOYMENT.md`) |
 | `loadtest/load.mjs` | The load test (Node.js): 100 players sending runs, 200 readers of one board |
 | `ops/` | `demo_setup.mjs` (prepares the demonstration), `keepalive.ps1` (keeps the free service awake), `purge_old_runs.sql` (runs are kept two years) |
-| `tests/Eden.Server.Tests` | 274 tests covering the player calls, the content call, the importer, the run calls, the shop, the boards, the Daily Challenge, the achievements, friends, Duels, classes, administration, **the security tests** and the contract test against `openapi.yaml`. Four backup tests need standalone PostgreSQL |
+| `tests/Eden.Server.Tests` | 277 tests covering the player calls, the content call, the importer, the run calls, the shop, the boards, the Daily Challenge, the achievements, friends, Duels, classes, administration, **the security tests** and the contract test against `openapi.yaml`. Four backup tests need standalone PostgreSQL |
 | `tests/pgtest` | Starts PGlite (PostgreSQL inside Node.js) as a server for the database integration tests |
 | `Dockerfile`, `render.yaml` | For Render. Written, **not yet built with Docker or deployed** (Docker is not installed on the development computer) |
 
-## Chapter 6 content
+## Chapter 6 content and runs
 
-Migration 006 adds the separate `scorpion` kind. `GET /content/questions/{language}?since=N` returns new and changed Chapter 6 programs in `scorpionPrograms` and removed titles in `removedScorpionPrograms`. Apply changes by language, kind and title. Each program has a passcode and at least three wrong lines. The finale remains a single `finalChallenge`. Chapter 6 run replay still uses the existing question rules.
+Migration 006 adds the separate `scorpion` kind. `GET /content/questions/{language}?since=N` returns new and changed Chapter 6 programs in `scorpionPrograms` and removed titles in `removedScorpionPrograms`. Apply changes by language, kind and title. Each program has a passcode and at least three wrong lines. The finale remains a single `finalChallenge`.
+
+For `POST /runs` and offline sync, set `mode` to `story` and `regionId` to 6. After 18 fortress questions, submit attempts on three different active `scorpion` programs from that language. Each completed program removes two hit points. The server checks the recorded choices against the stored errors. The passcode is display output. A run with ordinary questions in the boss fight is rejected.
+
+For example, a Python repair followed by a timeout on the same program looks like this.
+
+```json
+[
+  { "seq": 19, "programKind": "scorpion", "programTitle": "The Gate Relay", "given": { "line": 4, "fix": 0 }, "timeMs": 15000 },
+  { "seq": 20, "programKind": "scorpion", "programTitle": "The Gate Relay", "given": null, "timeMs": 30000 }
+]
+```
+
+Use one-based lines and zero-based fixes. Omit `fix` for a click on a sound line. Report elapsed time per attempt. A timeout restarts the 45-second clock with completed lines preserved. See [the replay rules](../Core/README.md#chapter-6-scorpion).
 
 ## Code Fixer runs
 
@@ -50,7 +63,7 @@ Omit `questionId`. Use the one-based line number and zero-based fix index. Omit 
 ## Run it
 
 ```
-dotnet test EdenServer.sln                               # 126 tests run, 125 are skipped without a database
+dotnet test EdenServer.sln                               # database tests require EDEN_TEST_DB
 dotnet run --project src/Eden.Server.Api                 # http://localhost:8080/api/v1/health
 ```
 

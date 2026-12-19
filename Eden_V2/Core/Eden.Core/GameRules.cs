@@ -16,6 +16,8 @@ namespace Eden.Core
         public const int QuestionsPerStage = 6;          // 2 gates of 3 questions
         public const int StageQuestions = StagesPerRegion * QuestionsPerStage;   // 18
         public const int GeneralHitPoints = 6;
+        public const int ScorpionProgramMs = 45000;
+        public const int ScorpionProgramDamage = 2;
         public const int PrologueQuestions = 5;
         public const int MaxStoryAnswers = 60;
         public const int MaxFinaleAttempts = 40;

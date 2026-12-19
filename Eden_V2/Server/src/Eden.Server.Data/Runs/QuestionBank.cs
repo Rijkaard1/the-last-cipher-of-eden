@@ -130,7 +130,7 @@ public sealed class QuestionBankCache(NpgsqlDataSource dataSource, TimeProvider 
         var programs = new Dictionary<(string, string, string), BankProgram>();
         foreach (var r in await conn.QueryAsync<ProgramRow>("""
             SELECT p.id, l.code AS language, p.kind::text AS kind, p.difficulty, p.title, jsonb_array_length(p.program_lines) AS line_count, p.errors::text AS errors_json, p.content_version
-            FROM programs p JOIN languages l ON l.id = p.language_id WHERE p.kind IN ('final', 'fixer') AND p.active
+            FROM programs p JOIN languages l ON l.id = p.language_id WHERE p.kind IN ('final', 'fixer', 'scorpion') AND p.active
             """))
         {
             using var doc = JsonDocument.Parse(r.ErrorsJson);

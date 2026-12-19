@@ -222,6 +222,11 @@ public sealed class RunService
         {
             var answer = new ReplayAnswer { Seq = a.Seq, TimeMs = a.TimeMs, UsedHint = a.UsedHint, PowerUp = a.PowerUp };
             if ((s.Mode == GameRules.CodeFixer) != (a.ProgramKind == "fixer")) return Checked.Rejected(RejectReasons.BadAnswer, a.Seq);
+            if (a.ProgramKind == "scorpion")
+            {
+                if (s.Mode != GameRules.Story || s.RegionId != 6) return Checked.Rejected(RejectReasons.BadAnswer, a.Seq);
+                answer.ProgramTimedOut = a.Given.ValueKind == JsonValueKind.Null;
+            }
             ParseGiven(a.Given, answer);
             if (a.QuestionId is { } qid)
             {
@@ -319,8 +324,8 @@ public sealed class RunService
                 var a = s.Answers[i];
                 if (a is null) { f[$"answers[{i}]"] = "An answer is required."; break; }
                 var isQuestion = a.QuestionId is not null && a.ProgramKind is null && a.ProgramTitle is null;
-                var isProgram = a.QuestionId is null && (a.ProgramKind is "final" or "fixer") && !string.IsNullOrWhiteSpace(a.ProgramTitle);
-                if (!isQuestion && !isProgram) { f[$"answers[{i}]"] = "Give a questionId alone, or a programTitle with programKind final or fixer."; break; }
+                var isProgram = a.QuestionId is null && (a.ProgramKind is "final" or "fixer" or "scorpion") && !string.IsNullOrWhiteSpace(a.ProgramTitle);
+                if (!isQuestion && !isProgram) { f[$"answers[{i}]"] = "Give a questionId alone, or a programTitle with programKind final, fixer or scorpion."; break; }
                 if (a.TimeMs is < 0 or > 3_600_000) { f[$"answers[{i}].timeMs"] = "Use 0 to 3600000."; break; }
                 if (a.Given.ValueKind == JsonValueKind.Undefined) { f[$"answers[{i}].given"] = "This field is required (null when the time ran out)."; break; }
             }

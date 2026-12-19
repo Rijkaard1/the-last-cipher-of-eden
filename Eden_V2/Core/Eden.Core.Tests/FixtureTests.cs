@@ -56,7 +56,7 @@ public class FixtureTests
     }
 
     [Fact]
-    public void There_are_fixtures() => Assert.True(Names().Count() >= 45);
+    public void There_are_fixtures() => Assert.True(Names().Count() >= 46);
 
     [Theory]
     [MemberData(nameof(Names))]

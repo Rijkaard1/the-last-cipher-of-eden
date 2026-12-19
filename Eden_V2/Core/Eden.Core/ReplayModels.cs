@@ -43,6 +43,7 @@ namespace Eden.Core
         /// <summary>For a repair attempt: the line that the player accused (1 = first line), and the fix chosen for it (-1 when none).</summary>
         public int ProgramLine { get; set; }
         public int ProgramFix { get; set; } = -1;
+        public bool ProgramTimedOut { get; set; }
         public int TimeMs { get; set; }
         public bool UsedHint { get; set; }
         public string? PowerUp { get; set; }
@@ -103,6 +104,7 @@ namespace Eden.Core
         public bool RegionCleared { get; set; }
         public bool GeneralDefeated { get; set; }
         public int FixerProgramsCompleted { get; set; }
+        public int ScorpionProgramsCompleted { get; set; }
         public bool FinalProgramFixed { get; set; }
         public List<AnswerOutcome> Answers { get; } = new List<AnswerOutcome>();
         /// <summary>How many times each power-up was used, so the server can check that the player owns them.</summary>

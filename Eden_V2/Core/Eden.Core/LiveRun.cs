@@ -17,6 +17,7 @@ namespace Eden.Core
         public int WrongAnswers { get; set; }
         public int StagesCleared { get; set; }
         public int FixerProgramsCompleted { get; set; }
+        public int ScorpionProgramsCompleted { get; set; }
         /// <summary>won, lost, finished or abandoned (abandoned while the run goes on).</summary>
         public string Result { get; set; } = "abandoned";
         /// <summary>The run is over (the region was cleared, or the fifth Bug came): no more answers are taken.</summary>
@@ -70,6 +71,7 @@ namespace Eden.Core
                 Score = result.Score, Xp = result.Xp, Coins = result.Coins, Bugs = result.BugsAtEnd, Streak = streak, LongestStreak = result.LongestStreak,
                 CorrectAnswers = result.CorrectAnswers, WrongAnswers = result.WrongAnswers, StagesCleared = result.StagesCleared, Result = result.Result == "" ? "abandoned" : result.Result, Ended = ended,
                 FixerProgramsCompleted = result.FixerProgramsCompleted,
+                ScorpionProgramsCompleted = result.ScorpionProgramsCompleted,
                 LastCorrect = result.Answers.Count > 0 && result.Answers[result.Answers.Count - 1].IsCorrect,
             };
         }
@@ -84,8 +86,12 @@ namespace Eden.Core
         }
 
         /// <summary>Submit the one-based line and zero-based fix, or -1 for a click on a sound line.</summary>
-        public LiveSnapshot Repair(ProgramFacts program, int line, int fix, int timeMs, bool usedHint = false) =>
-            Add(new ReplayAnswer { Program = program, ProgramLine = line, ProgramFix = fix, TimeMs = timeMs, UsedHint = usedHint });
+        public LiveSnapshot Repair(ProgramFacts program, int line, int fix, int timeMs, bool usedHint = false, string? powerUp = null) =>
+            Add(new ReplayAnswer { Program = program, ProgramLine = line, ProgramFix = fix, TimeMs = timeMs, UsedHint = usedHint, PowerUp = powerUp });
+
+        /// <summary>Record the remaining elapsed time since the last attempt when a Scorpion clock expires.</summary>
+        public LiveSnapshot TimeoutProgram(ProgramFacts program, int timeMs) =>
+            Add(new ReplayAnswer { Program = program, ProgramTimedOut = true, TimeMs = timeMs });
 
         private LiveSnapshot Add(ReplayAnswer answer)
         {

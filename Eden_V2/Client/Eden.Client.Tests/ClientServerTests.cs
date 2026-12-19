@@ -33,6 +33,40 @@ public sealed class ClientServerTests(ServerFixture fx)
     }
 
     [FactIfServer]
+    public async Task Offline_chapter_six_wins_sync_all_scorpion_programs_in_their_own_language()
+    {
+        using var game = fx.NewGame("Fortress");
+        foreach (var language in new[] { "python", "java", "csharp", "javascript", "typescript", "php", "cpp", "rust", "sql" })
+        {
+            var content = await game.DownloadQuestionsAsync(language);
+            var now = DateTimeOffset.UtcNow;
+            var run = new RunSubmission
+            {
+                Mode = "story", Language = language, RegionId = 6, Result = "won",
+                StartedAt = now.AddMinutes(-10), FinishedAt = now, ContentVersion = content.ContentVersion,
+                Answers = content.Questions.Where(q => q.Region == 6).Take(18).Select((q, i) =>
+                    new AnswerSubmission { Seq = i + 1, QuestionId = q.Id, Given = Right(q), TimeMs = 22000 }).ToList(),
+            };
+            Assert.Equal(3, content.ScorpionPrograms.GetArrayLength());
+            foreach (var program in content.ScorpionPrograms.EnumerateArray())
+                foreach (var error in program.GetProperty("errors").EnumerateArray())
+                    run.Answers.Add(new AnswerSubmission
+                    {
+                        Seq = run.Answers.Count + 1, ProgramKind = "scorpion", ProgramTitle = program.GetProperty("title").GetString(),
+                        Given = new { line = error.GetProperty("line").GetInt32(), fix = error.GetProperty("correctFixIndex").GetInt32() }, TimeMs = 15000,
+                    });
+            game.QueueRun(run);
+            var result = Assert.Single((await game.SyncAsync()).Runs).Result;
+            Assert.True(result.Verified, result.RejectReason);
+            Assert.All(result.Answers, answer => Assert.True(answer.IsCorrect));
+            Assert.Equal(7450, result.Score);
+            Assert.Equal(237, result.CoinsEarned);
+            Assert.Null(result.BoardPosition);
+        }
+        Assert.Equal(0, game.PendingCount);
+    }
+
+    [FactIfServer]
     public async Task Offline_code_fixer_runs_sync_all_shipped_programs_and_rank_only_finished_runs()
     {
         using var game = fx.NewGame("Workshop");

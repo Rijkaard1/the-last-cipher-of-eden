@@ -61,7 +61,7 @@ namespace Eden.Game.Tests
         }
 
         [Test]
-        public void There_are_the_fixtures_of_the_server() => Assert.GreaterOrEqual(Names().Count(), 45);
+        public void There_are_the_fixtures_of_the_server() => Assert.GreaterOrEqual(Names().Count(), 46);
 
         [TestCaseSource(nameof(Names))]
         public void The_replay_in_Unity_gives_the_numbers_of_the_file(string name)

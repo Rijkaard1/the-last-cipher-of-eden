@@ -133,11 +133,25 @@ namespace Eden.Core
                     correct = !timedOut && a.GivenIndex == q.CorrectIndex;
                 }
 
+                if (!CheckAids(a, hint, powerUpsAllowed)) return null;
+                // time
+                var freeze = a.PowerUp == "freeze";
+                var allowedMs = limitMs + (freeze ? GameRules.FreezeMs : 0);
+                if (!(endsRun && timedOut) && a.TimeMs < GameRules.MinAnswerMs) { Reject(RejectReasons.TooFast, a.Seq); return null; }
+                if (a.TimeMs > allowedMs + GameRules.LateSlackMs + extraAllowanceMs) { Reject(RejectReasons.TooSlow, a.Seq); return null; }
+                if (timedOut && !endsRun && a.TimeMs < allowedMs - GameRules.TimeoutToleranceMs) { Reject(RejectReasons.BadAnswer, a.Seq); return null; }
+
+                var timeUsed = freeze ? Math.Max(0, a.TimeMs - GameRules.FreezeMs) : a.TimeMs;
+                return ApplyAnswer(a, correct, timedOut, limitMs, timeUsed, multiplierTenths, useCage);
+            }
+
+            private bool CheckAids(ReplayAnswer a, HintRule hint, bool powerUpsAllowed)
+            {
                 // power-ups and hints
                 var powerUp = a.PowerUp;
                 if (powerUp != null)
                 {
-                    if (!powerUpsAllowed || !PowerUps.Contains(powerUp)) { Reject(RejectReasons.PowerUpNotAllowed, a.Seq); return null; }
+                    if (!powerUpsAllowed || !PowerUps.Contains(powerUp)) { Reject(RejectReasons.PowerUpNotAllowed, a.Seq); return false; }
                     Result.PowerUpsUsed[powerUp] = (Result.PowerUpsUsed.TryGetValue(powerUp, out var used) ? used : 0) + 1;
                 }
                 var extraHint = powerUp == "extra_hint";
@@ -145,22 +159,18 @@ namespace Eden.Core
                 {
                     Result.HintsUsed++;
                     // Free: a hint for every question. Shop: only the paid one (the Extra Hint). None: no hint (the Crown Wasp's decree, and the modes without hints).
-                    if (hint == HintRule.None || (hint == HintRule.Shop && !extraHint)) { Reject(RejectReasons.HintNotAllowed, a.Seq); return null; }
+                    if (hint == HintRule.None || (hint == HintRule.Shop && !extraHint)) { Reject(RejectReasons.HintNotAllowed, a.Seq); return false; }
                 }
 
-                // time
-                var freeze = powerUp == "freeze";
-                var allowedMs = limitMs + (freeze ? GameRules.FreezeMs : 0);
-                if (!(endsRun && timedOut) && a.TimeMs < GameRules.MinAnswerMs) { Reject(RejectReasons.TooFast, a.Seq); return null; }
-                if (a.TimeMs > allowedMs + GameRules.LateSlackMs + extraAllowanceMs) { Reject(RejectReasons.TooSlow, a.Seq); return null; }
-                if (timedOut && !endsRun && a.TimeMs < allowedMs - GameRules.TimeoutToleranceMs) { Reject(RejectReasons.BadAnswer, a.Seq); return null; }
+                return true;
+            }
 
-                if (powerUp == "shield") _shieldPending = true;
-                if (powerUp == "streak_saver") _streakSaverPending = true;
-
+            private Step ApplyAnswer(ReplayAnswer a, bool correct, bool timedOut, int limitMs, int timeUsed, int multiplierTenths, bool useCage)
+            {
+                if (a.PowerUp == "shield") _shieldPending = true;
+                if (a.PowerUp == "streak_saver") _streakSaverPending = true;
                 var step = new Step { Correct = correct, TimedOut = timedOut };
                 _stageWrong |= !correct;
-                var timeUsed = freeze ? Math.Max(0, a.TimeMs - GameRules.FreezeMs) : a.TimeMs;   // the frozen seconds are not counted against the player
                 if (correct)
                 {
                     step.Points = AwardCorrect(limitMs, timeUsed, multiplierTenths);
@@ -273,6 +283,21 @@ namespace Eden.Core
                 Result.Result = _cage.IsFull ? "finished" : "abandoned";   // Survival ends when the fifth Bug comes
             }
 
+            // A sound line takes no choice. A faulty line requires a real choice and can only pay once.
+            private bool CheckRepair(ReplayAnswer a, ProgramFacts current, HashSet<int> fixedLines, out bool correct)
+            {
+                correct = false;
+                if (a.ProgramTimedOut || a.Program?.Id != current.Id || a.ProgramLine < 1 ||
+                    a.ProgramLine > current.LineCount || fixedLines.Contains(a.ProgramLine))
+                    return Reject(RejectReasons.BadAnswer, a.Seq);
+                var error = current.Errors.FirstOrDefault(e => e.Line == a.ProgramLine);
+                if (error == null) return a.ProgramFix == -1 || Reject(RejectReasons.BadAnswer, a.Seq);
+                if (a.ProgramFix < 0 || a.ProgramFix >= error.FixCount) return Reject(RejectReasons.BadAnswer, a.Seq);
+                correct = a.ProgramFix == error.CorrectFix;
+                if (correct) fixedLines.Add(error.Line);
+                return true;
+            }
+
             // Code Fixer has no Bug cage or countdown. A repair earns points once, and only a completed program pays coins.
             private void CodeFixer()
             {
@@ -296,18 +321,11 @@ namespace Eden.Core
                         current = program;
                         fixedLines.Clear();
                     }
-                    if (current.Id != program.Id || a.ProgramLine < 1 || a.ProgramLine > current.LineCount || fixedLines.Contains(a.ProgramLine))
-                    { Reject(RejectReasons.BadAnswer, a.Seq); return; }
-
-                    var error = current.Errors.FirstOrDefault(e => e.Line == a.ProgramLine);
-                    // A click on a sound line has no choice. On a faulty line the player must choose a real fix.
-                    if (error == null ? a.ProgramFix != -1 : a.ProgramFix < 0 || a.ProgramFix >= error.FixCount)
-                    { Reject(RejectReasons.BadAnswer, a.Seq); return; }
+                    if (!CheckRepair(a, current, fixedLines, out var correct)) return;
 
                     var outcome = new AnswerOutcome { Seq = a.Seq };
-                    if (error != null && a.ProgramFix == error.CorrectFix)
+                    if (correct)
                     {
-                        fixedLines.Add(error.Line);
                         outcome.IsCorrect = true;
                         // Beginner through Legend use the first four difficulty multipliers, without a speed bonus.
                         outcome.Points = AwardCorrect(0, a.TimeMs, Regions.Get(current.Difficulty).MultiplierTenths);
@@ -329,6 +347,70 @@ namespace Eden.Core
                 Result.Result = finished ? "finished" : "abandoned";
             }
 
+            private sealed class ScorpionFight
+            {
+                // Question ids and program ids come from different tables.
+                public readonly HashSet<int> Seen = new HashSet<int>();
+                public readonly HashSet<int> FixedLines = new HashSet<int>();
+                public ProgramFacts? Current;
+                public int ElapsedMs;
+                public bool Frozen;
+            }
+
+            private bool PlayScorpion(ReplayAnswer a, ScorpionFight fight, RegionRule region, out int damage)
+            {
+                damage = 0;
+                var program = a.Program;
+                if (a.Question != null || program == null || program.Kind != "scorpion" || program.Errors.Count < 3)
+                    return Reject(RejectReasons.BadAnswer, a.Seq);
+                if (fight.Current == null)
+                {
+                    if (!fight.Seen.Add(program.Id)) return Reject(RejectReasons.DuplicateQuestion, a.Seq);
+                    fight.Current = program;
+                }
+                if (fight.Current.Id != program.Id) return Reject(RejectReasons.BadAnswer, a.Seq);
+
+                // Each entry contributes only the time since the previous attempt. Freeze extends this clock once.
+                const int limit = GameRules.ScorpionProgramMs;
+                var allowed = limit + (fight.Frozen ? GameRules.FreezeMs : 0);
+                if (!a.ProgramTimedOut && fight.ElapsedMs >= allowed) return Reject(RejectReasons.TooSlow, a.Seq);
+                if (!CheckAids(a, region.Hint, true)) return false;
+                if (a.PowerUp == "freeze")
+                {
+                    if (fight.Frozen || fight.ElapsedMs >= allowed) return Reject(RejectReasons.PowerUpNotAllowed, a.Seq);
+                    fight.Frozen = true;
+                    allowed += GameRules.FreezeMs;
+                }
+                if (a.TimeMs < (a.ProgramTimedOut ? 0 : GameRules.MinAnswerMs)) return Reject(RejectReasons.TooFast, a.Seq);
+                if (a.TimeMs > allowed + GameRules.LateSlackMs - fight.ElapsedMs) return Reject(RejectReasons.TooSlow, a.Seq);
+                fight.ElapsedMs += a.TimeMs;
+
+                var correct = false;
+                if (a.ProgramTimedOut)
+                {
+                    if (a.ProgramLine != 0 || a.ProgramFix != -1 || fight.ElapsedMs < allowed - GameRules.TimeoutToleranceMs)
+                        return Reject(RejectReasons.BadAnswer, a.Seq);
+                }
+                else if (!CheckRepair(a, fight.Current, fight.FixedLines, out correct)) return false;
+
+                var timeUsed = Math.Max(0, fight.ElapsedMs - (allowed - limit));
+                ApplyAnswer(a, correct, a.ProgramTimedOut, limit, timeUsed, region.MultiplierTenths, true);
+                if (fight.FixedLines.Count == fight.Current.Errors.Count)
+                {
+                    damage = GameRules.ScorpionProgramDamage;
+                    Result.ScorpionProgramsCompleted++;
+                    fight.Current = null;
+                    fight.FixedLines.Clear();
+                }
+                // A timeout costs a mistake and restarts only the clock. Paid lines stay fixed.
+                if (a.ProgramTimedOut || fight.Current == null)
+                {
+                    fight.ElapsedMs = 0;
+                    fight.Frozen = false;
+                }
+                return true;
+            }
+
             // ------------------------------------------------------------------------------------------------------------- Story: the Prologue and the six regions
             private void Story()
             {
@@ -338,6 +420,7 @@ namespace Eden.Core
                 var stageAnswers = 0;
                 var inFight = false;
                 var hitPoints = GameRules.GeneralHitPoints;
+                var scorpion = _in.RegionId == 6 ? new ScorpionFight() : null;
                 var fightAnswers = 0;
                 var loopWormUsed = false;
                 var done = false;
@@ -347,14 +430,22 @@ namespace Eden.Core
                     if (done || _cage.IsFull) { Reject(RejectReasons.TooManyAnswers, a.Seq); return; }
                     if (a.Question != null && a.Question.RegionId != _in.RegionId) { Reject(RejectReasons.WrongRegion, a.Seq); return; }
 
-                    // the special rules of the generals (section 6 of the Game Design Document)
-                    var limitMs = region.TimeLimitMs;
-                    if (inFight && _in.RegionId == 5) limitMs = Math.Max(8, 30 - fightAnswers) * 1000;   // the Leak Slug: the timer shrinks
-                    var extra = inFight && _in.RegionId == 2 && !loopWormUsed ? limitMs : 0;             // the Loop Worm: the timer restarts once
-
-                    var step = Play(a, limitMs, region.MultiplierTenths, region.Hint, true, true, false, extra);
-                    if (step == null) return;
-                    if (extra > 0 && a.TimeMs > limitMs + GameRules.LateSlackMs) loopWormUsed = true;
+                    var damage = 0;
+                    if (inFight && scorpion != null)
+                    {
+                        if (!PlayScorpion(a, scorpion, region, out damage)) return;
+                    }
+                    else
+                    {
+                        var limitMs = region.TimeLimitMs;
+                        if (inFight && _in.RegionId == 5) limitMs = Math.Max(8, 30 - fightAnswers) * 1000;   // Leak Slug
+                        var extra = inFight && _in.RegionId == 2 && !loopWormUsed ? limitMs : 0;             // Loop Worm
+                        var step = Play(a, limitMs, region.MultiplierTenths, region.Hint, true, true, false, extra);
+                        if (step == null) return;
+                        if (extra > 0 && a.TimeMs > limitMs + GameRules.LateSlackMs) loopWormUsed = true;
+                        // The Scroll Beetle loses two hit points for lines in the right order.
+                        if (inFight && step.Correct) damage = _in.RegionId == 3 && a.Question!.IsOrderLines ? 2 : 1;
+                    }
                     if (_cage.IsFull) { Result.Result = "lost"; done = true; continue; }   // the next answer, if any, is refused above
 
                     if (prologue)
@@ -381,8 +472,7 @@ namespace Eden.Core
                     else
                     {
                         fightAnswers++;
-                        // the Scroll Beetle: lines put in the right order take two hit points
-                        if (step.Correct) hitPoints -= _in.RegionId == 3 && a.Question!.IsOrderLines ? 2 : 1;
+                        hitPoints -= damage;
                         if (hitPoints > 0) continue;
                         Result.GeneralDefeated = true;
                         Result.RegionCleared = true;

@@ -258,12 +258,80 @@ public sealed class RunApiTests(RunFixture fx) : IClassFixture<RunFixture>
     private static readonly Lazy<LanguageContent> Python = new(() =>
         QuestionFileReader.ReadFolder(ContentFixture.ContentFolder).Languages.Single(l => l.Language == "python"));
 
-    private static object Attempt(int seq, string title, object given, string kind = "fixer", int ms = 3000) =>
+    private static object Attempt(int seq, string title, object? given, string kind = "fixer", int ms = 3000) =>
         new { seq, programKind = kind, programTitle = title, given, timeMs = ms };
 
     private static object[] Repairs(int count) => Python.Value.FixerPrograms.Take(count)
         .SelectMany(program => program.Errors.Select(e => (program.Title, e.Line, e.CorrectFixIndex)))
         .Select((e, i) => Attempt(i + 1, e.Title, new { line = e.Line, fix = e.CorrectFixIndex })).ToArray();
+
+    private static object[] Fortress() => Right(6, 18, 22000).Concat(Python.Value.ScorpionPrograms
+        .SelectMany(program => program.Errors.Select(e => (program.Title, e.Line, e.CorrectFixIndex)))
+        .Select((e, i) => Attempt(19 + i, e.Title, new { line = e.Line, fix = e.CorrectFixIndex }, "scorpion", 15000))).ToArray();
+
+    [FactIfDb]
+    public async Task Chapter_six_pays_for_three_whole_programs_once_and_awards_Master()
+    {
+        var p = await NewPlayer();
+        var id = Guid.NewGuid();
+        var run = RunBody(id, "story", 6, "won", Fortress(), bugs: 0);
+        var result = await Post(p, run);
+        Assert.Equal("verified", result.GetProperty("status").GetString());
+        Assert.Equal(7450, result.GetProperty("score").GetInt32());
+        Assert.Equal(880, result.GetProperty("xpEarned").GetInt32());
+        Assert.Equal(237, result.GetProperty("coinsEarned").GetInt32());
+        Assert.Equal("Master", result.GetProperty("newRank").GetString());
+        Assert.Contains(result.GetProperty("newAchievements").EnumerateArray(), a => a.GetProperty("code").GetString() == "fortress_breaker");
+        Assert.Equal(9, await Scalar<int>("""
+            SELECT count(*)::int FROM run_answers a JOIN programs p ON p.id = a.program_id
+            WHERE a.run_id = @id AND p.kind = 'scorpion' AND a.question_id IS NULL AND a.is_correct AND NOT a.bug_added
+            """, ("id", id)));
+        Assert.Equal(0, await Scalar<int>("SELECT count(*)::int FROM player_counters WHERE player_id = @p AND counter = 'fixer_programs_completed' AND value > 0", ("p", p.Id)));
+        var again = await Post(p, run, HttpStatusCode.OK);
+        Assert.Empty(again.GetProperty("newAchievements").EnumerateArray());
+        Assert.Equal(result.GetProperty("player").GetProperty("coins").GetInt32(), again.GetProperty("player").GetProperty("coins").GetInt32());
+    }
+
+    [FactIfDb]
+    public async Task Chapter_six_rejects_shortcuts_and_invalid_repairs_without_payment()
+    {
+        var p = await NewPlayer();
+        var answers = Fortress();
+        var first = Python.Value.ScorpionPrograms[0];
+        var error = first.Errors[0];
+        var fix = new { line = error.Line, fix = error.CorrectFixIndex };
+        Task<string> Refused(params object[] attempts) => Rejected(p, RunBody(Guid.NewGuid(), "story", 6, "abandoned", answers.Take(18).Concat(attempts)));
+        Assert.Equal("bad_answer", await Rejected(p, RunBody(Guid.NewGuid(), "story", 6, "won", Right(6, 24, 22000))));
+        Assert.Equal("bad_answer", await Rejected(p, RunBody(Guid.NewGuid(), "story", 6, "abandoned", [Attempt(1, first.Title, fix, "scorpion")])));
+        Assert.Equal("bad_answer", await Rejected(p, RunBody(Guid.NewGuid(), "story", 7, "abandoned", [Attempt(1, first.Title, fix, "scorpion")])));
+        Assert.Equal("replay_mismatch", await Rejected(p, RunBody(Guid.NewGuid(), "story", 6, "won", answers.SkipLast(1))));
+        Assert.Equal("unknown_program", await Refused(Attempt(19, "Missing", fix, "scorpion")));
+        Assert.Equal("bad_answer", await Refused(Attempt(19, Python.Value.FinalChallenge!.Title, fix, "final")));
+        Assert.Equal("bad_answer", await Refused(Attempt(19, Python.Value.FixerPrograms[0].Title, fix)));
+        Assert.Equal("bad_answer", await Refused(Attempt(19, first.Title, new { line = error.Line, fix = "1" }, "scorpion")));
+        Assert.Equal("bad_answer", await Refused(Attempt(19, first.Title, new { }, "scorpion", 45000)));
+        Assert.Equal("bad_answer", await Refused(Attempt(19, first.Title, null, "scorpion", 43999)));
+        Assert.Equal("too_slow", await Refused(answers[18], Attempt(20, first.Title, null, "scorpion", 33001)));
+        Assert.Equal("bad_answer", await Refused(answers[18], Attempt(20, first.Title, fix, "scorpion")));
+        Assert.Equal("duplicate_question", await Refused(answers[18], answers[19], answers[20], Attempt(22, first.Title, fix, "scorpion")));
+        Assert.Equal("timeline_impossible", await Rejected(p, RunBody(Guid.NewGuid(), "story", 6, "won", answers, durationSeconds: 500)));
+    }
+
+    [FactIfDb]
+    public async Task Scorpion_timeout_and_wrong_fixes_can_fill_the_cage()
+    {
+        var p = await NewPlayer();
+        var program = Python.Value.ScorpionPrograms[0];
+        var error = program.Errors[0];
+        var wrong = new { line = error.Line, fix = (error.CorrectFixIndex + 1) % 4 };
+        var answers = Right(6, 18, 22000).Append(Attempt(19, program.Title, null, "scorpion", 45000))
+            .Concat(Enumerable.Range(20, 4).Select(seq => Attempt(seq, program.Title, wrong, "scorpion")));
+        var result = await Post(p, RunBody(Guid.NewGuid(), "story", 6, "lost", answers, bugs: 5));
+        Assert.Equal("verified", result.GetProperty("status").GetString());
+        Assert.Equal(4400, result.GetProperty("score").GetInt32());
+        Assert.All(result.GetProperty("answers").EnumerateArray().Skip(18), a => Assert.True(a.GetProperty("bugAdded").GetBoolean()));
+        Assert.DoesNotContain(result.GetProperty("newAchievements").EnumerateArray(), a => a.GetProperty("code").GetString() == "fortress_breaker");
+    }
 
     [FactIfDb]
     public async Task Code_fixer_unlocks_after_chapter_three_and_pays_each_program_once()

@@ -13,7 +13,7 @@ The screens (name box, Settings, profile page, board screens) are built in phase
 | `Eden.Client/Storage/` | `IClientStore`, `SqliteClientStore` and `ClientSchema.cs` (the small database, as C# text: Unity does not carry files inside a library) |
 | `Eden.Client/Plugins/` | The DLLs that Unity needs (System.Text.Json, Microsoft.Data.Sqlite, SQLitePCLRaw, and the native SQLite for Windows in `x86_64`) |
 | `Eden.Client/package.json`, `Eden.Client.asmdef`, `Directory.Build.props` | Unity reads this folder as the package `com.eden.client`; `bin` and `obj` of a normal build go to `Eden_V2/.build` so that Unity does not compile their files |
-| `Eden.Client.Tests/` | 38 tests: 12 need nothing, 26 run the client against the real server (the same program that Render runs) in the same process |
+| `Eden.Client.Tests/` | 39 tests: 12 need nothing, 27 run the client against the real server (the same program that Render runs) in the same process |
 
 ## How the game uses it
 
@@ -44,9 +44,9 @@ var board = await client.GetLeaderboardAsync("survival", "python");   // board.F
 
 ```powershell
 cd Eden_V2\Client
-dotnet test EdenClient.sln                         # 12 tests run, 26 are skipped without a database
+dotnet test EdenClient.sln                         # 12 tests run, 27 are skipped without a database
 $env:EDEN_TEST_DB = "Host=127.0.0.1;Port=54329;Username=postgres;Password=postgres;Database=postgres;Pooling=false;SSL Mode=Disable"
-dotnet test EdenClient.sln                         # all 38 (the tests rebuild the schema "public": use a database made for the tests; PGlite from Server/tests/pgtest works)
+dotnet test EdenClient.sln                         # all 39 (the tests rebuild the schema "public": use a database made for the tests; PGlite from Server/tests/pgtest works)
 ```
 
 ## Inside Unity (checked on 19 December 2026)

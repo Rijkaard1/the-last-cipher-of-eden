@@ -717,6 +717,14 @@ components:
     RunSubmission:
       type: object
       description: |
+        For story with regionId 6, start with 18 distinct Chapter 6 questions. Then repair three
+        distinct scorpion programs in the same language, finishing one before moving to the next.
+        Submit each repair with the exact programTitle and the elapsed time since the previous attempt
+        or the start of the program. Each program has one 45-second clock. Freeze adds 10 seconds once
+        per clock. A timeout (given is null) restarts the clock and preserves repaired lines.
+        A wrong choice, a sound line or a timeout counts as a Story mistake. Each correct repair
+        earns Story rewards once. The third complete program wins, the fifth Bug loses, and earlier
+        exits are abandoned. The passcode is output only.
         For code_fixer, submit at most 80 attempts on distinct programs in the selected language.
         Repair each program fully before starting the next. A click on a sound line or an incorrect
         fix costs one mistake. The tenth completed program or third mistake ends the run as finished.
@@ -748,9 +756,9 @@ components:
       properties:
         seq: { type: integer, minimum: 1 }
         questionId: { type: integer, description: The number of the question in the question file of the language (source id). }
-        programKind: { type: string, enum: [final, fixer], description: 'Use final for the Story finale and fixer for Code Fixer. Omit questionId for a program.' }
+        programKind: { type: string, enum: [final, fixer, scorpion], description: 'Use scorpion for the Chapter 6 general, final for the Story finale and fixer for Code Fixer. Omit questionId for a program.' }
         programTitle: { type: string, description: Exact title in the requested language and program kind. }
-        given: { description: 'What the player chose: the index of the answer (null or -1 when the time ran out), the order of the lines [2,0,1], or a program attempt {line, fix} with a one-based line and zero-based fix. A click on a line without an error is {line}.' }
+        given: { description: 'What the player chose: the index of the answer (null or -1 when the time ran out), the order of the lines [2,0,1], or a program attempt {line, fix} with a one-based line and zero-based fix. A click on a line without an error is {line}. Use null for a Scorpion timeout.' }
         timeMs: { type: integer, minimum: 0 }
         usedHint: { type: boolean }
         powerUp: { type: string, nullable: true, example: fifty_fifty }
