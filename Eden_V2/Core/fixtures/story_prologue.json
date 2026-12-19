@@ -1,0 +1,77 @@
+{
+ "name": "story_prologue",
+ "note": "Region 0: 45 s, multiplier 1.0, 5 questions. At 15 s: bonus round(50x30/45)=33, base 133, streak bonus 10..50: 143+153+163+173+183 = 815. xp 10+3 = 13 each = 65. coins 3 each = 15. No stage and no general.",
+ "mode": "story",
+ "region": 0,
+ "band": 0,
+ "claimedResult": "won",
+ "durationMs": 80000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 0,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 0,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 0,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 4,
+   "region": 0,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 5,
+   "region": 0,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 15000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 15000
+  },
+  {
+   "q": 3,
+   "given": 1,
+   "timeMs": 15000
+  },
+  {
+   "q": 4,
+   "given": 1,
+   "timeMs": 15000
+  },
+  {
+   "q": 5,
+   "given": 1,
+   "timeMs": 15000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "won",
+  "score": 815,
+  "xp": 65,
+  "coins": 15,
+  "bugs": 0
+ }
+}

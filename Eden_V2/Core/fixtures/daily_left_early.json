@@ -1,0 +1,97 @@
+{
+ "name": "daily_left_early",
+ "note": "Three of the ten questions, then the player left: abandoned. 100+10, 120+20, 140+30 = 420 points. xp 10+12+14 = 36, coins 6.",
+ "mode": "daily",
+ "region": 0,
+ "band": 0,
+ "claimedResult": "abandoned",
+ "durationMs": 120000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 2,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 4,
+   "region": 4,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 5,
+   "region": 5,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 6,
+   "region": 6,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 7,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 8,
+   "region": 2,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 9,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 10,
+   "region": 4,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 36000
+  },
+  {
+   "q": 3,
+   "given": 1,
+   "timeMs": 32000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "abandoned",
+  "score": 420,
+  "xp": 36,
+  "coins": 6,
+  "bugs": 0
+ }
+}

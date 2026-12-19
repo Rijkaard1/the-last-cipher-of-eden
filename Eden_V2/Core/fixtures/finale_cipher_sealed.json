@@ -1,0 +1,68 @@
+{
+ "name": "finale_cipher_sealed",
+ "note": "The fourth wrong fix seals the cipher: the run is lost.",
+ "mode": "story",
+ "region": 7,
+ "band": 0,
+ "claimedResult": "lost",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [],
+ "answers": [
+  {
+   "p": 1,
+   "line": 1,
+   "fix": 0,
+   "timeMs": 2000
+  },
+  {
+   "p": 1,
+   "line": 1,
+   "fix": 2,
+   "timeMs": 2000
+  },
+  {
+   "p": 1,
+   "line": 1,
+   "fix": 3,
+   "timeMs": 2000
+  },
+  {
+   "p": 1,
+   "line": 6,
+   "fix": 0,
+   "timeMs": 2000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "lost",
+  "score": 0,
+  "xp": 0,
+  "coins": 0,
+  "bugs": 0
+ },
+ "programs": [
+  {
+   "id": 1,
+   "lines": 12,
+   "errors": [
+    {
+     "line": 1,
+     "fixes": 4,
+     "correct": 1
+    },
+    {
+     "line": 6,
+     "fixes": 4,
+     "correct": 2
+    },
+    {
+     "line": 11,
+     "fixes": 4,
+     "correct": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+# built files and installed packages of the version 2 projects
+**/bin/
+**/obj/
+**/node_modules/
+.build/

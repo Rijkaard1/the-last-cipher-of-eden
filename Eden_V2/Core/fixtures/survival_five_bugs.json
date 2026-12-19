@@ -1,0 +1,121 @@
+{
+ "name": "survival_five_bugs",
+ "note": "Wrong, wrong (2 Bugs), then 3 correct in a row remove 1 Bug (1 left), then 4 wrong: the fifth Bug ends the run. Correct answers at 20 s of 40 s: base 125, streak bonus 10, 20, 30: 135+145+155 = 435 points. xp 13 each = 39, coins 2 each = 6.",
+ "mode": "survival",
+ "region": 0,
+ "band": 0,
+ "claimedResult": "finished",
+ "durationMs": 100000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 4,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 5,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 6,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 7,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 8,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 9,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 2,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 3,
+   "given": 1,
+   "timeMs": 20000
+  },
+  {
+   "q": 4,
+   "given": 1,
+   "timeMs": 20000
+  },
+  {
+   "q": 5,
+   "given": 1,
+   "timeMs": 20000
+  },
+  {
+   "q": 6,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 7,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 8,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 9,
+   "given": 0,
+   "timeMs": 5000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "finished",
+  "score": 435,
+  "xp": 39,
+  "coins": 6,
+  "bugs": 5
+ }
+}

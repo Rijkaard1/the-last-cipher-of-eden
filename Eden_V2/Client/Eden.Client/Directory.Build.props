@@ -1,0 +1,7 @@
+<Project>
+  <!-- Unity reads this folder as a package and compiles every .cs file in it, so bin and obj (which hold .cs files) are kept outside, in Eden_V2/.build. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\..\.build\Eden.Client\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)..\..\.build\Eden.Client\bin\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

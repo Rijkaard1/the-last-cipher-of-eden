@@ -1,0 +1,8 @@
+{
+  "name": "eden-characters-3d",
+  "private": true,
+  "description": "Low-poly 3D options sheets for The Last Cipher of Eden",
+  "scripts": { "keeper": "node build_sheet.js keeper" },
+  "dependencies": { "three": "^0.170.0" },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}

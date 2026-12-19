@@ -1,0 +1,7 @@
+{
+  "name": "com.eden.client",
+  "version": "2.0.0",
+  "displayName": "Eden Client",
+  "description": "The online layer of The Last Cipher of Eden: the player key, the small database, the outbox and the sync with the server.",
+  "unity": "6000.0"
+}

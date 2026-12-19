@@ -1,0 +1,86 @@
+{
+ "name": "class_more_than_the_set",
+ "note": "Six answers for a class set of 5: the sixth is refused as too_many_answers.",
+ "mode": "class",
+ "region": 0,
+ "band": 0,
+ "claimedResult": "finished",
+ "durationMs": 300000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 2,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 4,
+   "region": 4,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 5,
+   "region": 5,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 6,
+   "region": 6,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 36000
+  },
+  {
+   "q": 3,
+   "given": 1,
+   "timeMs": 32000
+  },
+  {
+   "q": 4,
+   "given": 1,
+   "timeMs": 28000
+  },
+  {
+   "q": 5,
+   "given": 1,
+   "timeMs": 25000
+  },
+  {
+   "q": 6,
+   "given": 1,
+   "timeMs": 22000
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "too_many_answers",
+  "rejectSeq": 6
+ },
+ "expectedQuestions": 5
+}

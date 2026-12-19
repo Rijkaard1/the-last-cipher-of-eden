@@ -1,0 +1,74 @@
+{
+ "name": "finale_won_with_one_mistake",
+ "note": "Three wrong lines. A wrong fix on line 6 is a mistake, a click on the fine line 3 puts 1 Bug in the cage. All three lines fixed with 1 mistake: 1000 + 200 x (3-1) = 1400 points, xp 1000 (game finished).",
+ "mode": "story",
+ "region": 7,
+ "band": 0,
+ "claimedResult": "won",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [],
+ "answers": [
+  {
+   "p": 1,
+   "line": 1,
+   "fix": 1,
+   "timeMs": 2000
+  },
+  {
+   "p": 1,
+   "line": 6,
+   "fix": 0,
+   "timeMs": 2000
+  },
+  {
+   "p": 1,
+   "line": 6,
+   "fix": 2,
+   "timeMs": 2000
+  },
+  {
+   "p": 1,
+   "line": 3,
+   "fix": -1,
+   "timeMs": 2000
+  },
+  {
+   "p": 1,
+   "line": 11,
+   "fix": 0,
+   "timeMs": 2000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "won",
+  "score": 1400,
+  "xp": 1000,
+  "coins": 0,
+  "bugs": 1
+ },
+ "programs": [
+  {
+   "id": 1,
+   "lines": 12,
+   "errors": [
+    {
+     "line": 1,
+     "fixes": 4,
+     "correct": 1
+    },
+    {
+     "line": 6,
+     "fixes": 4,
+     "correct": 2
+    },
+    {
+     "line": 11,
+     "fixes": 4,
+     "correct": 0
+    }
+   ]
+  }
+ ]
+}

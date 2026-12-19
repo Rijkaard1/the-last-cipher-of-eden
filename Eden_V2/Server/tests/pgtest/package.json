@@ -1,0 +1,7 @@
+{
+  "name": "eden-v2-server-pgtest",
+  "private": true,
+  "description": "Starts PGlite (PostgreSQL in Node.js) as a server on a port, so the server tests can use a real database without installing PostgreSQL",
+  "scripts": { "start": "node start.js" },
+  "dependencies": { "@electric-sql/pglite": "^0.6.3", "@electric-sql/pglite-socket": "latest" }
+}

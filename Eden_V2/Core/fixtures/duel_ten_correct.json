@@ -1,0 +1,132 @@
+{
+ "name": "duel_ten_correct",
+ "note": "The ten questions of a Duel, every answer given at the time limit. Same points as the Daily Challenge (score 1820, xp 142) but a Duel pays no coins for the answers: the winner gets 100 coins from the server. Coins 0.",
+ "mode": "duel",
+ "region": 0,
+ "band": 1,
+ "claimedResult": "finished",
+ "durationMs": 330000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 2,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 4,
+   "region": 4,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 5,
+   "region": 5,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 6,
+   "region": 6,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 7,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 8,
+   "region": 2,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 9,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 10,
+   "region": 4,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 36000
+  },
+  {
+   "q": 3,
+   "given": 1,
+   "timeMs": 32000
+  },
+  {
+   "q": 4,
+   "given": 1,
+   "timeMs": 28000
+  },
+  {
+   "q": 5,
+   "given": 1,
+   "timeMs": 25000
+  },
+  {
+   "q": 6,
+   "given": 1,
+   "timeMs": 22000
+  },
+  {
+   "q": 7,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 8,
+   "given": 1,
+   "timeMs": 36000
+  },
+  {
+   "q": 9,
+   "given": 1,
+   "timeMs": 32000
+  },
+  {
+   "q": 10,
+   "given": 1,
+   "timeMs": 28000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "finished",
+  "score": 1820,
+  "xp": 142,
+  "coins": 0,
+  "bugs": 0
+ }
+}

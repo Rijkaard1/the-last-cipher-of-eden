@@ -1,0 +1,30 @@
+{
+ "name": "reject_unknown_mode",
+ "note": "Boss Rush is not checked yet.",
+ "mode": "boss_rush",
+ "region": 0,
+ "band": 0,
+ "claimedResult": "finished",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 5000
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "mode_not_supported",
+  "rejectSeq": 0
+ }
+}

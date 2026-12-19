@@ -1,0 +1,10 @@
+<Project>
+  <!--
+    Unity reads this folder as a package (package.json, Eden.Core.asmdef) and compiles every .cs file in it. The folders bin and obj of a normal build hold .cs files
+    too (AssemblyInfo), so they are kept outside, in Eden_V2/.build.
+  -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\..\.build\Eden.Core\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)..\..\.build\Eden.Core\bin\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

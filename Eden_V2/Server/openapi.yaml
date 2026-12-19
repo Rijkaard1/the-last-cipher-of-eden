@@ -1,0 +1,844 @@
+openapi: 3.0.3
+info:
+  title: The Last Cipher of Eden, version 2, server API
+  version: 2.0.0-draft1
+  description: |
+    The contract between the Unity game and the server. Explained in ../Design/Eden_V2_Server_Design.pdf.
+    Rules that hold for every call:
+    - JSON over HTTPS, names in camelCase, ids of players' things are uuids.
+    - Time is Bangkok time (Asia/Bangkok, UTC+7). The server writes every time as ISO 8601 with the offset +07:00, for example
+      2026-12-18T14:05:00+07:00, and every date (Daily Challenge, today, this week) is a Bangkok date. It also reads times with another offset.
+    - The game sends its version in the header `X-Client-Version` (for example 2.0.0). A version below the minimum gets 426.
+    - Nobody has to open an account to play. The game makes a secret player key (43 characters) at its first start and sends it as
+      `Authorization: Bearer <key>` on every call. The server keeps only a hash of the key. `POST /me` is the one call that accepts a key the
+      server has not seen yet; the game makes it by itself, the first time it goes online.
+    - An account is optional. A player who wants to recover the profile on another computer adds a username and a password (`POST /me/account`)
+      and later logs in there (`POST /auth/login`), which adds the key of that computer to the same profile. There are no tokens: the key is the session.
+    - Every error has the same shape (Problem) with a stable `code` that the game can translate into a formal English message.
+    - The server never trusts a score, a correct flag or a coin count that comes from the game. It recomputes them.
+servers:
+  - url: https://eden-server.onrender.com/api/v1
+    description: Render (the real address is set when the service is created)
+  - url: http://localhost:8080/api/v1
+    description: Local development
+tags:
+  - name: System
+  - name: Auth
+  - name: Me
+  - name: Sync
+  - name: Runs
+  - name: Shop
+  - name: Boards
+  - name: Daily
+  - name: Friends
+  - name: Duels
+  - name: Classes
+  - name: Admin
+security:
+  - bearer: []
+paths:
+  /health:
+    get:
+      tags: [System]
+      summary: Is the server awake? No key and no database are needed. The game calls it first to wake a sleeping server.
+      security: []
+      responses:
+        '200': { description: Awake, content: { application/json: { schema: { type: object, properties: { status: { type: string, example: ok } } } } } }
+  /health/db:
+    get:
+      tags: [System]
+      summary: Is the database reachable? For Render's health check and for the team.
+      security: []
+      responses:
+        '200': { description: Reachable }
+        '503': { $ref: '#/components/responses/Problem' }
+  /status:
+    get:
+      tags: [System]
+      summary: Server time, the oldest game version that is accepted, the current content version and the date of the Daily Challenge (Bangkok time).
+      security: []
+      responses:
+        '200': { description: The status, content: { application/json: { schema: { $ref: '#/components/schemas/Status' } } } }
+  /content/questions/{language}:
+    get:
+      tags: [System]
+      summary: The questions of one language that are newer than a content version, so the game can load a new release.
+      description: |
+        The answer holds the questions that are newer than `since` in the question-file format (Appendix A of the game design document),
+        the numbers of the questions that were switched off since then (`removed`), and the final program if it is newer.
+        A language that is not released gets 422 `language_not_released` (the setting `Game__UnlockAll` opens all of them for the demonstration).
+      security: []
+      parameters:
+        - { $ref: '#/components/parameters/Language' }
+        - { name: since, in: query, schema: { type: integer, minimum: 0, default: 0 }, description: Only questions added or changed in a later content version. }
+      responses:
+        '200': { description: The new content, content: { application/json: { schema: { $ref: '#/components/schemas/ContentSlice' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Log in to an existing account on this computer. The key in the header (this computer's key) is added to the profile of the account.
+      description: |
+        The key may be new to the server, or may belong to a fresh profile that this computer made. If that fresh profile has runs and `replaceLocal` is false,
+        the answer is 409 `local_progress_exists`; the game asks the player, then repeats the call with `replaceLocal: true`, and the fresh profile is deleted.
+        A profile keeps at most 5 keys (the one used longest ago is removed). A wrong username or password gets the same answer, in the same time.
+        At most 10 calls a minute for each IP address and 5 failures in 10 minutes for each username.
+      security: []
+      parameters:
+        - { name: Authorization, in: header, required: true, schema: { type: string }, description: 'Bearer and the key of this computer.' }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/LoginRequest' } } }
+      responses:
+        '200': { description: Logged in, content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Remove the key of this computer from the profile. The profile stays with the account. The game then makes a new key and starts as a new player. A profile without an account cannot log out (409 no_account), so it is never lost by a mistake.
+      responses:
+        '204': { description: Done }
+        '409': { $ref: '#/components/responses/Problem' }
+  /me:
+    post:
+      tags: [Me]
+      summary: Introduce this computer to the server, with the name the player chose. The game makes this call by itself, the first time it goes online.
+      description: |
+        The player sees no form. The key in the Authorization header is new to the server, so the server stores its hash,
+        makes the friend code and answers with the profile. Sending the same key again returns the profile that exists (status 200).
+        This is the only call that accepts an unknown key. At most 60 new profiles an hour for each IP address (a whole class may share one address).
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ProfileStart' } } }
+      responses:
+        '201': { description: The profile was made, content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } }
+        '200': { description: 'The key was already known, the profile is returned', content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+    get:
+      tags: [Me]
+      summary: The profile of the player (name, friend code, level, coins and so on). The answer 401 unknown_key means the game must call POST /me.
+      responses:
+        '200': { description: The profile, content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } }
+        '401': { $ref: '#/components/responses/Problem' }
+    delete:
+      tags: [Me]
+      summary: Delete my data. Everything of the player is removed from the server and cannot be brought back. The game asks the player to confirm before it calls this. A profile with an account must also send its password.
+      requestBody:
+        required: false
+        content: { application/json: { schema: { type: object, properties: { password: { type: string } } } } }
+      responses:
+        '204': { description: Deleted }
+        '401': { $ref: '#/components/responses/Problem' }
+  /me/account:
+    post:
+      tags: [Me]
+      summary: Protect my progress. Add a username and a password to this profile (an optional account) so it can be recovered on another computer.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/AccountRequest' } } }
+      responses:
+        '200': { description: 'The profile, now with an account', content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /me/password:
+    put:
+      tags: [Me]
+      summary: Change the password. The keys of all other computers are removed, so they must log in again.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [currentPassword, newPassword], properties: { currentPassword: { type: string }, newPassword: { type: string, minLength: 8, maxLength: 128 } } } } }
+      responses:
+        '204': { description: Changed }
+        '401': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /me/name:
+    put:
+      tags: [Me]
+      summary: Change the name that is shown on the boards (3 to 20 letters, digits or underscores). Names are not unique.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [name], properties: { name: { type: string, pattern: '^[A-Za-z0-9_]{3,20}$' } } } } }
+      responses:
+        '200': { description: The new profile, content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } }
+        '422': { $ref: '#/components/responses/Problem' }
+  /me/teacher:
+    post:
+      tags: [Me]
+      summary: Use a teacher code, given out by the course supervisors, to become a teacher. A teacher can make classes.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [code], properties: { code: { type: string, example: TEACH2026 } } } } }
+      responses:
+        '200': { description: 'The profile, now with the role teacher', content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } }
+        '422': { $ref: '#/components/responses/Problem' }
+  /me/profile:
+    put:
+      tags: [Me]
+      summary: Change the costume that is worn (only a costume the player owns, or none).
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, properties: { costumeCode: { type: string, nullable: true } } } } }
+      responses:
+        '200': { description: The new profile, content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } }
+        '422': { $ref: '#/components/responses/Problem' }
+  /me/inventory:
+    get:
+      tags: [Me]
+      summary: The power-ups and costumes that the player owns.
+      responses:
+        '200': { description: The items, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/InventoryLine' } } } } }
+  /me/achievements:
+    get:
+      tags: [Me]
+      summary: All 30 achievements, with the date each was earned (null if not yet) and the progress of the counters.
+      responses:
+        '200': { description: The achievements, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/AchievementLine' } } } } }
+  /me/stats:
+    get:
+      tags: [Me]
+      summary: Statistics of one language by topic (answers, accuracy, average seconds) and the weakest topic.
+      parameters:
+        - { $ref: '#/components/parameters/LanguageQuery' }
+      responses:
+        '200': { description: The statistics, content: { application/json: { schema: { $ref: '#/components/schemas/Stats' } } } }
+  /me/history:
+    get:
+      tags: [Me]
+      summary: The runs of the player, newest first, 20 for each page.
+      parameters:
+        - { name: cursor, in: query, schema: { type: string }, description: The nextCursor of the page before. }
+      responses:
+        '200': { description: A page of runs, content: { application/json: { schema: { $ref: '#/components/schemas/HistoryPage' } } } }
+  /me/saves:
+    get:
+      tags: [Me]
+      summary: The cloud saves of the Story, one for each language.
+      responses:
+        '200': { description: The saves, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Save' } } } } }
+  /me/saves/{language}:
+    parameters:
+      - { $ref: '#/components/parameters/Language' }
+    get:
+      tags: [Me]
+      summary: The save of one language.
+      responses:
+        '200': { description: The save, content: { application/json: { schema: { $ref: '#/components/schemas/Save' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      tags: [Me]
+      summary: Store the save. If the server holds a newer one the answer is 409 with that save, and the game asks the player which to keep.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/Save' } } }
+      responses:
+        '200': { description: Stored, content: { application/json: { schema: { $ref: '#/components/schemas/Save' } } } }
+        '409': { description: The server has a newer save, content: { application/json: { schema: { $ref: '#/components/schemas/Save' } } } }
+  /sync:
+    post:
+      tags: [Sync]
+      summary: Send the oldest lines of the outbox in one call, in order. Each line is a run, a save or a purchase. The answer says what happened to each line.
+      description: |
+        Why one call: a free server wakes slowly and every call costs time. Lines are applied in order, each in its own database transaction.
+        A line that fails for a reason of its own (for example a rejected run) does not stop the next lines. A line that fails because of the server
+        (code 5xx, status `retry`) stops the batch, and the game tries again later.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/SyncRequest' } } }
+      responses:
+        '200': { description: One result for each line, content: { application/json: { schema: { $ref: '#/components/schemas/SyncResponse' } } } }
+  /runs:
+    post:
+      tags: [Runs]
+      summary: Send one finished run with its answer log. The server checks it, recomputes the score, and answers with the checked values.
+      description: Sending the same run again (same id) returns the earlier answer with status 200 instead of 201. The game can use this call alone, or inside /sync.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/RunSubmission' } } }
+      responses:
+        '201': { description: Saved for the first time, content: { application/json: { schema: { $ref: '#/components/schemas/RunResult' } } } }
+        '200': { description: 'Already known, the same answer as before', content: { application/json: { schema: { $ref: '#/components/schemas/RunResult' } } } }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /runs/{id}:
+    get:
+      tags: [Runs]
+      summary: One run of the player with its answers, for the history page.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: The run, content: { application/json: { schema: { $ref: '#/components/schemas/RunResult' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+  /shop:
+    get:
+      tags: [Shop]
+      summary: The items for sale with their prices and how many the player may still carry.
+      responses:
+        '200': { description: The shop, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/ShopItem' } } } } }
+  /shop/purchases:
+    post:
+      tags: [Shop]
+      summary: Buy one item. The game makes the clientId, so a purchase sent twice is counted once.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [clientId, itemCode], properties: { clientId: { type: string, format: uuid }, itemCode: { type: string, example: shield } } } } }
+      responses:
+        '201': { description: Bought, content: { application/json: { schema: { $ref: '#/components/schemas/PurchaseResult' } } } }
+        '200': { description: Already bought with this clientId, content: { application/json: { schema: { $ref: '#/components/schemas/PurchaseResult' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /leaderboards/{mode}/{language}:
+    get:
+      tags: [Boards]
+      summary: A leaderboard. Top 50 and the position of the player. A key is not needed (then there is no position); the board of friends needs one. The top 50 is kept in memory for 30 seconds.
+      security: [{}, { bearer: [] }]
+      parameters:
+        - { name: mode, in: path, required: true, schema: { type: string, enum: [time_attack, survival, boss_rush, code_fixer] } }
+        - { $ref: '#/components/parameters/Language' }
+        - { name: band, in: query, schema: { type: integer, minimum: 0, maximum: 3, default: 0 }, description: 'Time Attack only, 1 to 3.' }
+        - { name: scope, in: query, schema: { type: string, enum: [all, today, week, friends], default: all } }
+      responses:
+        '200': { description: The board, content: { application/json: { schema: { $ref: '#/components/schemas/Board' } } } }
+  /daily/{language}:
+    get:
+      tags: [Daily]
+      summary: The Daily Challenge of today (Bangkok date), with its id, the 10 question ids and whether the player already played it.
+      parameters:
+        - { $ref: '#/components/parameters/Language' }
+      responses:
+        '200': { description: Today's challenge, content: { application/json: { schema: { $ref: '#/components/schemas/Daily' } } } }
+  /daily/{language}/board:
+    get:
+      tags: [Daily]
+      summary: The board of today's challenge, or of an earlier day.
+      parameters:
+        - { $ref: '#/components/parameters/Language' }
+        - { name: date, in: query, schema: { type: string, format: date } }
+      responses:
+        '200': { description: The board, content: { application/json: { schema: { $ref: '#/components/schemas/Board' } } } }
+  /friends:
+    get:
+      tags: [Friends]
+      summary: Friends, requests received and requests sent.
+      responses:
+        '200': { description: The lists, content: { application/json: { schema: { $ref: '#/components/schemas/FriendLists' } } } }
+    post:
+      tags: [Friends]
+      summary: Send a friend request to the friend code of another player (the friend code is shown on the profile page).
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [friendCode], properties: { friendCode: { type: string, pattern: '^[A-Z0-9]{8}$', example: K7MQ4RXD } } } } }
+      description: 'Two requests, one from each player, make a friendship at once. If the other player has blocked the sender, the answer is the same and nothing is written. At most 20 requests a day for each player (429) and 200 friends (409 friend_limit).'
+      responses:
+        '201': { description: Sent }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { description: 'already_friends, request_exists, player_blocked (the sender has blocked this player) or friend_limit.', content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+        '422': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /friends/{friendCode}/accept:
+    post:
+      tags: [Friends]
+      summary: Accept a request that was received.
+      parameters:
+        - { $ref: '#/components/parameters/FriendCode' }
+      responses:
+        '204': { description: Accepted }
+        '404': { $ref: '#/components/responses/Problem' }
+  /friends/{friendCode}:
+    delete:
+      tags: [Friends]
+      summary: Refuse a request, cancel a request, or remove a friend. The rows of both players go, except a block that the other player set.
+      parameters:
+        - { $ref: '#/components/parameters/FriendCode' }
+      responses:
+        '204': { description: Done }
+  /friends/{friendCode}/block:
+    post:
+      tags: [Friends]
+      summary: Block a player. The player can no longer send requests or Duels.
+      parameters:
+        - { $ref: '#/components/parameters/FriendCode' }
+      responses:
+        '204': { description: Blocked }
+  /duels:
+    get:
+      tags: [Duels]
+      summary: 'The Duels of the player. inbox: sent to me and not yet played by me; sent: made by me and waiting; finished: finished or expired, the 50 newest. A Duel that is past its end time is set to expired when it is listed.'
+      parameters:
+        - { name: box, in: query, schema: { type: string, enum: [inbox, sent, finished], default: inbox } }
+      responses:
+        '200': { description: The Duels, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Duel' } } } } }
+    post:
+      tags: [Duels]
+      summary: Start a Duel against a friend, or against the ghost of Rook (leave the friend code out). The server fixes the 10 questions.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [language, band], properties: { opponentFriendCode: { type: string, nullable: true, pattern: '^[A-Z0-9]{8}$' }, language: { type: string }, band: { type: integer, minimum: 1, maximum: 3 } } } } }
+      description: 'The 10 questions are 5 from each of the two regions of the band (band 1: chapters 1 and 2, band 2: 3 and 4, band 3: 5 and 6). Only the challenger needs chapter 4 (403 mode_locked); a friend is required for a Duel against a player (403 not_friends). The result of the Duel is a run: POST /runs with mode duel and the duelId.'
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Duel' } } } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { description: 'validation_failed, language_not_released or not_enough_questions.', content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+  /duels/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [Duels]
+      summary: One Duel with its questions (the opponent's score only after both have played).
+      responses:
+        '200': { description: The Duel, content: { application/json: { schema: { $ref: '#/components/schemas/Duel' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+    delete:
+      tags: [Duels]
+      summary: Decline a Duel that was received (it expires).
+      responses:
+        '204': { description: Declined }
+        '403': { description: Only the player who was challenged can decline. }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { description: The Duel is finished already (duel_finished). }
+  /classes:
+    get:
+      tags: [Classes]
+      summary: The classes of a teacher, or the classes a student joined.
+      responses:
+        '200': { description: The classes, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Class' } } } } }
+    post:
+      tags: [Classes]
+      summary: A teacher creates a class. The server makes the 6-letter code and fixes the set of questions.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ClassCreate' } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Class' } } } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { description: 'validation_failed, language_not_released or not_enough_questions.', content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+  /classes/join:
+    post:
+      tags: [Classes]
+      summary: A student joins a class with its code.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [code], properties: { code: { type: string, example: ABC123 } } } } }
+      description: 'The code may be typed in any case and with a dash. The first class that a player joins earns Teachers Pet (newAchievements in the answer). 409 own_class for the teacher of the class, 429 after 10 wrong codes in 10 minutes.'
+      responses:
+        '200': { description: Joined, content: { application/json: { schema: { $ref: '#/components/schemas/Class' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '410': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+  /classes/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [Classes]
+      summary: One class with its set of question ids (for a student) and its deadline.
+      responses:
+        '200': { description: The class, content: { application/json: { schema: { $ref: '#/components/schemas/Class' } } } }
+        '403': { $ref: '#/components/responses/Problem' }
+  /classes/{id}/results:
+    get:
+      tags: [Classes]
+      summary: For the teacher of the class only. A line for each student, and the questions that most students missed.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: The results, content: { application/json: { schema: { $ref: '#/components/schemas/ClassResults' } } } }
+        '403': { $ref: '#/components/responses/Problem' }
+  /classes/{id}/export:
+    get:
+      tags: [Classes]
+      summary: The same results as a CSV file.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: A CSV file, content: { text/csv: { schema: { type: string } } } }
+        '403': { $ref: '#/components/responses/Problem' }
+  /classes/{id}/close:
+    post:
+      tags: [Classes]
+      summary: The teacher closes the class now. No new runs count.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '204': { description: Closed }
+  /classes/{id}/members/me:
+    delete:
+      tags: [Classes]
+      summary: A student leaves a class. Earlier runs stay, without the class.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '204': { description: Left }
+  /admin/teacher-codes:
+    post:
+      tags: [Admin]
+      summary: Make a teacher code (8 to 16 capital letters or digits) that ends after 14 days.
+      responses:
+        '201': { description: The code, content: { application/json: { schema: { type: object, properties: { code: { type: string }, expiresAt: { type: string, format: date-time } } } } } }
+  /admin/players/{friendCode}/ban:
+    parameters:
+      - { $ref: '#/components/parameters/FriendCode' }
+    post:
+      tags: [Admin]
+      summary: Ban a player. The player disappears from the boards and the friend lists, and the server refuses the key of the player. An administrator cannot be banned.
+      responses:
+        '204': { description: Banned }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { description: cannot_ban_admin. }
+    delete:
+      tags: [Admin]
+      summary: Lift the ban.
+      responses:
+        '204': { description: Lifted }
+  /admin/players/{friendCode}/reset-password:
+    parameters:
+      - { $ref: '#/components/parameters/FriendCode' }
+    post:
+      tags: [Admin]
+      summary: Set a temporary password for a player who lost the password and proved who they are. The player changes it at once with PUT /me/password.
+      responses:
+        '200': { description: 'The temporary password, shown once', content: { application/json: { schema: { type: object, properties: { temporaryPassword: { type: string } } } } } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /admin/questions/{id}/active:
+    put:
+      tags: [Admin]
+      summary: Switch a question off or on. A wrong question is switched off, never deleted, because old answers point to it. A question that was switched off is not switched on again by the importer when the server starts.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer }, description: 'The number of the question in the database; with the parameter language it is the number in the question file of that language.' }
+        - { name: language, in: query, required: false, schema: { type: string, enum: [python, java, csharp, javascript, typescript, cpp, rust, sql, php] } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [active], properties: { active: { type: boolean } } } } }
+      responses:
+        '204': { description: Done }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /admin/runs:
+    get:
+      tags: [Admin]
+      summary: Runs that were rejected or flagged, with the reason, for review.
+      parameters:
+        - { name: kind, in: query, schema: { type: string, enum: [rejected, flagged], default: flagged } }
+      responses:
+        '200': { description: 'The newest 100 runs, with the reason or the flag.', content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/AdminRun' } } } } }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: 'player key (43 characters, made by the game)' }
+  parameters:
+    Language: { name: language, in: path, required: true, schema: { type: string, enum: [python, java, csharp, javascript, typescript, cpp, rust, sql, php] } }
+    LanguageQuery: { name: language, in: query, required: true, schema: { type: string, enum: [python, java, csharp, javascript, typescript, cpp, rust, sql, php] } }
+    FriendCode: { name: friendCode, in: path, required: true, schema: { type: string, pattern: '^[A-Z0-9]{8}$' } }
+  responses:
+    Problem:
+      description: An error. The `code` is stable; `detail` is for the team, not for the player.
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+  schemas:
+    Problem:
+      type: object
+      required: [status, code]
+      properties:
+        status: { type: integer, example: 422 }
+        code: { type: string, example: unknown_key, description: 'See the list of codes in the design document, section 4.' }
+        title: { type: string }
+        detail: { type: string }
+        fields: { type: object, additionalProperties: { type: string }, description: 'For a refused form, the problem of each field.' }
+        retryAfterSeconds: { type: integer, description: For 429. }
+    Status:
+      type: object
+      properties:
+        serverTime: { type: string, format: date-time }
+        minClientVersion: { type: string, example: 2.0.0 }
+        contentVersion: { type: integer, example: 1 }
+        dailyDate: { type: string, format: date, description: The date in Bangkok time. }
+        releasedLanguages: { type: array, items: { type: string } }
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username: { type: string }
+        password: { type: string }
+        replaceLocal: { type: boolean, default: false, description: Delete the fresh profile that this computer made (it has runs) and use the account instead. }
+    AccountRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username: { type: string, pattern: '^[A-Za-z0-9_]{3,20}$', description: Private; used only to log in. Not shown on boards. }
+        password: { type: string, minLength: 8, maxLength: 128 }
+    ContentSlice:
+      type: object
+      properties:
+        language: { type: string }
+        contentVersion: { type: integer, description: The newest content version of the server. The game keeps it and sends it as since next time. }
+        since: { type: integer }
+        questions: { type: array, items: { $ref: '#/components/schemas/ContentQuestion' } }
+        removed: { type: array, items: { type: integer }, description: The numbers of questions that were switched off since. }
+        finalChallenge: { type: object, nullable: true, description: 'The final program, only if it is newer (title, description, lines, errors, passcode).' }
+    ContentQuestion:
+      type: object
+      properties:
+        id: { type: integer, description: The number in the question file of the language. }
+        region: { type: integer, minimum: 0, maximum: 6 }
+        topic: { type: string, example: loops }
+        difficulty: { type: string, enum: [Beginner, Amateur, Professional, Legend] }
+        type: { type: string, enum: [MultipleChoice, FindError, CorrectModule, CorrectLoop, CorrectDataStructure, QuickQuestion, OrderLines] }
+        text: { type: string }
+        code: { type: string }
+        choices: { type: array, items: { type: string }, nullable: true }
+        correctIndex: { type: integer, nullable: true }
+        lines: { type: array, items: { type: string }, nullable: true, description: For OrderLines. }
+        correctOrder: { type: array, items: { type: integer }, nullable: true, description: For OrderLines. }
+        hint: { type: string }
+        explanation: { type: string }
+    ProfileStart:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, pattern: '^[A-Za-z0-9_]{3,20}$', description: 'The name the player typed at the start, or one the game made, for example Player4821.' }
+    Me:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        friendCode: { type: string, example: K7MQ4RXD }
+        username: { type: string, nullable: true, description: The private login name; only the player itself sees it. }
+        hasAccount: { type: boolean, description: True when a username and password were added. }
+        role: { type: string, enum: [player, teacher, admin] }
+        level: { type: integer }
+        xp: { type: integer }
+        xpForNextLevel: { type: integer }
+        coins: { type: integer }
+        rank: { type: string, example: Apprentice }
+        costumeCode: { type: string, nullable: true }
+        duelRating: { type: integer }
+        dailyStreak: { type: integer }
+        unlockedModes: { type: array, items: { type: string } }
+    InventoryLine:
+      type: object
+      properties: { itemCode: { type: string }, kind: { type: string, enum: [power_up, costume] }, quantity: { type: integer } }
+    AchievementLine:
+      type: object
+      properties:
+        code: { type: string }
+        name: { type: string }
+        description: { type: string }
+        group: { type: string }
+        coinReward: { type: integer }
+        earnedAt: { type: string, format: date-time, nullable: true }
+        progress: { type: integer, nullable: true, description: 'For an achievement that counts something: how far the player is (never above target).' }
+        target: { type: integer, nullable: true }
+    Stats:
+      type: object
+      properties:
+        language: { type: string }
+        topics:
+          type: array
+          items: { type: object, properties: { topic: { type: string }, answered: { type: integer }, correct: { type: integer }, accuracyPercent: { type: number }, averageSeconds: { type: number } } }
+        weakestTopic: { type: string, nullable: true }
+    HistoryPage:
+      type: object
+      properties:
+        runs: { type: array, items: { $ref: '#/components/schemas/RunSummary' } }
+        nextCursor: { type: string, nullable: true }
+    RunSummary:
+      type: object
+      properties: { id: { type: string, format: uuid }, mode: { type: string }, language: { type: string }, result: { type: string }, score: { type: integer }, finishedAt: { type: string, format: date-time }, verified: { type: boolean } }
+    Save:
+      type: object
+      required: [language, regionId, bugs, state, updatedAt]
+      properties:
+        language: { type: string }
+        regionId: { type: integer, minimum: 0, maximum: 7 }
+        bugs: { type: integer, minimum: 0, maximum: 4 }
+        state: { type: object, description: 'Map pieces, epilogue progress and other small details. At most 16 KB.' }
+        updatedAt: { type: string, format: date-time }
+    SyncRequest:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          maxItems: 20
+          items:
+            type: object
+            required: [outboxId, kind, payload]
+            properties:
+              outboxId: { type: integer, description: The number in the game's own outbox table. }
+              kind: { type: string, enum: [run, save, purchase] }
+              payload: { description: 'A RunSubmission, a Save with its language, or the body of /shop/purchases.' }
+    SyncResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            type: object
+            properties:
+              outboxId: { type: integer }
+              status: { type: string, enum: [done, rejected, conflict, retry], description: 'done = saved or already known; rejected = refused for good (see code); conflict = a newer save is on the server; retry = try again later.' }
+              code: { type: string, nullable: true }
+              result: { description: 'The RunResult, the Save or the PurchaseResult.' }
+        player: { $ref: '#/components/schemas/Me' }
+    RunSubmission:
+      type: object
+      required: [id, mode, language, startedAt, result, clientVersion, answers]
+      properties:
+        id: { type: string, format: uuid, description: Made by the game. }
+        mode: { type: string, enum: [story, practice, time_attack, survival, boss_rush, code_fixer, daily, duel, class], description: 'Checked so far: story, practice, time_attack, survival, daily (needs dailyDate, the Bangkok date of today), duel (needs duelId) and class (needs classId). A run of another mode gets 422 mode_not_supported.' }
+        language: { type: string }
+        regionId: { type: integer, nullable: true, minimum: 0, maximum: 7 }
+        band: { type: integer, minimum: 0, maximum: 3, default: 0 }
+        classId: { type: string, format: uuid, nullable: true, description: 'Class Mode: the class. The run must answer every question of the set of the class, once. Rejected with class_not_member, class_closed or set_mismatch.' }
+        dailyDate: { type: string, format: date, nullable: true }
+        duelId: { type: string, format: uuid, nullable: true, description: 'Duel: the Duel. The run must answer the 10 questions of the Duel, once. Rejected with duel_not_yours, duel_expired, duel_already_played or set_mismatch. When this run ends the Duel, the answer holds the result in duel.' }
+        startedAt: { type: string, format: date-time }
+        finishedAt: { type: string, format: date-time, nullable: true }
+        result: { type: string, enum: [won, lost, finished, abandoned] }
+        clientVersion: { type: string }
+        contentVersion: { type: integer, description: The version of the question files the game used. }
+        clientScore: { type: integer, description: Shown to the player at once; the server replaces it. }
+        bugsAtEnd: { type: integer, minimum: 0, maximum: 5 }
+        claims: { type: object, description: 'What the answer log cannot prove: worldCoins, chests, flies. The server caps them by the limits of the region.', additionalProperties: { type: integer } }
+        answers: { type: array, maxItems: 400, items: { $ref: '#/components/schemas/AnswerSubmission' } }
+    AnswerSubmission:
+      type: object
+      required: [seq, given, timeMs]
+      properties:
+        seq: { type: integer, minimum: 1 }
+        questionId: { type: integer, description: The number of the question in the question file of the language (source id). }
+        programKind: { type: string, enum: [final, fixer] }
+        programTitle: { type: string }
+        given: { description: 'What the player chose: the index of the answer (null or -1 when the time ran out), the order of the lines [2,0,1], or for the final program an object {line, fix} (fix is the number of the fix that was chosen for that line; a click on a line that has no error is {line}).' }
+        timeMs: { type: integer, minimum: 0 }
+        usedHint: { type: boolean }
+        powerUp: { type: string, nullable: true, example: fifty_fifty }
+    RunResult:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        status: { type: string, enum: [verified, rejected] }
+        rejectReason: { type: string, nullable: true }
+        score: { type: integer }
+        xpEarned: { type: integer }
+        coinsEarned: { type: integer }
+        leveledUpTo: { type: integer, nullable: true }
+        newRank: { type: string, nullable: true }
+        boardPosition: { type: integer, nullable: true, description: 'The position in the board after this run, if the mode has a board.' }
+        newAchievements: { type: array, items: { type: object, properties: { code: { type: string }, name: { type: string }, coinReward: { type: integer } } } }
+        answers: { type: array, items: { type: object, properties: { seq: { type: integer }, isCorrect: { type: boolean }, points: { type: integer }, bugAdded: { type: boolean } } } }
+        player: { $ref: '#/components/schemas/Me' }
+        duel: { allOf: [{ $ref: '#/components/schemas/Duel' }], description: 'Only for a run of mode duel: the Duel as it is after this run.' }
+    AdminRun:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        playerName: { type: string }
+        friendCode: { type: string }
+        mode: { type: string }
+        language: { type: string }
+        result: { type: string }
+        score: { type: integer }
+        status: { type: string, enum: [verified, rejected] }
+        rejectReason: { type: string, nullable: true }
+        flag: { type: string, nullable: true }
+        startedAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+    ShopItem:
+      type: object
+      properties: { code: { type: string }, kind: { type: string }, name: { type: string }, price: { type: integer }, owned: { type: integer }, maxCarry: { type: integer, nullable: true } }
+    PurchaseResult:
+      type: object
+      properties:
+        itemCode: { type: string }
+        quantity: { type: integer, description: How many of the item the player owns now. }
+        coins: { type: integer, description: The coins after the purchase. }
+        newAchievements: { type: array, items: { type: object, properties: { code: { type: string }, name: { type: string }, coinReward: { type: integer } } } }
+    Board:
+      type: object
+      properties:
+        mode: { type: string }
+        language: { type: string }
+        band: { type: integer }
+        scope: { type: string }
+        entries: { type: array, items: { type: object, properties: { position: { type: integer }, name: { type: string }, level: { type: integer }, score: { type: integer }, answers: { type: integer, nullable: true, description: 'Survival only: the number of questions answered (the board puts it first, then the points in score).' }, totalTimeMs: { type: integer, nullable: true, description: The Daily board only. } } } }
+        me: { type: object, nullable: true, description: 'The position of the player (null without a key, or if the player has no score in this board).', properties: { position: { type: integer }, score: { type: integer }, answers: { type: integer, nullable: true } } }
+    Daily:
+      type: object
+      properties:
+        dailyId: { type: integer }
+        date: { type: string, format: date }
+        language: { type: string }
+        questionIds: { type: array, items: { type: integer }, minItems: 10, maxItems: 10 }
+        alreadyPlayed: { type: boolean }
+        myScore: { type: integer, nullable: true }
+        streak: { type: integer }
+    FriendLists:
+      type: object
+      properties:
+        friends: { type: array, items: { type: object, properties: { name: { type: string }, friendCode: { type: string }, level: { type: integer } } } }
+        received: { type: array, items: { type: object, properties: { name: { type: string }, friendCode: { type: string } } } }
+        sent: { type: array, items: { type: object, properties: { name: { type: string }, friendCode: { type: string } } } }
+    Duel:
+      type: object
+      description: 'A Duel as one of its two players sees it. The score of the other side appears only when the Duel is finished. The opponent sees a Duel only after the challenger has played it.'
+      properties:
+        id: { type: string, format: uuid }
+        role: { type: string, enum: [challenger, opponent], description: The role of the player who asks. }
+        challenger: { type: string }
+        opponent: { type: string, nullable: true, description: Null for the ghost of Rook. }
+        isGhost: { type: boolean }
+        language: { type: string }
+        band: { type: integer }
+        status: { type: string, enum: [created, sent, finished, expired] }
+        createdAt: { type: string, format: date-time }
+        expiresAt: { type: string, format: date-time }
+        questionIds: { type: array, items: { type: integer }, description: The numbers of the 10 questions in the question file of the language. }
+        myScore: { type: integer, nullable: true }
+        myTimeMs: { type: integer, nullable: true, description: The total time of the answers. }
+        opponentScore: { type: integer, nullable: true, description: 'Only when the Duel is finished. For a ghost Duel this is the score of Rook.' }
+        opponentTimeMs: { type: integer, nullable: true }
+        outcome: { type: string, nullable: true, enum: [won, lost, draw], description: Only when the Duel is finished. }
+        winner: { type: string, nullable: true, description: 'The name of the winner. Null for a draw, and when Rook won.' }
+        ratingChange: { type: integer, nullable: true, description: 'The change of the rating of the player who asks. 0 in a ghost Duel.' }
+    ClassCreate:
+      type: object
+      required: [name, language, regionFrom, regionTo]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 60 }
+        language: { type: string }
+        regionFrom: { type: integer, minimum: 1, maximum: 6 }
+        regionTo: { type: integer, minimum: 1, maximum: 6 }
+        questionCount: { type: integer, minimum: 5, maximum: 50, default: 10 }
+        deadline: { type: string, format: date-time, nullable: true }
+    Class:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string }
+        name: { type: string }
+        language: { type: string }
+        regionFrom: { type: integer }
+        regionTo: { type: integer }
+        questionCount: { type: integer }
+        deadline: { type: string, format: date-time, nullable: true }
+        closed: { type: boolean }
+        questionIds: { type: array, items: { type: integer }, description: Given to students. }
+        members: { type: integer }
+        role: { type: string, enum: [teacher, student], description: The role of the player who asks. }
+        teacher: { type: string, description: The name of the teacher. }
+        myRuns: { type: integer, nullable: true, description: 'For a student: the verified runs of the student in this class.' }
+        myBestScore: { type: integer, nullable: true }
+        newAchievements: { type: array, items: { type: object, properties: { code: { type: string }, name: { type: string }, coinReward: { type: integer } } }, description: 'Only in the answer of POST /classes/join, when the join earned an achievement.' }
+    ClassResults:
+      type: object
+      properties:
+        students: { type: array, items: { type: object, properties: { name: { type: string }, runs: { type: integer }, bestScore: { type: integer }, answers: { type: integer }, correctAnswers: { type: integer }, accuracyPercent: { type: number, nullable: true } } } }
+        hardQuestions: { type: array, items: { type: object, properties: { questionId: { type: integer }, text: { type: string }, answers: { type: integer }, correctPercent: { type: number } } } }

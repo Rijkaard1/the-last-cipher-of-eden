@@ -1,0 +1,31 @@
+erDiagram
+    players ||--o{ inventory : "owns"
+    items ||--o{ inventory : ""
+    players ||--o{ purchases : "buys"
+    items ||--o{ purchases : ""
+    items ||--o{ players : "costume worn"
+
+    players {
+        uuid id PK
+        int coins
+        smallint costume_id FK
+    }
+    items {
+        smallint id PK
+        item_kind kind "power_up or costume"
+        text name
+        int price "none if not for sale"
+        smallint max_carry "power-ups only"
+    }
+    inventory {
+        uuid player_id PK, FK
+        smallint item_id PK, FK
+        smallint quantity
+    }
+    purchases {
+        bigint id PK
+        uuid player_id FK
+        smallint item_id FK
+        int price_paid
+        timestamptz bought_at
+    }

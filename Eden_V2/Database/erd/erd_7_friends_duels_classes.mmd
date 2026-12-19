@@ -1,0 +1,47 @@
+erDiagram
+    players ||--o{ friend_links : "friends"
+    players ||--o{ duels : "challenges"
+    runs ||--o{ duels : "the two runs"
+    players ||--o{ classes : "teacher"
+    classes ||--o{ class_members : "students"
+    players ||--o{ class_members : "joins"
+    classes ||--o{ runs : "class runs"
+
+    friend_links {
+        uuid player_id PK, FK
+        uuid friend_id PK, FK
+        friend_status status
+    }
+    duels {
+        uuid id PK
+        uuid challenger_id FK
+        uuid opponent_id FK
+        boolean is_ghost "Rook's recorded run"
+        smallint band
+        bigint seed
+        duel_status status
+        uuid challenger_run_id FK
+        uuid opponent_run_id FK
+        uuid winner_id FK
+    }
+    classes {
+        uuid id PK
+        uuid teacher_id FK "must be a teacher"
+        text code "6 characters"
+        smallint language_id FK
+        smallint region_from
+        smallint region_to
+        timestamptz deadline
+    }
+    class_members {
+        uuid class_id PK, FK
+        uuid player_id PK, FK
+    }
+    runs {
+        uuid id PK
+        uuid class_id FK
+    }
+    players {
+        uuid id PK
+        text friend_code "how friends find each other"
+    }

@@ -1,0 +1,85 @@
+{
+ "name": "story_answer_after_the_fifth_bug",
+ "note": "A sixth answer after the fifth Bug is refused.",
+ "mode": "story",
+ "region": 3,
+ "band": 0,
+ "claimedResult": "lost",
+ "durationMs": 40000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 4,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 5,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 6,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 2,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 3,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 4,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 5,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 6,
+   "given": 0,
+   "timeMs": 5000
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "too_many_answers",
+  "rejectSeq": 6
+ }
+}

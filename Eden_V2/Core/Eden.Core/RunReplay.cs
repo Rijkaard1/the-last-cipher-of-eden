@@ -1,0 +1,391 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Eden.Core
+{
+    /// <summary>
+    /// Plays a run again from its answer log, with the real rules, and says what the score, the XP and the coins are (section 8 of the server design).
+    /// The game never says which answers were right or how many points they gave: this class finds out. The server uses it to check a run;
+    /// the game can use the same class to show the result at once, so the two can never disagree.
+    /// Modes: the Story (the Prologue, the six regions and the finale), Practice, Time Attack and Survival.
+    /// </summary>
+    public static class RunReplay
+    {
+        private static readonly HashSet<string> PowerUps = new HashSet<string> { "fifty_fifty", "freeze", "shield", "extra_hint", "streak_saver" };
+
+        public static ReplayResult Run(ReplayInput input)
+        {
+            var engine = new Engine(input);
+            engine.Execute();
+            return engine.Result;
+        }
+
+        private sealed class Engine
+        {
+            private readonly ReplayInput _in;
+            private readonly BugCage _cage = new BugCage();
+            private bool _stageWrong;   // a wrong answer in the stage that is going on
+            private readonly HashSet<int> _seen = new HashSet<int>();
+            private int _streak;
+            private bool _shieldPending, _streakSaverPending;
+            private int _lastSeq;
+            public ReplayResult Result { get; } = new ReplayResult();
+
+            public Engine(ReplayInput input) { _in = input; _poolSize = input.PoolSize; }
+
+            private bool Reject(string reason, int seq)
+            {
+                Result.Accepted = false;
+                Result.RejectReason = reason;
+                Result.RejectSeq = seq;
+                return false;
+            }
+
+            // ------------------------------------------------------------------------------------------------------------- the run
+            public void Execute()
+            {
+                var answers = _in.Answers;
+                if (!GameRules.SupportedModes.Contains(_in.Mode)) { Reject(RejectReasons.ModeNotSupported, 0); return; }
+                if (answers.Count == 0) { Reject(RejectReasons.BadSequence, 1); return; }
+                for (var i = 0; i < answers.Count; i++)
+                    if (answers[i].Seq != i + 1) { Reject(RejectReasons.BadSequence, answers[i].Seq); return; }
+
+                var isFinale = _in.Mode == GameRules.Story && _in.RegionId == 7;
+                var max = isFinale ? GameRules.MaxFinaleAttempts
+                        : _in.Mode == GameRules.Story ? GameRules.MaxStoryAnswers
+                        : _in.Mode == GameRules.Practice ? GameRules.MaxPracticeAnswers
+                        : _in.Mode == GameRules.TimeAttack ? GameRules.MaxTimeAttackAnswers
+                     : _in.Mode == GameRules.Daily ? GameRules.DailyQuestions
+                     : _in.Mode == GameRules.Duel ? GameRules.DuelQuestions
+                     : _in.Mode == GameRules.Class ? GameRules.MaxClassQuestions : GameRules.MaxSurvivalAnswers;
+                if (answers.Count > max) { Reject(RejectReasons.TooManyAnswers, max + 1); return; }
+
+                switch (_in.Mode)
+                {
+                    case GameRules.Story: if (isFinale) Finale(); else Story(); break;
+                    case GameRules.Practice: Practice(); break;
+                    case GameRules.TimeAttack: TimeAttack(); break;
+                    case GameRules.Daily: case GameRules.Duel: case GameRules.Class: FixedSet(); break;
+                    default: Survival(); break;
+                }
+                if (!Result.Accepted) return;
+
+                // the answers cannot take more time than the run itself (a pause makes the run longer than the answers, never shorter)
+                if (!isFinale)
+                {
+                    long total = 0;
+                    foreach (var a in answers) total += a.TimeMs;
+                    if (total > _in.DurationMs + GameRules.TimelineSlackMs) { Reject(RejectReasons.TimelineImpossible, answers.Count); return; }
+                }
+
+                // the end that the game reported must be the end of the replay
+                if (_in.ClaimedResult != Result.Result || (_in.ClaimedBugs.HasValue && _in.ClaimedBugs.Value != Result.BugsAtEnd))
+                    Reject(RejectReasons.ReplayMismatch, answers.Count);
+            }
+
+            // ------------------------------------------------------------------------------------------------------------- one answer
+            private sealed class Step
+            {
+                public bool Correct;
+                public bool TimedOut;
+                public int Points;
+                public bool BugAdded;
+            }
+
+            /// <summary>
+            /// Checks and applies one question. Returns null when the answer is refused (the reason is then in the result).
+            /// <paramref name="endsRun"/>: this answer is the one that ends the run (Time Attack), so a short time is allowed.
+            /// </summary>
+            private Step? Play(ReplayAnswer a, int limitMs, int multiplierTenths, HintRule hint, bool powerUpsAllowed, bool useCage, bool endsRun = false, int extraAllowanceMs = 0)
+            {
+                _lastSeq = a.Seq;
+                var q = a.Question;
+                if (q == null) { Reject(RejectReasons.BadAnswer, a.Seq); return null; }
+
+                if (!_seen.Add(q.Id))
+                {
+                    if (_in.Mode != GameRules.Survival || _seen.Count < _poolSize) { Reject(RejectReasons.DuplicateQuestion, a.Seq); return null; }
+                    _seen.Clear();   // Survival may ask a question again after the whole pool has been used
+                    _seen.Add(q.Id);
+                }
+
+                // what the player chose
+                bool timedOut, correct;
+                if (q.IsOrderLines)
+                {
+                    var order = a.GivenOrder;
+                    timedOut = order == null || order.Length == 0;
+                    if (timedOut) correct = false;
+                    else
+                    {
+                        var n = q.CorrectOrder?.Length ?? 0;
+                        if (order!.Length != n || !order.OrderBy(x => x).SequenceEqual(Enumerable.Range(0, n))) { Reject(RejectReasons.BadAnswer, a.Seq); return null; }
+                        correct = order.SequenceEqual(q.CorrectOrder!);
+                    }
+                }
+                else
+                {
+                    timedOut = a.GivenIndex == -1;
+                    if (a.GivenIndex < -1 || a.GivenIndex >= q.ChoiceCount) { Reject(RejectReasons.BadAnswer, a.Seq); return null; }
+                    correct = !timedOut && a.GivenIndex == q.CorrectIndex;
+                }
+
+                // power-ups and hints
+                var powerUp = a.PowerUp;
+                if (powerUp != null)
+                {
+                    if (!powerUpsAllowed || !PowerUps.Contains(powerUp)) { Reject(RejectReasons.PowerUpNotAllowed, a.Seq); return null; }
+                    Result.PowerUpsUsed[powerUp] = (Result.PowerUpsUsed.TryGetValue(powerUp, out var used) ? used : 0) + 1;
+                }
+                var extraHint = powerUp == "extra_hint";
+                if (a.UsedHint || extraHint)
+                {
+                    Result.HintsUsed++;
+                    // Free: a hint for every question. Shop: only the paid one (the Extra Hint). None: no hint (the Crown Wasp's decree, and the modes without hints).
+                    if (hint == HintRule.None || (hint == HintRule.Shop && !extraHint)) { Reject(RejectReasons.HintNotAllowed, a.Seq); return null; }
+                }
+
+                // time
+                var freeze = powerUp == "freeze";
+                var allowedMs = limitMs + (freeze ? GameRules.FreezeMs : 0);
+                if (!(endsRun && timedOut) && a.TimeMs < GameRules.MinAnswerMs) { Reject(RejectReasons.TooFast, a.Seq); return null; }
+                if (a.TimeMs > allowedMs + GameRules.LateSlackMs + extraAllowanceMs) { Reject(RejectReasons.TooSlow, a.Seq); return null; }
+                if (timedOut && !endsRun && a.TimeMs < allowedMs - GameRules.TimeoutToleranceMs) { Reject(RejectReasons.BadAnswer, a.Seq); return null; }
+
+                if (powerUp == "shield") _shieldPending = true;
+                if (powerUp == "streak_saver") _streakSaverPending = true;
+
+                var step = new Step { Correct = correct, TimedOut = timedOut };
+                _stageWrong |= !correct;
+                var timeUsed = freeze ? Math.Max(0, a.TimeMs - GameRules.FreezeMs) : a.TimeMs;   // the frozen seconds are not counted against the player
+                if (correct)
+                {
+                    _streak++;
+                    step.Points = Scoring.AnswerPoints(limitMs, timeUsed, multiplierTenths, _streak);
+                    Result.Score += step.Points;
+                    Result.Xp += Scoring.AnswerXp(limitMs, timeUsed, multiplierTenths);
+                    Result.Coins += Scoring.AnswerCoins(limitMs, timeUsed);
+                    Result.CorrectAnswers++;
+                    if (timeUsed < 3000) Result.FastCorrect++;
+                    if (_streak > Result.LongestStreak) Result.LongestStreak = _streak;
+                    if (useCage && _cage.AddCorrect()) Result.BugsRemoved++;
+                }
+                else
+                {
+                    var saver = _streakSaverPending;
+                    var shield = _shieldPending;
+                    _streakSaverPending = false;
+                    _shieldPending = false;
+                    if (useCage) step.BugAdded = _cage.AddWrong(shield, saver);
+                    if (!saver) _streak = 0;
+                    Result.WrongAnswers++;
+                }
+                Result.Answers.Add(new AnswerOutcome { Seq = a.Seq, IsCorrect = correct, TimedOut = timedOut, Points = step.Points, BugAdded = step.BugAdded });
+                return step;
+            }
+
+            private readonly int _poolSize;
+
+            // ------------------------------------------------------------------------------------------------------------- Practice
+            private void Practice()
+            {
+                if (!Regions.Exists(_in.RegionId) || _in.RegionId == 7) { Reject(RejectReasons.WrongRegion, 1); return; }
+                var region = Regions.Get(_in.RegionId);
+                foreach (var a in _in.Answers)
+                {
+                    if (a.Question != null && a.Question.RegionId != _in.RegionId) { Reject(RejectReasons.WrongRegion, a.Seq); return; }
+                    if (Play(a, region.TimeLimitMs, region.MultiplierTenths, HintRule.Free, true, false) == null) return;
+                }
+                Result.Result = _in.ClaimedResult == "abandoned" ? "abandoned" : "finished";
+                Result.Xp = (Result.Xp + 1) / 2;   // Practice gives half of the XP and no coins
+                Result.Coins = 0;
+            }
+
+            // ------------------------------------------------------------------------------------------------------------- Time Attack
+            private void TimeAttack()
+            {
+                var regions = GameRules.RegionsOfBand(_in.Band);
+                if (regions.Length == 0) { Reject(RejectReasons.WrongRegion, 1); return; }
+                Result.FliesCounted = Math.Max(0, Math.Min(_in.ClaimedFlies, GameRules.MaxTimeAttackFlies));
+                Result.FliesCapped = _in.ClaimedFlies > GameRules.MaxTimeAttackFlies;
+                var budget = (long)GameRules.TimeAttackMs + (long)Result.FliesCounted * GameRules.TimeAttackFlyMs;
+                long used = 0;
+                var ended = false;
+                foreach (var a in _in.Answers)
+                {
+                    if (ended) { Reject(RejectReasons.TooManyAnswers, a.Seq); return; }
+                    var q = a.Question;
+                    if (q != null && !regions.Contains(q.RegionId)) { Reject(RejectReasons.WrongRegion, a.Seq); return; }
+                    if (q != null && (!Regions.Exists(q.RegionId) || Regions.Get(q.RegionId).TimeLimitSeconds == null)) { Reject(RejectReasons.WrongRegion, a.Seq); return; }
+                    var region = q == null ? Regions.Get(regions[0]) : Regions.Get(q.RegionId);
+                    // the answer that uses up the clock may be short: the game cuts the last question when the 3 minutes end
+                    var endsRun = used + a.TimeMs + (a.GivenIndex == -1 ? GameRules.TimeAttackWrongPenaltyMs : 0) >= budget;
+                    var step = Play(a, region.TimeLimitMs, region.MultiplierTenths, HintRule.None, true, false, endsRun);
+                    if (step == null) return;
+                    used += a.TimeMs + (step.Correct ? 0 : GameRules.TimeAttackWrongPenaltyMs);
+                    if (used >= budget) ended = true;
+                }
+                Result.Result = ended ? "finished" : "abandoned";
+            }
+
+            // ------------------------------------------------------------------------------------------------------------- Daily Challenge, Duel and Class
+            /// <summary>
+            /// A fixed set of questions: the same 10 for everyone for one day (Daily Challenge), the 10 of a Duel, or the set of a class. No Bugs, no hints, no power-ups.
+            /// Which questions they are, and who may play them, is checked by the server. A Duel pays no coins for the answers (the winner gets them from the server),
+            /// and Class Mode gives XP and no coins.
+            /// </summary>
+            private void FixedSet()
+            {
+                var expected = _in.ExpectedQuestions > 0 ? _in.ExpectedQuestions : _in.Mode == GameRules.Class ? GameRules.DefaultClassQuestions : GameRules.DailyQuestions;
+                if (_in.Answers.Count > expected) { Reject(RejectReasons.TooManyAnswers, expected + 1); return; }
+                foreach (var a in _in.Answers)
+                {
+                    var q = a.Question;
+                    if (q != null && (q.RegionId < 1 || q.RegionId > 6)) { Reject(RejectReasons.WrongRegion, a.Seq); return; }
+                    var region = Regions.Get(q?.RegionId ?? 1);
+                    if (Play(a, region.TimeLimitMs, region.MultiplierTenths, HintRule.None, false, false) == null) return;
+                }
+                Result.Result = _in.Answers.Count == expected ? "finished" : "abandoned";
+                if (_in.Mode != GameRules.Daily) Result.Coins = 0;
+            }
+
+            // ------------------------------------------------------------------------------------------------------------- Survival
+            private void Survival()
+            {
+                foreach (var a in _in.Answers)
+                {
+                    if (_cage.IsFull) { Reject(RejectReasons.TooManyAnswers, a.Seq); return; }
+                    var q = a.Question;
+                    if (q != null && (q.RegionId < 1 || q.RegionId > 6)) { Reject(RejectReasons.WrongRegion, a.Seq); return; }
+                    var region = Regions.Get(q?.RegionId ?? 1);
+                    if (Play(a, region.TimeLimitMs, region.MultiplierTenths, HintRule.None, true, true) == null) return;
+                }
+                Result.BugsAtEnd = _cage.Bugs;
+                Result.Result = _cage.IsFull ? "finished" : "abandoned";   // Survival ends when the fifth Bug comes
+            }
+
+            // ------------------------------------------------------------------------------------------------------------- Story: the Prologue and the six regions
+            private void Story()
+            {
+                if (_in.RegionId < 0 || _in.RegionId > 6) { Reject(RejectReasons.WrongRegion, 1); return; }
+                var region = Regions.Get(_in.RegionId);
+                var prologue = _in.RegionId == 0;
+                var stageAnswers = 0;
+                var inFight = false;
+                var hitPoints = GameRules.GeneralHitPoints;
+                var fightAnswers = 0;
+                var loopWormUsed = false;
+                var done = false;
+
+                foreach (var a in _in.Answers)
+                {
+                    if (done || _cage.IsFull) { Reject(RejectReasons.TooManyAnswers, a.Seq); return; }
+                    if (a.Question != null && a.Question.RegionId != _in.RegionId) { Reject(RejectReasons.WrongRegion, a.Seq); return; }
+
+                    // the special rules of the generals (section 6 of the Game Design Document)
+                    var limitMs = region.TimeLimitMs;
+                    if (inFight && _in.RegionId == 5) limitMs = Math.Max(8, 30 - fightAnswers) * 1000;   // the Leak Slug: the timer shrinks
+                    var extra = inFight && _in.RegionId == 2 && !loopWormUsed ? limitMs : 0;             // the Loop Worm: the timer restarts once
+
+                    var step = Play(a, limitMs, region.MultiplierTenths, region.Hint, true, true, false, extra);
+                    if (step == null) return;
+                    if (extra > 0 && a.TimeMs > limitMs + GameRules.LateSlackMs) loopWormUsed = true;
+                    if (_cage.IsFull) { Result.Result = "lost"; done = true; continue; }   // the next answer, if any, is refused above
+
+                    if (prologue)
+                    {
+                        stageAnswers++;
+                        if (stageAnswers == GameRules.PrologueQuestions) { Result.Result = "won"; done = true; }
+                        continue;
+                    }
+
+                    if (!inFight)
+                    {
+                        stageAnswers++;
+                        if (stageAnswers < GameRules.QuestionsPerStage) continue;
+                        // the end of a stage: the Bugs left in the cage cost points, and the stage gives XP and coins
+                        stageAnswers = 0;
+                        Result.StagesCleared++;
+                        if (!_stageWrong) Result.PerfectStages++;
+                        _stageWrong = false;
+                        Result.Score = Math.Max(0, Result.Score - GameRules.StageBugPenalty * _cage.Bugs);
+                        Result.Xp += GameRules.StageXp;
+                        Result.Coins += GameRules.StageCoins;
+                        if (Result.StagesCleared == GameRules.StagesPerRegion) inFight = true;
+                    }
+                    else
+                    {
+                        fightAnswers++;
+                        // the Scroll Beetle: lines put in the right order take two hit points
+                        if (step.Correct) hitPoints -= _in.RegionId == 3 && a.Question!.IsOrderLines ? 2 : 1;
+                        if (hitPoints > 0) continue;
+                        Result.GeneralDefeated = true;
+                        Result.RegionCleared = true;
+                        Result.Score += GameRules.GeneralPoints;
+                        Result.Xp += GameRules.GeneralXp + GameRules.RegionXp;
+                        Result.Coins += GameRules.GeneralCoins + GameRules.RegionCoins;
+                        var before = _cage.Bugs;
+                        _cage.Remove(GameRules.GeneralRemovesBugs);
+                        Result.BugsRemoved += before - _cage.Bugs;
+                        Result.Result = "won";
+                        done = true;
+                    }
+                }
+
+                if (!done) Result.Result = "abandoned";
+                Result.BugsAtEnd = _cage.Bugs;
+            }
+
+            // ------------------------------------------------------------------------------------------------------------- Story: the finale (the final program)
+            private void Finale()
+            {
+                ProgramFacts? program = null;
+                var fixedLines = new HashSet<int>();
+                var mistakes = 0;
+                var hintsLeft = GameRules.FinalHints;
+                var done = false;
+
+                foreach (var a in _in.Answers)
+                {
+                    _lastSeq = a.Seq;
+                    if (done || _cage.IsFull) { Reject(RejectReasons.TooManyAnswers, a.Seq); return; }
+                    if (a.Program == null) { Reject(RejectReasons.BadAnswer, a.Seq); return; }
+                    program ??= a.Program;
+                    if (a.Program.Id != program.Id) { Reject(RejectReasons.BadAnswer, a.Seq); return; }
+                    if (a.PowerUp != null) { Reject(RejectReasons.PowerUpNotAllowed, a.Seq); return; }   // no power-ups in the final challenge
+                    if (a.UsedHint) { if (hintsLeft <= 0) { Reject(RejectReasons.HintNotAllowed, a.Seq); return; } hintsLeft--; }
+                    if (a.ProgramLine < 1 || a.ProgramLine > program.LineCount) { Reject(RejectReasons.BadAnswer, a.Seq); return; }
+
+                    var error = program.Errors.FirstOrDefault(e => e.Line == a.ProgramLine);
+                    var outcome = new AnswerOutcome { Seq = a.Seq };
+                    if (error == null)
+                    {
+                        // a line that has no error: a Bug goes into the cage
+                        outcome.BugAdded = _cage.AddWrong(false, false);
+                        Result.WrongAnswers++;
+                    }
+                    else
+                    {
+                        if (fixedLines.Contains(error.Line) || a.ProgramFix < 0 || a.ProgramFix >= error.FixCount) { Reject(RejectReasons.BadAnswer, a.Seq); return; }
+                        if (a.ProgramFix == error.CorrectFix) { fixedLines.Add(error.Line); outcome.IsCorrect = true; Result.CorrectAnswers++; }
+                        else { mistakes++; Result.WrongAnswers++; }
+                    }
+                    Result.Answers.Add(outcome);
+
+                    if (_cage.IsFull || mistakes > GameRules.MaxFinalMistakes) { Result.Result = "lost"; done = true; }   // the 4th mistake seals the cipher
+                    else if (fixedLines.Count == program.Errors.Count)
+                    {
+                        Result.FinalProgramFixed = true;
+                        Result.Score = GameRules.FinalProgramPoints + GameRules.FinalUnusedMistakePoints * (GameRules.MaxFinalMistakes - mistakes);
+                        Result.Xp = GameRules.GameFinishedXp;
+                        Result.Result = "won";
+                        done = true;
+                    }
+                }
+                if (!done) Result.Result = "abandoned";
+                Result.BugsAtEnd = _cage.Bugs;
+            }
+        }
+    }
+}

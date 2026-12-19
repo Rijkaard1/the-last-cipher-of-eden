@@ -1,0 +1,52 @@
+erDiagram
+    languages ||--o{ questions : "asked in"
+    regions ||--o{ questions : "belongs to"
+    topics ||--o{ questions : "teaches"
+    regions ||--o{ topics : "first taught in"
+    content_versions ||--o{ questions : "released in"
+    content_versions ||--o{ programs : "released in"
+    languages ||--o{ programs : ""
+
+    languages {
+        smallint id PK
+        text code
+        text name
+        smallint wave "release wave 1 to 3"
+    }
+    regions {
+        smallint id PK "0 to 7"
+        text name
+        numeric difficulty_multiplier
+        smallint time_limit_s
+        text hint_rule "free, shop, none"
+    }
+    topics {
+        smallint id PK
+        text code
+        smallint region_id FK
+    }
+    content_versions {
+        int version PK
+        timestamptz published_at
+    }
+    questions {
+        int id PK
+        smallint language_id FK
+        int source_id "unique with language"
+        smallint region_id FK
+        smallint topic_id FK
+        question_type type
+        text body
+        jsonb choices
+        jsonb correct
+        text explanation
+        int content_version FK
+    }
+    programs {
+        int id PK
+        smallint language_id FK
+        program_kind kind "final or fixer"
+        jsonb program_lines
+        jsonb errors
+        text passcode "final only"
+    }

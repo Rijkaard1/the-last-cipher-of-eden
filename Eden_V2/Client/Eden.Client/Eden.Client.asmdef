@@ -1,0 +1,23 @@
+{
+  "name": "Eden.Client",
+  "rootNamespace": "Eden.Client",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "System.Text.Json.dll",
+    "System.Text.Encodings.Web.dll",
+    "Microsoft.Bcl.AsyncInterfaces.dll",
+    "System.IO.Pipelines.dll",
+    "Microsoft.Data.Sqlite.dll",
+    "SQLitePCLRaw.core.dll",
+    "SQLitePCLRaw.provider.e_sqlite3.dll",
+    "SQLitePCLRaw.batteries_v2.dll"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

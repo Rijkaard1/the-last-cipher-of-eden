@@ -1,0 +1,55 @@
+{
+ "name": "story_abandoned",
+ "note": "Three correct answers at 40 s, then the player left: 110+120+130 = 360 points, xp 30, coins 6, no stage bonus.",
+ "mode": "story",
+ "region": 1,
+ "band": 0,
+ "claimedResult": "abandoned",
+ "durationMs": 130000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 3,
+   "given": 1,
+   "timeMs": 40000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "abandoned",
+  "score": 360,
+  "xp": 30,
+  "coins": 6,
+  "bugs": 0
+ }
+}

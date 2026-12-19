@@ -1,0 +1,7 @@
+{
+  "name": "com.eden.core",
+  "version": "2.0.0",
+  "displayName": "Eden Core",
+  "description": "The rules of The Last Cipher of Eden (scoring, the Bug cage, progression, the replay of a run). The same files are used by the server.",
+  "unity": "6000.0"
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%%</title>
+<style>
+%%FONTS%%
+  :root { --night: #14182b; --panel: #1b2038; --line: #2e3763; --gold: #c9a24b; --paper: #e8e2cf; --muted: #8a8fa8; --red: #d1495b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 16px 50px; background: var(--night); color: var(--paper);
+         font-family: "Chakra Petch", "Segoe UI", system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; text-align: center; color: var(--gold); font: 700 28px Orbitron, sans-serif; letter-spacing: 1px; }
+  .sub { margin: 0 auto 26px; max-width: 760px; text-align: center; color: var(--muted); font-size: 16px; line-height: 1.5; }
+  h3 { max-width: 1180px; margin: 36px auto 6px; color: var(--gold); font: 700 20px Orbitron, sans-serif; }
+  .note { max-width: 1180px; margin: 0 auto 14px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; max-width: 1180px; margin: 0 auto; }
+  .card { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px 16px; display: flex; flex-direction: column; }
+  .num { font-size: 13px; color: var(--muted); letter-spacing: 2px; }
+  .stage { position: relative; height: 420px; margin: 4px 0 8px; border-radius: 12px; overflow: hidden;
+           background: radial-gradient(ellipse at 50% 35%, #323b6e 0%, #1b2038 70%); }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+  h2 { margin: 2px 0 6px; color: var(--gold); font-size: 21px; font-weight: 600; }
+  p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  button { background: var(--line); color: var(--paper); border: 0; border-radius: 10px; padding: 7px 14px; cursor: pointer;
+           font: 600 14px "Chakra Petch", sans-serif; }
+  button:hover { background: #3d4a86; }
+  button.on { background: var(--gold); color: var(--night); }
+  .badge { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 8px; background: var(--gold); color: var(--night); font-weight: 700; letter-spacing: 1px; }
+  .card.chosen { border-color: var(--gold); }
+  .wide { max-width: 1180px; margin: 0 auto; }
+  #lineup { position: relative; height: 320px; border-radius: 16px; overflow: hidden; border: 2px solid var(--line);
+            background: radial-gradient(ellipse at 50% 30%, #323b6e 0%, #1b2038 75%); }
+  #lineup canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+  .labels { display: flex; justify-content: space-around; font-size: 14px; color: var(--muted); margin-top: 8px; text-align: center; }
+
+  /* subtitle preview */
+  #subs { max-width: 1180px; margin: 0 auto; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+  .screen { position: relative; height: 380px; border-radius: 16px; border: 2px solid var(--line); overflow: hidden; cursor: pointer; outline: none;
+            background: linear-gradient(180deg, #2a3260 0%, #1b2038 60%, #14182b 100%); }
+  .screen:focus-visible { border-color: var(--gold); }
+  .who { position: absolute; top: 28px; display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: .38; transition: opacity .25s, transform .25s; font-size: 14px; }
+  .who.left { left: 9%; } .who.right { right: 9%; }
+  .who.on { opacity: 1; transform: scale(1.08); }
+  .who .face { width: 96px; height: 96px; border-radius: 50%; background: var(--c); color: var(--night); display: grid; place-items: center;
+               font: 700 40px Orbitron, sans-serif; border: 4px solid var(--paper); }
+  .bar { position: absolute; left: 6%; right: 6%; bottom: 20px; min-height: 104px; padding: 26px 24px 16px; border-radius: 14px;
+         background: rgba(10, 13, 28, .9); border: 2px solid var(--c); }
+  .bar .tag { position: absolute; top: -16px; padding: 4px 18px; border-radius: 10px; background: var(--c); color: var(--night); font: 700 16px "Chakra Petch", sans-serif; }
+  .bar[data-side="left"] .tag { left: 18px; }
+  .bar[data-side="right"] .tag { right: 18px; }
+  .bar[data-side="right"] .txt { text-align: right; }
+  .bar .txt { font-size: 21px; line-height: 1.45; min-height: 62px; }
+  .bar .more { position: absolute; right: 18px; bottom: 8px; color: var(--c); animation: blink 1s infinite; }
+  .bar[data-side="right"] .more { left: 18px; right: auto; }
+  @keyframes blink { 50% { opacity: .2; } }
+  .log { display: none; position: absolute; left: 6%; right: 6%; bottom: 16px; flex-direction: column; gap: 8px; }
+  .bub { max-width: 66%; padding: 9px 16px 11px; border-radius: 14px; background: rgba(10, 13, 28, .88); border-left: 5px solid var(--c); font-size: 18px; line-height: 1.4; opacity: .55; }
+  .bub b { display: block; font-size: 13px; color: var(--c); letter-spacing: 1px; margin-bottom: 2px; }
+  .bub.cur { opacity: 1; }
+  .bub.left { align-self: flex-start; }
+  .bub.right { align-self: flex-end; border-left: 0; border-right: 5px solid var(--c); text-align: right; }
+  .screen[data-style="log"] { height: 500px; }
+  .screen[data-style="log"] .who .face { width: 64px; height: 64px; font-size: 26px; }
+  .screen[data-style="log"] .who { top: 14px; }
+  .screen[data-style="log"] .bar { display: none; }
+  .screen[data-style="log"] .log { display: flex; }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; color: var(--muted); font-size: 15px; }
+  .ctl label { display: flex; align-items: center; gap: 6px; }
+  ul.feat { margin: 14px 0 0; padding-left: 20px; line-height: 1.7; font-size: 15px; }
+  .foot { max-width: 1180px; margin: 36px auto 0; padding: 16px 20px; border: 2px solid var(--gold); border-radius: 14px; font-size: 16px; line-height: 1.6; }
+  .ref { position: absolute; left: 10px; top: 10px; width: 92px; padding: 4px 4px 2px; border-radius: 8px; background: rgba(232, 226, 207, 0.95); text-align: center;
+         color: #14182b; font-size: 10px; line-height: 1.2; z-index: 2; }
+  .ref img { display: block; width: 100%; height: auto; }
+  body.portrait .ref { display: none; }
+  /* portrait mode: only the chosen figure, filling the window */
+  body.portrait { padding: 0; }
+  body.portrait > *:not(.grid) { display: none; }
+  body.portrait .grid { display: block; max-width: none; margin: 0; }
+  body.portrait .card:not(.pick) { display: none; }
+  body.portrait .card.pick { border: 0; border-radius: 0; padding: 0; background: none; }
+  body.portrait .card.pick > *:not(.stage) { display: none; }
+  body.portrait .stage { height: 100vh; margin: 0; border-radius: 0; background: radial-gradient(ellipse at 50% 45%, #323b6e 0%, #1b2038 78%); }
+</style>
+</head>
+<body>
+  <h1 id="heading"></h1>
+  <p class="sub" id="intro"></p>
+
+  <div class="grid" id="grid"></div>
+
+  <h3>Size check</h3>
+  <p class="note">All four side by side with a grey stand-in for the Coder (far left, only a size marker; the real 3D Coder comes later). Drag to turn the view.</p>
+  <div class="wide">
+    <div id="lineup"></div>
+    <div class="labels" id="labels"></div>
+  </div>
+
+  <div id="subsection">
+  <h3>Story subtitles</h3>
+  <p class="note">How a conversation between two characters will look. Click the screen, press Space, or use the buttons. The two styles are options to compare; nothing here is in the game yet.</p>
+  <div id="subs"></div>
+  <div class="wide">
+    <ul class="feat">
+      <li>The speaker's name tag is on the speaker's side; the colour is fixed for each character.</li>
+      <li>The portrait of the person speaking is bright; the other is dimmed.</li>
+      <li>The text appears letter by letter. One click or Space finishes the line; the next click moves on.</li>
+      <li>Auto-play for players who prefer to watch; a history of earlier lines in Style B.</li>
+      <li>Every line is formal English, at most two lines on screen, with the text size adjustable in Settings.</li>
+    </ul>
+  </div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+
+<script>window.REF_IMG = "%%REF%%";</script>
+<script>
+%%SCRIPT%%
+</script>
+</body>
+</html>

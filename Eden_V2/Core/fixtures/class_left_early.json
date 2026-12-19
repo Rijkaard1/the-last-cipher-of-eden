@@ -1,0 +1,56 @@
+{
+ "name": "class_left_early",
+ "note": "Three of the ten questions of the class set, then the student left: abandoned. 100+10, 120+20, 140+30 = 420 points, xp 10+12+14 = 36, no coins.",
+ "mode": "class",
+ "region": 0,
+ "band": 0,
+ "claimedResult": "abandoned",
+ "durationMs": 120000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 2,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 36000
+  },
+  {
+   "q": 3,
+   "given": 1,
+   "timeMs": 32000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "abandoned",
+  "score": 420,
+  "xp": 36,
+  "coins": 0,
+  "bugs": 0
+ },
+ "expectedQuestions": 10
+}

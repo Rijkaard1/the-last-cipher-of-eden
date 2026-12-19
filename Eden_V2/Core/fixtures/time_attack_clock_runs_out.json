@@ -1,0 +1,77 @@
+{
+ "name": "time_attack_clock_runs_out",
+ "note": "Band 1. Five correct answers of 40 s each use 200 s of the 180 s: the run ends with the fifth. Points 100 + streak 10..50 each: 110+120+130+140+150 = 650. xp 10 each, coins 2 each.",
+ "mode": "time_attack",
+ "region": 0,
+ "band": 1,
+ "claimedResult": "finished",
+ "durationMs": 200000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 4,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 5,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 3,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 4,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 5,
+   "given": 1,
+   "timeMs": 40000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "finished",
+  "score": 650,
+  "xp": 50,
+  "coins": 10,
+  "bugs": 0
+ }
+}

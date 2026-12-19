@@ -1,0 +1,31 @@
+{
+ "name": "reject_cage_key",
+ "note": "The Cage Key is used at a camp, not inside a run.",
+ "mode": "story",
+ "region": 1,
+ "band": 0,
+ "claimedResult": "abandoned",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 5000,
+   "powerUp": "cage_key"
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "power_up_not_allowed",
+  "rejectSeq": 1
+ }
+}

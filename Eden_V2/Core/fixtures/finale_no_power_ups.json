@@ -1,0 +1,48 @@
+{
+ "name": "finale_no_power_ups",
+ "note": "No power-ups in the final challenge.",
+ "mode": "story",
+ "region": 7,
+ "band": 0,
+ "claimedResult": "abandoned",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [],
+ "answers": [
+  {
+   "p": 1,
+   "line": 1,
+   "fix": 1,
+   "timeMs": 2000,
+   "powerUp": "shield"
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "power_up_not_allowed",
+  "rejectSeq": 1
+ },
+ "programs": [
+  {
+   "id": 1,
+   "lines": 12,
+   "errors": [
+    {
+     "line": 1,
+     "fixes": 4,
+     "correct": 1
+    },
+    {
+     "line": 6,
+     "fixes": 4,
+     "correct": 2
+    },
+    {
+     "line": 11,
+     "fixes": 4,
+     "correct": 0
+    }
+   ]
+  }
+ ]
+}

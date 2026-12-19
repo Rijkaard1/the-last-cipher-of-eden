@@ -1,0 +1,21 @@
+# Render Blueprint for the server (decision of 18 December 2026: Render, Docker web service + PostgreSQL).
+# NOTHING IS DEPLOYED YET. When the service is created, Render wants this file in the root of the git repository
+# (here the repository root is the folder above Eden_V2, so the paths below start with Eden_V2/). Check the paths then.
+services:
+  - type: web
+    name: eden-server
+    runtime: docker
+    dockerfilePath: ./Eden_V2/Server/Dockerfile
+    dockerContext: ./Eden_V2
+    plan: free                      # sleeps after 15 minutes; change before real players (section 16 of the server design)
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ConnectionStrings__Default   # the only secret: Render fills it from the database, it is never in git
+        fromDatabase: { name: eden-db, property: connectionString }
+      - key: Game__MinClientVersion
+        value: 2.0.0
+      - key: Game__UnlockAll          # true only for the demonstration
+        value: "false"
+databases:
+  - name: eden-db
+    plan: free                      # expires after 30 days (14 days of grace), 1 GB: check again on the day we deploy

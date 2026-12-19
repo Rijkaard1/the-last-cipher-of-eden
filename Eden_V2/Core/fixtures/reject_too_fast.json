@@ -1,0 +1,41 @@
+{
+ "name": "reject_too_fast",
+ "note": "An answer in 200 ms: nobody can read the question that fast.",
+ "mode": "practice",
+ "region": 1,
+ "band": 0,
+ "claimedResult": "finished",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 5000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 200
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "too_fast",
+  "rejectSeq": 2
+ }
+}

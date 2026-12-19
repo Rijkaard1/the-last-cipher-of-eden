@@ -1,0 +1,286 @@
+{
+ "name": "story_region1_clean",
+ "note": "Region 1, 24 correct answers at the full 40 s (bonus 0). Points: sum of 100 + min(10 x streak, 50) for streak 1 to 24 = 2400 + 150 + 19x50 = 3500, general +500 = 4000. xp 24x10 + 3x25 + 150 + 100 = 565. coins 24x2 + 3x10 + 100 + 50 = 228.",
+ "mode": "story",
+ "region": 1,
+ "band": 0,
+ "claimedResult": "won",
+ "durationMs": 1000000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 4,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 5,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 6,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 7,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 8,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 9,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 10,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 11,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 12,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 13,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 14,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 15,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 16,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 17,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 18,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 19,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 20,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 21,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 22,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 23,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 24,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 3,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 4,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 5,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 6,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 7,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 8,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 9,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 10,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 11,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 12,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 13,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 14,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 15,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 16,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 17,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 18,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 19,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 20,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 21,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 22,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 23,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 24,
+   "given": 1,
+   "timeMs": 40000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "won",
+  "score": 4000,
+  "xp": 565,
+  "coins": 228,
+  "bugs": 0
+ }
+}

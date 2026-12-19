@@ -1,0 +1,36 @@
+erDiagram
+    players ||--o{ player_keys : "one key for each computer"
+    players ||--o| teacher_codes : "used a code"
+    ranks ||--o{ players : "rank"
+
+    players {
+        uuid id PK
+        text name "shown on boards, not unique"
+        text friend_code "8 characters, unique"
+        text username "optional account, private"
+        text password_hash "optional, Argon2id"
+        player_role role "player, teacher, admin"
+        smallint level "1 to 50"
+        int xp
+        int coins
+        smallint rank_id FK
+        smallint costume_id FK
+        smallint duel_rating
+        smallint daily_streak
+        date last_daily_on "a Bangkok date"
+        timestamptz banned_at
+    }
+    player_keys {
+        text key_hash PK "a hash of the secret key"
+        uuid player_id FK
+        timestamptz last_used_at
+    }
+    teacher_codes {
+        text code PK
+        timestamptz expires_at
+        uuid used_by FK
+    }
+    ranks {
+        smallint id PK
+        text name
+    }

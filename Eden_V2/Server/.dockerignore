@@ -1,0 +1,7 @@
+**/bin/
+**/obj/
+**/node_modules/
+Server/tests/
+Characters3D/
+Design/
+Game/

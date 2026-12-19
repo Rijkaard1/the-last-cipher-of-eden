@@ -1,0 +1,41 @@
+{
+ "name": "reject_wrong_region",
+ "note": "A question of region 2 in a run of region 1.",
+ "mode": "story",
+ "region": 1,
+ "band": 0,
+ "claimedResult": "abandoned",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 2,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 5000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 5000
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "wrong_region",
+  "rejectSeq": 2
+ }
+}

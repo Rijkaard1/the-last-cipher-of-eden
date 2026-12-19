@@ -1,0 +1,14 @@
+{
+  "name": "Eden.Game",
+  "rootNamespace": "Eden.Game",
+  "references": [ "Eden.Core", "Eden.Client", "Unity.InputSystem", "UnityEngine.UI" ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [ "System.Text.Json.dll" ],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

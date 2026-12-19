@@ -1,0 +1,32 @@
+erDiagram
+    players ||--o{ player_achievements : "earns"
+    achievements ||--o{ player_achievements : ""
+    players ||--o{ player_counters : "counts"
+    players ||--o{ saves : "story saves"
+
+    players {
+        uuid id PK
+    }
+    achievements {
+        smallint id PK
+        text code
+        text grp "story, skill, ..."
+        smallint coin_reward
+    }
+    player_achievements {
+        uuid player_id PK, FK
+        smallint achievement_id PK, FK
+        timestamptz earned_at
+    }
+    player_counters {
+        uuid player_id PK, FK
+        text counter PK "for example bugs_driven_out"
+        bigint value
+    }
+    saves {
+        uuid player_id PK, FK
+        smallint language_id PK, FK
+        smallint region_id FK "last camp"
+        smallint bugs "0 to 4"
+        jsonb state
+    }

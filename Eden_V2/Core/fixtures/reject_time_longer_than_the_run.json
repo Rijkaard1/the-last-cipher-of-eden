@@ -1,0 +1,52 @@
+{
+ "name": "reject_time_longer_than_the_run",
+ "note": "The answers took 90 s but the run lasted 20 s.",
+ "mode": "practice",
+ "region": 1,
+ "band": 0,
+ "claimedResult": "finished",
+ "durationMs": 20000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 30000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 30000
+  },
+  {
+   "q": 3,
+   "given": 1,
+   "timeMs": 30000
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "timeline_impossible",
+  "rejectSeq": 3
+ }
+}

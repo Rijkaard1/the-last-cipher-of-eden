@@ -1,0 +1,31 @@
+{
+ "name": "reject_hint_in_the_tower",
+ "note": "The Crown Wasp's decree: no hints in region 4.",
+ "mode": "story",
+ "region": 4,
+ "band": 0,
+ "claimedResult": "abandoned",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 4,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 5000,
+   "hint": true
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "hint_not_allowed",
+  "rejectSeq": 1
+ }
+}

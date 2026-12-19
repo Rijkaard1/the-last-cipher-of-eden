@@ -1,0 +1,30 @@
+{
+ "name": "reject_too_slow",
+ "note": "50 s for a question of 40 s (limit + 3 s is the most).",
+ "mode": "practice",
+ "region": 1,
+ "band": 0,
+ "claimedResult": "finished",
+ "durationMs": 120000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 50000
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "too_slow",
+  "rejectSeq": 1
+ }
+}

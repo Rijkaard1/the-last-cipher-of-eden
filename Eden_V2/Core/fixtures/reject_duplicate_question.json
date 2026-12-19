@@ -1,0 +1,41 @@
+{
+ "name": "reject_duplicate_question",
+ "note": "The same question twice.",
+ "mode": "story",
+ "region": 1,
+ "band": 0,
+ "claimedResult": "abandoned",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 5000
+  },
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 5000
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "duplicate_question",
+  "rejectSeq": 2
+ }
+}

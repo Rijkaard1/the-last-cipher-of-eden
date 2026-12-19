@@ -1,0 +1,44 @@
+{
+ "name": "time_attack_quit_early",
+ "note": "The clock is not used up: the run is abandoned. Two correct answers at 20 s of 40 s: base 125, streak bonus 10 and 20: 135+145 = 280 points, xp 13 each = 26, coins 2 each = 4.",
+ "mode": "time_attack",
+ "region": 0,
+ "band": 1,
+ "claimedResult": "abandoned",
+ "durationMs": 40000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 20000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 20000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "abandoned",
+  "score": 280,
+  "xp": 26,
+  "coins": 4,
+  "bugs": 0
+ }
+}

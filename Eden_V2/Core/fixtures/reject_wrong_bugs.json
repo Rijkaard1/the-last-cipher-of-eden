@@ -1,0 +1,42 @@
+{
+ "name": "reject_wrong_bugs",
+ "note": "The game says 0 Bugs, but there is 1.",
+ "mode": "story",
+ "region": 1,
+ "band": 0,
+ "claimedResult": "abandoned",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 5000
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "replay_mismatch",
+  "rejectSeq": 2
+ },
+ "claimedBugs": 0
+}

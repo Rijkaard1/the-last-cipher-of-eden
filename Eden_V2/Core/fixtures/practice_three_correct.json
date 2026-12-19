@@ -1,0 +1,55 @@
+{
+ "name": "practice_three_correct",
+ "note": "Region 1: limit 40 s, multiplier 1.0. Answer 1 at 10 s: bonus round(50x30/40)=38, points (138)+streak 10=148, xp 10+4=14. Answer 2 at 20 s: bonus 25, 125+20=145, xp 13. Answer 3 at 40 s: bonus 0, 100+30=130, xp 10. Score 423, xp 37 halved to 19, no coins in Practice.",
+ "mode": "practice",
+ "region": 1,
+ "band": 0,
+ "claimedResult": "finished",
+ "durationMs": 80000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 10000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 20000
+  },
+  {
+   "q": 3,
+   "given": 1,
+   "timeMs": 40000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "finished",
+  "score": 423,
+  "xp": 19,
+  "coins": 0,
+  "bugs": 0
+ }
+}

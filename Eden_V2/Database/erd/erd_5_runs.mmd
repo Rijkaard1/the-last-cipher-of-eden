@@ -1,0 +1,55 @@
+erDiagram
+    players ||--o{ runs : "plays"
+    modes ||--o{ runs : ""
+    runs ||--|{ run_answers : "answer log"
+    questions ||--o{ run_answers : "asked"
+    programs ||--o{ run_answers : "fixed"
+    players ||--o{ topic_stats : "summary"
+    topics ||--o{ topic_stats : ""
+
+    players {
+        uuid id PK
+    }
+    modes {
+        smallint id PK
+        text code
+        boolean has_leaderboard
+    }
+    runs {
+        uuid id PK "made by the game"
+        uuid player_id FK
+        smallint mode_id FK
+        smallint language_id FK
+        smallint region_id FK
+        run_result result
+        int score
+        smallint bugs_at_end
+        boolean verified "score checked by the server"
+    }
+    run_answers {
+        uuid run_id PK, FK
+        smallint seq PK
+        int question_id FK
+        int program_id FK
+        boolean is_correct
+        int time_ms
+        boolean bug_added
+        int points
+    }
+    topic_stats {
+        uuid player_id PK, FK
+        smallint language_id PK, FK
+        smallint topic_id PK, FK
+        int answered
+        int correct
+        bigint total_time_ms
+    }
+    questions {
+        int id PK
+    }
+    programs {
+        int id PK
+    }
+    topics {
+        smallint id PK
+    }

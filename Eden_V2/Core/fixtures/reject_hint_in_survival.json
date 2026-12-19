@@ -1,0 +1,31 @@
+{
+ "name": "reject_hint_in_survival",
+ "note": "Survival has no hints.",
+ "mode": "survival",
+ "region": 0,
+ "band": 0,
+ "claimedResult": "abandoned",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 5000,
+   "hint": true
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "hint_not_allowed",
+  "rejectSeq": 1
+ }
+}

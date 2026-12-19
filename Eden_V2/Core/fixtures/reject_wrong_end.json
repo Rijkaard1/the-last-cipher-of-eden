@@ -1,0 +1,52 @@
+{
+ "name": "reject_wrong_end",
+ "note": "The game says won, but the replay ends in the middle of the stage.",
+ "mode": "story",
+ "region": 1,
+ "band": 0,
+ "claimedResult": "won",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 5000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 5000
+  },
+  {
+   "q": 3,
+   "given": 1,
+   "timeMs": 5000
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "replay_mismatch",
+  "rejectSeq": 3
+ }
+}

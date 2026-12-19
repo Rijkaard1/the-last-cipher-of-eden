@@ -1,0 +1,30 @@
+{
+ "name": "reject_answer_outside_the_choices",
+ "note": "Answer number 7 of 4 choices.",
+ "mode": "practice",
+ "region": 1,
+ "band": 0,
+ "claimedResult": "finished",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 7,
+   "timeMs": 5000
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "bad_answer",
+  "rejectSeq": 1
+ }
+}

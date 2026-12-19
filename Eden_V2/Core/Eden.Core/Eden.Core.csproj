@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The rules of the game: plain C# with no Unity code and no web or database code, so the Unity game and the server use the SAME files.
+    .NET Standard 2.1 and C# 9 are what Unity 6 can read (no records, no init, no file-scoped namespaces here).
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>Eden.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The online layer of the game (phase 3): the player key, the calls to the server, the small database of the game (SQLite), the outbox and the sync.
+    Plain C# with no Unity code, so the 3D game uses the SAME files and the tests run them against the real server.
+    .NET Standard 2.1 and C# 9 are what Unity 6 can read (no records, no init, no file-scoped namespaces here).
+    Risk for phase 4: SQLite needs a native library in Unity. All storage is behind IClientStore, so only SqliteClientStore changes if that gives trouble.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>Eden.Client</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- SQLitePCLRaw 2.1.11 carries SQLite older than 3.50.2 (CVE-2025-6965, a crafted SQL statement; this library only runs its own fixed statements). The 3.x bundle has a newer SQLite. -->
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="9.0.0" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+    <PackageReference Include="System.Text.Json" Version="9.0.0" />
+  </ItemGroup>
+</Project>

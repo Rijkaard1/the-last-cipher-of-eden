@@ -1,0 +1,42 @@
+erDiagram
+    players ||--o{ leaderboard_best : "best scores"
+    modes ||--o{ leaderboard_best : ""
+    runs ||--o| leaderboard_best : "best run"
+    daily_challenges ||--o{ daily_results : "results"
+    players ||--o{ daily_results : "plays"
+    runs ||--o| daily_results : "run"
+    daily_challenges ||--o{ runs : "daily runs"
+
+    leaderboard_best {
+        smallint mode_id PK, FK
+        smallint language_id PK, FK
+        smallint band PK
+        uuid player_id PK, FK
+        int score
+        uuid run_id FK
+    }
+    daily_challenges {
+        int id PK
+        date challenge_date "unique with language"
+        smallint language_id FK
+        bigint seed
+        int_array question_ids "exactly 10"
+    }
+    daily_results {
+        int daily_id PK, FK
+        uuid player_id PK, FK
+        uuid run_id FK
+        int score
+        int total_time_ms
+    }
+    runs {
+        uuid id PK
+        int daily_id FK
+        int score
+    }
+    players {
+        uuid id PK
+    }
+    modes {
+        smallint id PK
+    }

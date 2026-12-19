@@ -1,0 +1,3 @@
+# keys and backups are secrets and personal data: never in git
+*.local.json
+*.zip

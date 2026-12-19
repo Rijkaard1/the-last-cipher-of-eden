@@ -1,0 +1,77 @@
+{
+ "name": "story_region3_lost",
+ "note": "Five wrong answers in a row: five Bugs, the region is lost. No points, no XP.",
+ "mode": "story",
+ "region": 3,
+ "band": 0,
+ "claimedResult": "lost",
+ "durationMs": 40000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 4,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 5,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 2,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 3,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 4,
+   "given": 0,
+   "timeMs": 5000
+  },
+  {
+   "q": 5,
+   "given": 0,
+   "timeMs": 5000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "lost",
+  "score": 0,
+  "xp": 0,
+  "coins": 0,
+  "bugs": 5
+ }
+}

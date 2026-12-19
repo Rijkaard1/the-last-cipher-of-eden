@@ -1,0 +1,31 @@
+{
+ "name": "reject_free_hint_in_a_shop_region",
+ "note": "In region 1 a hint must be paid for (Extra Hint).",
+ "mode": "story",
+ "region": 1,
+ "band": 0,
+ "claimedResult": "abandoned",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 5000,
+   "hint": true
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "hint_not_allowed",
+  "rejectSeq": 1
+ }
+}

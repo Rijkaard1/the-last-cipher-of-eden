@@ -1,0 +1,78 @@
+{
+ "name": "class_five_correct",
+ "note": "A class set of 5 questions (regions 1 to 5), every answer at the time limit. Base points 100+120+140+160+180 = 700; streak bonus 10 20 30 40 50 = 150; score 850. xp 10+12+14+16+18 = 70. Class Mode gives XP and no coins.",
+ "mode": "class",
+ "region": 0,
+ "band": 0,
+ "claimedResult": "finished",
+ "durationMs": 200000,
+ "claimedFlies": 0,
+ "questions": [
+  {
+   "id": 1,
+   "region": 1,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 2,
+   "region": 2,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 3,
+   "region": 3,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 4,
+   "region": 4,
+   "choices": 4,
+   "correct": 1
+  },
+  {
+   "id": 5,
+   "region": 5,
+   "choices": 4,
+   "correct": 1
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "given": 1,
+   "timeMs": 40000
+  },
+  {
+   "q": 2,
+   "given": 1,
+   "timeMs": 36000
+  },
+  {
+   "q": 3,
+   "given": 1,
+   "timeMs": 32000
+  },
+  {
+   "q": 4,
+   "given": 1,
+   "timeMs": 28000
+  },
+  {
+   "q": 5,
+   "given": 1,
+   "timeMs": 25000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "finished",
+  "score": 850,
+  "xp": 70,
+  "coins": 0,
+  "bugs": 0
+ },
+ "expectedQuestions": 5
+}

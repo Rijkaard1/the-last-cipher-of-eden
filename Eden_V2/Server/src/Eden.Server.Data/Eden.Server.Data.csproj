@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="10.0.0" />
+    <PackageReference Include="Dapper" Version="2.1.66" />
+    <ProjectReference Include="..\Eden.Server.Domain\Eden.Server.Domain.csproj" />
+    <ProjectReference Include="..\..\..\Core\Eden.Core\Eden.Core.csproj" />
+  </ItemGroup>
+  <!-- The database scripts of Eden_V2/Database are copied next to the program, so the migration runner can apply them. -->
+  <ItemGroup>
+    <Content Include="..\..\..\Database\schema_postgres.sql" Link="migrations\schema_postgres.sql" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\..\Database\seed_postgres.sql" Link="migrations\seed_postgres.sql" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\..\Database\0??_*.sql" Link="migrations\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

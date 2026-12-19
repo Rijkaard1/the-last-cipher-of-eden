@@ -1,0 +1,17 @@
+{
+ "name": "reject_empty_run",
+ "note": "A run with no answers.",
+ "mode": "practice",
+ "region": 1,
+ "band": 0,
+ "claimedResult": "finished",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [],
+ "answers": [],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "bad_sequence",
+  "rejectSeq": 1
+ }
+}

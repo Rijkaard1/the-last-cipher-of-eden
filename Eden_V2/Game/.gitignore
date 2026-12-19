@@ -1,0 +1,26 @@
+# Unity folders that are rebuilt automatically
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+
+# Files Unity and Visual Studio generate
+/*.csproj
+/*.sln
+/*.slnx
+.vs/
+*.user
+
+# Rules test build output
+Tools/**/bin/
+Tools/**/obj/
+
+# Android native build cache (made by the Android build)
+/.utmp/
+
+# copies of the shared files that the sync step makes (Content and Core fixtures stay the single source)
+/Assets/StreamingAssets/questions/
+/Assets/StreamingAssets/questions.meta
