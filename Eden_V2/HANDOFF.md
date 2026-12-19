@@ -1,0 +1,214 @@
+# Eden_V2 Handoff
+
+**Read this first.** It tells a new agent (or person) what version 2 of *The Last Cipher of Eden* is, what is done, what is left,
+where everything is, how to run it, and what to avoid. Written on 19 December 2026, after commit `0107e4a` on the branch `v2`.
+The detailed tracker (decisions, check boxes, a dated log of every step) is `V2_Track.md`; this file is the short map to it.
+
+---
+
+## 1. The project in one minute
+
+- A university project (DTI413 Innovation Project, Kasem Bundit University). Team: Paing Htoo Kyaw, Kaung Htoo Tint, Htin Lin Aung, Linn Thant. The user in the chat is on this team.
+- **Version 1** is a finished 2D Unity game that was presented. It stays untouched in `../TheLastCipherOfEden` (and is described in `../Project_Track.md`). Git tag `v1.0-2d-presented` marks it.
+- **Version 2** (this folder) answers the instructor's feedback ("too small: 4 levels and a final program"): a **3D low-poly** game with **6 regions plus a prologue and a finale (about 26 steps)**, **9 modes**, **9 programming languages**, an **online server** with a database (profiles, leaderboards, Daily Challenge, Duels, classes), and about **2,250 questions** (250 for each language).
+- The player opens gates in a 3D world by answering programming questions; wrong answers fill a Bug cage (5 Bugs end the stage); a general (mini-boss) ends each region; the Overlord ends the game.
+- Decisions: Windows only (Android paused); accounts are **optional** (the game makes a secret player key; a username and password may be added later); all online dates use **Bangkok time (UTC+7)**; hosting on **Render** (Docker web service + Render PostgreSQL); no deadline pressure.
+
+## 2. Rules from the user that you must keep
+
+1. **Do not commit or push unless the user asks.** The user says things like "Commit first" and "Push v2". At the end of a turn, offer the next step as one short question.
+2. **All text that players read is formal English** (no contractions), including character speech, hints, explanations.
+3. **Character art is designed as options sheets first and is NOT added to Unity until the user says so.** The Unity slice uses grey boxes and placeholder shapes on purpose.
+4. **Keep the F7 to F12 test keys** of version 1 until demonstration day. Do not remove them.
+5. **Do not create Render resources** (or deploy) until the user asks. Nothing is deployed.
+6. Palette for every new character: navy `#14182b`, button blue `#2e3763`, gold `#c9a24b`, red `#d1495b`, cream `#e8e2cf`, skin `#e8b88a`; enemies violet `#3a2d52` with gold circuit lines and red eyes. Eye rule: Byte Spider and regular enemies 1 red eye, mini-bosses 2, Overlord 3.
+7. Report faithfully: say what was not checked. (Example: 4 server backup tests are skipped without a real PostgreSQL; some passing checks only prove behaviour, see section 7.)
+8. The user writes short commands. Answer briefly, link files, and say plainly what is done and what is not.
+
+## 3. Git state
+
+| Item | Value |
+|------|-------|
+| Remote | `https://github.com/Rijkaard1/the-last-cipher-of-eden.git` |
+| `main` | frozen version 1 at `8ad41ca` (also tag `v1.0-2d-presented`) |
+| `v2` | all version 2 work; last pushed commit `0107e4a` ("Question wave 1 completed: Java and C#"); tracks `origin/v2` |
+| Repository root | `D:\2027\Kasem Bundit\DTI413 Project` (the folder above `Eden_V2`) |
+| Line endings | Windows: git prints "LF will be replaced by CRLF" warnings; they are harmless |
+| This handoff | `HANDOFF.md`, the updated `README.md` and the tracker header were written after `0107e4a`; they may be uncommitted: run `git status` |
+
+Commits on `v2` so far: `523d4c5` add Eden_V2; `a091504` question plan, importer types and tags; `4406153` checker and re-sorted bank with hints; `d154180` spine and Python; `0107e4a` Java and C#.
+
+## 4. Environment on the development computer
+
+Windows 11. Shell tools: Git Bash (used for most commands) and PowerShell. Installed and used: Python 3.15, Node.js 26, Java (JDK) 25, .NET SDK 11 (projects target net10.0), g++ 15.2 (MSYS2), rustc 1.96, PHP 8.5, SQLite 3.53, TypeScript `tsc` 7.0, Unity **6000.6.9f1** (URP 17.6) under `C:\Program Files\Unity\Hub\Editor\6000.6.9f1`. **Docker is NOT installed.** Python scripts for the PDF documents need Microsoft Edge and the Pillow package.
+
+**Database tests without installing PostgreSQL:** the server tests that need a database use PGlite (PostgreSQL inside Node.js):
+
+```
+cd Eden_V2/Server/tests/pgtest
+node start.js 54329            # leave it running (start it in the background)
+# in another shell:
+export EDEN_TEST_DB="Host=127.0.0.1;Port=54329;Username=postgres;Password=postgres;Database=postgres;Pooling=false;SSL Mode=Disable"
+cd Eden_V2/Server && dotnet test EdenServer.sln
+```
+
+Stop PGlite when you are done (find the process that listens on port 54329 and stop it). 4 backup tests need a **real** PostgreSQL and are skipped with PGlite; one of them expects migration `005_question_tags` and has never run since that change.
+
+## 5. Folder map (`Eden_V2`)
+
+| Folder / file | What it holds | Start with |
+|---------------|---------------|------------|
+| `V2_Track.md` | Tracker: decisions, phases, check boxes, characters, modes, rules, long dated log | section 2 and the log at the end |
+| `HANDOFF.md` | This file | - |
+| `README.md` | Overview of the folder | - |
+| `Design/` | Design documents (PDFs built by Python scripts): `Eden_V2_Game_Design.pdf` (22 pp), `Eden_V2_Story.pdf` (27 pp), `Eden_V2_Database_Design.pdf` (19 pp), `Eden_V2_Server_Design.pdf` (34 pp); and **`Eden_V2_Question_Plan.md`** (the plan of the 2,250 questions) | `Design/README.md` |
+| `Content/` | The question bank and everything that makes it (section 6) | `Content/tools/README.md`, `Content/authoring/README.md`, `Content/plan/README.md` |
+| `Core/` | `Eden.Core`: the shared rules in plain C# (.NET Standard 2.1): Bug cage, scoring, XP, ranks, run replay, Duel and class rules, achievements. Used by the game and the server. `fixtures/` = 41 hand-worked cases | `Core/README.md` |
+| `Client/` | `Eden.Client`: the online library for the game (player key, SQLite cache, outbox, sync, account, boards, friends, Duels, classes). Plain C#, no Unity code | `Client/README.md` |
+| `Server/` | ASP.NET Core Web API (`EdenServer.sln`), 52 calls in `openapi.yaml`, Dockerfile, `render.yaml`, `DEPLOYMENT.md`, load test, backup tool, question importer | `Server/README.md` |
+| `Database/` | PostgreSQL schema (28 tables), migrations 002 to 005, seed, SQLite schema for the game, queries, 7 ERD pictures, PGlite tests | `Database/README.md` |
+| `Game/` | The Unity 3D project (phase 4 vertical slice) | `Game/README.md` |
+| `Characters3D/` | Low-poly 3D options sheets of all 17 characters (three.js, open by double-click) and the builder | `Characters3D/README.md` |
+
+Builds go to `.build/` (ignored by git); `node_modules`, `bin`, `obj` are ignored.
+
+## 6. The question bank (the work in progress)
+
+### 6.1 What exists
+
+- Target: **250 questions for each of 9 languages = 2,250** (`Content/plan/blueprint.json`): prologue 10 + regions 1 to 6 with 40 each. A run draws 24 of the 40 of a region.
+- Languages: `python java csharp javascript typescript php cpp rust sql` (files `Content/questions/<language>.json`). Waves (accepted): **wave 1** Python, Java, C# **done**; **wave 2** JavaScript, TypeScript, PHP; **wave 3** C++, Rust, SQL.
+- Current counts (commit `0107e4a`):
+
+| Language | Questions | Checked by running code | Of those, behaviour only | Fact questions (review) | Status |
+|----------|-----------|-------------------------|--------------------------|-------------------------|--------|
+| python | 253 | 165 | 35 | 88 | **all 250 slots filled** |
+| java | 252 | 176 | 39 | 76 | **all 250 slots filled** |
+| csharp | 254 | 177 | 39 | 77 | **all 250 slots filled** |
+| javascript, typescript, php, cpp, rust, sql | 55 each | 24 to 31 | 0 to 10 | 24 to 31 | version 1 questions, re-sorted, with hints; **about 195 to write for each** |
+
+Total now about 1,090 questions; **about 1,170 still to write** for the six languages, plus Code Fixer programs (see 6.5).
+
+- Every question has a hint and an explanation. Answer positions are balanced (A to D about 25% each). `manifest.json`: `contentVersion` 1, `releasedLanguages` empty (release goes with the first deployment).
+- Ids: version 1 questions keep ids **1 to 55**; questions written in steps Q6+ have ids `100 + 100 x region + slot number` (101 to 740). **Ids from 1000 belong to the synthetic questions of the server tests; never use them.**
+- Question types in the files: `QuickQuestion, MultipleChoice, FillBlank, PredictOutput, FindError, CorrectModule, CorrectLoop, CorrectDataStructure, OrderLines`. Optional field `"tags": ["close_choices"]` (the answers differ by at most 3 characters; for the Typo Moth fight; at least 10 per language in region 1).
+
+### 6.2 The pipeline (all in `Content/`)
+
+| Path | Role |
+|------|------|
+| `plan/blueprint.json` | Target shape: topics, types and difficulty for each region (general languages and SQL) |
+| `plan/spine_general.txt`, `plan/spine_sql.txt` | **The spine:** 250 concept slots each (`R4-08 | classes | predict_output | 3 | concept`). Every language fills the same slots in its own syntax. Header notes explain Rust and typed-language differences. `plan/spine.json` is generated by `plan/spine.py check` |
+| `plan/spine_matrix.json` | How many questions of each type each topic gets per region (sums equal the blueprint) |
+| `plan/assign_old.py`, `plan/assigned_<language>.json` | Puts the version 1 questions of a language into free slots |
+| `plan/coverage.py` -> `plan/coverage_report.md` | Compares the files with the blueprint; quality numbers |
+| `authoring/<language>/r0.py .. r6.py` | The **source of the new questions**: one `Q("R4-08", text, right=, wrong=[...], hint=, why=, code=, out=, verify=)` or `OL(...)` per slot. `authoring/authoring.py` (helpers), `authoring/build.py` (builder) |
+| `tools/verify_questions.py` | **The checker**: rules + runs the code of each question with the real compiler or interpreter and compares with the correct choice. `tools/test_verify.py` = 32 tests |
+| `verify/<language>.json` | How a question is checked (modes `stdout`, `sql`, `compile_fails`, `runtime_fails`, `substitute`, `template`, `order`, `review`); `verify/verify_report.md` = the latest report |
+| `tools/resort_questions.py`, `tools/set_hints.py` | One-time tools of step Q4 (re-sort, hints) |
+| `questions/<language>.json` | The shipped question files (the server imports them; the game reads them) |
+
+### 6.3 Commands
+
+```
+cd Eden_V2/Content
+python plan/spine.py check                   # the spine is consistent with the blueprint (9 tests: python plan/test_spine.py)
+python plan/assign_old.py javascript         # step 1 for a new language: place the old questions
+python authoring/build.py javascript         # writes questions/javascript.json + verify/javascript.json from authoring/javascript/*.py
+python tools/verify_questions.py --lang javascript     # runs the code of every question; add --static for rules only
+python plan/spine.py fill javascript         # which slots are still empty
+python plan/coverage.py                      # report for all languages
+python tools/test_verify.py                  # tests of the checker (needs all language tools installed)
+```
+
+`authoring/build.py` can be run again at any time (it replaces the questions it wrote). **Do not edit `questions/<language>.json` by hand for a question that came from `authoring/`**: change the `.py` file and rebuild. Old version 1 questions (ids 1 to 55) live only in the JSON.
+
+### 6.4 How to write the next language (wave 2: JavaScript, TypeScript, PHP)
+
+1. `python plan/assign_old.py <language>` and read the spine (`plan/spine_general.txt`; the header gives language notes).
+2. Create `authoring/<language>/r0.py .. r6.py`. **Port the questions of the same slot from `authoring/python`, `java` and `csharp`** (same slot = same concept, topic, type and difficulty) and rewrite code, answers, hints and explanations in the syntax of the new language. For slots where the old question of the language is already placed, `build.py` refuses a second question (it tells you).
+3. Run `build.py`, then the checker; fix every error. Use `verify={"mode": "template", "template": "...{choice}...", "expected": "..."}` for questions whose choices are pieces of code, `out=` for fill-in-the-blank, `find=` for "which line fixes it".
+4. Slots tagged `[close_choices]` in the spine (region 1) are tagged automatically; their four choices must be within 3 characters of each other (the checker enforces it).
+5. Keep the code box at 12 lines or fewer; keep the correct answer strictly longest in at most 35% of the file; formal English; never use ids from 1000.
+
+Language notes found so far: **Python 3.14+** does not evaluate annotations (a wrong type in an annotation does not fail). **Java**: `assert` is off by default; a String compared with a number is a compile error; snippets use the marker line `// in main:` to separate method/class declarations from statements. **C#**: bool prints `True`; `90.0` prints `90`; division by a constant zero is a compile error; the default string sort depends on culture (use `StringComparer.Ordinal`). **JavaScript** array `.sort()` sorts as text by default; **TypeScript** is compiled with `tsc --strict --target es2020 --lib es2020,dom` (a compile error is a failure); **PHP** snippets are prefixed with `<?php` by the checker.
+
+### 6.5 What is not written yet
+
+- Wave 2 and wave 3 questions (above).
+- **Code Fixer programs**: 15 for each language first (135), later 30 (270); **Scorpion programs** (chapter 6 general fixes a whole program): 3 for each language (27). The importer and API currently handle only the 9 `final` programs (`programs` table kind `final`); `fixer` programs need importer, content call and design work first.
+- The 9 languages' `releasedLanguages` and the **human review** of the hints and explanations of the fact questions (about one third of each language is "review": no program can check it). All hints and explanations of the new questions were written by the AI agent, not by a person.
+- The Typo Moth fight must **use the `close_choices` tag when it draws questions**; only the data exists (file, database column `questions.tags`, content call, client model). Core and game do not use it yet.
+
+## 7. Known limits of the checker (be honest in reports)
+
+- "Pass" means the program behaved as the question says. For questions that ask *why* code fails, or that have an explicit expected output (for example "how many times does this print Go?"), only the **behaviour** is checked, **not the answer choice** (the verify report counts them: 35 of 165 Python, 39 of 176 Java, 39 of 177 C#). Flipping the answer on such a question still passes.
+- Questions about concepts, designs and security (no runnable code) are `review`.
+- An infinite loop is not run (mark it `{"mode": "review"}`); a timeout counts as a failure (20 s run, 90 s compile).
+
+## 8. Server, client, core, database (phases 2 and 3: done)
+
+- **Server** (`Server/`): S1 to S7 done. 52 calls (`openapi.yaml`, validated, a test checks the routes match). Players with optional account (Argon2id), runs checked by replay of the answer log (the server never trusts the client's score), sync, saves, boards (all/today/week/friends), Daily Challenge, shop, achievements (30; 27 earnable), friends, Duels (Elo step 24; ghost of Rook), classes (teacher code, results, CSV), administration, rate limits, security tests, load test (`loadtest/load.mjs`), backup tool, `ops/`. **Not built with Docker, not deployed.** Next there: follow `Server/DEPLOYMENT.md` (needs Docker or Render's build, and the user's go-ahead).
+- **Database** (`Database/`): `schema_postgres.sql` (001), `seed_postgres.sql`, migrations `002_server_support`, `003_content_support`, `004_social_support`, `005_question_tags`; the runner finds numbered scripts by name. Tests: `npm test` in `Database/` (PGlite + SQLite).
+- **Core** (`Core/`): 147 tests, 41 fixtures with hand-worked numbers. It supports `OrderLines`; `FillBlank` and `PredictOutput` are choice-based so they replay like multiple choice.
+- **Client** (`Client/`): 36 tests (24 run the client against the real server in-process). The screens that use it do not exist yet.
+- **Test counts at `0107e4a`:** Core 147 pass; Client 36 pass; Server 251 tests: 247 pass with PGlite, 4 skipped (backup, need real PostgreSQL); Database `npm test`: 72+14+11+5+13+7+14 checks; Content: 32 + 9 Python tests; Unity: 47 EditMode + 2 PlayMode (see 9).
+
+## 9. The game (`Game/`) and the art
+
+- **Phase 4 vertical slice is done and played by hand (19 Dec 2026):** Eden Village in grey boxes, a placeholder Coder (capsule) and Byte Spider, two gates, six chapter-1 questions in Python, Bug cage, timer, explanations, result from the server (score 755 on screen = 755 from the server), Windows build `Game/Build/Windows/EdenSlice.exe`. The Unity project uses `Core` and `Client` as local packages (`file:` in `Packages/manifest.json`), so there is one copy of the rules.
+- **Unity tests were NOT run after the question files changed** (steps Q3 to Q6). `Assets/StreamingAssets` holds a copy of `python.json` that is *not in git*; run the editor menu **Eden > Sync shared files** (or rebuild the scene) first. The slice only asks questions that have choices; `FillBlank` and `PredictOutput` have choices and will show as multiple choice; `OrderLines` questions are skipped by the slice. Expected to work, unverified. Commands are in `Game/README.md`.
+- **Art:** all 17 characters are designed as low-poly sheets (`Characters3D/<name>_options/`), chosen designs listed in `V2_Track.md` section 4. The Coder and the Girl are 3D copies of the 2D designs (the user should confirm they match). **No model, rig or animation exists yet**, and none of the art may go into Unity until the user says so.
+
+## 10. Status by phase (details in `V2_Track.md`)
+
+| Phase | State |
+|-------|-------|
+| 0 Freeze v1 and set up | Done (commit, tag `v1.0-2d-presented`, branch `v2`) |
+| 1 Design on paper | Characters, story, game design, database, server, question plan done. **To do:** world map (one 3D area per region), 3D art direction document, updated diagrams (use case, class, activity, sequence, ERD) **and the instructor's diagram feedback, which the user has not pasted yet** |
+| 2 Server and database | Done; not deployed |
+| 3 Online library | Done; screens belong to phase 4+ |
+| 4 3D vertical slice | Done (placeholder art) |
+| 5 Low-poly art | Designs done; models, rigs, animations, environments (village, 6 regions, tower), subtitle screen **to do** |
+| 6 Story and questions | Question plan, checker, spine, wave 1 done; wave 2 and 3, Code Fixer and Scorpion programs, dialogue system and cutscenes, 6 chapters with generals, new question screens **to do** |
+| 7 The 9 modes | Server checks Story, Practice, Time Attack, Survival, Daily, Duel, Class; Boss Rush and Code Fixer not checked yet; **no mode exists in the game yet** |
+| 8 Progression (coins, XP, shop, power-ups, achievements, statistics, settings) | Server side done; **game screens to do** |
+| 9 Polish (music, effects, loading) | To do |
+| 10 Testing and Windows build | To do (playtest with at least 10 students; run the build on other computers) |
+| 11 Documents (report chapters 2 and 3, diagrams, ERD, presentation, demo script, backup video) | To do |
+
+## 11. What to do next (suggested order)
+
+1. **Wave 2 questions** (JavaScript, TypeScript, PHP), by porting Python/Java/C# questions (section 6.4). About 590 new questions. Then wave 3 (C++, Rust, SQL; SQL has its own spine and tables `players`, `teams`).
+2. **Code Fixer and Scorpion programs** (design the format, extend importer and API, write 135 + 27 programs).
+3. **Re-run the Unity tests** against the new `python.json`, then extend the game: question screens for all types (fill, predict, order lines, tags), hints, language choice, regions 2 to 6, general fights, the name box, settings, profile and boards screens.
+4. **Deployment** when the user agrees: Docker build, Render resources, load test against Render, release the three finished languages (`releasedLanguages` in `Content/manifest.json`, raise `contentVersion`).
+5. **Art** (phase 5) when the user says: models, rigs, animations, environments, subtitle screen.
+6. **Documents** (phase 1 leftovers and phase 11), and ask the user to paste the diagram feedback.
+7. A person should read the fact questions (hints, explanations, distractors) of the finished languages.
+
+## 12. Open decisions and risks
+
+- Interface in Thai as well as English? (game text rule says formal English.)
+- Keep or drop the optional extras: nine Language Guardians, the First Coder twist, six Coder costumes?
+- Rename the Glitch Beetle ("Patrol Beetle") because the Glitch Moth shares the word? (kept for now)
+- Diagram feedback from the instructor: not yet received.
+- Risks: the amount of 3D art; speed of a 3D game on weak computers; too many modes (cut Duel and Class Mode first, then Code Fixer); question quality while the number grows (the checker and the review of fact questions are the guard).
+- The demonstration (last day) will use a separate 15-minute route (Prologue, one stage and general of a middle region, finale, boards, class results, ghost Duel) with the test keys and `Game__UnlockAll`; the story is **not** shortened.
+
+## 13. Gotchas and lessons
+
+- Never create question ids >= 1000 (collision with server test fixtures).
+- The server tests assume nothing about the number of questions any more (counts come from the files), but they do assert: every question id is 1 to 999; ids 1 to 55 exist in every language; regions 0 to 3 have questions in every language; each question is in a region that teaches its topic (`ContentCatalog.TopicHomeRegion`).
+- Importer: unknown types and tags are errors; `FillBlank`/`PredictOutput` and `tags` are supported since step Q2 (migration 005).
+- The checker found real faults in questions written by the agent (ambiguous blank, duplicate code in two slots, culture-dependent output). Always run it after `build.py`.
+- A free Render web service sleeps after 15 minutes; a free database expires after 30 days. Use a paid database before real players or the demonstration.
+- The agent starts PGlite and other background processes; stop only the ones you started.
+- Windows paths contain spaces: always quote them.
+
+## 14. Quick start for a new agent
+
+1. Read sections 1 to 3 of this file, then the last 15 lines of the log in `V2_Track.md`.
+2. `git status` and `git log --oneline -5` in `D:\2027\Kasem Bundit\DTI413 Project`; you should be on `v2`.
+3. Run `python Content/plan/spine.py check` and `python Content/tools/verify_questions.py --static --quiet` (a second each) to confirm the tools work.
+4. Ask the user which next step they want (suggested: section 11, step 1), do it, check it, update `V2_Track.md` (checkbox + a log line) and this file if the state changes, and ask before committing.

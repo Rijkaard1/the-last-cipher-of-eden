@@ -2,7 +2,7 @@
 
 DTI413 Innovation Project, Kasem Bundit University
 
-Started: 18 December 2026. Last updated: 18 December 2026
+Started: 18 December 2026. Last updated: 19 December 2026. **A short map for a new person or agent is `HANDOFF.md`.**
 
 Team: Paing Htoo Kyaw, Kaung Htoo Tint, Htin Lin Aung, Linn Thant
 
@@ -36,13 +36,13 @@ The diagrams also received feedback (the comments are to be pasted and added in 
 
 | Phase | What | Status |
 |-------|------|--------|
-| 0 | Freeze version 1 and set up | Done, except committing `Eden_V2` on the `v2` branch |
-| 1 | Design on paper (design document, story, database, server, diagrams) | Characters, story, design document, database and server design done (first drafts); diagrams to do |
+| 0 | Freeze version 1 and set up | Done (commit, tag `v1.0-2d-presented`, branch `v2`, pushed) |
+| 1 | Design on paper (design document, story, database, server, question plan, diagrams) | Characters, story, design document, database, server and question plan done (first drafts); world map, 3D art direction and the updated diagrams (with the instructor's feedback) to do |
 | 2 | Server and database | Done (S1 to S7); not yet deployed to Render |
 | 3 | Online layer: the client library `Client/Eden.Client` (player key, offline outbox, sync, account, cloud save, boards, friends, Duels, classes) | Library done; the screens are built in phase 4, in the 3D game |
 | 4 | 3D vertical slice (one room, one gate, one question) | Done: built, tested, and played by hand (grey boxes, placeholder shapes); see `Game/README.md` |
 | 5 | Low-poly art (characters, environments) | All 17 character designs settled (the Coder and the Girl are faithful 3D copies; the user still to confirm they match) |
-| 6 | Story and questions (6 chapters, about 2,200 questions) | To do |
+| 6 | Story and questions (6 chapters, about 2,250 questions) | Question tools and wave 1 (Python, Java, C#: 250 questions each) done; waves 2 and 3, Code Fixer and Scorpion programs, dialogue and the chapters to do |
 | 7 | The 9 modes | To do |
 | 8 | Progression features (coins, XP, shop, power-ups, achievements, statistics) | To do |
 | 9 | Polish (music, effects, settings) | To do |
