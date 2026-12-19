@@ -719,6 +719,8 @@ def verify_language(lang, questions, entries, run_programs, jobs, blueprint):
             except Exception as e:  # a fault of the checker must not hide the other results
                 status, found = "fail", [Issue("error", lang, q["id"], "checker", f"the checker failed: {e!r}")]
             stats[status + ("-auto" if entry.get("auto") else "")] += 1
+            if status == "pass" and (entry["mode"] in ("compile_fails", "runtime_fails") or (entry["mode"] in ("stdout", "sql") and "expected" in entry)):
+                stats["behaviour"] += 1   # the code behaves as the question says, but the answer choice itself is not compared with a result
             issues += found
     unknown = [k for k in entries if not any(str(q["id"]) == k for q in questions)]
     for k in unknown:
@@ -736,6 +738,11 @@ def write_report(path, results, cross, started_static):
         failed = stats["fail"] + stats["fail-auto"]
         review = stats["review"] + stats["reviewed"]
         lines.append(f"| {lang} | {stats['questions']} | {passed} | {failed} | {review} | {sum(i.level == 'error' for i in issues)} | {sum(i.level == 'warning' for i in issues)} |")
+    lines.append("")
+    lines.append("Programs that passed are of two kinds. For most of them the answer choice itself is compared with the result of the program. "
+                 "For a question that asks why a program fails, or that gives an explicit expected output (for example 'how many times does this print Go?'), "
+                 "only the behaviour of the code is checked, not the choice. Those are: " +
+                 ", ".join(f"{lang} {stats['behaviour']}" for lang, (_, stats) in results.items()) + ".")
     lines.append("")
     for lang, (issues, _) in results.items():
         errs = [i for i in issues if i.level == "error"]
@@ -785,7 +792,7 @@ def main(argv=None):
         issues, stats = results[lang]
         e = sum(i.level == "error" for i in issues)
         w = sum(i.level == "warning" for i in issues)
-        print(f"{lang:11} {stats['questions']:4} questions  pass {stats['pass'] + stats['pass-auto']:3}  fail {stats['fail'] + stats['fail-auto']:3}  "
+        print(f"{lang:11} {stats['questions']:4} questions  pass {stats['pass'] + stats['pass-auto']:3} (behaviour only {stats['behaviour']:3})  fail {stats['fail'] + stats['fail-auto']:3}  "
               f"review {stats['review'] + stats['reviewed']:3}  errors {e:3}  warnings {w:3}")
     cross = check_cross_language(files) if len(files) > 1 else []
     if not args.quiet:

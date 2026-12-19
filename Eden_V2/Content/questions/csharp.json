@@ -24,7 +24,7 @@
       "region": 1,
       "topic": "arithmetic",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "Console.WriteLine(10 % 3);",
       "choices": [
@@ -96,7 +96,7 @@
       "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
-      "type": "FindError",
+      "type": "MultipleChoice",
       "text": "This code does not compile. What is the error?",
       "code": "int x = \"10\";\nConsole.WriteLine(x);",
       "choices": [
@@ -114,7 +114,7 @@
       "region": 1,
       "topic": "data_types",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "int age = 20;\nConsole.WriteLine($\"Age: {age + 1}\");",
       "choices": [
@@ -132,7 +132,7 @@
       "region": 3,
       "topic": "functions",
       "difficulty": "Beginner",
-      "type": "QuickQuestion",
+      "type": "MultipleChoice",
       "text": "Which word means that a method gives nothing back?",
       "code": "",
       "choices": [
@@ -168,7 +168,7 @@
       "region": 1,
       "topic": "arithmetic",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "Console.WriteLine(7 / 2);",
       "choices": [
@@ -186,7 +186,7 @@
       "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
-      "type": "FindError",
+      "type": "MultipleChoice",
       "text": "Why does this code not compile?",
       "code": "string name = 'Eden';\nConsole.WriteLine(name);",
       "choices": [
@@ -204,7 +204,7 @@
       "region": 1,
       "topic": "data_types",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "int a = 5;\na *= 2;\na -= 3;\nConsole.WriteLine(a);",
       "choices": [
@@ -330,7 +330,7 @@
       "region": 3,
       "topic": "strings",
       "difficulty": "Amateur",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "string a = \"hi\";\nstring b = new string(new[] { 'h', 'i' });\nConsole.WriteLine(a == b);",
       "choices": [
@@ -366,7 +366,7 @@
       "region": 1,
       "topic": "arithmetic",
       "difficulty": "Amateur",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "Console.WriteLine(1 + 2 + \"3\" + 4 + 5);",
       "choices": [
@@ -384,7 +384,7 @@
       "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
-      "type": "CorrectModule",
+      "type": "MultipleChoice",
       "text": "Which using line gives arrays and lists methods like .Where() and .Sum()?",
       "code": "",
       "choices": [
@@ -438,7 +438,7 @@
       "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
-      "type": "CorrectModule",
+      "type": "MultipleChoice",
       "text": "You must join thousands of small pieces of text in a loop. Which using line gives you the fast tool for this?",
       "code": "",
       "choices": [
@@ -492,7 +492,7 @@
       "region": 3,
       "topic": "strings",
       "difficulty": "Professional",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "string s = null;\nConsole.WriteLine(s?.Length ?? -1);",
       "choices": [
@@ -528,7 +528,7 @@
       "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
-      "type": "CorrectDataStructure",
+      "type": "MultipleChoice",
       "text": "Names must stay in alphabetical order by themselves as you add them, with no duplicates. Which fits best?",
       "code": "",
       "choices": [
@@ -546,7 +546,7 @@
       "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "var actions = new List<Action>();\nfor (int i = 0; i < 3; i++)\n    actions.Add(() => Console.Write(i));\nforeach (var a in actions) a();",
       "choices": [
@@ -564,7 +564,7 @@
       "region": 4,
       "topic": "classes",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "struct P { public int X; }\n\n// in main:\nP a = new P { X = 1 };\nP b = a;\nb.X = 5;\nConsole.WriteLine(a.X);",
       "choices": [
@@ -582,7 +582,7 @@
       "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
-      "type": "CorrectDataStructure",
+      "type": "MultipleChoice",
       "text": "Tasks are added all the time, and you must always take out the task with the smallest number first. Which is the most efficient?",
       "code": "",
       "choices": [
@@ -600,7 +600,7 @@
       "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
-      "type": "FindError",
+      "type": "MultipleChoice",
       "text": "This code should remove every even number, but it crashes. Which change fixes it?",
       "code": "var nums = new List<int> { 1, 2, 3, 4 };\nforeach (int n in nums)\n{\n    if (n % 2 == 0) nums.Remove(n);\n}",
       "choices": [
@@ -618,7 +618,7 @@
       "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "var nums = new List<int> { 1, 2, 3 };\nvar big = nums.Where(n => n > 1);\nnums.Add(4);\nConsole.WriteLine(big.Count());",
       "choices": [
@@ -636,7 +636,7 @@
       "region": 0,
       "topic": "variables",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "Console.WriteLine(\"Eden\".Length);",
       "choices": [
@@ -690,7 +690,7 @@
       "region": 2,
       "topic": "conditions",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "Console.WriteLine(3 > 2 && 2 > 5);",
       "choices": [
@@ -726,7 +726,7 @@
       "region": 0,
       "topic": "printing",
       "difficulty": "Amateur",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "string s = \"Hello\";\nConsole.WriteLine(s.ToUpper()[1]);",
       "choices": [
@@ -816,7 +816,7 @@
       "region": 3,
       "topic": "strings",
       "difficulty": "Professional",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "var sb = new StringBuilder(\"ab\");\nsb.Insert(0, \"c\");\nsb.Append(\"d\");\nConsole.WriteLine(sb);",
       "choices": [
@@ -849,8 +849,8 @@
     },
     {
       "id": 48,
-      "region": 3,
-      "topic": "collections",
+      "region": 5,
+      "topic": "data_handling",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
       "text": "You must count how many times each word appears in a text. Which structure fits best?",
@@ -903,10 +903,10 @@
     },
     {
       "id": 51,
-      "region": 3,
-      "topic": "strings",
+      "region": 5,
+      "topic": "data_handling",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "string s = \"code\";\ns.ToUpper();\nConsole.WriteLine(s);",
       "choices": [
@@ -939,10 +939,10 @@
     },
     {
       "id": 53,
-      "region": 3,
-      "topic": "strings",
+      "region": 5,
+      "topic": "data_handling",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "static string Size(int n) => n switch\n{\n    < 10 => \"small\",\n    < 100 => \"medium\",\n    _ => \"large\"\n};\n\n// in main:\nConsole.WriteLine(Size(10) + \" \" + Size(5));",
       "choices": [
@@ -957,8 +957,8 @@
     },
     {
       "id": 54,
-      "region": 3,
-      "topic": "collections",
+      "region": 5,
+      "topic": "data_handling",
       "difficulty": "Legend",
       "type": "CorrectDataStructure",
       "text": "You must find a value by its key quickly and also list all the keys in sorted order. Which class does both?",
@@ -990,6 +990,3718 @@
       "correctIndex": 2,
       "hint": "Is a struct passed around as itself or as a copy?",
       "explanation": "A struct is copied when it is read from the list, so C# refuses to change the copy. Read it into a variable, change it, and store it back."
+    },
+    {
+      "id": 103,
+      "region": 0,
+      "topic": "printing",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which method reads a whole line that the user types?",
+      "code": "",
+      "choices": [
+        "Console.GetText()",
+        "Console.Scan()",
+        "Console.Input()",
+        "Console.ReadLine()"
+      ],
+      "correctIndex": 3,
+      "hint": "The method belongs to the class Console, and its name says what it does with a line.",
+      "explanation": "Console.ReadLine() waits for the user to type a line and returns it as a string."
+    },
+    {
+      "id": 105,
+      "region": 0,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which symbol stores a value in a variable?",
+      "code": "",
+      "choices": [
+        "=",
+        "==",
+        ":",
+        "->"
+      ],
+      "correctIndex": 0,
+      "hint": "One symbol puts a value into a name. A double symbol compares two values instead.",
+      "explanation": "The single equals sign is the assignment operator: level = 7 stores 7 in level."
+    },
+    {
+      "id": 106,
+      "region": 0,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which line stores the number 7 in an int variable called level?",
+      "code": "",
+      "choices": [
+        "level = 7 int;",
+        "int level = 7;",
+        "int level == 7;",
+        "store level 7;"
+      ],
+      "correctIndex": 1,
+      "hint": "C# writes the type first, then the name, then the value.",
+      "explanation": "A declaration has the type, the name, an equals sign and the value, and it ends with a semicolon."
+    },
+    {
+      "id": 108,
+      "region": 0,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which keyword starts a decision in C#?",
+      "code": "",
+      "choices": [
+        "decide",
+        "when",
+        "check",
+        "if"
+      ],
+      "correctIndex": 3,
+      "hint": "The keyword is only two letters long.",
+      "explanation": "A decision starts with if, followed by a condition in round brackets."
+    },
+    {
+      "id": 201,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "With which kind of character can a variable name NOT begin?",
+      "code": "",
+      "choices": [
+        "An underscore",
+        "A letter",
+        "A digit",
+        "A capital letter"
+      ],
+      "correctIndex": 2,
+      "hint": "Think of names such as 2fast. C# does not accept them.",
+      "explanation": "A variable name may begin with a letter or an underscore, but never with a digit."
+    },
+    {
+      "id": 202,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "What does the equals sign do in the line score = 10;?",
+      "code": "",
+      "choices": [
+        "It prints score on the screen",
+        "It checks whether score is 10",
+        "It subtracts 10 from score",
+        "It stores the value 10 in score"
+      ],
+      "correctIndex": 3,
+      "hint": "Read the line from the right to the left: the value goes into the name.",
+      "explanation": "A single equals sign is an assignment. It puts the value on its right into the name on its left."
+    },
+    {
+      "id": 203,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which of these is a valid variable name?",
+      "code": "",
+      "choices": [
+        "my-score",
+        "my_score",
+        "my score",
+        "my.score"
+      ],
+      "correctIndex": 1,
+      "hint": "A C# name may contain letters, digits and underscores only.",
+      "explanation": "Only my_score uses allowed characters. A hyphen, a space and a dot are not allowed inside a name.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 204,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "A variable x holds 5. Then the line x = 9; runs. What does x hold afterwards?",
+      "code": "",
+      "choices": [
+        "9",
+        "5",
+        "14",
+        "Both 5 and 9"
+      ],
+      "correctIndex": 0,
+      "hint": "A variable holds one value at a time.",
+      "explanation": "An assignment replaces the old value. The old value 5 is lost, and x holds 9."
+    },
+    {
+      "id": 205,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which name is best for a variable that stores the score of a player?",
+      "code": "",
+      "choices": [
+        "plyerScore",
+        "playerScor",
+        "playerScore",
+        "playerScroe"
+      ],
+      "correctIndex": 2,
+      "hint": "Look for the name without a spelling mistake.",
+      "explanation": "A good name is clear and spelled correctly. The other names contain a typing mistake, which causes errors later.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 206,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Fill in the blank to give the variable lives the value 10.",
+      "code": "int lives ___ 10;\nConsole.WriteLine(lives);",
+      "choices": [
+        "==",
+        "=",
+        "=>",
+        "<-"
+      ],
+      "correctIndex": 1,
+      "hint": "One symbol puts a value into a name.",
+      "explanation": "The single equals sign assigns the value. The other symbols compare, or are not valid in this place.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 207,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Fill in the blank so that the program adds 5 to points.",
+      "code": "int points = 20;\npoints ___ 5;\nConsole.WriteLine(points);",
+      "choices": [
+        "+=",
+        "=+",
+        "++",
+        "+"
+      ],
+      "correctIndex": 0,
+      "hint": "The operator must both add and store the result in the same variable.",
+      "explanation": "points += 5 means points = points + 5. A plain + only calculates the sum, and C# refuses it as a statement."
+    },
+    {
+      "id": 208,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "int x = 3;\nx = x + 4;\nx = x * 2;\nConsole.WriteLine(x);",
+      "choices": [
+        "10",
+        "7",
+        "24",
+        "14"
+      ],
+      "correctIndex": 3,
+      "hint": "Follow the three lines in order and write down x after each one.",
+      "explanation": "x becomes 3, then 3 + 4 = 7, then 7 * 2 = 14."
+    },
+    {
+      "id": 209,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "int a = 4;\nint b = a;\na = 9;\nConsole.WriteLine(a + \" \" + b);",
+      "choices": [
+        "4 9",
+        "9 9",
+        "9 4",
+        "4 4"
+      ],
+      "correctIndex": 2,
+      "hint": "The line int b = a; copies the value at that moment. It does not link the two names.",
+      "explanation": "b received the value 4 when it was copied. Changing a to 9 later does not change b."
+    },
+    {
+      "id": 210,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "This code does not compile. What is the error?",
+      "code": "int totalPoints = 5;\nConsole.WriteLine(totalPoint);",
+      "choices": [
+        "The variable needs a semicolon before its name",
+        "WriteLine cannot show a number",
+        "totalPoints must be written in capital letters",
+        "The name in WriteLine is spelled differently from the name that was created"
+      ],
+      "correctIndex": 3,
+      "hint": "Compare the two names letter by letter.",
+      "explanation": "The program created totalPoints but asks for totalPoint. The compiler reports a name that does not exist."
+    },
+    {
+      "id": 211,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which data type stores a whole number such as 42?",
+      "code": "",
+      "choices": [
+        "int",
+        "string",
+        "double",
+        "bool"
+      ],
+      "correctIndex": 0,
+      "hint": "The name is a short form of the word integer.",
+      "explanation": "int stores whole numbers. double is for numbers with a decimal part."
+    },
+    {
+      "id": 212,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which data type stores text in C#?",
+      "code": "",
+      "choices": [
+        "char",
+        "text",
+        "string",
+        "str"
+      ],
+      "correctIndex": 2,
+      "hint": "The name is written in lower case, and it is the word that means a series of characters.",
+      "explanation": "Text has the type string. The type char stores only one character."
+    },
+    {
+      "id": 216,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the type name of a whole number.",
+      "code": "___ count = 5;\nConsole.WriteLine(count);",
+      "choices": [
+        "Int",
+        "int",
+        "ints",
+        "in"
+      ],
+      "correctIndex": 1,
+      "hint": "The type name is written in lower case and has three letters.",
+      "explanation": "The type of a whole number is int. C# is case-sensitive, so Int is a different (unknown) name.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 217,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the method that turns the text \"5\" into a number.",
+      "code": "string text = \"5\";\nint age = ___(text) + 1;\nConsole.WriteLine(age);",
+      "choices": [
+        "string.Parse",
+        "int.ToString",
+        "int.Parse",
+        "Integer.Parse"
+      ],
+      "correctIndex": 2,
+      "hint": "The method belongs to the type int and has the word parse in its name.",
+      "explanation": "int.Parse(\"5\") gives the number 5, so the sum is 6. The other names do not exist or do the opposite."
+    },
+    {
+      "id": 221,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which operator gives the remainder of a division?",
+      "code": "",
+      "choices": [
+        "/",
+        "%",
+        "*",
+        "&"
+      ],
+      "correctIndex": 1,
+      "hint": "It is not the division symbol itself.",
+      "explanation": "The percent sign is the remainder (modulo) operator: 17 % 5 gives 2."
+    },
+    {
+      "id": 222,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "Console.WriteLine(8 + 2 * 3);",
+      "choices": [
+        "24",
+        "30",
+        "16",
+        "14"
+      ],
+      "correctIndex": 3,
+      "hint": "Multiplication is worked out before addition.",
+      "explanation": "2 * 3 = 6 is calculated first, and then 8 + 6 = 14.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 223,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What does this code print?",
+      "code": "Console.WriteLine(9 / 2);",
+      "choices": [
+        "4",
+        "4.5",
+        "5",
+        "4.0"
+      ],
+      "correctIndex": 0,
+      "hint": "Both numbers are whole numbers. What type does the result have?",
+      "explanation": "The division of two int values gives an int, and the decimal part .5 is dropped.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 224,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which expression gives 15 percent of the double variable total?",
+      "code": "",
+      "choices": [
+        "total / 15",
+        "total + 0.15",
+        "total * 0.15",
+        "total % 15"
+      ],
+      "correctIndex": 2,
+      "hint": "15 percent means 0.15 of the whole.",
+      "explanation": "Multiplying by 0.15 takes 15 percent of the total.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 225,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the operator that gives the remainder of 17 divided by 5.",
+      "code": "Console.WriteLine(17 ___ 5);",
+      "choices": [
+        "%",
+        "/",
+        "*",
+        "-"
+      ],
+      "correctIndex": 0,
+      "hint": "Seventeen contains three fives. What is left?",
+      "explanation": "17 % 5 is 2, because 3 * 5 = 15 and 2 is left over.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 226,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Fill in the blank so that the addition is worked out first.",
+      "code": "Console.WriteLine(___ * 4);",
+      "choices": [
+        "2 + 3",
+        "(2 + 3)",
+        "2 * 3",
+        "[2 + 3]"
+      ],
+      "correctIndex": 1,
+      "hint": "Brackets change the order in which the operators are worked out.",
+      "explanation": "With round brackets the sum 2 + 3 = 5 is worked out first, and 5 * 4 = 20.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 227,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Fill in the blank so that lives increases by 1.",
+      "code": "int lives = 3;\nlives ___ 1;\nConsole.WriteLine(lives);",
+      "choices": [
+        "+",
+        "=+",
+        "++",
+        "+="
+      ],
+      "correctIndex": 3,
+      "hint": "C# has a shorthand that adds a value to a variable and stores the result.",
+      "explanation": "lives += 1 means lives = lives + 1. The form lives ++ 1 is not valid, because ++ takes only one operand.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 231,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "int x = 2;\nx += 3;\nx *= 2;\nConsole.WriteLine(x);",
+      "choices": [
+        "7",
+        "5",
+        "10",
+        "16"
+      ],
+      "correctIndex": 2,
+      "hint": "Follow the lines in order and write down x after each one.",
+      "explanation": "x becomes 2, then 2 + 3 = 5, then 5 * 2 = 10."
+    },
+    {
+      "id": 233,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which characters surround a text (a string) in C#?",
+      "code": "",
+      "choices": [
+        "Curly braces",
+        "Single quotation marks",
+        "Square brackets",
+        "Double quotation marks"
+      ],
+      "correctIndex": 3,
+      "hint": "Single quotation marks are used for something smaller.",
+      "explanation": "A string is written between double quotation marks, for example \"Eden\". Single quotation marks are for one char, such as 'E'."
+    },
+    {
+      "id": 234,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which statement prints the text Score: and then the number 40 on one line?",
+      "code": "",
+      "choices": [
+        "Console.WriteLine(\"Score: \" + 40);",
+        "Console.WriteLine(\"Score: \" 40);",
+        "Console.WriteLine(Score: + 40);",
+        "Console.WriteLine(\"Score: + 40);"
+      ],
+      "correctIndex": 0,
+      "hint": "The text must be in quotation marks, and + joins the text and the number.",
+      "explanation": "The operator + joins a text and a number into one text, so the line shows Score: 40.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 235,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which statement prints the values 3 and 4 on the same line, separated by a space?",
+      "code": "",
+      "choices": [
+        "Console.WriteLine(3 + ' ' + 4);",
+        "Console.WriteLine(3 + \" \" + 4);",
+        "Console.WriteLine(3 + \"\" + 4);",
+        "Console.WriteLine(3 + \" \" - 4);"
+      ],
+      "correctIndex": 1,
+      "hint": "A space is a text of its own, written between double quotation marks.",
+      "explanation": "3 + \" \" + 4 builds the text 3 4. With single quotation marks the space is a char with a number value, and the sum is printed instead.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 236,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which statement prints an empty line?",
+      "code": "",
+      "choices": [
+        "Console.WriteLine(,);",
+        "Console.WriteLine(0);",
+        "Console.WriteLine(1);",
+        "Console.WriteLine();"
+      ],
+      "correctIndex": 3,
+      "hint": "Nothing has to be put between the brackets.",
+      "explanation": "WriteLine() without a value only moves to a new line. The other statements show a number or are not valid.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 237,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Fill in the blank to print the label Score: and the value of the variable.",
+      "code": "int score = 40;\nConsole.WriteLine(\"Score: \" + ___);",
+      "choices": [
+        "Score",
+        "score",
+        "scores",
+        "\"score\""
+      ],
+      "correctIndex": 1,
+      "hint": "Use the name of the variable exactly as it was created, without quotation marks.",
+      "explanation": "score is the variable, so its value 40 is shown. Score is a different name, and \"score\" would be the text score.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 238,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "Which line is needed before the program can use the class StringBuilder?",
+      "code": "",
+      "choices": [
+        "using Text.System;",
+        "using System.Texts;",
+        "using System.Text;",
+        "import System.Text;"
+      ],
+      "correctIndex": 2,
+      "hint": "The class StringBuilder belongs to the namespace System.Text.",
+      "explanation": "A class outside the default namespaces must be made available with a using line and its full namespace. StringBuilder is in System.Text."
+    },
+    {
+      "id": 239,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "Which statement reads the whole line that the user types into a variable called name?",
+      "code": "",
+      "choices": [
+        "string name = Console.ReadLine();",
+        "string name = Console.Read();",
+        "string name = Console.Input();",
+        "string name = Console.ReadLn();"
+      ],
+      "correctIndex": 0,
+      "hint": "The method name says that it reads a line.",
+      "explanation": "Console.ReadLine() returns the whole line as a string. Console.Read() reads only one character and returns a number."
+    },
+    {
+      "id": 240,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "This code does not compile. What is the error?",
+      "code": "Console.WriteLine(\"Welcome to Eden);",
+      "choices": [
+        "The brackets must be square brackets",
+        "WriteLine must be written with capital letters",
+        "Welcome needs a semicolon after it",
+        "The closing quotation mark is missing"
+      ],
+      "correctIndex": 3,
+      "hint": "Look at the end of the text. Does every opening mark have a closing mark?",
+      "explanation": "A string must end with the same kind of quotation mark that started it. The compiler reports a newline in the constant."
+    },
+    {
+      "id": 301,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which keyword is used for the other branch of an if statement?",
+      "code": "",
+      "choices": [
+        "otherwise",
+        "other",
+        "else",
+        "then"
+      ],
+      "correctIndex": 2,
+      "hint": "The word is the same as in everyday English: if this, ..., else that.",
+      "explanation": "The else branch runs when the condition of the if statement is false."
+    },
+    {
+      "id": 302,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which operator checks whether two values are equal?",
+      "code": "",
+      "choices": [
+        "=",
+        "==",
+        "=>",
+        "!="
+      ],
+      "correctIndex": 1,
+      "hint": "A single equals sign is already used for storing a value.",
+      "explanation": "The double equals sign compares two values. The single equals sign stores a value in a variable."
+    },
+    {
+      "id": 303,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which operator means not equal to?",
+      "code": "",
+      "choices": [
+        "!=",
+        "<>",
+        "=!",
+        "!=="
+      ],
+      "correctIndex": 0,
+      "hint": "The operator begins with an exclamation mark.",
+      "explanation": "C# writes not equal to as !=. The operators <> and !== belong to other languages."
+    },
+    {
+      "id": 304,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What is the result of the comparison in this code?",
+      "code": "Console.WriteLine(5 >= 5);",
+      "choices": [
+        "An error",
+        "False",
+        "5",
+        "True"
+      ],
+      "correctIndex": 3,
+      "hint": "The operator >= means greater than or equal to.",
+      "explanation": "Five is equal to five, so the comparison 5 >= 5 is True. C# prints the value of a bool with a capital letter."
+    },
+    {
+      "id": 305,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What is the result of the expression in this code?",
+      "code": "Console.WriteLine(3 > 2 && 2 > 5);",
+      "choices": [
+        "False",
+        "True",
+        "3",
+        "An error"
+      ],
+      "correctIndex": 0,
+      "hint": "With &&, both parts must be true.",
+      "explanation": "3 > 2 is true, but 2 > 5 is false. With &&, one false part makes the whole expression false."
+    },
+    {
+      "id": 306,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What is the result of the expression in this code?",
+      "code": "Console.WriteLine(3 > 5 || 5 > 3);",
+      "choices": [
+        "False",
+        "True",
+        "3",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "hint": "With ||, one true part is enough.",
+      "explanation": "3 > 5 is false, but 5 > 3 is true. With ||, one true part makes the whole expression true."
+    },
+    {
+      "id": 307,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Fill in the blank so that an age of 18 or more prints Adult.",
+      "code": "int age = 18;\nif (age ___ 18) {\n    Console.WriteLine(\"Adult\");\n}",
+      "choices": [
+        "<",
+        ">",
+        ">=",
+        "!="
+      ],
+      "correctIndex": 2,
+      "hint": "The age 18 itself must be accepted.",
+      "explanation": "The operator >= accepts 18 and every greater number. The operator > would refuse 18 itself."
+    },
+    {
+      "id": 308,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Fill in the blank so that both conditions must be true.",
+      "code": "bool hasTicket = true;\nbool isAdult = false;\nif (hasTicket ___ isAdult) {\n    Console.WriteLine(\"Enter\");\n} else {\n    Console.WriteLine(\"Wait\");\n}",
+      "choices": [
+        "&&",
+        "||",
+        "and",
+        "+"
+      ],
+      "correctIndex": 0,
+      "hint": "Both parts must be true before the player may enter.",
+      "explanation": "With &&, the condition is true only when both parts are true. C# writes && for and, not the word and."
+    },
+    {
+      "id": 309,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the keywords for a second condition that is checked only after the first one failed.",
+      "code": "int n = 5;\nif (n > 0) {\n    Console.WriteLine(\"positive\");\n} ___ (n < 0) {\n    Console.WriteLine(\"negative\");\n} else {\n    Console.WriteLine(\"zero\");\n}",
+      "choices": [
+        "else if",
+        "elif",
+        "elseif",
+        "if"
+      ],
+      "correctIndex": 0,
+      "hint": "C# writes the two words separately.",
+      "explanation": "C# uses else if. With a second plain if, the next condition would be checked even after the first one succeeded."
+    },
+    {
+      "id": 310,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the symbol that reverses a condition.",
+      "code": "bool raining = false;\nif (___ raining) {\n    Console.WriteLine(\"Go outside\");\n}",
+      "choices": [
+        "-",
+        "not",
+        "no",
+        "!"
+      ],
+      "correctIndex": 3,
+      "hint": "C# uses a symbol, not a word, to reverse a condition.",
+      "explanation": "! reverses a bool value: !false is true. C# has no not operator for this."
+    },
+    {
+      "id": 312,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "int temp = 25;\nif (temp > 30) {\n    Console.WriteLine(\"Hot\");\n} else if (temp > 20) {\n    Console.WriteLine(\"Warm\");\n} else {\n    Console.WriteLine(\"Cold\");\n}",
+      "choices": [
+        "Cold",
+        "Hot",
+        "Warm",
+        "Hot Warm"
+      ],
+      "correctIndex": 2,
+      "hint": "The branches are checked from the top. Stop at the first condition that is true.",
+      "explanation": "25 is not greater than 30, but it is greater than 20, so only the else if branch runs and prints Warm."
+    },
+    {
+      "id": 313,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "int age = 20;\nbool hasTicket = false;\nif (age >= 18) {\n    if (hasTicket) {\n        Console.WriteLine(\"Welcome\");\n    } else {\n        Console.WriteLine(\"Buy a ticket\");\n    }\n} else {\n    Console.WriteLine(\"Too young\");\n}",
+      "choices": [
+        "Welcome",
+        "Buy a ticket",
+        "Too young",
+        "Nothing"
+      ],
+      "correctIndex": 1,
+      "hint": "Check the outer condition first, then the inner one.",
+      "explanation": "The age is 18 or more, so the outer if is true. The inner condition hasTicket is false, so its else branch runs."
+    },
+    {
+      "id": 314,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "int a = 7;\nint b = 3;\nif (a > 5 && b > 5) {\n    Console.WriteLine(\"Both\");\n} else {\n    Console.WriteLine(\"Not both\");\n}",
+      "choices": [
+        "Not both",
+        "Both",
+        "Nothing",
+        "Both Not both"
+      ],
+      "correctIndex": 0,
+      "hint": "Check each part of the condition on its own.",
+      "explanation": "a > 5 is true, but b > 5 is false. With &&, both must be true, so the else branch runs."
+    },
+    {
+      "id": 315,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "int n = 14;\nif (n % 2 == 0) {\n    Console.WriteLine(\"Even\");\n} else {\n    Console.WriteLine(\"Odd\");\n}",
+      "choices": [
+        "Odd",
+        "Even",
+        "14",
+        "Nothing"
+      ],
+      "correctIndex": 1,
+      "hint": "The remainder of 14 divided by 2 decides.",
+      "explanation": "14 % 2 is 0, so the condition is true and the program prints Even."
+    },
+    {
+      "id": 318,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "This code does not compile. What is the error?",
+      "code": "string answer = \"7\";\nif (answer == 7) {\n    Console.WriteLine(\"Correct\");\n}",
+      "choices": [
+        "The braces must be round brackets",
+        "The operator == cannot be used in an if statement",
+        "answer must be written in capital letters",
+        "A string cannot be compared with a number using =="
+      ],
+      "correctIndex": 3,
+      "hint": "Look at the types of the two values on both sides of ==.",
+      "explanation": "\"7\" is a string and 7 is an int. C# does not allow a comparison between these two types."
+    },
+    {
+      "id": 320,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "How many times does this code print Go?",
+      "code": "for (int i = 0; i < 4; i++) {\n    Console.WriteLine(\"Go\");\n}",
+      "choices": [
+        "5",
+        "3",
+        "4",
+        "0"
+      ],
+      "correctIndex": 2,
+      "hint": "i takes the values 0, 1, 2 and 3.",
+      "explanation": "The loop runs while i is less than 4, so the body runs for 0, 1, 2 and 3: four times."
+    },
+    {
+      "id": 321,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What is the last number that this code prints?",
+      "code": "for (int i = 1; i < 6; i++) {\n    Console.WriteLine(i);\n}",
+      "choices": [
+        "5",
+        "6",
+        "1",
+        "4"
+      ],
+      "correctIndex": 0,
+      "hint": "The condition says less than 6, not less than or equal to 6.",
+      "explanation": "The loop stops as soon as i is 6, so the last number that is printed is 5."
+    },
+    {
+      "id": 322,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "The program must repeat an action exactly 10 times. Which loop fits best?",
+      "code": "",
+      "choices": [
+        "while (i > 10)",
+        "while (true)",
+        "for (int i = 0; i < 10; i++)",
+        "if (i < 10)"
+      ],
+      "correctIndex": 2,
+      "hint": "The number of repetitions is known before the loop starts.",
+      "explanation": "A for loop that counts from 0 to 9 repeats exactly ten times. while (true) would never stop by itself, and if is not a loop."
+    },
+    {
+      "id": 323,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does the keyword break do inside a loop?",
+      "code": "",
+      "choices": [
+        "It stops the loop at once",
+        "It skips to the next round",
+        "It restarts the loop from the first round",
+        "It stops the whole program"
+      ],
+      "correctIndex": 0,
+      "hint": "The word means to interrupt something.",
+      "explanation": "break leaves the loop immediately. The program continues with the first line after the loop."
+    },
+    {
+      "id": 324,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does the keyword continue do inside a loop?",
+      "code": "",
+      "choices": [
+        "It repeats the same round again",
+        "It stops the loop",
+        "It ends the program",
+        "It skips the rest of the round and starts the next one"
+      ],
+      "correctIndex": 3,
+      "hint": "The loop itself goes on, but something is left out.",
+      "explanation": "continue jumps to the next round of the loop. The lines after it are skipped for this round only."
+    },
+    {
+      "id": 325,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Fill in the blank so that the loop prints the numbers 1 to 5.",
+      "code": "for (int i = 1; i < ___; i++) {\n    Console.WriteLine(i);\n}",
+      "choices": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ],
+      "correctIndex": 1,
+      "hint": "The loop stops when the condition is false, so the limit is one more than the last number.",
+      "explanation": "With i < 6 the last number printed is 5."
+    },
+    {
+      "id": 326,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Fill in the blank so that the loop stops after three rounds.",
+      "code": "int count = 0;\nwhile (count ___ 3) {\n    Console.WriteLine(count);\n    count++;\n}",
+      "choices": [
+        ">",
+        "<=",
+        "<",
+        "=="
+      ],
+      "correctIndex": 2,
+      "hint": "The loop must run while count is still below 3.",
+      "explanation": "With count < 3 the loop runs for 0, 1 and 2 and stops when count reaches 3."
+    },
+    {
+      "id": 327,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Fill in the line that makes the loop count down and finally stop.",
+      "code": "int n = 3;\nwhile (n > 0) {\n    Console.WriteLine(n);\n    ___\n}",
+      "choices": [
+        "n -= 2;",
+        "n--;",
+        "n = 0;",
+        "n -= 3;"
+      ],
+      "correctIndex": 1,
+      "hint": "The value of n must become smaller by one in each round.",
+      "explanation": "n-- lowers n by one each round, so the loop prints 3, 2 and 1 and then stops when n is 0."
+    },
+    {
+      "id": 328,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the step that makes the loop count down by 2.",
+      "code": "for (int i = 10; i > 0; i -= ___) {\n    Console.WriteLine(i);\n}",
+      "choices": [
+        "5",
+        "1",
+        "3",
+        "2"
+      ],
+      "correctIndex": 3,
+      "hint": "The number is subtracted from i in every round.",
+      "explanation": "i -= 2 lowers i by two in each round, so the loop prints 10, 8, 6, 4 and 2."
+    },
+    {
+      "id": 333,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "for (int i = 0; i < 3; i++) {\n    Console.WriteLine(\"Round \" + i);\n}",
+      "choices": [
+        "Round 3",
+        "Round 1 Round 2 Round 3",
+        "Round 0 Round 1 Round 2 Round 3",
+        "Round 0 Round 1 Round 2"
+      ],
+      "correctIndex": 3,
+      "hint": "The counter starts at 0, and the loop stops before it reaches 3.",
+      "explanation": "i takes the values 0, 1 and 2, and each round prints the text with the current value."
+    },
+    {
+      "id": 334,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "int total = 0;\nforeach (int n in new[] {2, 4, 6}) {\n    total += n;\n}\nConsole.WriteLine(total);",
+      "choices": [
+        "2",
+        "6",
+        "12",
+        "246"
+      ],
+      "correctIndex": 2,
+      "hint": "Add the three numbers together, one round at a time.",
+      "explanation": "total grows to 2, then 6, then 12. The print is after the loop, so only 12 is shown."
+    },
+    {
+      "id": 335,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "for (int i = 1; i <= 5; i++) {\n    if (i == 3) {\n        continue;\n    }\n    Console.WriteLine(i);\n}",
+      "choices": [
+        "1 2",
+        "1 2 4 5",
+        "1 2 3 4 5",
+        "3"
+      ],
+      "correctIndex": 1,
+      "hint": "continue skips the rest of the round in which it runs.",
+      "explanation": "When i is 3, continue skips the print. All the other numbers from 1 to 5 are printed."
+    },
+    {
+      "id": 336,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "for (int i = 1; i <= 5; i++) {\n    if (i == 4) {\n        break;\n    }\n    Console.WriteLine(i);\n}",
+      "choices": [
+        "1 2 3 4",
+        "1 2 3",
+        "4",
+        "1 2 3 5"
+      ],
+      "correctIndex": 1,
+      "hint": "break leaves the loop at once, before the print of that round.",
+      "explanation": "When i is 4, break ends the loop before the print, so only 1, 2 and 3 are printed."
+    },
+    {
+      "id": 337,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "for (int i = 1; i <= 2; i++) {\n    for (int j = 1; j <= 3; j++) {\n        Console.Write(i * j + \" \");\n    }\n}",
+      "choices": [
+        "1 3 2 6 3 9",
+        "1 2 3 4 5 6",
+        "1 2 2 4 3 6",
+        "1 2 3 2 4 6"
+      ],
+      "correctIndex": 3,
+      "hint": "The inner loop runs completely for each round of the outer loop.",
+      "explanation": "For i = 1 the products are 1, 2 and 3. For i = 2 they are 2, 4 and 6."
+    },
+    {
+      "id": 338,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "This program never stops. What is the error?",
+      "code": "int count = 1;\nwhile (count < 4) {\n    Console.WriteLine(count);\n}",
+      "choices": [
+        "The variable count is never changed inside the loop",
+        "The condition must use ==",
+        "WriteLine cannot be used inside a loop",
+        "The loop needs an else part"
+      ],
+      "correctIndex": 0,
+      "hint": "Ask what must happen to count in each round so that count < 4 becomes false.",
+      "explanation": "count stays 1, so the condition is always true. The loop needs a line such as count++;."
+    },
+    {
+      "id": 339,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "This loop should print the numbers 1 to 5, but it stops at 4. Which line fixes it?",
+      "code": "for (int i = 1; i < 5; i++) {\n    Console.WriteLine(i);\n}",
+      "choices": [
+        "for (int i = 1; i < 5; i += 2) {",
+        "for (int i = 0; i < 5; i++) {",
+        "for (int i = 1; i < 6; i++) {",
+        "for (int i = 2; i < 6; i++) {"
+      ],
+      "correctIndex": 2,
+      "hint": "The loop stops when the condition is false.",
+      "explanation": "With i < 6 the loop runs for 1, 2, 3, 4 and 5. The limit must be one more than the last number that is wanted."
+    },
+    {
+      "id": 340,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "This code should print 20, but it prints 10. Which line should replace the two lines inside the loop?",
+      "code": "int total = 0;\nforeach (int n in new[] {4, 6, 10}) {\n    total = 0;\n    total += n;\n}\nConsole.WriteLine(total);",
+      "choices": [
+        "    total = n;",
+        "    total += n;",
+        "    total = 0 + n;",
+        "    total -= n;"
+      ],
+      "correctIndex": 1,
+      "hint": "The total is set back to zero in every round. What does that do to the earlier rounds?",
+      "explanation": "Setting total to 0 inside the loop throws away the sum of the earlier rounds. The start value belongs before the loop."
+    },
+    {
+      "id": 404,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the keyword that gives a value back from the method.",
+      "code": "static int Twice(int n) {\n    ___ n * 2;\n}\n\n// in main:\nConsole.WriteLine(Twice(4));",
+      "choices": [
+        "give",
+        "print",
+        "return",
+        "yield"
+      ],
+      "correctIndex": 2,
+      "hint": "The value must go back to the line that called the method.",
+      "explanation": "return sends the value back to the caller, so Console.WriteLine(Twice(4)) shows 8."
+    },
+    {
+      "id": 405,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the parameter list of a method that adds two numbers.",
+      "code": "static int Add(___) {\n    return a + b;\n}\n\n// in main:\nConsole.WriteLine(Add(2, 3));",
+      "choices": [
+        "int a, int b",
+        "a, b",
+        "int a; int b",
+        "int a int b"
+      ],
+      "correctIndex": 0,
+      "hint": "C# needs the type of every parameter, and the parameters are separated by a comma.",
+      "explanation": "Each parameter has its own type: int a, int b. The parameters are separated by a comma."
+    },
+    {
+      "id": 408,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "static int Twice(int n) {\n    return n * 2;\n}\n\n// in main:\nConsole.WriteLine(Twice(Twice(3)));",
+      "choices": [
+        "3",
+        "6",
+        "9",
+        "12"
+      ],
+      "correctIndex": 3,
+      "hint": "The inner call is worked out first, and its result is the argument of the outer call.",
+      "explanation": "Twice(3) is 6, and Twice(6) is 12."
+    },
+    {
+      "id": 409,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "static string Greet(string name = \"Eden\") {\n    return \"Hello, \" + name;\n}\n\n// in main:\nConsole.WriteLine(Greet() + \" / \" + Greet(\"Mia\"));",
+      "choices": [
+        "An error",
+        "Hello, Eden / Hello, Eden",
+        "Hello, Mia / Hello, Mia",
+        "Hello, Eden / Hello, Mia"
+      ],
+      "correctIndex": 3,
+      "hint": "A parameter with a default value is used only when the call gives no argument.",
+      "explanation": "Greet() uses the default value Eden. Greet(\"Mia\") replaces the default with the given argument."
+    },
+    {
+      "id": 410,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "static int total = 100;\nstatic void Add(int total) {\n    total = total + 5;\n}\n\n// in main:\nAdd(20);\nConsole.WriteLine(total);",
+      "choices": [
+        "100",
+        "105",
+        "25",
+        "20"
+      ],
+      "correctIndex": 0,
+      "hint": "Inside Add the name total means the parameter, not the field.",
+      "explanation": "The parameter total hides the field with the same name, and the change affects only the parameter. The field total keeps the value 100."
+    },
+    {
+      "id": 412,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "This code does not compile. What is the error?",
+      "code": "static int Area(int width, int height) {\n    return width * height;\n}\n\n// in main:\nConsole.WriteLine(Area(5));",
+      "choices": [
+        "return cannot be used with a multiplication",
+        "The method must be defined after the call",
+        "The method needs two arguments, but it is called with one",
+        "Area must be written with a small letter"
+      ],
+      "correctIndex": 2,
+      "hint": "Compare the number of parameters with the number of values in the call.",
+      "explanation": "Area has two parameters, so the call needs two arguments. The compiler reports that no overload takes one argument."
+    },
+    {
+      "id": 415,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the index of the first character of the text.",
+      "code": "string word = \"Eden\";\nConsole.WriteLine(word[___]);",
+      "choices": [
+        "0",
+        "1",
+        "-1",
+        "4"
+      ],
+      "correctIndex": 0,
+      "hint": "Counting in C# starts at zero.",
+      "explanation": "The first character has the index 0. The indexes -1 and 4 do not exist in a text of four characters."
+    },
+    {
+      "id": 416,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the method that removes the spaces at the start and the end of a text.",
+      "code": "string name = \"  Mia  \";\nConsole.WriteLine(name.___() + \"!\");",
+      "choices": [
+        "Cut",
+        "Trim",
+        "Clean",
+        "Remove"
+      ],
+      "correctIndex": 1,
+      "hint": "The method name starts with a capital letter, as all the methods of the class string do.",
+      "explanation": "Trim() removes spaces from both ends of a string, so the program prints Mia!."
+    },
+    {
+      "id": 417,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the method that replaces a word in the text.",
+      "code": "string text = \"I like cats\";\nConsole.WriteLine(text.___(\"cats\", \"dogs\"));",
+      "choices": [
+        "Substitute",
+        "Change",
+        "Swap",
+        "Replace"
+      ],
+      "correctIndex": 3,
+      "hint": "The method takes the old word first and the new word second.",
+      "explanation": "Replace(\"cats\", \"dogs\") returns a new string in which cats is changed to dogs."
+    },
+    {
+      "id": 422,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "This code compiles, but it crashes when it runs. What is the error?",
+      "code": "string word = \"Eden\";\nConsole.WriteLine(word[4]);",
+      "choices": [
+        "word must be an array of numbers",
+        "The index must be a string",
+        "The text has the indexes 0 to 3, so the index 4 does not exist",
+        "The brackets work only with a negative number"
+      ],
+      "correctIndex": 2,
+      "hint": "Count the characters and remember that the first index is 0.",
+      "explanation": "Eden has four characters with the indexes 0, 1, 2 and 3. The index 4 throws an IndexOutOfRangeException."
+    },
+    {
+      "id": 426,
+      "region": 3,
+      "topic": "collections",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the method that adds an item at the end of the list.",
+      "code": "var scores = new List<int> { 10, 20 };\nscores.___(30);\nConsole.WriteLine(string.Join(\", \", scores));",
+      "choices": [
+        "Append",
+        "Add",
+        "Push",
+        "Insert"
+      ],
+      "correctIndex": 1,
+      "hint": "The method name is a very short English verb, written with a capital letter.",
+      "explanation": "Add() adds one item at the end of a List. The method Insert() needs a position as well."
+    },
+    {
+      "id": 433,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Professional",
+      "type": "OrderLines",
+      "text": "Put the lines in the right order so that the program prints Strong.",
+      "code": "",
+      "lines": [
+        "}",
+        "int level = 7;",
+        "if (level > 5) {",
+        "    Console.WriteLine(\"Strong\");"
+      ],
+      "correctOrder": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "hint": "A variable must exist before a condition can use it, and the closing brace ends the if block.",
+      "explanation": "The variable level is created first, then the if statement tests it, and the print line belongs inside the braces."
+    },
+    {
+      "id": 434,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Professional",
+      "type": "OrderLines",
+      "text": "Put the lines in the right order so that the program prints Hello.",
+      "code": "",
+      "lines": [
+        "}",
+        "Console.WriteLine(Greet());",
+        "static string Greet() {",
+        "    return \"Hello\";"
+      ],
+      "correctOrder": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "hint": "A method is written first, with its closing brace, and then it is called.",
+      "explanation": "The method is defined first, with its body inside the braces. The call that prints its result comes last."
+    },
+    {
+      "id": 435,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Put the lines in the right order so that the program prints 0, 1.",
+      "code": "",
+      "lines": [
+        "}",
+        "    items.Add(n);",
+        "var items = new List<int>();",
+        "Console.WriteLine(string.Join(\", \", items));",
+        "for (int n = 0; n < 2; n++) {"
+      ],
+      "correctOrder": [
+        2,
+        4,
+        1,
+        0,
+        3
+      ],
+      "hint": "The list must exist before the loop adds items to it, and it is printed after the loop.",
+      "explanation": "The empty list is created first, the loop fills it, and print comes after the loop so that it shows the finished list."
+    },
+    {
+      "id": 436,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Put the lines in the right order so that the program prints Hello, Eden.",
+      "code": "",
+      "lines": [
+        "string name = \"Eden\";",
+        "Console.WriteLine(greeting);",
+        "string greeting = \"Hello, \" + name;"
+      ],
+      "correctOrder": [
+        0,
+        2,
+        1
+      ],
+      "hint": "Each line uses a name that an earlier line created.",
+      "explanation": "name is created first, greeting is built from it, and the greeting is printed last."
+    },
+    {
+      "id": 437,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Put the lines in the right order so that the program prints 7.",
+      "code": "",
+      "lines": [
+        "Console.WriteLine(total);",
+        "int total = 0;",
+        "    total += n;",
+        "foreach (int n in new[] {3, 4}) {",
+        "}"
+      ],
+      "correctOrder": [
+        1,
+        3,
+        2,
+        4,
+        0
+      ],
+      "hint": "The total starts before the loop, and it is printed after the loop.",
+      "explanation": "total is set to 0 once, the loop adds each number, and print shows the final sum after the loop."
+    },
+    {
+      "id": 438,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Put the lines in the right order so that the program prints 10.",
+      "code": "",
+      "lines": [
+        "static int Twice(int n) {",
+        "}",
+        "int result = Twice(5);",
+        "    return n * 2;",
+        "Console.WriteLine(result);"
+      ],
+      "correctOrder": [
+        0,
+        3,
+        1,
+        2,
+        4
+      ],
+      "hint": "The method is defined, then called, and then its result is printed.",
+      "explanation": "The definition comes first, the call stores 10 in result, and WriteLine shows it."
+    },
+    {
+      "id": 439,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Put the lines in the right order so that the program prints 2.",
+      "code": "",
+      "lines": [
+        "int[] numbers = { 5, 2, 9 };",
+        "Console.WriteLine(numbers[0]);",
+        "Array.Sort(numbers);"
+      ],
+      "correctOrder": [
+        0,
+        2,
+        1
+      ],
+      "hint": "The array must be sorted before its first item is read.",
+      "explanation": "After Array.Sort() the array is { 2, 5, 9 }, so the first item numbers[0] is 2."
+    },
+    {
+      "id": 440,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Put the lines in the right order so that the program prints 3.",
+      "code": "",
+      "lines": [
+        "    count++;",
+        "while (count < 3) {",
+        "}",
+        "Console.WriteLine(count);",
+        "int count = 0;"
+      ],
+      "correctOrder": [
+        4,
+        1,
+        0,
+        2,
+        3
+      ],
+      "hint": "The counter starts before the loop, changes inside it, and is printed after it.",
+      "explanation": "count starts at 0, the loop raises it to 3, and WriteLine shows the final value after the loop ends."
+    },
+    {
+      "id": 501,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What is the difference between a class and an object?",
+      "code": "",
+      "choices": [
+        "A class is the plan, and an object is one thing made from the plan",
+        "A class is one thing made from the plan, and an object is the plan",
+        "A class is a method, and an object is a variable",
+        "There is no difference, because both words mean the same"
+      ],
+      "correctIndex": 0,
+      "hint": "Think of a plan for a house and the houses that are built from it.",
+      "explanation": "A class describes what its objects have and can do. Each object is one thing that is created from the class."
+    },
+    {
+      "id": 502,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does the constructor of a class do?",
+      "code": "",
+      "choices": [
+        "It creates the class itself",
+        "It runs when an object is deleted",
+        "It runs every time that any method is called",
+        "It runs when an object is created and sets up its fields"
+      ],
+      "correctIndex": 3,
+      "hint": "Ask when the first values of an object must be set.",
+      "explanation": "C# calls the constructor automatically each time a new object is created with new, so it is the place to set the first values of the fields."
+    },
+    {
+      "id": 503,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does the keyword this refer to inside a method?",
+      "code": "",
+      "choices": [
+        "The object on which the method was called",
+        "The class itself",
+        "The parent class",
+        "The last method that ran"
+      ],
+      "correctIndex": 0,
+      "hint": "A class can have many objects. Which one is the method working on?",
+      "explanation": "this is the object that received the call, so this.name is the name of that object and no other."
+    },
+    {
+      "id": 504,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the keyword that creates a new Dog object.",
+      "code": "class Dog {\n}\n\n// in main:\nDog pet = ___ Dog();\nConsole.WriteLine(pet.GetType().Name);",
+      "choices": [
+        "make",
+        "create",
+        "new",
+        "build"
+      ],
+      "correctIndex": 2,
+      "hint": "The keyword is only three letters long.",
+      "explanation": "new Dog() creates a new object and calls the constructor. The other words are not C# keywords."
+    },
+    {
+      "id": 505,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank so that the constructor stores the name in a field of the object.",
+      "code": "class Player {\n    public string name;\n    public Player(string name) {\n        ___ = name;\n    }\n}\n\n// in main:\nvar p = new Player(\"Mia\");\nConsole.WriteLine(p.name);",
+      "choices": [
+        "name",
+        "this.name",
+        "self.name",
+        "Player.name"
+      ],
+      "correctIndex": 1,
+      "hint": "The parameter and the field have the same name. Which one is meant on the left?",
+      "explanation": "this.name is the field of the new object. A plain name would only assign the parameter to itself, and the field would stay empty."
+    },
+    {
+      "id": 506,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the symbol that calls a method on an object.",
+      "code": "class Dog {\n    public string Bark() { return \"Woof\"; }\n}\n\n// in main:\nvar d = new Dog();\nConsole.WriteLine(d___Bark());",
+      "choices": [
+        ",",
+        "->",
+        "::",
+        "."
+      ],
+      "correctIndex": 3,
+      "hint": "The same symbol is used to read a field of an object.",
+      "explanation": "C# uses a dot after the object: d.Bark(). The arrow and the double colon belong to other languages."
+    },
+    {
+      "id": 507,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Which design models a player who has a name, a score and a level?",
+      "code": "",
+      "choices": [
+        "A method Player that only prints the name, the score and the level",
+        "Three separate classes called Name, Score and Level",
+        "A class Player with the fields name, score and level",
+        "One variable that stores all three values as a single number"
+      ],
+      "correctIndex": 2,
+      "hint": "The three values belong together and describe one thing.",
+      "explanation": "One class with three fields keeps the data of one player together, and each Player object has its own values."
+    },
+    {
+      "id": 509,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "class Counter {\n    public int value = 0;\n    public void Add() { value++; }\n}\n\n// in main:\nvar c = new Counter();\nc.Add();\nc.Add();\nConsole.WriteLine(c.value);",
+      "choices": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 1,
+      "hint": "The method is called twice. What does each call do to the field?",
+      "explanation": "The field starts at 0, and each call to Add() raises it by 1, so it is 2 after two calls."
+    },
+    {
+      "id": 510,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "class Box {\n    public int size = 1;\n}\n\n// in main:\nvar a = new Box();\nvar b = new Box();\na.size = 5;\nConsole.WriteLine(a.size + \" \" + b.size);",
+      "choices": [
+        "1 5",
+        "5 5",
+        "1 1",
+        "5 1"
+      ],
+      "correctIndex": 3,
+      "hint": "Each object has its own fields.",
+      "explanation": "a and b are two separate objects. Changing the field of a does not change the field of b."
+    },
+    {
+      "id": 511,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code does not compile. What is the error?",
+      "code": "class Dog {\n    public string name;\n    public Dog(string n) { name = n; }\n    public void Speak() { Console.WriteLine(n + \" says woof\"); }\n}",
+      "choices": [
+        "Speak must be a static method",
+        "The method uses n, which exists only in the constructor, instead of the field name",
+        "The constructor must return the name",
+        "WriteLine cannot be used inside a method"
+      ],
+      "correctIndex": 1,
+      "hint": "Where does the method find the value of n?",
+      "explanation": "n is only a parameter of the constructor. Inside Speak() the field must be used as name or this.name, otherwise the compiler cannot find the name."
+    },
+    {
+      "id": 512,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code does not compile. What is the error?",
+      "code": "class Cat {\n    public void Meow() { Console.WriteLine(\"Meow\"); }\n}\n\n// in main:\nCat.Meow();",
+      "choices": [
+        "Meow needs an object, but it is called on the class",
+        "The class Cat has no name",
+        "Meow must be called with two arguments",
+        "WriteLine needs the keyword this"
+      ],
+      "correctIndex": 0,
+      "hint": "Which object would the method work on in this call?",
+      "explanation": "Meow() is an instance method, so it needs an object. The call must be new Cat().Meow()."
+    },
+    {
+      "id": 513,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Put the lines in the right order so that the program prints Rook.",
+      "code": "",
+      "lines": [
+        "class Hero {",
+        "}",
+        "    public string name;",
+        "    public Hero(string name) { this.name = name; }",
+        "var h = new Hero(\"Rook\");",
+        "Console.WriteLine(h.name);"
+      ],
+      "correctOrder": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5
+      ],
+      "hint": "The class must be written before an object is created from it, and its closing brace comes before the statements that use it.",
+      "explanation": "The class with its field and constructor comes first. Then an object is created, and its field is printed last."
+    },
+    {
+      "id": 514,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Put the lines in the right order so that the program prints True.",
+      "code": "",
+      "lines": [
+        "}",
+        "var lamp = new Lamp();",
+        "Console.WriteLine(lamp.on);",
+        "class Lamp {",
+        "lamp.on = true;",
+        "    public bool on = false;"
+      ],
+      "correctOrder": [
+        3,
+        5,
+        0,
+        1,
+        4,
+        2
+      ],
+      "hint": "The object is created first, then changed, and its field is printed after the change.",
+      "explanation": "The object lamp is created, its field is changed to true, and WriteLine shows the new value."
+    },
+    {
+      "id": 515,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does inheritance mean?",
+      "code": "",
+      "choices": [
+        "An object is deleted when its class ends",
+        "A class is copied into a variable",
+        "A class takes over the fields and methods of another class",
+        "A method calls itself"
+      ],
+      "correctIndex": 2,
+      "hint": "Think of a child who receives something from a parent.",
+      "explanation": "With inheritance a child class gets the fields and methods of its parent class and can add or change some of them."
+    },
+    {
+      "id": 516,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "The class Dog inherits from the class Animal. Which class is the parent class?",
+      "code": "",
+      "choices": [
+        "Animal",
+        "Dog",
+        "Both of them",
+        "Neither of them"
+      ],
+      "correctIndex": 0,
+      "hint": "The parent is the class that is inherited from.",
+      "explanation": "Dog is the child class (derived class) and Animal is the parent class (base class)."
+    },
+    {
+      "id": 517,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What is the keyword base used for in a child class?",
+      "code": "",
+      "choices": [
+        "To delete the parent class",
+        "To create a second child class",
+        "To call the constructor or a method of the parent class",
+        "To make a field private"
+      ],
+      "correctIndex": 2,
+      "hint": "The word means the class below which the child is built.",
+      "explanation": "base gives access to the parent class, for example : base(name) runs the constructor of the parent."
+    },
+    {
+      "id": 518,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Which statement describes a has-a relationship?",
+      "code": "",
+      "choices": [
+        "A Car is a Vehicle",
+        "A Car has an Engine",
+        "A Dog is an Animal",
+        "A Square is a Shape"
+      ],
+      "correctIndex": 1,
+      "hint": "Three of the statements say that one thing is a kind of another thing.",
+      "explanation": "A car contains an engine as a part, so this is has-a (composition). The other statements are is-a relationships, which inheritance models."
+    },
+    {
+      "id": 519,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the symbol that makes Dog inherit from Animal.",
+      "code": "class Animal {\n    public string Sound() { return \"...\"; }\n}\n\nclass Dog ___ Animal {\n}\n\n// in main:\nConsole.WriteLine(new Dog().Sound());",
+      "choices": [
+        "<-",
+        "extends",
+        "inherits",
+        ":"
+      ],
+      "correctIndex": 3,
+      "hint": "C# does not use a keyword here. One small symbol is enough.",
+      "explanation": "C# writes the parent class after a colon: class Dog : Animal. The word extends belongs to Java."
+    },
+    {
+      "id": 520,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the call of the parent constructor.",
+      "code": "class Animal {\n    public string name;\n    public Animal(string name) { this.name = name; }\n}\nclass Dog : Animal {\n    public Dog(string name) : ___ { }\n}\n\n// in main:\nConsole.WriteLine(new Dog(\"Rex\").name);",
+      "choices": [
+        "this(name)",
+        "super(name)",
+        "Animal(name)",
+        "base(name)"
+      ],
+      "correctIndex": 3,
+      "hint": "The call starts with the keyword that means the parent class.",
+      "explanation": "base(name) runs the constructor of Animal for this object, so the field name is set. super belongs to Java, and this(name) would call the same constructor again."
+    },
+    {
+      "id": 521,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "CorrectModule",
+      "text": "Which method, written inside class Dog : Animal, overrides the method Sound of the parent class? Dog is used through an Animal variable.",
+      "code": "class Animal {\n    public virtual string Sound() { return \"generic\"; }\n}\n\nclass Dog : Animal {\n    ...\n}\n\n// in main:\nAnimal a = new Dog();\nConsole.WriteLine(a.Sound());",
+      "choices": [
+        "public override string Sounds() { return \"Woof\"; }",
+        "public string Sound() { return \"Woof\"; }",
+        "public override string Sound() { return \"Woof\"; }",
+        "public override string Sound(int times) { return \"Woof\"; }"
+      ],
+      "correctIndex": 2,
+      "hint": "To override a virtual method, the child must use the keyword override and the same name and parameters.",
+      "explanation": "override replaces the virtual method, so the call through an Animal variable runs the version of Dog. Without override the method only hides the parent method."
+    },
+    {
+      "id": 522,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "class Animal {\n    public virtual string Sound() { return \"...\"; }\n}\nclass Dog : Animal {\n}\n\n// in main:\nConsole.WriteLine(new Dog().Sound());",
+      "choices": [
+        "Dog",
+        "...",
+        "Woof",
+        "Nothing"
+      ],
+      "correctIndex": 1,
+      "hint": "Dog does not define Sound itself. Where does C# look next?",
+      "explanation": "Dog inherits Sound() from Animal, so the method of the parent runs and returns three dots."
+    },
+    {
+      "id": 523,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "class Animal {\n    public virtual string Sound() { return \"...\"; }\n}\nclass Dog : Animal {\n    public override string Sound() { return \"Woof\"; }\n}\n\n// in main:\nConsole.WriteLine(new Dog().Sound() + \" \" + new Animal().Sound());",
+      "choices": [
+        "Woof ...",
+        "... Woof",
+        "Woof Woof",
+        "... ..."
+      ],
+      "correctIndex": 0,
+      "hint": "Each object uses the version of the method that belongs to its own class.",
+      "explanation": "Dog overrides Sound(), so a Dog object returns Woof. An Animal object still uses the original method and returns the dots."
+    },
+    {
+      "id": 524,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "class Animal { public virtual string Sound() { return \"...\"; } }\nclass Dog : Animal { public override string Sound() { return \"Woof\"; } }\nclass Cat : Animal { public override string Sound() { return \"Meow\"; } }\n\n// in main:\nAnimal[] pets = { new Dog(), new Cat(), new Animal() };\nforeach (Animal pet in pets) {\n    Console.WriteLine(pet.Sound());\n}",
+      "choices": [
+        "Woof Meow ...",
+        "... ... ...",
+        "Woof Woof Woof",
+        "Dog Cat Animal"
+      ],
+      "correctIndex": 0,
+      "hint": "Each object in the array answers with the method of its own class.",
+      "explanation": "The same call pet.Sound() gives a different result for each class. This is called polymorphism."
+    },
+    {
+      "id": 525,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code should print Woof, but it prints three dots. What is the error?",
+      "code": "class Animal {\n    public virtual string Sound() { return \"...\"; }\n}\nclass Dog : Animal {\n    public string Sounds() { return \"Woof\"; }\n}\n\n// in main:\nConsole.WriteLine(new Dog().Sound());",
+      "choices": [
+        "WriteLine must be written inside the class",
+        "Dog must not inherit from Animal",
+        "return cannot be used in a child class",
+        "The method in Dog has a different name, so it does not override Sound"
+      ],
+      "correctIndex": 3,
+      "hint": "Compare the names of the two methods letter by letter.",
+      "explanation": "The child defines Sounds, not Sound. The call new Dog().Sound() therefore finds the method of the parent."
+    },
+    {
+      "id": 526,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code does not compile. What is the error?",
+      "code": "class Animal {\n    public string name;\n    public Animal(string name) { this.name = name; }\n}\nclass Dog : Animal {\n    public Dog(string name) { }\n}",
+      "choices": [
+        "Dog must not have a constructor",
+        "The constructor of Dog does not call base(name), and Animal has no constructor without a parameter",
+        "name must be a static field",
+        "The class Animal must be written after Dog"
+      ],
+      "correctIndex": 1,
+      "hint": "Who stores the name in the object?",
+      "explanation": "Every constructor of a child class must call a constructor of the parent. Without : base(name) C# looks for a parent constructor without parameters, and there is none."
+    },
+    {
+      "id": 527,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does encapsulation mean?",
+      "code": "",
+      "choices": [
+        "Making every field of a class public",
+        "Copying the data of an object into every other object",
+        "Keeping the data of an object inside the object and controlling how it is used",
+        "Deleting an object after its last method call"
+      ],
+      "correctIndex": 2,
+      "hint": "Think of a capsule that closes something in.",
+      "explanation": "Encapsulation hides the details of an object and lets other code use it only through methods or properties that the class offers."
+    },
+    {
+      "id": 528,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does a private field mean?",
+      "code": "",
+      "choices": [
+        "It is shared by all the classes of the program",
+        "It is stored in a separate file",
+        "It cannot be created in the constructor",
+        "It can be used only inside its own class"
+      ],
+      "correctIndex": 3,
+      "hint": "Private is the opposite of public.",
+      "explanation": "The compiler refuses access to a private field from outside its class. Other code must use a method or a property instead."
+    },
+    {
+      "id": 529,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Why does a class offer a property or a getter method instead of a public field?",
+      "code": "",
+      "choices": [
+        "A public field cannot store numbers",
+        "A property makes the program run faster",
+        "The class can check or control how the value is read and changed",
+        "A property is the only way to create a field"
+      ],
+      "correctIndex": 2,
+      "hint": "Ask who controls the value when a field is public.",
+      "explanation": "With a property or a method the class stays in control of its data. It can add checks later without changing the code that uses it."
+    },
+    {
+      "id": 530,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the keyword that makes the field private.",
+      "code": "class Account {\n    ___ int balance = 100;\n}\n\n// in main:\nConsole.WriteLine(\"ok\");",
+      "choices": [
+        "private",
+        "Private",
+        "hidden",
+        "secret"
+      ],
+      "correctIndex": 0,
+      "hint": "The keyword is written in lower case and is the opposite of public.",
+      "explanation": "private is the access modifier that limits a field to its own class. C# is case-sensitive, so Private is not a keyword."
+    },
+    {
+      "id": 531,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank so that the setter refuses a negative value.",
+      "code": "class Player {\n    private int score = 0;\n    public void SetScore(int value) { if (value ___ 0) return; score = value; }\n    public int GetScore() { return score; }\n}\n\n// in main:\nvar p = new Player();\np.SetScore(-5);\np.SetScore(8);\nConsole.WriteLine(p.GetScore());",
+      "choices": [
+        ">",
+        "<",
+        ">=",
+        "!="
+      ],
+      "correctIndex": 1,
+      "hint": "The setter must leave the method at once when the value is below zero.",
+      "explanation": "With < the value -5 is refused and 8 is accepted, so the score is 8. The other operators refuse the wrong values."
+    },
+    {
+      "id": 532,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the call that reads the private score through its getter.",
+      "code": "class Player {\n    private int score = 10;\n    public int GetScore() { return score; }\n}\n\n// in main:\nvar p = new Player();\nConsole.WriteLine(p.___);",
+      "choices": [
+        "GetScore()",
+        "GetScore",
+        "score",
+        "getScore()"
+      ],
+      "correctIndex": 0,
+      "hint": "A method is called with round brackets, and C# is case-sensitive.",
+      "explanation": "p.GetScore() calls the method and returns 10. The field score is private, and GetScore without brackets is not a value."
+    },
+    {
+      "id": 533,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "CorrectModule",
+      "text": "Which line makes the class List available to the program?",
+      "code": "",
+      "choices": [
+        "using System.Collection.Generic;",
+        "using System.Collections.Generic;",
+        "using System.Generic.Collections;",
+        "import System.Collections.Generic;"
+      ],
+      "correctIndex": 1,
+      "hint": "The namespace has a plural name, and C# uses the keyword using.",
+      "explanation": "List<T> is in the namespace System.Collections.Generic, and a namespace is made available with a using line."
+    },
+    {
+      "id": 534,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Which design stores the items of an inventory best?",
+      "code": "",
+      "choices": [
+        "An int field that only counts the items",
+        "Separate fields, such as item1, item2 and item3",
+        "One string field with all the items joined by commas",
+        "A list field in the class, such as private List<string> items"
+      ],
+      "correctIndex": 3,
+      "hint": "The number of items changes while the game runs.",
+      "explanation": "A list can grow and shrink and can be searched. Separate fields or one long text would make the code long and fragile."
+    },
+    {
+      "id": 535,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Every Basket object must have its own list of items. Where should the list be created?",
+      "code": "",
+      "choices": [
+        "In a local variable of Main",
+        "In a static field of the class",
+        "In a field that is not static, or in the constructor",
+        "In each method that adds an item"
+      ],
+      "correctIndex": 2,
+      "hint": "A static field belongs to the class, not to one object.",
+      "explanation": "A field that is not static exists once for every object, so each Basket gets its own list. A static list would be shared by all baskets."
+    },
+    {
+      "id": 536,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Which is the best way to count how many objects of a class have been created?",
+      "code": "",
+      "choices": [
+        "An instance field that the constructor sets to 1",
+        "A static field that the constructor increases",
+        "A local variable inside the constructor",
+        "A new object for each count"
+      ],
+      "correctIndex": 1,
+      "hint": "The counter must be shared by all the objects.",
+      "explanation": "A static field exists once for the whole class. Each time the constructor runs, it raises the same counter."
+    },
+    {
+      "id": 537,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "class Account {\n    private int balance = 100;\n}\n\n// in main:\nvar acc = new Account();\nConsole.WriteLine(acc.balance);",
+      "choices": [
+        "0",
+        "100",
+        "A compile error",
+        "null"
+      ],
+      "correctIndex": 2,
+      "hint": "The field is private, and Main is outside the class.",
+      "explanation": "Code outside the class may not use a private field, so the compiler reports an error and the program does not run."
+    },
+    {
+      "id": 538,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "class Player {\n    private int score = 0;\n    public void SetScore(int value) { score = Math.Max(0, value); }\n    public int GetScore() { return score; }\n}\n\n// in main:\nvar p = new Player();\np.SetScore(7);\np.SetScore(-3);\nConsole.WriteLine(p.GetScore());",
+      "choices": [
+        "4",
+        "-3",
+        "7",
+        "0"
+      ],
+      "correctIndex": 3,
+      "hint": "Math.Max(0, value) never gives a number below zero.",
+      "explanation": "The second call tries to store -3, but Math.Max(0, -3) is 0, so the last stored value is 0."
+    },
+    {
+      "id": 539,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code prints -500, but a balance must never be negative. What is the error?",
+      "code": "class Account {\n    public int balance = 100;\n}\n\n// in main:\nvar acc = new Account();\nacc.balance = -500;\nConsole.WriteLine(acc.balance);",
+      "choices": [
+        "The field is public, so any code can set it to an invalid value",
+        "WriteLine cannot show a negative number",
+        "The constructor must be called twice",
+        "balance must be a string"
+      ],
+      "correctIndex": 0,
+      "hint": "Ask who is allowed to change the field.",
+      "explanation": "Anyone can assign to a public field. The field should be private, with a method or a property that refuses an invalid balance."
+    },
+    {
+      "id": 540,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code prints -4, but an age can never be negative. What is the error?",
+      "code": "class Player {\n    private int age = 20;\n    public void SetAge(int value) { age = value; }\n    public int GetAge() { return age; }\n}\n\n// in main:\nvar p = new Player();\np.SetAge(-4);\nConsole.WriteLine(p.GetAge());",
+      "choices": [
+        "The setter must be called before the constructor",
+        "The field must be public",
+        "The setter does not check its argument before it stores it",
+        "The field must be a string"
+      ],
+      "correctIndex": 2,
+      "hint": "Look at what the setter does with the value that it receives.",
+      "explanation": "The setter stores every value without a check. It should refuse a negative age, for example with an if statement."
+    },
+    {
+      "id": 601,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "How many swaps does this bubble sort make?",
+      "code": "int[] nums = {3, 2, 1};\nint swaps = 0;\nfor (int i = 0; i < nums.Length; i++) {\n    for (int j = 0; j < nums.Length - 1 - i; j++) {\n        if (nums[j] > nums[j + 1]) {\n            int t = nums[j]; nums[j] = nums[j + 1]; nums[j + 1] = t;\n            swaps++;\n        }\n    }\n}\nConsole.WriteLine(swaps);",
+      "choices": [
+        "3",
+        "1",
+        "2",
+        "6"
+      ],
+      "correctIndex": 0,
+      "hint": "Follow the array after each swap: {3, 2, 1} becomes {2, 3, 1}, and so on.",
+      "explanation": "The swaps are 3,2 then 3,1 then 2,1. Three swaps are needed for an array that is in the opposite order."
+    },
+    {
+      "id": 602,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "Which result does this code give?",
+      "code": "int[] nums = {4, 9, 1};\nConsole.WriteLine(string.Join(\", \", nums.OrderByDescending(n => n)));",
+      "choices": [
+        "9, 1, 4",
+        "1, 4, 9",
+        "4, 9, 1",
+        "9, 4, 1"
+      ],
+      "correctIndex": 3,
+      "hint": "OrderByDescending puts the largest number first.",
+      "explanation": "OrderByDescending sorts from the largest to the smallest, and string.Join writes the numbers with commas."
+    },
+    {
+      "id": 603,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the method that sorts the array.",
+      "code": "int[] nums = {5, 2, 8};\nArray.___(nums);\nConsole.WriteLine(string.Join(\", \", nums));",
+      "choices": [
+        "Order",
+        "Sort",
+        "Sorted",
+        "Reverse"
+      ],
+      "correctIndex": 1,
+      "hint": "The method name is a short English verb, written with a capital letter.",
+      "explanation": "Array.Sort() sorts an array in place. Array.Reverse() only turns the order around, and the other names do not exist."
+    },
+    {
+      "id": 604,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the comparison that makes the bubble sort swap two neighbours.",
+      "code": "int[] nums = {3, 1, 2};\nfor (int i = 0; i < nums.Length - 1; i++) {\n    for (int j = 0; j < nums.Length - 1 - i; j++) {\n        if (nums[j] ___ nums[j + 1]) {\n            int t = nums[j]; nums[j] = nums[j + 1]; nums[j + 1] = t;\n        }\n    }\n}\nConsole.WriteLine(string.Join(\", \", nums));",
+      "choices": [
+        "<",
+        ">",
+        "==",
+        "!="
+      ],
+      "correctIndex": 1,
+      "hint": "Two neighbours must be swapped when the left one is bigger.",
+      "explanation": "With > the bigger number moves to the right, so the array ends in ascending order. With < the array would end in descending order."
+    },
+    {
+      "id": 605,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "CorrectLoop",
+      "text": "Which loop makes one pass of a bubble sort through the array nums?",
+      "code": "int[] nums = {3, 1, 2};\n...\n    if (nums[j] > nums[j + 1]) {\n        int t = nums[j]; nums[j] = nums[j + 1]; nums[j + 1] = t;\n    }\n}",
+      "choices": [
+        "for (int j = 0; j < nums.Length; j++)",
+        "for (int j = 0; j <= nums.Length; j++)",
+        "for (int j = 1; j < nums.Length - 1; j++)",
+        "for (int j = 0; j < nums.Length - 1; j++)"
+      ],
+      "correctIndex": 3,
+      "hint": "Each round compares an item with the next one. The last item has no next one.",
+      "explanation": "The loop must stop one place before the end because the code reads nums[j + 1]. Other loops miss a pair or read beyond the array."
+    },
+    {
+      "id": 606,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "int[] nums = {4, 1, 3};\nArray.Sort(nums);\nConsole.WriteLine(string.Join(\", \", nums));",
+      "choices": [
+        "1, 3, 4",
+        "4, 1, 3",
+        "4, 3, 1",
+        "1, 4, 3"
+      ],
+      "correctIndex": 0,
+      "hint": "Array.Sort() puts the items in order, from the smallest to the largest.",
+      "explanation": "Array.Sort() changes the array itself, so it becomes {1, 3, 4}, and string.Join() shows it with commas."
+    },
+    {
+      "id": 607,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "string[] words = {\"pear\", \"Zebra\", \"apple\"};\nArray.Sort(words, StringComparer.Ordinal);\nConsole.WriteLine(string.Join(\", \", words));",
+      "choices": [
+        "pear, Zebra, apple",
+        "apple, pear, Zebra",
+        "Zebra, apple, pear",
+        "Zebra, pear, apple"
+      ],
+      "correctIndex": 2,
+      "hint": "The ordinal comparison compares the codes of the characters, and capital letters have smaller codes than small letters.",
+      "explanation": "With the ordinal comparison every capital letter comes before every small letter, so Zebra is first. The default comparison of C# depends on the culture of the computer."
+    },
+    {
+      "id": 608,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "int[] nums = {-5, 2, -1, 4};\nvar sorted = nums.OrderBy(n => Math.Abs(n));\nConsole.WriteLine(string.Join(\", \", sorted));",
+      "choices": [
+        "4, 2, -1, -5",
+        "-5, -1, 2, 4",
+        "-1, 2, -5, 4",
+        "-1, 2, 4, -5"
+      ],
+      "correctIndex": 3,
+      "hint": "OrderBy looks at the key of each number, which is its absolute value here.",
+      "explanation": "The absolute values are 1, 2, 4 and 5, so the order is -1, 2, 4, -5. The original numbers are kept."
+    },
+    {
+      "id": 609,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code should sort the array, but it prints 1, 1, 2. What is the error?",
+      "code": "int[] nums = {3, 1, 2};\nfor (int i = 0; i < nums.Length - 1; i++) {\n    for (int j = 0; j < nums.Length - 1 - i; j++) {\n        if (nums[j] > nums[j + 1]) {\n            nums[j] = nums[j + 1];\n            nums[j + 1] = nums[j];\n        }\n    }\n}\nConsole.WriteLine(string.Join(\", \", nums));",
+      "choices": [
+        "The comparison must use ==",
+        "The outer loop must start at 1",
+        "The swap overwrites one item and loses its value",
+        "The sort needs a second array"
+      ],
+      "correctIndex": 2,
+      "hint": "After the first assignment, what is left of the old value of nums[j]?",
+      "explanation": "The first assignment destroys the old value, so the second assignment copies the new value back. A swap needs a helper variable."
+    },
+    {
+      "id": 610,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Put the lines in the right order so that the first two numbers swap places.",
+      "code": "",
+      "lines": [
+        "nums[1] = t;",
+        "nums[0] = nums[1];",
+        "int t = nums[0];",
+        "int[] nums = {3, 1, 2};",
+        "Console.WriteLine(string.Join(\", \", nums));"
+      ],
+      "correctOrder": [
+        3,
+        2,
+        1,
+        0,
+        4
+      ],
+      "hint": "The old value of the first item must be saved before it is overwritten.",
+      "explanation": "The first number is saved in t, the second number is copied to the first place, and the saved number is put in the second place."
+    },
+    {
+      "id": 611,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "Why does a binary search need a sorted array?",
+      "code": "",
+      "choices": [
+        "It decides which half to keep by comparing the target with the middle item",
+        "It reads every item twice",
+        "It can search numbers only",
+        "It deletes the items that it has checked"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about what the comparison with the middle item tells you.",
+      "explanation": "In a sorted array, a target that is greater than the middle item can only be in the upper half. In an unsorted array this conclusion would be false."
+    },
+    {
+      "id": 612,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "An array has 100 items. How many steps does each search need in the worst case?",
+      "code": "",
+      "choices": [
+        "Linear search: 100 steps. Binary search: about 50 steps",
+        "Linear search: 100 steps. Binary search: about 7 steps",
+        "Linear search: 7 steps. Binary search: about 100 steps",
+        "Linear search: 50 steps. Binary search: about 25 steps"
+      ],
+      "correctIndex": 1,
+      "hint": "A binary search halves the array at every step.",
+      "explanation": "A linear search may look at every item. A binary search halves the array each time, and 100 can be halved about 7 times before one item is left."
+    },
+    {
+      "id": 613,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the value that moves the lower bound after the middle item was too small.",
+      "code": "int[] nums = {2, 4, 6, 8, 10};\nint low = 0, high = nums.Length - 1, target = 8;\nwhile (low <= high) {\n    int mid = (low + high) / 2;\n    if (nums[mid] == target) {\n        Console.WriteLine(mid); break;\n    } else if (nums[mid] < target) {\n        low = ___;\n    } else {\n        high = mid - 1;\n    }\n}",
+      "choices": [
+        "mid + 1",
+        "mid + 2",
+        "high + 1",
+        "nums.Length"
+      ],
+      "correctIndex": 0,
+      "hint": "The middle item itself has already been checked, so the new bound starts after it.",
+      "explanation": "After a middle item that is too small, the search continues from the next position, mid + 1. The other values skip the target or leave the array."
+    },
+    {
+      "id": 614,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Professional",
+      "type": "CorrectLoop",
+      "text": "Which loop searches the array for the target and stops at the first match?",
+      "code": "int[] nums = {4, 9, 7};\nint target = 7;\n...\n    if (nums[i] == target) {\n        Console.WriteLine(i);\n        break;\n    }\n}",
+      "choices": [
+        "for (int i = 0; i < nums.Length; i++)",
+        "for (int i = 0; i < nums.Length - 1; i++)",
+        "for (int i = 1; i < nums.Length - 1; i++)",
+        "for (int i = nums.Length; i > 0; i--)"
+      ],
+      "correctIndex": 0,
+      "hint": "The loop must visit every position, including the last one.",
+      "explanation": "This loop visits all the positions 0, 1 and 2. The other loops miss the last item or start beyond the end of the array."
+    },
+    {
+      "id": 615,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "static int Find(int[] items, int target) {\n    for (int i = 0; i < items.Length; i++) {\n        if (items[i] == target) return i;\n    }\n    return -1;\n}\n\n// in main:\nConsole.WriteLine(Find(new[] {5, 8, 3}, 3) + \" \" + Find(new[] {5, 8, 3}, 9));",
+      "choices": [
+        "0 -1",
+        "3 -1",
+        "2 0",
+        "2 -1"
+      ],
+      "correctIndex": 3,
+      "hint": "The method returns the position of the target, or -1 when the target is not found.",
+      "explanation": "The number 3 is at the position 2. The number 9 is not in the array, so the method returns -1."
+    },
+    {
+      "id": 616,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "Which positions does this binary search visit?",
+      "code": "int[] nums = {1, 3, 5, 7, 9, 11, 13};\nint low = 0, high = 6;\nwhile (low <= high) {\n    int mid = (low + high) / 2;\n    Console.Write(mid + \" \");\n    if (nums[mid] == 11) break;\n    else if (nums[mid] < 11) low = mid + 1;\n    else high = mid - 1;\n}",
+      "choices": [
+        "3 4 5",
+        "3 5",
+        "6",
+        "5"
+      ],
+      "correctIndex": 1,
+      "hint": "The first middle position is (0 + 6) / 2.",
+      "explanation": "The middle position 3 holds 7, which is too small, so low becomes 4. The next middle position is 5, which holds 11, and the search ends."
+    },
+    {
+      "id": 617,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This binary search returns -1 for the number 5, although the number is in the array. Which line fixes it?",
+      "code": "static int Search(int[] nums, int target) {\n    int low = 0, high = nums.Length - 1;\n    while (low < high) {\n        int mid = (low + high) / 2;\n        if (nums[mid] == target) return mid;\n        else if (nums[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return -1;\n}\n// in main:\nConsole.WriteLine(Search(new[] {1, 3, 5}, 5));",
+      "choices": [
+        "    while (low != high) {",
+        "    while (low > high) {",
+        "    while (low <= high) {",
+        "    while (low <= high - 1) {"
+      ],
+      "correctIndex": 2,
+      "hint": "Check what happens when low and high point to the same item.",
+      "explanation": "With low < high the loop stops when only one item is left, without checking it. The condition low <= high also checks the last item."
+    },
+    {
+      "id": 618,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Put the lines in the right order so that the program prints the new value of low.",
+      "code": "",
+      "lines": [
+        "if (nums[mid] < 8) low = mid + 1;",
+        "int mid = (low + high) / 2;",
+        "Console.WriteLine(low);",
+        "int low = 0, high = 4;",
+        "int[] nums = {2, 4, 6, 8, 10};"
+      ],
+      "correctOrder": [
+        4,
+        3,
+        1,
+        0,
+        2
+      ],
+      "hint": "The bounds must exist before the middle is calculated, and the middle before the comparison.",
+      "explanation": "The array and the bounds are created, the middle is found, the comparison moves the lower bound, and WriteLine shows the result."
+    },
+    {
+      "id": 619,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What is the name of the exception that C# throws for an integer division by zero?",
+      "code": "",
+      "choices": [
+        "FormatException",
+        "ZeroDivisionError",
+        "ArithmeticFault",
+        "DivideByZeroException"
+      ],
+      "correctIndex": 3,
+      "hint": "The name says what was divided and what was wrong.",
+      "explanation": "Dividing an int by zero throws a DivideByZeroException. A FormatException is thrown for text that is not a number."
+    },
+    {
+      "id": 620,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does the try and catch construct do?",
+      "code": "",
+      "choices": [
+        "It prevents every exception from happening",
+        "It repeats code until it succeeds",
+        "It runs code and handles an exception if one happens",
+        "It turns all exceptions into warnings that stop the program"
+      ],
+      "correctIndex": 2,
+      "hint": "One part tries something, and the other part reacts if it fails.",
+      "explanation": "The code in try runs normally. If it throws the exception that catch names, the catch block runs and the program can go on."
+    },
+    {
+      "id": 621,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the keyword that handles the exception.",
+      "code": "int zero = 0;\ntry {\n    Console.WriteLine(10 / zero);\n} ___ (DivideByZeroException e) {\n    Console.WriteLine(\"Cannot divide by zero\");\n}",
+      "choices": [
+        "except",
+        "catch",
+        "handle",
+        "else"
+      ],
+      "correctIndex": 1,
+      "hint": "Python uses another word, but C# uses the word that means to catch a ball.",
+      "explanation": "C# uses catch to handle an exception. The word except belongs to Python."
+    },
+    {
+      "id": 622,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "int zero = 0;\ntry {\n    int result = 10 / zero;\n    Console.WriteLine(\"Done\");\n} catch (DivideByZeroException e) {\n    Console.WriteLine(\"Cannot divide\");\n}",
+      "choices": [
+        "Cannot divide Done",
+        "Done",
+        "Cannot divide",
+        "An error"
+      ],
+      "correctIndex": 2,
+      "hint": "The exception happens before the line with Done.",
+      "explanation": "The division throws the exception, so the rest of the try block is skipped and the catch block prints Cannot divide."
+    },
+    {
+      "id": 623,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "static string Test() {\n    try {\n        return \"try\";\n    } finally {\n        Console.WriteLine(\"finally\");\n    }\n}\n\n// in main:\nConsole.WriteLine(Test());",
+      "choices": [
+        "finally",
+        "try",
+        "try finally",
+        "finally try"
+      ],
+      "correctIndex": 3,
+      "hint": "The finally block always runs, even when return is used.",
+      "explanation": "Before the method returns, the finally block runs and prints finally. Then the returned text try is printed by the last line."
+    },
+    {
+      "id": 624,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code still crashes. What is the error?",
+      "code": "try {\n    int number = int.Parse(\"abc\");\n} catch (DivideByZeroException e) {\n    Console.WriteLine(\"Bad number\");\n}",
+      "choices": [
+        "int.Parse cannot be used inside try",
+        "The handler catches DivideByZeroException, but int.Parse throws FormatException",
+        "The WriteLine line must come before try",
+        "The text abc must be in square brackets"
+      ],
+      "correctIndex": 1,
+      "hint": "Compare the kind of exception that happens with the kind that the handler names.",
+      "explanation": "int.Parse(\"abc\") throws a FormatException, but the handler only catches DivideByZeroException, so the exception goes on and the program stops."
+    },
+    {
+      "id": 625,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code prints 30 without any message, although one score is not a number. What is the problem?",
+      "code": "string[] scores = {\"10\", \"20\", \"x\"};\nint total = 0;\nforeach (string s in scores) {\n    try {\n        total += int.Parse(s);\n    } catch (FormatException e) {\n    }\n}\nConsole.WriteLine(total);",
+      "choices": [
+        "The handler is empty, so the error is hidden and the program continues",
+        "The loop must start at 1",
+        "total must be a string",
+        "The array must be sorted first"
+      ],
+      "correctIndex": 0,
+      "hint": "Look at what the handler does when the exception happens.",
+      "explanation": "The empty catch block hides the exception. The wrong value is skipped silently, so nobody learns that the data is bad. The handler should report or log the problem."
+    },
+    {
+      "id": 626,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code crashes. What is the error?",
+      "code": "int age = int.Parse(\"twenty\");\nConsole.WriteLine(\"Age: \" + age);",
+      "choices": [
+        "WriteLine cannot show a text and a number together",
+        "int.Parse cannot convert the text twenty, and the exception is not handled",
+        "age must be created before this line",
+        "The text must be written in capital letters"
+      ],
+      "correctIndex": 1,
+      "hint": "Ask whether the text can be read as a number.",
+      "explanation": "The text twenty contains no digits, so int.Parse throws a FormatException. User input should be checked with int.TryParse or placed inside try and catch."
+    },
+    {
+      "id": 627,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code compiles, but it crashes when it runs. What is the error?",
+      "code": "string text = System.IO.File.ReadAllText(\"missing_notes.txt\");\nConsole.WriteLine(text);",
+      "choices": [
+        "ReadAllText needs a number",
+        "A file can only be opened for writing",
+        "The file does not exist, and the program does not handle the failure",
+        "File cannot be used with a text"
+      ],
+      "correctIndex": 2,
+      "hint": "Think about what ReadAllText needs in order to succeed.",
+      "explanation": "ReadAllText throws a FileNotFoundException for a file that is not there. The program should catch it or check that the file exists."
+    },
+    {
+      "id": 628,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code prints a general message that does not explain the problem. Which line gives a helpful message?",
+      "code": "static int Withdraw(int balance, int amount) {\n    if (amount > balance) {\n        throw new ArgumentException();\n    }\n    return balance - amount;\n}\n\n// in main:\ntry { Withdraw(10, 50); }\ncatch (ArgumentException e) { Console.WriteLine(\"Error: \" + e.Message); }",
+      "choices": [
+        "        throw new ArgumentException(\"Not enough money\");",
+        "        throw new ArgumentException[\"Not enough money\"];",
+        "        throw \"Not enough money\";",
+        "        throw new Exception(\"Not enough money\");"
+      ],
+      "correctIndex": 0,
+      "hint": "The message belongs inside the brackets after the name of the exception.",
+      "explanation": "ArgumentException(\"Not enough money\") carries a message that the handler can print. The other forms are invalid or throw an exception that the handler does not catch."
+    },
+    {
+      "id": 629,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Which way reads a text file safely?",
+      "code": "",
+      "choices": [
+        "A WriteLine that shows the name of the file",
+        "A while (true) loop that reads until an exception happens",
+        "A static field that keeps the file open",
+        "A using statement that opens the file and closes it by itself"
+      ],
+      "correctIndex": 3,
+      "hint": "One construct closes the file by itself, even when an exception happens.",
+      "explanation": "The using statement closes the file automatically when the block ends. A file that is opened and not closed can stay locked."
+    },
+    {
+      "id": 630,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Which call opens a file for writing so that new text is added to the end and the old text is kept?",
+      "code": "",
+      "choices": [
+        "new StreamWriter(\"log.txt\", true)",
+        "new StreamWriter(\"log.txt\")",
+        "new StreamWriter(\"log.txt\", false)",
+        "new StreamReader(\"log.txt\")"
+      ],
+      "correctIndex": 0,
+      "hint": "The second argument tells the writer whether to append.",
+      "explanation": "The value true is the append mode. Without it, or with false, the old content is erased, and a StreamReader can only read."
+    },
+    {
+      "id": 631,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the class that reads text from a file.",
+      "code": "using System.IO;\nFile.WriteAllText(\"data.txt\", \"hi\");\nusing (var r = new ___(\"data.txt\")) {\n    Console.WriteLine(r.ReadLine());\n}",
+      "choices": [
+        "StreamWriter",
+        "StreamReader",
+        "FileReader",
+        "TextScanner"
+      ],
+      "correctIndex": 1,
+      "hint": "The class name says that it reads a stream.",
+      "explanation": "StreamReader reads text from a file. A StreamWriter writes to a file, and the other names are not C# classes."
+    },
+    {
+      "id": 632,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the method that splits a line into its parts.",
+      "code": "string line = \"Mia,90,Red\";\nstring[] parts = line.___(\",\");\nConsole.WriteLine(parts[1]);",
+      "choices": [
+        "Cut",
+        "Divide",
+        "Split",
+        "Join"
+      ],
+      "correctIndex": 2,
+      "hint": "The method returns an array of the parts between the commas.",
+      "explanation": "Split(\",\") breaks the text at every comma and gives the array {\"Mia\", \"90\", \"Red\"}, so parts[1] is 90."
+    },
+    {
+      "id": 635,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Which structure is best for finding a player quickly by an id number?",
+      "code": "",
+      "choices": [
+        "An array of all the players",
+        "A List that is searched from the start every time",
+        "A HashSet of the player names",
+        "A Dictionary that maps each id to its player"
+      ],
+      "correctIndex": 3,
+      "hint": "The id is used as a key to look up a value.",
+      "explanation": "A Dictionary finds a value by its key in almost constant time. A list would have to be searched item by item."
+    },
+    {
+      "id": 636,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Which call gives the collection without the duplicate names of the list names?",
+      "code": "",
+      "choices": [
+        "names.Sort()",
+        "new List<string>(names)",
+        "new HashSet<string>(names)",
+        "names.Count"
+      ],
+      "correctIndex": 2,
+      "hint": "Think of the collection that keeps each value only once.",
+      "explanation": "A HashSet keeps only one copy of each value, so new HashSet<string>(names) removes the duplicates."
+    },
+    {
+      "id": 639,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "string text = \"Mia,90\\nLeo,75\\nAna,85\";\nint total = 0;\nforeach (string line in text.Split('\\n')) {\n    total += int.Parse(line.Split(',')[1]);\n}\nConsole.WriteLine(total);",
+      "choices": [
+        "250",
+        "165",
+        "85",
+        "90"
+      ],
+      "correctIndex": 0,
+      "hint": "The code adds the second part of every line.",
+      "explanation": "The numbers 90, 75 and 85 are added. Their sum is 250."
+    },
+    {
+      "id": 640,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code crashes. What is the error?",
+      "code": "var nums = new List<int> { 1, 2, 3, 4 };\nforeach (int n in nums) {\n    if (n == 2) {\n        nums.Remove(n);\n    }\n}\nConsole.WriteLine(string.Join(\", \", nums));",
+      "choices": [
+        "Remove cannot be used on numbers",
+        "The list is changed while the loop goes through it",
+        "A List cannot hold four items",
+        "The loop variable n must be a string"
+      ],
+      "correctIndex": 1,
+      "hint": "Look at what the loop body does to the list that the loop is reading.",
+      "explanation": "Changing a list during a foreach loop makes the enumerator throw an InvalidOperationException. Loop over a copy, or use RemoveAll."
+    },
+    {
+      "id": 701,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "A program gives a wrong result. What is the best first step of debugging?",
+      "code": "",
+      "choices": [
+        "Delete the part of the code that is hard to read",
+        "Rewrite the whole program",
+        "Add random changes until the result looks right",
+        "Reproduce the problem and read the error message or the wrong output carefully"
+      ],
+      "correctIndex": 3,
+      "hint": "A problem that cannot be repeated cannot be understood.",
+      "explanation": "Debugging starts by making the problem happen again and looking at what the program really does. Only then can the cause be found."
+    },
+    {
+      "id": 702,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does a stack trace show?",
+      "code": "",
+      "choices": [
+        "The list of all the variables of the program",
+        "The memory that the program uses",
+        "Where the error happened and the calls that led to it",
+        "The time that every line needed"
+      ],
+      "correctIndex": 2,
+      "hint": "It is printed when the program stops with an exception.",
+      "explanation": "A stack trace lists the file, the line and the chain of method calls at the moment of the exception. The first line names the exception itself."
+    },
+    {
+      "id": 703,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the statement that prints the values to check them while debugging.",
+      "code": "int total = 0;\nforeach (int n in new[] {4, 5}) {\n    total += n;\n    ___(\"n = \" + n + \", total = \" + total);\n}",
+      "choices": [
+        "Console.Input",
+        "Console.WriteLine",
+        "console.log",
+        "print"
+      ],
+      "correctIndex": 1,
+      "hint": "The simplest debugging tool is the statement that shows values on the screen.",
+      "explanation": "Console.WriteLine() shows the values at each round, so the programmer can see where they stop being what is expected."
+    },
+    {
+      "id": 704,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the keyword that stops the method with an exception when the value is wrong.",
+      "code": "static int Check(int age) {\n    if (age < 0) {\n        ___ new ArgumentException(\"negative age\");\n    }\n    return age;\n}\n\n// in main:\nConsole.WriteLine(Check(5));",
+      "choices": [
+        "return",
+        "throws",
+        "raise",
+        "throw"
+      ],
+      "correctIndex": 3,
+      "hint": "The keyword is the English verb for sending an exception on its way.",
+      "explanation": "throw sends an exception object up the call chain. C# has no throws or raise keyword."
+    },
+    {
+      "id": 705,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "int total = 0;\nfor (int i = 1; i < 5; i++) {\n    total += i;\n}\nConsole.WriteLine(total);",
+      "choices": [
+        "10",
+        "15",
+        "14",
+        "5"
+      ],
+      "correctIndex": 0,
+      "hint": "Write down the values that i takes. The loop stops when i is 5.",
+      "explanation": "i takes the values 1, 2, 3 and 4, so the total is 10. A programmer who wanted the sum 1 to 5 made an off-by-one mistake."
+    },
+    {
+      "id": 706,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "static void AddBonus(int[] scores) {\n    scores[0] = 100;\n}\n\n// in main:\nint[] marks = {70, 80};\nAddBonus(marks);\nConsole.WriteLine(string.Join(\", \", marks));",
+      "choices": [
+        "100, 100",
+        "70, 80",
+        "100, 80",
+        "170, 80"
+      ],
+      "correctIndex": 2,
+      "hint": "An array is passed to the method as the same object, not as a copy.",
+      "explanation": "The method changes the array that it received, and marks is the same array, so the caller sees the new value."
+    },
+    {
+      "id": 707,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "static int x = 5;\nstatic int Show() {\n    int x = 10;\n    return x;\n}\n\n// in main:\nConsole.WriteLine(Show() + \" \" + x);",
+      "choices": [
+        "5 5",
+        "10 5",
+        "10 10",
+        "5 10"
+      ],
+      "correctIndex": 1,
+      "hint": "The x inside the method is a new local variable.",
+      "explanation": "The local variable x inside Show() hides the field x of the class. Main uses the field, which keeps the value 5."
+    },
+    {
+      "id": 709,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This method should return 8 for the input 4, but the code prints 4. What is the error?",
+      "code": "static int Twice(int n) {\n    int result = n * 2;\n    return n;\n}\n\n// in main:\nConsole.WriteLine(Twice(4));",
+      "choices": [
+        "The method needs a second parameter",
+        "n * 2 must be written as n * n",
+        "WriteLine cannot be used after return",
+        "The method returns n instead of result"
+      ],
+      "correctIndex": 3,
+      "hint": "Look at which variable the return statement gives back.",
+      "explanation": "result holds the doubled number, but the method returns the original n. The line should be return result;."
+    },
+    {
+      "id": 710,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This program never stops. What is the error?",
+      "code": "int n = 10;\nwhile (n > 0) {\n    Console.WriteLine(n);\n    int m = n - 1;\n}",
+      "choices": [
+        "The new value is stored in m, but n never changes",
+        "The condition must use ==",
+        "n must be a string",
+        "WriteLine must come after the loop"
+      ],
+      "correctIndex": 0,
+      "hint": "Does the last line of the loop change the variable n?",
+      "explanation": "The new value goes into m, a new variable, and n keeps its value. The loop needs an assignment such as n = n - 1 so that the condition finally becomes false."
+    },
+    {
+      "id": 711,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code should print the average 3.5, but it prints 3. What is the error?",
+      "code": "int total = 7;\nint count = 2;\nConsole.WriteLine(total / count);",
+      "choices": [
+        "Both numbers are int, so C# divides them as whole numbers",
+        "total must be a string",
+        "WriteLine rounds every result",
+        "count must be written as a string"
+      ],
+      "correctIndex": 0,
+      "hint": "Look at the types of the two numbers.",
+      "explanation": "The division of two int values gives an int and drops the decimal part. One of the numbers must be a double, for example (double) total / count."
+    },
+    {
+      "id": 712,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code should remove all the even numbers, but it prints 4, 7. What is the error?",
+      "code": "var nums = new List<int> { 2, 4, 6, 7 };\nfor (int i = 0; i < nums.Count; i++) {\n    if (nums[i] % 2 == 0) {\n        nums.RemoveAt(i);\n    }\n}\nConsole.WriteLine(string.Join(\", \", nums));",
+      "choices": [
+        "The condition selects the odd numbers",
+        "RemoveAt cannot be used on numbers",
+        "After a removal the items move to the left, so the next item is skipped",
+        "The list must be sorted first"
+      ],
+      "correctIndex": 2,
+      "hint": "After an item is removed, the items behind it move one place to the left.",
+      "explanation": "Removing the item at the index i shifts the rest of the list, so the loop jumps over the next item. Loop backwards, or use RemoveAll."
+    },
+    {
+      "id": 713,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Put the steps of debugging in the right order.",
+      "code": "",
+      "lines": [
+        "Read the error message",
+        "Run the program again to check the fix",
+        "Find the line that causes the problem",
+        "Fix that line",
+        "Reproduce the problem"
+      ],
+      "correctOrder": [
+        4,
+        0,
+        2,
+        3,
+        1
+      ],
+      "hint": "A problem must be seen before it can be understood, and the fix must be tested at the end.",
+      "explanation": "The problem is repeated first, then the message is read and the cause is located. After the fix, the program is run again to make sure that the problem is gone."
+    },
+    {
+      "id": 714,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Put the steps of test-driven development in the right order.",
+      "code": "",
+      "lines": [
+        "Write a test that fails",
+        "Run the test",
+        "Clean up the code",
+        "Write the code that makes the test pass"
+      ],
+      "correctOrder": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "hint": "The test is written before the code that it checks.",
+      "explanation": "A failing test states what the code must do. The code is then written, the test is run to confirm it, and the code is cleaned up while the test protects it."
+    },
+    {
+      "id": 715,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Why must a password never be stored as plain text?",
+      "code": "",
+      "choices": [
+        "Plain text takes too much memory",
+        "Anyone who can read the data can read every password",
+        "C# cannot store text safely",
+        "Passwords in plain text cannot be compared"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about what happens when a database is stolen.",
+      "explanation": "If a database leaks, plain-text passwords are exposed at once. A hash lets the program check a password without keeping it."
+    },
+    {
+      "id": 716,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What is the safest way to put user input into a database query?",
+      "code": "",
+      "choices": [
+        "Change it to capital letters",
+        "Join it into the query text with +",
+        "Remove the spaces from it",
+        "Pass it as a parameter with a placeholder"
+      ],
+      "correctIndex": 3,
+      "hint": "The database must never mistake the input for part of the command.",
+      "explanation": "With a placeholder the database receives the input as a value, never as part of the command, so it cannot change the meaning of the query."
+    },
+    {
+      "id": 717,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What is an injection attack?",
+      "code": "",
+      "choices": [
+        "A virus that is copied to the disk",
+        "Input that is treated as part of a command or a query",
+        "Too many requests sent at the same time",
+        "A password that is guessed by trying many words"
+      ],
+      "correctIndex": 1,
+      "hint": "The word injection means that something is put inside something else.",
+      "explanation": "An attacker writes input that contains code, such as part of an SQL query. If the program joins it into a command, the database runs it."
+    },
+    {
+      "id": 718,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the placeholder that keeps the user input out of the query text.",
+      "code": "var cmd = new SqlCommand(\"SELECT name FROM users WHERE name = ___\", connection);\ncmd.Parameters.AddWithValue(\"@name\", name);",
+      "choices": [
+        "@name",
+        "' + name + '",
+        "%s",
+        "{name}"
+      ],
+      "correctIndex": 0,
+      "hint": "The name of the placeholder is also used in the call of AddWithValue.",
+      "explanation": "A placeholder such as @name is replaced by the value that AddWithValue gives, and the value is never read as part of the command."
+    },
+    {
+      "id": 719,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "CorrectModule",
+      "text": "Which class of the standard library is made to derive a secure hash from a password?",
+      "code": "",
+      "choices": [
+        "Convert.ToBase64String",
+        "System.Random",
+        "Rfc2898DeriveBytes (the PBKDF2 algorithm)",
+        "StringBuilder"
+      ],
+      "correctIndex": 2,
+      "hint": "A good password hash is slow on purpose and uses a salt.",
+      "explanation": "PBKDF2 is a key derivation function: it is slow and uses a salt, which makes guessing difficult. Base64 is only an encoding, and Random is not secure."
+    },
+    {
+      "id": 720,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "string name = \"x' OR '1'='1\";\nstring query = \"SELECT * FROM users WHERE name = '\" + name + \"'\";\nConsole.WriteLine(query);",
+      "choices": [
+        "An error",
+        "SELECT * FROM users WHERE name = 'x OR 1=1'",
+        "SELECT * FROM users WHERE name = x' OR '1'='1",
+        "SELECT * FROM users WHERE name = 'x' OR '1'='1'"
+      ],
+      "correctIndex": 3,
+      "hint": "The quotation mark in the input closes the text early.",
+      "explanation": "The input closes the quoted name and adds OR '1'='1', a condition that is always true. The query now matches every row."
+    },
+    {
+      "id": 721,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "What is the security problem in this code?",
+      "code": "string apiKey = \"sk-12345\";\nConsole.WriteLine(\"Starting with key \" + apiKey);",
+      "choices": [
+        "The key is too short to be a string",
+        "The key is stored in a variable",
+        "WriteLine is not allowed in programs",
+        "The secret key is printed, so it can end up in a log file"
+      ],
+      "correctIndex": 3,
+      "hint": "Ask who can read the output of the program.",
+      "explanation": "Secrets must not be shown or logged. Anyone who can read the log would be able to use the key."
+    },
+    {
+      "id": 722,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code compiles, but it crashes when it runs. What is the error?",
+      "code": "string[] items = {\"sword\", \"shield\", \"bow\"};\nint choice = int.Parse(\"7\");\nConsole.WriteLine(items[choice]);",
+      "choices": [
+        "int.Parse cannot read the text 7",
+        "The number typed by the user is used as an index without checking that it is in range",
+        "items must be a List",
+        "The array must be sorted first"
+      ],
+      "correctIndex": 1,
+      "hint": "Compare the number with the length of the array.",
+      "explanation": "The array has the indexes 0 to 2. Input from a user must be checked before it is used as an index, or the program stops with an IndexOutOfRangeException."
+    },
+    {
+      "id": 723,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does the keyword readonly do when it is written in front of a field?",
+      "code": "",
+      "choices": [
+        "The field can be assigned only in its declaration or in a constructor",
+        "The field is stored in a file",
+        "The field becomes a string",
+        "The field is shared by all the objects of the class"
+      ],
+      "correctIndex": 0,
+      "hint": "The word says that the value can only be read after the object is created.",
+      "explanation": "A readonly field gets its value once, when it is declared or in a constructor. Any later assignment is a compile error."
+    },
+    {
+      "id": 724,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does a recursive method need so that it stops?",
+      "code": "",
+      "choices": [
+        "A loop around the call",
+        "A static counter variable",
+        "A base case that returns without calling itself",
+        "A second method that stops it"
+      ],
+      "correctIndex": 2,
+      "hint": "Each call must come closer to a case that needs no more calls.",
+      "explanation": "A recursive method that always calls itself never ends. The base case is the simple situation in which it returns directly."
+    },
+    {
+      "id": 725,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the condition of the base case.",
+      "code": "static void CountDown(int n) {\n    if (n ___ 0) {\n        return;\n    }\n    Console.WriteLine(n);\n    CountDown(n - 1);\n}\n\n// in main:\nCountDown(3);",
+      "choices": [
+        "!=",
+        "<",
+        ">",
+        "=="
+      ],
+      "correctIndex": 3,
+      "hint": "The method must stop as soon as n reaches zero, without printing zero.",
+      "explanation": "With n == 0 the method returns before it prints 0, so the output is 3, 2 and 1."
+    },
+    {
+      "id": 726,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Fill in the blank with the expression that doubles each item.",
+      "code": "int[] numbers = {1, 2, 3};\nvar doubled = numbers.Select(n => ___);\nConsole.WriteLine(string.Join(\", \", doubled));",
+      "choices": [
+        "n * n",
+        "n * 2",
+        "n + 2",
+        "2n"
+      ],
+      "correctIndex": 1,
+      "hint": "The expression after the arrow says what happens to each item.",
+      "explanation": "n * 2 doubles each number. n * n squares it, n + 2 adds two, and 2n is not valid C#."
+    },
+    {
+      "id": 727,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "CorrectModule",
+      "text": "Which line makes the class Regex available?",
+      "code": "",
+      "choices": [
+        "using System.Text.RegularExpressions;",
+        "using System.Regex;",
+        "using System.Text.Regex;",
+        "using System.RegularExpressions;"
+      ],
+      "correctIndex": 0,
+      "hint": "The namespace is inside System.Text, and its name is the long form of regular expressions.",
+      "explanation": "Regex belongs to the namespace System.Text.RegularExpressions. The other namespaces do not exist."
+    },
+    {
+      "id": 728,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "CorrectDataStructure",
+      "text": "Which structure fits a queue of jobs in which the oldest job is handled first?",
+      "code": "",
+      "choices": [
+        "A SortedDictionary whose keys are the job names",
+        "HashSet<T>",
+        "Queue<T>, using Enqueue() and Dequeue()",
+        "A List that is always sorted from the largest item"
+      ],
+      "correctIndex": 2,
+      "hint": "Jobs enter at one end and leave at the other end.",
+      "explanation": "A Queue removes from the front with Dequeue(), so the first job that came in is the first job that goes out."
+    },
+    {
+      "id": 729,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "int[] counts = new int[3];\nfor (int i = 0; i < 6; i++) {\n    counts[i % 3]++;\n}\nConsole.WriteLine(string.Join(\", \", counts));",
+      "choices": [
+        "1, 2, 3",
+        "6, 0, 0",
+        "0, 0, 6",
+        "2, 2, 2"
+      ],
+      "correctIndex": 3,
+      "hint": "i % 3 gives the values 0, 1, 2, 0, 1, 2.",
+      "explanation": "Each of the three positions is chosen twice by i % 3, so every counter ends with the value 2."
+    },
+    {
+      "id": 730,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "var sb = new StringBuilder(\"Eden\");\nsb.Insert(0, \"Hi \");\nsb.Append(\"!\");\nConsole.WriteLine(sb);",
+      "choices": [
+        "Hi Eden!",
+        "Eden!",
+        "Hi Eden",
+        "!Hi Eden"
+      ],
+      "correctIndex": 0,
+      "hint": "Insert at the index 0 puts the text at the start, and Append puts it at the end.",
+      "explanation": "Insert(0, \"Hi \") adds the text before Eden, and Append adds the exclamation mark at the end."
+    },
+    {
+      "id": 731,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this code print?",
+      "code": "int count = 0;\nAction step = () => count++;\nstep();\nstep();\nConsole.WriteLine(count);",
+      "choices": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2,
+      "hint": "The lambda remembers the variable count. How often is it run?",
+      "explanation": "The lambda changes the same variable count each time that it runs. It runs twice, so the value is 2."
+    },
+    {
+      "id": 732,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code compiles, but it crashes when it runs. What is the error?",
+      "code": "static void CountDown(int n) {\n    Console.WriteLine(n);\n    CountDown(n - 1);\n}\n\n// in main:\nCountDown(3);",
+      "choices": [
+        "WriteLine cannot be used in a recursive method",
+        "The method has no base case, so it calls itself until the stack overflows",
+        "n must be a string",
+        "The method must be called with two arguments"
+      ],
+      "correctIndex": 1,
+      "hint": "Ask where the calls would ever end.",
+      "explanation": "Nothing stops the recursion, so the calls pile up until the program ends with a stack overflow."
+    },
+    {
+      "id": 733,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "The program should print Hello, World, but it does not compile. Which line fixes the last line?",
+      "code": "static void Greet() {\n    Console.WriteLine(\"Hello, World\");\n}\n\n// in main:\nGreat();",
+      "choices": [
+        "Greet();",
+        "Great(0);",
+        "greet();",
+        "Greet;"
+      ],
+      "correctIndex": 0,
+      "hint": "Compare the name in the call with the name in the definition, including capital letters.",
+      "explanation": "The method is defined as Greet, so it must be called as Greet(). C# is case-sensitive, and without the brackets nothing would run."
+    },
+    {
+      "id": 734,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Fill in the missing line so that the method gives back the sum of its array.",
+      "code": "static int Total(int[] values) {\n    int result = 0;\n    foreach (int v in values) {\n        result += v;\n    }\n    ___\n}\n\n// in main:\nConsole.WriteLine(Total(new[] {1, 2, 3}));",
+      "choices": [
+        "Console.WriteLine(result);",
+        "return result;",
+        "return v;",
+        "return values;"
+      ],
+      "correctIndex": 1,
+      "hint": "The method must give a value back to the caller, not only show it.",
+      "explanation": "return result; sends the sum 6 back to the call. A WriteLine would show the value, but the method would give nothing back, which the compiler refuses."
+    },
+    {
+      "id": 735,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "CorrectDataStructure",
+      "text": "A program stores scores as pairs in a list, such as (\"Mia\", 90) and (\"Leo\", 75), and searches the whole list for a name each time. What should it use instead?",
+      "code": "",
+      "choices": [
+        "A longer list",
+        "A HashSet of the names",
+        "A Dictionary<string, int> that maps each name to its score",
+        "One long string"
+      ],
+      "correctIndex": 2,
+      "hint": "The name is used to find the score.",
+      "explanation": "A Dictionary finds a score directly by the name, without searching through the pairs."
+    },
+    {
+      "id": 736,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "This program was repaired. What does it print?",
+      "code": "static double Average(int[] values) {\n    return (double) values.Sum() / values.Length;\n}\n\n// in main:\nConsole.WriteLine(Average(new[] {80, 90, 100}));",
+      "choices": [
+        "90.0",
+        "270",
+        "3",
+        "90"
+      ],
+      "correctIndex": 3,
+      "hint": "The method returns a double. C# shows a double that has no decimal part without a decimal point.",
+      "explanation": "The sum is 270 and the count is 3. The division gives the double 90, which C# prints as 90."
+    },
+    {
+      "id": 737,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code does not compile. What is the error?",
+      "code": "using System.Utils;\n\nConsole.WriteLine(10);",
+      "choices": [
+        "The number 10 must be written as a string",
+        "WriteLine cannot take a number",
+        "The using line must come after Console",
+        "There is no namespace called System.Utils"
+      ],
+      "correctIndex": 3,
+      "hint": "Look at the name of the namespace in the first line.",
+      "explanation": "The compiler cannot find a namespace called System.Utils, so it reports an error in the using line."
+    },
+    {
+      "id": 738,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code does not compile. What is the error?",
+      "code": "string count = \"3\";\nint total = count + 2;\nConsole.WriteLine(total);",
+      "choices": [
+        "WriteLine needs two arguments",
+        "The result of string + int is a string, which cannot be stored in an int",
+        "count must be a list",
+        "The text must end with a semicolon"
+      ],
+      "correctIndex": 1,
+      "hint": "Check the type of the value on the right of the equals sign.",
+      "explanation": "\"3\" + 2 joins the two values into the string \"32\". A string cannot be stored in an int variable, so the compiler reports that it cannot convert the type."
+    },
+    {
+      "id": 739,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This code does not compile. What is the error?",
+      "code": "int total = 0;\nforeach (int n in 5) {\n    total += n;\n}\nConsole.WriteLine(total);",
+      "choices": [
+        "foreach cannot be used with int",
+        "total must be a string",
+        "The foreach loop walks over the number 5, which is not an array or a collection",
+        "+= is not allowed in a loop"
+      ],
+      "correctIndex": 2,
+      "hint": "A foreach loop needs something that can be walked through, such as an array or a list.",
+      "explanation": "An int cannot be enumerated. The loop should use a counting for loop up to 5 or an array of numbers."
+    },
+    {
+      "id": 740,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "This program should print 5, but it prints nothing. What is the error?",
+      "code": "static int Total(int a, int b) {\n    return a + b;\n}\n\n// in main:\nTotal(2, 3);",
+      "choices": [
+        "The result of Total(2, 3) is never printed",
+        "return cannot give a number back",
+        "The method needs a loop",
+        "a and b must be strings"
+      ],
+      "correctIndex": 0,
+      "hint": "Look at what the last line does with the value that the method returns.",
+      "explanation": "The method returns 5, but the value is thrown away. The last line should be Console.WriteLine(Total(2, 3));."
     }
   ],
   "finalChallenge": {

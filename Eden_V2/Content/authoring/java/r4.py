@@ -1,0 +1,190 @@
+from authoring import Q, OL
+
+# ---- classes ---------------------------------------------------------------------------------------------------------------
+Q("R4-02", "What does the constructor of a class do?",
+  right="It runs when an object is created and sets up its fields",
+  wrong=["It runs when an object is deleted", "It runs every time that any method is called", "It creates the class itself"],
+  hint="Ask when the first values of an object must be set.",
+  why="Java calls the constructor automatically each time a new object is created with new, so it is the place to set the first values of the fields.")
+Q("R4-03", "What does the keyword this refer to inside a method?",
+  right="The object on which the method was called", wrong=["The class itself", "The parent class", "The last method that ran"],
+  hint="A class can have many objects. Which one is the method working on?",
+  why="this is the object that received the call, so this.name is the name of that object and no other.")
+Q("R4-04", "Fill in the blank with the keyword that creates a new Dog object.", code="class Dog {\n}\n\n// in main:\nDog pet = ___ Dog();\nSystem.out.println(pet.getClass().getSimpleName());", out="Dog",
+  right="new", wrong=["create", "make", "build"],
+  hint="The keyword is only three letters long.",
+  why="new Dog() creates a new object and calls the constructor. The other words are not Java keywords.")
+Q("R4-05", "Fill in the blank so that the constructor stores the name in a field of the object.",
+  code='class Player {\n    String name;\n    Player(String name) {\n        ___ = name;\n    }\n}\n\n// in main:\nPlayer p = new Player("Mia");\nSystem.out.println(p.name);', out="Mia",
+  right="this.name", wrong=["name", "self.name", "Player.name"],
+  hint="The parameter and the field have the same name. Which one is meant on the left?",
+  why="this.name is the field of the new object. A plain name would only assign the parameter to itself, and the field would stay empty.")
+Q("R4-06", "Fill in the blank with the symbol that calls a method on an object.",
+  code='class Dog {\n    String bark() {\n        return "Woof";\n    }\n}\n\n// in main:\nDog d = new Dog();\nSystem.out.println(d___bark());', out="Woof",
+  right=".", wrong=["->", "::", ","],
+  hint="The same symbol is used to read a field of an object.",
+  why="Java uses a dot after the object: d.bark(). The arrow and the double colon belong to other languages or to method references.")
+Q("R4-07", "Which design models a player who has a name, a score and a level?",
+  right="A class Player with the fields name, score and level", wrong=["Three separate classes called Name, Score and Level", "A method Player that only prints the name, the score and the level", "One variable that stores all three values as a single number"],
+  hint="The three values belong together and describe one thing.",
+  why="One class with three fields keeps the data of one player together, and each Player object has its own values.")
+Q("R4-08", "What does this code print?",
+  code='class Hero {\n    String name; int hp;\n    Hero(String name, int hp) { this.name = name; this.hp = hp; }\n    void show() { System.out.println(name + " " + hp); }\n}\n\n// in main:\nnew Hero("Rook", 30).show();',
+  right="Rook 30", wrong=["name hp", "Hero 30", "Rook"],
+  hint="The constructor stores the two values, and show() prints both fields.",
+  why="The object is created with the name Rook and 30 hit points, and show() prints the two fields: Rook 30.")
+Q("R4-09", "What does this code print?",
+  code="class Counter {\n    int value = 0;\n    void add() { value++; }\n}\n\n// in main:\nCounter c = new Counter();\nc.add();\nc.add();\nSystem.out.println(c.value);",
+  right="2", wrong=["0", "1", "3"],
+  hint="The method is called twice. What does each call do to the field?",
+  why="The field starts at 0, and each call to add() raises it by 1, so it is 2 after two calls.")
+Q("R4-10", "What does this code print?",
+  code='class Box {\n    int size = 1;\n}\n\n// in main:\nBox a = new Box();\nBox b = new Box();\na.size = 5;\nSystem.out.println(a.size + " " + b.size);',
+  right="5 1", wrong=["5 5", "1 1", "1 5"],
+  hint="Each object has its own fields.",
+  why="a and b are two separate objects. Changing the field of a does not change the field of b.")
+Q("R4-11", "This code does not compile. What is the error?",
+  code='class Dog {\n    String name;\n    Dog(String n) { name = n; }\n    void speak() { System.out.println(n + " says woof"); }\n}',
+  right="The method uses n, which exists only in the constructor, instead of the field name", wrong=["speak must be a static method", "The constructor must return the name", "println cannot be used inside a method"],
+  hint="Where does the method find the value of n?",
+  why="n is only a parameter of the constructor. Inside speak() the field must be used as name or this.name, otherwise the compiler cannot find the symbol.")
+Q("R4-12", "This code does not compile. What is the error?",
+  code='class Cat {\n    void meow() { System.out.println("Meow"); }\n}\n\n// in main:\nCat.meow();',
+  right="meow needs an object, but it is called on the class", wrong=["The class Cat has no name", "meow must be called with two arguments", "println needs the keyword this"],
+  hint="Which object would the method work on in this call?",
+  why="meow() is an instance method, so it needs an object. The call must be new Cat().meow().")
+OL("R4-13", "Put the lines in the right order so that the program prints Rook.",
+   ["class Hero {", "    String name;", "    Hero(String name) { this.name = name; }", "}", 'Hero h = new Hero("Rook");', "System.out.println(h.name);"], out="Rook",
+   hint="The class must be written before an object is created from it, and its closing brace comes before the statements that use it.",
+   why="The class with its field and constructor comes first. Then an object is created, and its field is printed last.")
+OL("R4-14", "Put the lines in the right order so that the program prints true.",
+   ["class Lamp {", "    boolean on = false;", "}", "Lamp lamp = new Lamp();", "lamp.on = true;", "System.out.println(lamp.on);"], out="true",
+   hint="The object is created first, then changed, and its field is printed after the change.",
+   why="The object lamp is created, its field is changed to true, and println shows the new value.")
+
+# ---- inheritance -----------------------------------------------------------------------------------------------------------
+Q("R4-15", "What does inheritance mean?",
+  right="A class takes over the fields and methods of another class", wrong=["A class is copied into a variable", "An object is deleted when its class ends", "A method calls itself"],
+  hint="Think of a child who receives something from a parent.",
+  why="With inheritance a child class gets the fields and methods of its parent class and can add or change some of them.")
+Q("R4-16", "The class Dog extends the class Animal. Which class is the parent class?",
+  right="Animal", wrong=["Dog", "Both of them", "Neither of them"],
+  hint="The parent is the class that is extended.",
+  why="Dog is the child class (subclass) and Animal is the parent class (superclass).")
+Q("R4-17", "What is the keyword super used for in a child class?",
+  right="To call the constructor or a method of the parent class", wrong=["To create a second child class", "To delete the parent class", "To make a field private"],
+  hint="The word means above. Which class is above the child?",
+  why="super gives access to the parent class, for example super(name) runs the constructor of the parent.")
+Q("R4-18", "Which statement describes a has-a relationship?",
+  right="A Car has an Engine", wrong=["A Car is a Vehicle", "A Dog is an Animal", "A Square is a Shape"],
+  hint="Three of the statements say that one thing is a kind of another thing.",
+  why="A car contains an engine as a part, so this is has-a (composition). The other statements are is-a relationships, which inheritance models.")
+Q("R4-19", "Fill in the blank with the keyword that makes Dog inherit from Animal.",
+  code='class Animal {\n    String sound() { return "..."; }\n}\n\nclass Dog ___ Animal {\n}\n\n// in main:\nSystem.out.println(new Dog().sound());', out="...",
+  right="extends", wrong=["implements", "inherits", "from"],
+  hint="The keyword is the English verb for making something larger or taking it further.",
+  why="A class extends its parent class. The keyword implements is used for interfaces, and inherits is not a Java keyword.")
+Q("R4-20", "Fill in the blank with the call of the parent constructor.",
+  code='class Animal {\n    String name;\n    Animal(String name) { this.name = name; }\n}\nclass Dog extends Animal {\n    Dog(String name) { ___; }\n}\n\n// in main:\nSystem.out.println(new Dog("Rex").name);', out="Rex",
+  right="super(name)", wrong=["Animal(name)", "this(name)", "parent(name)"],
+  hint="The call starts with the keyword that means the parent class.",
+  why="super(name) runs the constructor of Animal for this object, so the field name is set. this(name) would call the same constructor again and never stop.")
+Q("R4-21", "Which method, written inside class Dog extends Animal, overrides the method sound of the parent class?",
+  code='class Animal {\n    String sound() { return "generic"; }\n}\n\nclass Dog extends Animal {\n    ...\n}',
+  right='String sound() { return "Woof"; }', wrong=['String sounds() { return "Woof"; }', 'String sound(int times) { return "Woof"; }', 'static String sound() { return "Woof"; }'],
+  hint="To override a method, the child must use the same name and the same parameters.",
+  why="The method in the child has the same name and the same parameters, so new Dog().sound() uses it. A different name or different parameters only add a new method.",
+  verify={"mode": "template", "template": 'class Animal {\n    String sound() { return "generic"; }\n}\n\nclass Dog extends Animal {\n    {choice}\n}\n\n// in main:\nSystem.out.println(new Dog().sound());', "expected": "Woof"})
+Q("R4-22", "What does this code print?", code='class Animal {\n    String sound() { return "..."; }\n}\nclass Dog extends Animal {\n}\n\n// in main:\nSystem.out.println(new Dog().sound());',
+  right="...", wrong=["Dog", "Woof", "Nothing"],
+  hint="Dog does not define sound itself. Where does Java look next?",
+  why="Dog inherits sound() from Animal, so the method of the parent runs and returns three dots.")
+Q("R4-23", "What does this code print?",
+  code='class Animal {\n    String sound() { return "..."; }\n}\nclass Dog extends Animal {\n    @Override String sound() { return "Woof"; }\n}\n\n// in main:\nSystem.out.println(new Dog().sound() + " " + new Animal().sound());',
+  right="Woof ...", wrong=["... Woof", "Woof Woof", "... ..."],
+  hint="Each object uses the version of the method that belongs to its own class.",
+  why="Dog overrides sound(), so a Dog object returns Woof. An Animal object still uses the original method and returns the dots.")
+Q("R4-24", "What does this code print?",
+  code='class Animal { String sound() { return "..."; } }\nclass Dog extends Animal { String sound() { return "Woof"; } }\nclass Cat extends Animal { String sound() { return "Meow"; } }\n\n// in main:\nAnimal[] pets = { new Dog(), new Cat(), new Animal() };\nfor (Animal pet : pets) {\n    System.out.println(pet.sound());\n}',
+  right="Woof Meow ...", wrong=["... ... ...", "Woof Woof Woof", "Dog Cat Animal"],
+  hint="Each object in the array answers with the method of its own class.",
+  why="The same call pet.sound() gives a different result for each class. This is called polymorphism.")
+Q("R4-25", "This code should print Woof, but it prints three dots. What is the error?",
+  code='class Animal {\n    String sound() { return "..."; }\n}\nclass Dog extends Animal {\n    String sounds() { return "Woof"; }\n}\n\n// in main:\nSystem.out.println(new Dog().sound());',
+  right="The method in Dog has a different name, so it does not override sound", wrong=["Dog must not extend Animal", "return cannot be used in a child class", "println must be written inside the class"],
+  verify={"mode": "stdout", "expected": "..."},
+  hint="Compare the names of the two methods letter by letter.",
+  why="The child defines sounds, not sound. The call new Dog().sound() therefore finds the method of the parent. The annotation @Override would have reported the mistake.")
+Q("R4-26", "This code does not compile. What is the error?",
+  code="class Animal {\n    String name;\n    Animal(String name) { this.name = name; }\n}\nclass Dog extends Animal {\n    Dog(String name) { }\n}",
+  right="The constructor of Dog does not call super(name), and Animal has no constructor without a parameter", wrong=["Dog must not have a constructor", "name must be a static field", "The class Animal must be written after Dog"],
+  hint="Who stores the name in the object?",
+  why="Every constructor of a child class must call a constructor of the parent. Without super(name) Java looks for a parent constructor without parameters, and there is none.")
+
+# ---- encapsulation ---------------------------------------------------------------------------------------------------------
+Q("R4-27", "What does encapsulation mean?",
+  right="Keeping the data of an object inside the object and controlling how it is used",
+  wrong=["Copying the data of an object into every other object", "Making every field of a class public", "Deleting an object after its last method call"],
+  hint="Think of a capsule that closes something in.",
+  why="Encapsulation hides the details of an object and lets other code use it only through methods that the class offers.")
+Q("R4-28", "What does a private field mean?",
+  right="It can be used only inside its own class", wrong=["It is stored in a separate file", "It cannot be created in the constructor", "It is shared by all the classes of the program"],
+  hint="Private is the opposite of public.",
+  why="The compiler refuses access to a private field from outside its class. Other code must use a method instead.")
+Q("R4-29", "Why does a class offer a getter method instead of a public field?",
+  right="The class can check or control how the value is read and changed", wrong=["A getter makes the program run faster", "A public field cannot store numbers", "A getter is the only way to create a field"],
+  hint="Ask who controls the value when a field is public.",
+  why="With a method the class stays in control of its data. It can add checks later without changing the code that uses it.")
+Q("R4-30", "Fill in the blank with the keyword that makes the field private.",
+  code='class Account {\n    ___ int balance = 100;\n}\n\n// in main:\nSystem.out.println("ok");', out="ok",
+  right="private", wrong=["Private", "hidden", "secret"],
+  hint="The keyword is written in lower case and is the opposite of public.",
+  why="private is the access modifier that limits a field to its own class. Java is case-sensitive, so Private is not a keyword.")
+Q("R4-31", "Fill in the blank so that the setter refuses a negative value.",
+  code="class Player {\n    private int score = 0;\n    void setScore(int value) { if (value ___ 0) return; score = value; }\n    int getScore() { return score; }\n}\n\n// in main:\nPlayer p = new Player();\np.setScore(-5);\np.setScore(8);\nSystem.out.println(p.getScore());", out="8",
+  right="<", wrong=[">", ">=", "!="],
+  hint="The setter must leave the method at once when the value is below zero.",
+  why="With < the value -5 is refused and 8 is accepted, so the score is 8. The other operators refuse the wrong values.")
+Q("R4-32", "Fill in the blank with the call that reads the private score through its getter.",
+  code="class Player {\n    private int score = 10;\n    int getScore() { return score; }\n}\n\n// in main:\nPlayer p = new Player();\nSystem.out.println(p.___);", out="10",
+  right="getScore()", wrong=["getScore", "score", "getscore()"],
+  hint="A method is called with round brackets, and Java is case-sensitive.",
+  why="p.getScore() calls the method and returns 10. The field score is private, and getScore without brackets is not a value.")
+Q("R4-33", "Which line imports the interface List so that the class can use it?",
+  right="import java.util.List;", wrong=["import java.util.Lists;", "import java.list.List;", "import List;"],
+  hint="List belongs to the package java.util.",
+  why="A type outside java.lang must be imported with its full name. List is in java.util.",
+  verify={"mode": "template", "template": "{choice}\n\nList<Integer> x = new ArrayList<>();\nSystem.out.println(x.size());", "expected": "0"})
+Q("R4-34", "Which design stores the items of an inventory best?",
+  right="A list field in the class, such as private ArrayList<String> items", wrong=["Separate fields, such as item1, item2 and item3", "One String field with all the items joined by commas", "An int field that only counts the items"],
+  hint="The number of items changes while the game runs.",
+  why="A list can grow and shrink and can be searched. Separate fields or one long text would make the code long and fragile.")
+Q("R4-35", "Every Basket object must have its own list of items. Where should the list be created?",
+  right="In a field that is not static, or in the constructor", wrong=["In a static field of the class", "In a local variable of main", "In each method that adds an item"],
+  hint="A static field belongs to the class, not to one object.",
+  why="A field that is not static exists once for every object, so each Basket gets its own list. A static list would be shared by all baskets.")
+Q("R4-36", "Which is the best way to count how many objects of a class have been created?",
+  right="A static field that the constructor increases", wrong=["An instance field that the constructor sets to 1", "A local variable inside the constructor", "A new object for each count"],
+  hint="The counter must be shared by all the objects.",
+  why="A static field exists once for the whole class. Each time the constructor runs, it raises the same counter.")
+Q("R4-37", "What does this code print?", code="class Account {\n    private int balance = 100;\n}\n\n// in main:\nAccount acc = new Account();\nSystem.out.println(acc.balance);",
+  right="A compile error", wrong=["100", "0", "null"],
+  hint="The field is private, and main is outside the class.",
+  why="Code outside the class may not use a private field, so the compiler reports an error and the program does not run.")
+Q("R4-38", "What does this code print?",
+  code="class Player {\n    private int score = 0;\n    void setScore(int value) { score = Math.max(0, value); }\n    int getScore() { return score; }\n}\n\n// in main:\nPlayer p = new Player();\np.setScore(7);\np.setScore(-3);\nSystem.out.println(p.getScore());",
+  right="0", wrong=["-3", "7", "4"],
+  hint="Math.max(0, value) never gives a number below zero.",
+  why="The second call tries to store -3, but Math.max(0, -3) is 0, so the last stored value is 0.")
+Q("R4-39", "This code prints -500, but a balance must never be negative. What is the error?",
+  code="class Account {\n    int balance = 100;\n}\n\n// in main:\nAccount acc = new Account();\nacc.balance = -500;\nSystem.out.println(acc.balance);",
+  right="The field is not private, so any code can set it to an invalid value", wrong=["println cannot show a negative number", "The constructor must be called twice", "balance must be a String"],
+  verify={"mode": "stdout", "expected": "-500"},
+  hint="Ask who is allowed to change the field.",
+  why="Anyone can assign to a field that is not private. The field should be private, with a method that refuses an invalid balance.")
+Q("R4-40", "This code prints -4, but an age can never be negative. What is the error?",
+  code="class Player {\n    private int age = 20;\n    void setAge(int value) { age = value; }\n    int getAge() { return age; }\n}\n\n// in main:\nPlayer p = new Player();\np.setAge(-4);\nSystem.out.println(p.getAge());",
+  right="The setter does not check its argument before it stores it", wrong=["The field must be public", "The setter must be called before the constructor", "The field must be a String"],
+  verify={"mode": "stdout", "expected": "-4"},
+  hint="Look at what the setter does with the value that it receives.",
+  why="The setter stores every value without a check. It should refuse a negative age, for example with an if statement.")

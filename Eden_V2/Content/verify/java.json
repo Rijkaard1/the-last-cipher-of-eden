@@ -1,0 +1,553 @@
+{
+  "language": "java",
+  "checks": {
+    "106": {
+      "mode": "template",
+      "template": "{choice}\nSystem.out.println(level);",
+      "expected": "7"
+    },
+    "107": {
+      "mode": "stdout"
+    },
+    "203": {
+      "mode": "template",
+      "template": "int {choice} = 5;\nSystem.out.println({choice});",
+      "expected": "5"
+    },
+    "206": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "10"
+    },
+    "207": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "25"
+    },
+    "208": {
+      "mode": "stdout"
+    },
+    "209": {
+      "mode": "stdout"
+    },
+    "216": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "5"
+    },
+    "217": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "6"
+    },
+    "224": {
+      "mode": "template",
+      "template": "double total = 200;\nSystem.out.println({choice});",
+      "expected": "30.0"
+    },
+    "225": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "2"
+    },
+    "226": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "20"
+    },
+    "227": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "4"
+    },
+    "234": {
+      "mode": "template",
+      "template": "{choice}",
+      "expected": "Score: 40"
+    },
+    "235": {
+      "mode": "template",
+      "template": "{choice}",
+      "expected": "3 4"
+    },
+    "236": {
+      "mode": "template",
+      "template": "{choice}",
+      "expected": ""
+    },
+    "237": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Score: 40"
+    },
+    "238": {
+      "mode": "template",
+      "template": "{choice}\nScanner s = new Scanner(\"hi\");\nSystem.out.println(s.next());",
+      "expected": "hi"
+    },
+    "304": {
+      "mode": "stdout"
+    },
+    "305": {
+      "mode": "stdout"
+    },
+    "306": {
+      "mode": "stdout"
+    },
+    "307": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Adult"
+    },
+    "308": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Wait"
+    },
+    "309": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "positive"
+    },
+    "310": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Go outside"
+    },
+    "313": {
+      "mode": "stdout"
+    },
+    "314": {
+      "mode": "stdout"
+    },
+    "315": {
+      "mode": "stdout"
+    },
+    "320": {
+      "mode": "stdout",
+      "expected": "Go Go Go Go"
+    },
+    "321": {
+      "mode": "stdout",
+      "expected": "1 2 3 4 5"
+    },
+    "325": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "1 2 3 4 5"
+    },
+    "326": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "0 1 2"
+    },
+    "327": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "3 2 1"
+    },
+    "328": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "10 8 6 4 2"
+    },
+    "334": {
+      "mode": "stdout"
+    },
+    "335": {
+      "mode": "stdout"
+    },
+    "336": {
+      "mode": "stdout"
+    },
+    "337": {
+      "mode": "stdout"
+    },
+    "338": {
+      "mode": "review",
+      "by": "claude"
+    },
+    "339": {
+      "mode": "substitute",
+      "find": "for (int i = 1; i < 5; i++) {",
+      "expected": "1 2 3 4 5"
+    },
+    "340": {
+      "mode": "substitute",
+      "find": "    total = 0;\n    total += n;",
+      "expected": "20"
+    },
+    "404": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "8"
+    },
+    "405": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "5"
+    },
+    "414": {
+      "mode": "stdout"
+    },
+    "415": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "E"
+    },
+    "416": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia!"
+    },
+    "417": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "I like dogs"
+    },
+    "426": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "[10, 20, 30]"
+    },
+    "431": {
+      "mode": "stdout"
+    },
+    "432": {
+      "mode": "stdout"
+    },
+    "433": {
+      "mode": "order",
+      "expected": "Strong"
+    },
+    "434": {
+      "mode": "order",
+      "expected": "Hello"
+    },
+    "435": {
+      "mode": "order",
+      "expected": "[0, 1]"
+    },
+    "436": {
+      "mode": "order",
+      "expected": "Hello, Eden"
+    },
+    "437": {
+      "mode": "order",
+      "expected": "7"
+    },
+    "438": {
+      "mode": "order",
+      "expected": "10"
+    },
+    "439": {
+      "mode": "order",
+      "expected": "2"
+    },
+    "440": {
+      "mode": "order",
+      "expected": "3"
+    },
+    "504": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Dog"
+    },
+    "505": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia"
+    },
+    "506": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Woof"
+    },
+    "508": {
+      "mode": "stdout"
+    },
+    "509": {
+      "mode": "stdout"
+    },
+    "510": {
+      "mode": "stdout"
+    },
+    "513": {
+      "mode": "order",
+      "expected": "Rook"
+    },
+    "514": {
+      "mode": "order",
+      "expected": "true"
+    },
+    "519": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "..."
+    },
+    "520": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Rex"
+    },
+    "521": {
+      "mode": "template",
+      "template": "class Animal {\n    String sound() { return \"generic\"; }\n}\n\nclass Dog extends Animal {\n    {choice}\n}\n\n// in main:\nSystem.out.println(new Dog().sound());",
+      "expected": "Woof"
+    },
+    "522": {
+      "mode": "stdout"
+    },
+    "523": {
+      "mode": "stdout"
+    },
+    "524": {
+      "mode": "stdout"
+    },
+    "525": {
+      "mode": "stdout",
+      "expected": "..."
+    },
+    "530": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "ok"
+    },
+    "531": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "8"
+    },
+    "532": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "10"
+    },
+    "533": {
+      "mode": "template",
+      "template": "{choice}\n\nList<Integer> x = new ArrayList<>();\nSystem.out.println(x.size());",
+      "expected": "0"
+    },
+    "537": {
+      "mode": "stdout"
+    },
+    "538": {
+      "mode": "stdout"
+    },
+    "539": {
+      "mode": "stdout",
+      "expected": "-500"
+    },
+    "540": {
+      "mode": "stdout",
+      "expected": "-4"
+    },
+    "601": {
+      "mode": "stdout"
+    },
+    "602": {
+      "mode": "stdout"
+    },
+    "603": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "[2, 5, 8]"
+    },
+    "604": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "[1, 2, 3]"
+    },
+    "605": {
+      "mode": "template",
+      "template": "int[] nums = {3, 1, 2};\n{choice} {\n    if (nums[j] > nums[j + 1]) {\n        int t = nums[j]; nums[j] = nums[j + 1]; nums[j + 1] = t;\n    }\n}\nSystem.out.println(Arrays.toString(nums));",
+      "expected": "[1, 2, 3]"
+    },
+    "606": {
+      "mode": "stdout"
+    },
+    "607": {
+      "mode": "stdout"
+    },
+    "608": {
+      "mode": "stdout"
+    },
+    "609": {
+      "mode": "stdout",
+      "expected": "[1, 1, 2]"
+    },
+    "610": {
+      "mode": "order",
+      "expected": "[1, 3, 2]"
+    },
+    "613": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "3"
+    },
+    "614": {
+      "mode": "template",
+      "template": "int[] nums = {4, 9, 7};\nint target = 7;\n{choice} {\n    if (nums[i] == target) {\n        System.out.println(i);\n        break;\n    }\n}",
+      "expected": "2"
+    },
+    "615": {
+      "mode": "stdout"
+    },
+    "616": {
+      "mode": "stdout"
+    },
+    "617": {
+      "mode": "substitute",
+      "find": "    while (low < high) {",
+      "expected": "2"
+    },
+    "618": {
+      "mode": "order",
+      "expected": "3"
+    },
+    "619": {
+      "mode": "template",
+      "template": "try {\n    int x = 1 / 0;\n} catch ({choice} e) {\n    System.out.println(\"caught\");\n}",
+      "expected": "caught"
+    },
+    "621": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Cannot divide by zero"
+    },
+    "622": {
+      "mode": "stdout"
+    },
+    "623": {
+      "mode": "stdout"
+    },
+    "625": {
+      "mode": "stdout",
+      "expected": "30"
+    },
+    "628": {
+      "mode": "substitute",
+      "find": "        throw new IllegalArgumentException();",
+      "expected": "Error: Not enough money"
+    },
+    "630": {
+      "mode": "template",
+      "template": "import java.io.*;\ntry (FileWriter w0 = new FileWriter(\"log.txt\")) { w0.write(\"a\"); }\ntry (FileWriter w = {choice}) { w.write(\"b\"); }\nSystem.out.println(new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(\"log.txt\"))));",
+      "expected": "ab"
+    },
+    "631": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "hi"
+    },
+    "632": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "90"
+    },
+    "636": {
+      "mode": "template",
+      "template": "ArrayList<String> names = new ArrayList<>(List.of(\"Ann\", \"Bo\", \"Ann\"));\nSystem.out.println(({choice}).size());",
+      "expected": "2"
+    },
+    "637": {
+      "mode": "stdout"
+    },
+    "638": {
+      "mode": "stdout"
+    },
+    "639": {
+      "mode": "stdout"
+    },
+    "703": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "n = 4, total = 4 n = 5, total = 9"
+    },
+    "704": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "5"
+    },
+    "705": {
+      "mode": "stdout"
+    },
+    "706": {
+      "mode": "stdout"
+    },
+    "707": {
+      "mode": "stdout"
+    },
+    "709": {
+      "mode": "stdout",
+      "expected": "4"
+    },
+    "710": {
+      "mode": "review",
+      "by": "claude"
+    },
+    "711": {
+      "mode": "stdout",
+      "expected": "3"
+    },
+    "712": {
+      "mode": "stdout",
+      "expected": "[4, 7]"
+    },
+    "713": {
+      "mode": "review",
+      "by": "claude"
+    },
+    "714": {
+      "mode": "review",
+      "by": "claude"
+    },
+    "718": {
+      "mode": "review",
+      "by": "claude"
+    },
+    "720": {
+      "mode": "stdout"
+    },
+    "721": {
+      "mode": "stdout",
+      "expected": "Starting with key sk-12345"
+    },
+    "725": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "3 2 1"
+    },
+    "726": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "[2, 4, 6]"
+    },
+    "727": {
+      "mode": "template",
+      "template": "{choice}\nSystem.out.println(Pattern.matches(\"a+\", \"aaa\"));",
+      "expected": "true"
+    },
+    "729": {
+      "mode": "stdout"
+    },
+    "730": {
+      "mode": "stdout"
+    },
+    "731": {
+      "mode": "stdout"
+    },
+    "734": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "6"
+    },
+    "736": {
+      "mode": "stdout"
+    },
+    "740": {
+      "mode": "stdout",
+      "expected": ""
+    }
+  }
+}

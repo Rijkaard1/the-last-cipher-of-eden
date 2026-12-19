@@ -145,7 +145,7 @@ topic statistics comparable.
 | Q3 | Write the checker `verify_questions.py` (in `Content/tools`) and the `verify` files. **Done 19 Dec 2026**: 249 of the 495 old questions are checked by running their code, with no error; the other 246 are marked review | Checker passes on the old questions |
 | Q4 | Re-sort the reusable questions by topic and fix their quality (answer positions, length, hints). **Done 19 Dec 2026**: 483 of 495 questions sit in a planned slot, the answers are balanced (25% each), every question has a hint; the longest-choice bias of the old questions (44 to 60%) is left, because the new questions dilute it (section 7, rule 3) | Files updated |
 | Q5 | Write the spine for the 250 slots. **Done 19 Dec 2026**: `Content/plan/spine_general.txt` and `spine_sql.txt` (250 concept slots each, checked against the blueprint by `spine.py`; 12 slots of region 1 are marked `close_choices` for the Typo Moth) | `Content/plan/spine_*.txt` |
-| Q6 | **Wave 1**: Python, then Java and C# (about 600 new questions). **Python done 19 Dec 2026** (198 new questions, 52 old ones placed in slots; every slot filled; 165 questions checked by running their code); Java and C# to do | 3 languages released |
+| Q6 | **Wave 1**: Python, then Java and C# (about 600 new questions). **Wave 1 done 19 Dec 2026: Python, Java and C#** (198, 197 and 199 new questions; every slot filled; 165, 176 and 177 questions checked by running their code, of which 35, 39 and 39 check only the behaviour of the code) | 3 languages released |
 | Q7 | **Wave 2**: JavaScript, TypeScript, PHP (about 600) | released |
 | Q8 | **Wave 3**: C++, Rust, SQL (about 590) | released |
 | Q9 | Code Fixer programs (270) and Scorpion programs (27) | released with each wave |
