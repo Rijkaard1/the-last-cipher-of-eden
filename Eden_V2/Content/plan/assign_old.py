@@ -24,11 +24,17 @@ def own_type(q):
     return t
 
 def assign(language, profile):
-    spine = json.load(open(os.path.join(HERE, "spine.json"), encoding="utf-8"))[profile]
-    questions = [q for q in json.load(open(os.path.join(CONTENT, "questions", language + ".json"), encoding="utf-8"))["questions"]
-                 if q["id"] < 100]   # ids from 100 are the questions that authoring/build.py wrote for a slot
+    with open(os.path.join(HERE, "spine.json"), encoding="utf-8") as f:
+        spine = json.load(f)[profile]
+    # Wave 2 writes every Typo Moth slot explicitly. Legacy choices have no
+    # distance guarantee. Keep the existing wave 1 assignments reproducible.
+    available = spine
+    if language in ("javascript", "typescript", "php"):
+        available = [s for s in spine if "close_choices" not in s.get("tags", [])]
+    with open(os.path.join(CONTENT, "questions", language + ".json"), encoding="utf-8") as f:
+        questions = [q for q in json.load(f)["questions"] if q["id"] < 100]
     free = collections.defaultdict(list)
-    for s in spine:
+    for s in available:
         free[(s["region"], s["topic"], s["type"])].append(s)
     taken, extra = {}, []
     order = sorted(questions, key=lambda q: (len(FITS[own_type(q)]) , q["id"]))
@@ -49,7 +55,7 @@ def assign(language, profile):
             hard = {"Beginner": 1, "Amateur": 2, "Professional": 3, "Legend": 4}.get(q["difficulty"], q["difficulty"]) if isinstance(q["difficulty"], str) else q["difficulty"]
             for topic in (MOVES.get(q["topic"], []) if hard >= 3 else []):   # only a Professional or Legend question moves to a later topic
                 for t in FITS[own_type(q)]:
-                    cands = [s for s in spine if s["topic"] == topic and s["type"] == t and s["region"] >= q["region"] and s["id"] not in taken]
+                    cands = [s for s in available if s["topic"] == topic and s["type"] == t and s["region"] >= q["region"] and s["id"] not in taken]
                     if cands:
                         slot = min(cands, key=lambda s: (s["region"], abs(s["difficulty"] - 3)))
                         taken[slot["id"]] = {"question": q["id"], "retype": t if t != T[q["type"]] else None, "moveTo": [slot["region"], topic]}

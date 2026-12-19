@@ -24,7 +24,7 @@
       "region": 1,
       "topic": "arithmetic",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "console.log(\"5\" + 3);",
       "choices": [
@@ -60,7 +60,7 @@
       "region": 1,
       "topic": "data_types",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "console.log(typeof 42);",
       "choices": [
@@ -96,7 +96,7 @@
       "region": 0,
       "topic": "variables",
       "difficulty": "Beginner",
-      "type": "FindError",
+      "type": "MultipleChoice",
       "text": "This code crashes. What is the error?",
       "code": "let x = 10;\nconsole.log(X);",
       "choices": [
@@ -114,7 +114,7 @@
       "region": 1,
       "topic": "arithmetic",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "console.log(\"5\" - 3);",
       "choices": [
@@ -168,7 +168,7 @@
       "region": 1,
       "topic": "arithmetic",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "console.log(7 / 2);",
       "choices": [
@@ -186,7 +186,7 @@
       "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
-      "type": "FindError",
+      "type": "MultipleChoice",
       "text": "Why does this code not run at all?",
       "code": "let name = \"Eden;\nconsole.log(name);",
       "choices": [
@@ -204,7 +204,7 @@
       "region": 0,
       "topic": "variables",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "let a = [1, 2, 3];\na.push(4);\nconsole.log(a.length);",
       "choices": [
@@ -330,7 +330,7 @@
       "region": 1,
       "topic": "arithmetic",
       "difficulty": "Amateur",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "console.log(0.1 + 0.2 === 0.3);",
       "choices": [
@@ -366,7 +366,7 @@
       "region": 2,
       "topic": "conditions",
       "difficulty": "Amateur",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "console.log(1 == \"1\", 1 === \"1\");",
       "choices": [
@@ -384,7 +384,7 @@
       "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
-      "type": "CorrectModule",
+      "type": "MultipleChoice",
       "text": "Which Node.js module joins folder and file names safely, as in join(\"data\", \"save.json\")?",
       "code": "",
       "choices": [
@@ -402,7 +402,7 @@
       "region": 1,
       "topic": "variables",
       "difficulty": "Professional",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "console.log(x);\nvar x = 5;",
       "choices": [
@@ -438,7 +438,7 @@
       "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
-      "type": "CorrectModule",
+      "type": "MultipleChoice",
       "text": "In a modern JavaScript module, which line imports readFile from fs/promises?",
       "code": "",
       "choices": [
@@ -492,7 +492,7 @@
       "region": 3,
       "topic": "strings",
       "difficulty": "Professional",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "const r = [1, 2, 3]\n  .map(x => x * 2)\n  .filter(x => x > 2);\nconsole.log(r.join(\",\"));",
       "choices": [
@@ -528,7 +528,7 @@
       "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
-      "type": "CorrectDataStructure",
+      "type": "MultipleChoice",
       "text": "An undo button must always undo the most recent action first. Which fits best?",
       "code": "",
       "choices": [
@@ -546,7 +546,7 @@
       "region": 3,
       "topic": "strings",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "const fs = [];\nfor (var i = 0; i < 3; i++) {\n  fs.push(() => i);\n}\nconsole.log(fs.map(f => f()).join(\"\"));",
       "choices": [
@@ -564,7 +564,7 @@
       "region": 6,
       "topic": "advanced",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "In which order are the letters printed?",
       "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");",
       "choices": [
@@ -582,7 +582,7 @@
       "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
-      "type": "CorrectDataStructure",
+      "type": "MultipleChoice",
       "text": "Tasks are added all the time, and you must always take out the task with the smallest number first. Which is the most efficient?",
       "code": "",
       "choices": [
@@ -618,7 +618,7 @@
       "region": 2,
       "topic": "conditions",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "console.log(typeof NaN, NaN === NaN);",
       "choices": [
@@ -654,7 +654,7 @@
       "region": 1,
       "topic": "variables",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "console.log(\"Eden\".length);",
       "choices": [
@@ -672,7 +672,7 @@
       "region": 3,
       "topic": "functions",
       "difficulty": "Beginner",
-      "type": "QuickQuestion",
+      "type": "MultipleChoice",
       "text": "Which keyword creates a function in JavaScript?",
       "code": "",
       "choices": [
@@ -690,7 +690,7 @@
       "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
-      "type": "FindError",
+      "type": "MultipleChoice",
       "text": "Why does this code not run at all?",
       "code": "let total = 5;\nif (total > 3 {\n  console.log(\"big\");\n}",
       "choices": [
@@ -726,7 +726,7 @@
       "region": 0,
       "topic": "printing",
       "difficulty": "Amateur",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "console.log(\"Hello\".toUpperCase()[1]);",
       "choices": [
@@ -762,7 +762,7 @@
       "region": 3,
       "topic": "strings",
       "difficulty": "Amateur",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "const words = [\"sun\", \"moon\"];\nconsole.log(words.join(\"-\"));",
       "choices": [
@@ -798,7 +798,7 @@
       "region": 3,
       "topic": "collections",
       "difficulty": "Amateur",
-      "type": "CorrectDataStructure",
+      "type": "MultipleChoice",
       "text": "You want to keep one player's name, score and level together and read them by name, for example player.score. Which line is correct?",
       "code": "",
       "choices": [
@@ -834,7 +834,7 @@
       "region": 1,
       "topic": "data_types",
       "difficulty": "Professional",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "const user = { name: \"Ann\" };\nconsole.log(user.address?.city ?? \"none\");",
       "choices": [
@@ -867,8 +867,8 @@
     },
     {
       "id": 49,
-      "region": 3,
-      "topic": "collections",
+      "region": 5,
+      "topic": "data_handling",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
       "text": "You must count how many times each word appears in a text. Which structure fits best?",
@@ -906,7 +906,7 @@
       "region": 3,
       "topic": "functions",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "function counter() {\n  let count = 0;\n  return () => ++count;\n}\nconst c = counter();\nc();\nc();\nconsole.log(c());",
       "choices": [
@@ -942,7 +942,7 @@
       "region": 6,
       "topic": "advanced",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "const wait = (v, t) =>\n  new Promise(r => setTimeout(() => r(v), t));\nPromise.all([wait(\"a\", 30), wait(\"b\", 10)])\n  .then(r => console.log(r.join(\"\")));",
       "choices": [
@@ -975,8 +975,8 @@
     },
     {
       "id": 55,
-      "region": 3,
-      "topic": "collections",
+      "region": 5,
+      "topic": "data_handling",
       "difficulty": "Legend",
       "type": "CorrectDataStructure",
       "text": "You must keep extra data for some objects, and the data must disappear when an object is no longer used, so memory is not wasted. Which structure is built for this?",
@@ -990,6 +990,3719 @@
       "correctIndex": 3,
       "hint": "One structure does not keep its keys alive by itself.",
       "explanation": "A WeakMap does not keep its keys alive. When an object is no longer used, its entry can be removed by itself."
+    },
+    {
+      "id": 103,
+      "region": 0,
+      "topic": "printing",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which statement prints Hello, Eden exactly?",
+      "code": "",
+      "choices": [
+        "console.log(\"Hello, Eden\");",
+        "console.log(\"Hello Eden\");",
+        "console.log(\"Hello, eden\");",
+        "console.write(\"Hello, Eden\");"
+      ],
+      "correctIndex": 0,
+      "hint": "Check the method name, the punctuation and both capital letters.",
+      "explanation": "console.log writes the quoted characters, including the comma and space."
+    },
+    {
+      "id": 108,
+      "region": 0,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which JavaScript keyword introduces a conditional branch?",
+      "code": "",
+      "choices": [
+        "when",
+        "if",
+        "then",
+        "decide"
+      ],
+      "correctIndex": 1,
+      "hint": "A condition in parentheses follows this keyword.",
+      "explanation": "An if statement runs its first branch when the condition is true."
+    },
+    {
+      "id": 201,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which character cannot start a JavaScript variable name?",
+      "code": "",
+      "choices": [
+        "A lowercase letter",
+        "An underscore",
+        "A digit",
+        "An uppercase letter"
+      ],
+      "correctIndex": 2,
+      "hint": "A name may contain numbers after its first character.",
+      "explanation": "A digit can follow a letter or an underscore in a variable name. It cannot come first."
+    },
+    {
+      "id": 202,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "What does the assignment score = 10 do?",
+      "code": "",
+      "choices": [
+        "Displays the value of score",
+        "Tests whether score equals 10",
+        "Adds 10 to the current score",
+        "Stores 10 in score"
+      ],
+      "correctIndex": 3,
+      "hint": "Read the expression on the right before looking at the variable on the left.",
+      "explanation": "The single equals sign assigns the value on the right to score."
+    },
+    {
+      "id": 203,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which is a valid JavaScript variable name?",
+      "code": "",
+      "choices": [
+        "myScore",
+        "1yScore",
+        "my Score",
+        "my-Score"
+      ],
+      "correctIndex": 0,
+      "hint": "A name cannot begin with a digit or contain spaces or subtraction signs.",
+      "explanation": "myScore begins with a letter and contains only letters thereafter.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 205,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which variable name correctly spells both words in player score using camel case?",
+      "code": "",
+      "choices": [
+        "playerScore",
+        "playerScroe",
+        "plaerScore",
+        "playerscore"
+      ],
+      "correctIndex": 0,
+      "hint": "The second word begins with an uppercase letter.",
+      "explanation": "playerScore preserves both words and capitalises the S in Score.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 206,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Assign 10 to lives.",
+      "code": "let lives = 3;\nlives ___ 10;\nconsole.log(lives);",
+      "choices": [
+        "-=",
+        "==",
+        "=",
+        "+="
+      ],
+      "correctIndex": 2,
+      "hint": "The old value must be replaced.",
+      "explanation": "The assignment operator = stores 10 regardless of the previous value.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 207,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Which operator increases the balance by 5?",
+      "code": "let coins = 8;\ncoins ___ 5;\nconsole.log(coins);",
+      "choices": [
+        "*=",
+        "=",
+        "-=",
+        "+="
+      ],
+      "correctIndex": 3,
+      "hint": "Keep the original eight coins and add five more.",
+      "explanation": "coins += 5 adds 5 to the current value and stores 13."
+    },
+    {
+      "id": 211,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which primitive type holds the literal 42 in JavaScript?",
+      "code": "",
+      "choices": [
+        "bigint",
+        "number",
+        "string",
+        "boolean"
+      ],
+      "correctIndex": 1,
+      "hint": "There are no quotes or decimal points in this literal.",
+      "explanation": "An ordinary numeric literal such as 42 is a number. A bigint literal would be written as 42n."
+    },
+    {
+      "id": 212,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which JavaScript type represents text such as \"Gate\"?",
+      "code": "",
+      "choices": [
+        "object",
+        "number",
+        "boolean",
+        "string"
+      ],
+      "correctIndex": 3,
+      "hint": "A sequence of characters forms one value.",
+      "explanation": "The quoted word is a string, even when it contains only one character."
+    },
+    {
+      "id": 213,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which type name describes the literal 3.5 in JavaScript?",
+      "code": "",
+      "choices": [
+        "numbre",
+        "numbr",
+        "number",
+        "Number"
+      ],
+      "correctIndex": 2,
+      "hint": "Use the lowercase name reported for a fractional value.",
+      "explanation": "typeof returns number for both 3.5 and 3.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 215,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What is the JavaScript type of the value true?",
+      "code": "",
+      "choices": [
+        "number",
+        "boolean",
+        "object",
+        "string"
+      ],
+      "correctIndex": 1,
+      "hint": "This value can express the result of a comparison.",
+      "explanation": "The literal true belongs to the same type as false."
+    },
+    {
+      "id": 216,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Complete the type name so that the test prints Yes.",
+      "code": "let score = 12;\nconsole.log(typeof score === \"___\" ? \"Yes\" : \"No\");",
+      "choices": [
+        "number",
+        "numbr",
+        "numbre",
+        "numbers"
+      ],
+      "correctIndex": 0,
+      "hint": "Use the standard lowercase name for this whole number.",
+      "explanation": "An ordinary numeric literal has type number.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 217,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Convert the text \"5\" to a number so that adding 2 gives 7.",
+      "code": "console.log(___(\"5\") + 2);",
+      "choices": [
+        "Math",
+        "String",
+        "Boolean",
+        "Number"
+      ],
+      "correctIndex": 3,
+      "hint": "Choose the function that reads a numeric value from a string.",
+      "explanation": "Number(\"5\") returns 5, so + performs addition."
+    },
+    {
+      "id": 221,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which JavaScript operator returns the remainder after division?",
+      "code": "",
+      "choices": [
+        "%",
+        "/",
+        "**",
+        "*"
+      ],
+      "correctIndex": 0,
+      "hint": "Think of what remains after making equal groups.",
+      "explanation": "The % operator gives the remainder. For example, 11 % 4 is 3."
+    },
+    {
+      "id": 222,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What is the value of 8 + 2 * 3?",
+      "code": "",
+      "choices": [
+        "24",
+        "30",
+        "14",
+        "18"
+      ],
+      "correctIndex": 2,
+      "hint": "Apply multiplication before addition.",
+      "explanation": "Two times three is six. Adding eight gives fourteen.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 223,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What is the value of Math.trunc(9 / 2)?",
+      "code": "",
+      "choices": [
+        "4.5",
+        "4",
+        "5",
+        "3"
+      ],
+      "correctIndex": 1,
+      "hint": "Find the quotient before discarding its fraction.",
+      "explanation": "Division gives 4.5 and Math.trunc removes the fraction.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 224,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which expression gives 15 percent of total?",
+      "code": "",
+      "choices": [
+        "total / 0.15",
+        "total * 1.5",
+        "total * 0.15",
+        "total * 0.05"
+      ],
+      "correctIndex": 2,
+      "hint": "Express the percentage as a fraction of one hundred.",
+      "explanation": "Dividing 15 by 100 gives 0.15. Multiplying by that factor gives the required part.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 225,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Complete the expression to print the remainder of 17 divided by 5.",
+      "code": "console.log(17 ___ 5);",
+      "choices": [
+        "*",
+        "/",
+        "-",
+        "%"
+      ],
+      "correctIndex": 3,
+      "hint": "Three groups of five account for fifteen.",
+      "explanation": "The % operator returns the two units left over.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 226,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Add 2 and 3 before multiplying the sum by 4.",
+      "code": "console.log(___ * 4);",
+      "choices": [
+        "2 + 3",
+        "(2 + 3)",
+        "(2 - 3)",
+        "(2 * 3)"
+      ],
+      "correctIndex": 1,
+      "hint": "Group the operation that must happen first.",
+      "explanation": "Parentheses make the addition run first. The product is 5 times 4.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 227,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Increase the counter by one using a compound assignment.",
+      "code": "let n = 4;\nn ___ 1;\nconsole.log(n);",
+      "choices": [
+        "+=",
+        "-=",
+        "*=",
+        "/="
+      ],
+      "correctIndex": 0,
+      "hint": "Choose the operator that combines addition and assignment.",
+      "explanation": "n += 1 stores the previous value plus one.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 232,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "Which replacement computes the mean of a and b?",
+      "code": "let a = 6;\nlet b = 10;\nconsole.log(a + b / 2);",
+      "choices": [
+        "(a + b) / 2",
+        "a / 2 + b",
+        "(a - b) / 2",
+        "a + (b / 2)"
+      ],
+      "correctIndex": 0,
+      "hint": "Divide the entire sum by the number of values.",
+      "explanation": "The parentheses put addition first. Without them only b is halved."
+    },
+    {
+      "id": 233,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which characters surround the string literal in this statement? console.log(\"Eden\");",
+      "code": "",
+      "choices": [
+        "Square brackets",
+        "Round brackets",
+        "Double quotation marks",
+        "Two apostrophes"
+      ],
+      "correctIndex": 2,
+      "hint": "Look immediately before E and after n.",
+      "explanation": "The two double quotation marks delimit a string literal."
+    },
+    {
+      "id": 234,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which statement prints Score: 40 on one line?",
+      "code": "",
+      "choices": [
+        "console.log(\"score: \" + 40);",
+        "console.log(\"Score: \" + 40);",
+        "console.log(\"Score \" + 40);",
+        "console.log(\"Score:\" + 40);"
+      ],
+      "correctIndex": 1,
+      "hint": "Check the colon, capital letter and space.",
+      "explanation": "The + operator appends 40 to the label, which includes a trailing space.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 235,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which statement prints 3 4 on one line?",
+      "code": "",
+      "choices": [
+        "console.log(3 + \":\" + 4);",
+        "console.log(3 + \"\" + 4);",
+        "console.log(3 + \"-\" + 4);",
+        "console.log(3 + \" \" + 4);"
+      ],
+      "correctIndex": 3,
+      "hint": "Examine the text between the two numbers.",
+      "explanation": "The quoted space separates the two digits without adding punctuation.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 236,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which statement prints exactly one empty line?",
+      "code": "",
+      "choices": [
+        "console.log(1);",
+        "console.log(0);",
+        "console.log();",
+        "console.log(2);"
+      ],
+      "correctIndex": 2,
+      "hint": "An empty line ends with a newline and has no visible characters.",
+      "explanation": "With no arguments, console.log writes only a newline.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 237,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Display the variable after the label to print Score: 12.",
+      "code": "let score = 12;\nconsole.log(\"Score: \" + ___);",
+      "choices": [
+        "Score",
+        "score",
+        "socre",
+        "scores"
+      ],
+      "correctIndex": 1,
+      "hint": "Match the variable name exactly.",
+      "explanation": "score has the same spelling and case as the name in the assignment.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 238,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "Which built-in Node.js module provides format for constructing a message before printing it?",
+      "code": "",
+      "choices": [
+        "node:util",
+        "node:path",
+        "node:events",
+        "node:stream"
+      ],
+      "correctIndex": 0,
+      "hint": "Look for a general utility module.",
+      "explanation": "The format function in node:util substitutes values into a format string."
+    },
+    {
+      "id": 239,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "Which browser call asks the player to enter a line of text?",
+      "code": "",
+      "choices": [
+        "window.confirm(\"Name\")",
+        "console.log(\"Name\")",
+        "window.alert(\"Name\")",
+        "window.prompt(\"Name\")"
+      ],
+      "correctIndex": 3,
+      "hint": "Choose the call that can return an entire line of text.",
+      "explanation": "window.prompt returns the text entered by the player or null if the player cancels."
+    },
+    {
+      "id": 240,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "Which line repairs the missing quotation mark and prints Eden?",
+      "code": "console.log(\"Eden);",
+      "choices": [
+        "console.log(Eden\");",
+        "console.log(\"Eden));",
+        "console.log(\"Eden\");",
+        "console.log(\"End\");"
+      ],
+      "correctIndex": 2,
+      "hint": "Find the end of the string literal.",
+      "explanation": "A matching double quotation mark must follow the final letter of Eden."
+    },
+    {
+      "id": 301,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which keyword introduces the alternative branch of a JavaScript if statement?",
+      "code": "",
+      "choices": [
+        "else",
+        "then",
+        "case",
+        "otherwise"
+      ],
+      "correctIndex": 0,
+      "hint": "This branch runs when the condition is false.",
+      "explanation": "An else clause provides a path for the false case."
+    },
+    {
+      "id": 302,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which JavaScript operator tests strict equality?",
+      "code": "",
+      "choices": [
+        "<=",
+        "!==",
+        "=",
+        "==="
+      ],
+      "correctIndex": 3,
+      "hint": "A strict comparison considers both value and type.",
+      "explanation": "The operator === checks for the same value and type."
+    },
+    {
+      "id": 303,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which JavaScript operator tests strict inequality?",
+      "code": "",
+      "choices": [
+        "===",
+        "!==",
+        "=",
+        "<="
+      ],
+      "correctIndex": 1,
+      "hint": "A strict comparison considers both value and type.",
+      "explanation": "The operator !== checks for a difference in value or type."
+    },
+    {
+      "id": 304,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which result does this JavaScript comparison display?",
+      "code": "console.log((5 >= 5) ? \"true\" : \"false\");",
+      "choices": [
+        "1",
+        "false",
+        "0",
+        "true"
+      ],
+      "correctIndex": 3,
+      "hint": "Consider the case where both numbers are equal.",
+      "explanation": "The operator >= includes equality."
+    },
+    {
+      "id": 305,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which result does this JavaScript comparison display?",
+      "code": "console.log(((7 > 3) && (2 > 8)) ? \"true\" : \"false\");",
+      "choices": [
+        "true",
+        "false",
+        "0",
+        "1"
+      ],
+      "correctIndex": 1,
+      "hint": "Both comparisons must succeed.",
+      "explanation": "The second comparison is false, which makes the whole conjunction false."
+    },
+    {
+      "id": 306,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "Which result does this JavaScript comparison display?",
+      "code": "console.log(((4 > 9) || (2 < 3)) ? \"true\" : \"false\");",
+      "choices": [
+        "true",
+        "false",
+        "0",
+        "1"
+      ],
+      "correctIndex": 0,
+      "hint": "How many true comparisons does logical OR need?",
+      "explanation": "The second comparison is true, so the OR expression is true."
+    },
+    {
+      "id": 307,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Admit every player aged 18 or older.",
+      "code": "let age = 18;\nif (age ___ 18) {\n  console.log(\"Enter\");\n} else {\n  console.log(\"Wait\");\n}",
+      "choices": [
+        "<",
+        ">",
+        ">=",
+        "!=="
+      ],
+      "correctIndex": 2,
+      "hint": "Include the boundary value.",
+      "explanation": "The >= comparison includes age 18 and all greater ages."
+    },
+    {
+      "id": 308,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Require both a key and a pass to enter.",
+      "code": "let keyFound = true;\nlet hasPass = false;\nif (keyFound ___ hasPass) {\n  console.log(\"Enter\");\n} else {\n  console.log(\"Wait\");\n}",
+      "choices": [
+        "&&",
+        "||",
+        "!==",
+        "??"
+      ],
+      "correctIndex": 0,
+      "hint": "The rule must fail if either requirement is missing.",
+      "explanation": "Logical AND requires two true operands. The pass is missing."
+    },
+    {
+      "id": 309,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Test the second condition only if the first test fails.",
+      "code": "let hp = 5;\nif (hp === 0) {\n  console.log(\"Lost\");\n} ___ (hp < 10) {\n  console.log(\"Low\");\n} else {\n  console.log(\"Safe\");\n}",
+      "choices": [
+        "else if",
+        "elif",
+        "else",
+        "case"
+      ],
+      "correctIndex": 0,
+      "hint": "The next branch needs its own condition.",
+      "explanation": "An else if branch tests the second condition only after the first condition is false."
+    },
+    {
+      "id": 310,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Reverse the condition so that a closed gate prints Wait.",
+      "code": "let openGate = false;\nif (___openGate) {\n  console.log(\"Wait\");\n} else {\n  console.log(\"Enter\");\n}",
+      "choices": [
+        "!!",
+        "+",
+        "-",
+        "!"
+      ],
+      "correctIndex": 3,
+      "hint": "Negate the Boolean value once.",
+      "explanation": "The ! operator turns false into true, selecting Wait."
+    },
+    {
+      "id": 313,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let age = 20;\nlet ticket = false;\nif (age >= 18) {\n  if (ticket) {\n    console.log(\"Enter\");\n  } else {\n    console.log(\"Buy a ticket\");\n  }\n} else {\n  console.log(\"Too young\");\n}",
+      "choices": [
+        "Too young",
+        "Enter",
+        "Buy a ticket",
+        "Enter Buy a ticket"
+      ],
+      "correctIndex": 2,
+      "hint": "Start with the outer age check.",
+      "explanation": "The age check succeeds. The inner test fails because the player has no ticket."
+    },
+    {
+      "id": 314,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let gold = 8;\nlet keys = 0;\nif (gold >= 5 && keys > 0) {\n  console.log(\"Both\");\n} else {\n  console.log(\"Not both\");\n}",
+      "choices": [
+        "Not both",
+        "Both",
+        "Both Not both",
+        "0"
+      ],
+      "correctIndex": 0,
+      "hint": "Evaluate each side of && separately.",
+      "explanation": "Eight coins meet the first condition. Zero keys fail the second, so the else branch runs."
+    },
+    {
+      "id": 315,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let n = 26;\nif (n % 2 === 0) {\n  console.log(\"Even\");\n} else {\n  console.log(\"Odd\");\n}",
+      "choices": [
+        "Odd",
+        "Even",
+        "0",
+        "13"
+      ],
+      "correctIndex": 1,
+      "hint": "Check the remainder after division by two.",
+      "explanation": "Twenty-six divides evenly by two, so the test against zero succeeds."
+    },
+    {
+      "id": 316,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Replace the assignment with a strict equality test to print Empty.",
+      "code": "let keys = 0;\nif (keys = 1) {\n  console.log(\"Ready\");\n} else {\n  console.log(\"Empty\");\n}",
+      "choices": [
+        "keys < 1",
+        "keys !== 1",
+        "keys = 1",
+        "keys === 1"
+      ],
+      "correctIndex": 3,
+      "hint": "The test must leave the number of keys unchanged.",
+      "explanation": "A single equals sign stores 1. Strict equality compares zero with one, which is false."
+    },
+    {
+      "id": 317,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Why does a score of 90 receive Silver instead of Gold?",
+      "code": "let score = 90;\nif (score >= 50) {\n  console.log(\"Silver\");\n} else if (score >= 80) {\n  console.log(\"Gold\");\n}",
+      "choices": [
+        "The lower threshold is tested first",
+        "The second test must use a strict less-than sign",
+        "A score cannot pass two comparisons",
+        "The assignment must come after the first test"
+      ],
+      "correctIndex": 0,
+      "hint": "Stop tracing the chain at its first true test.",
+      "explanation": "A score of 90 already meets the threshold of 50. Test the higher threshold first to award Gold."
+    },
+    {
+      "id": 318,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Why does this strict comparison select Miss?",
+      "code": "if (\"7\" === 7) {\n  console.log(\"Match\");\n} else {\n  console.log(\"Miss\");\n}",
+      "choices": [
+        "The test assigns a number",
+        "The digits differ",
+        "The types differ",
+        "The string contains two spaces"
+      ],
+      "correctIndex": 2,
+      "hint": "Check which operand has quotation marks.",
+      "explanation": "Strict equality distinguishes the string \"7\" from the number 7."
+    },
+    {
+      "id": 319,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "What is the purpose of a loop in JavaScript?",
+      "code": "",
+      "choices": [
+        "To declare a new data type",
+        "To repeat a block of code",
+        "To rename a function",
+        "To choose exactly one of two branches"
+      ],
+      "correctIndex": 1,
+      "hint": "Consider how a program processes several items using the same instructions.",
+      "explanation": "A loop repeats its body according to a condition or the available items."
+    },
+    {
+      "id": 320,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "How many times does this loop display Go?",
+      "code": "for (let i = 0; i < 4; i++) {\n  console.log(\"Go\");\n}",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "0"
+      ],
+      "correctIndex": 1,
+      "hint": "List the counter values that are less than four.",
+      "explanation": "The body runs for 0, 1, 2 and 3. The test fails at 4."
+    },
+    {
+      "id": 321,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What is the last number this loop prints?",
+      "code": "for (let i = 1; i < 6; i++) {\n  console.log(i);\n}",
+      "choices": [
+        "5",
+        "6",
+        "4",
+        "1"
+      ],
+      "correctIndex": 0,
+      "hint": "Find the largest counter value below the limit.",
+      "explanation": "The counter reaches 6 only after 5 has been printed. The next test fails."
+    },
+    {
+      "id": 322,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "Which loop header repeats the body exactly ten times?",
+      "code": "",
+      "choices": [
+        "for (let i = 0; i < 11; i++)",
+        "for (let i = 0; i < 9; i++)",
+        "for (let i = 0; i < 10; i++)",
+        "for (let i = 0; i < 12; i++)"
+      ],
+      "correctIndex": 2,
+      "hint": "The first iteration uses zero.",
+      "explanation": "The ten counter values run from zero through nine."
+    },
+    {
+      "id": 323,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does break do in a single JavaScript loop?",
+      "code": "",
+      "choices": [
+        "Terminates the entire application",
+        "Skips only the current iteration",
+        "Restarts the counter from zero",
+        "Exits the loop immediately"
+      ],
+      "correctIndex": 3,
+      "hint": "Consider where execution resumes after the statement.",
+      "explanation": "Execution continues with the first statement after the loop."
+    },
+    {
+      "id": 324,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does continue do in a counting loop?",
+      "code": "",
+      "choices": [
+        "Repeats the same iteration without updating the counter",
+        "Leaves the loop permanently",
+        "Skips the rest of this iteration",
+        "Resets the counter to its initial value"
+      ],
+      "correctIndex": 2,
+      "hint": "The loop can still perform further iterations.",
+      "explanation": "Execution proceeds to the loop update and then the next condition check."
+    },
+    {
+      "id": 325,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Print the numbers 1 through 5 exactly once.",
+      "code": "for (let i = 1; i < ___; i++) {\n  console.log(i);\n}",
+      "choices": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ],
+      "correctIndex": 1,
+      "hint": "The upper bound is excluded.",
+      "explanation": "The last counter below 6 is 5. A bound of 5 would stop one iteration early."
+    },
+    {
+      "id": 326,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Run this loop exactly three times.",
+      "code": "let i = 0;\nwhile (i ___ 3) {\n  console.log(i);\n  i++;\n}",
+      "choices": [
+        "===",
+        "<=",
+        ">",
+        "<"
+      ],
+      "correctIndex": 3,
+      "hint": "The counter starts at zero.",
+      "explanation": "The counter values below 3 are 0, 1 and 2."
+    },
+    {
+      "id": 327,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Count down from 3 to 1 in steps of one.",
+      "code": "let n = 3;\nwhile (n > 0) {\n  console.log(n);\n  ___\n}",
+      "choices": [
+        "n = 0;",
+        "n -= 2;",
+        "n -= 3;",
+        "n--;"
+      ],
+      "correctIndex": 3,
+      "hint": "Each iteration must move one step closer to zero.",
+      "explanation": "The decrement operator removes one after each output. The condition becomes false at zero."
+    },
+    {
+      "id": 328,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Count down from 8 to 2 in steps of two.",
+      "code": "for (let i = 8; i > 0; i -= ___) {\n  console.log(i);\n}",
+      "choices": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "correctIndex": 2,
+      "hint": "The update already contains subtraction.",
+      "explanation": "Subtracting 2 gives 8, 6, 4 and 2 before the counter reaches zero."
+    },
+    {
+      "id": 333,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "for (let i = 0; i < 3; i++) {\n  console.log(\"Round \" + i);\n}",
+      "choices": [
+        "Round 1 Round 2 Round 3",
+        "Round 0 Round 1 Round 2",
+        "0 1 2",
+        "Round 0 Round 1"
+      ],
+      "correctIndex": 1,
+      "hint": "Track the starting counter and the exclusive limit.",
+      "explanation": "The label precedes each of the three counter values, starting with zero."
+    },
+    {
+      "id": 334,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let total = 0;\nfor (let i = 1; i < 4; i++) {\n  total += 2 * i;\n}\nconsole.log(total);",
+      "choices": [
+        "6",
+        "12",
+        "8",
+        "20"
+      ],
+      "correctIndex": 1,
+      "hint": "Write down the amount added on each iteration.",
+      "explanation": "The loop adds 2, 4 and 6 to the initial zero."
+    },
+    {
+      "id": 335,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "for (let i = 1; i < 6; i++) {\n  if (i === 3) continue;\n  console.log(i);\n}",
+      "choices": [
+        "1 2 3 4 5",
+        "1 2",
+        "1 2 4 5",
+        "3 4 5"
+      ],
+      "correctIndex": 2,
+      "hint": "Check whether continue runs before or after the output.",
+      "explanation": "Only the iteration for 3 skips its output. The loop resumes at 4."
+    },
+    {
+      "id": 336,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "for (let i = 1; i < 6; i++) {\n  if (i === 4) break;\n  console.log(i);\n}",
+      "choices": [
+        "1 2 3",
+        "1 2 3 4",
+        "1 2 3 5",
+        "4 5"
+      ],
+      "correctIndex": 0,
+      "hint": "Check whether break runs before or after the output.",
+      "explanation": "The loop ends before 4 is printed. The last output is 3."
+    },
+    {
+      "id": 337,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "for (let i = 1; i < 3; i++) {\n  for (let j = 1; j < 4; j++) {\n    console.log(i * j);\n  }\n}",
+      "choices": [
+        "2 4 6",
+        "1 2 3 4 5 6",
+        "1 2 2 4 3 6",
+        "1 2 3 2 4 6"
+      ],
+      "correctIndex": 3,
+      "hint": "Complete the inner loop for one outer value at a time.",
+      "explanation": "The first pass multiplies 1, 2 and 3 by one. The second multiplies them by two."
+    },
+    {
+      "id": 338,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Why does this JavaScript loop never finish?",
+      "code": "let count = 1;\nwhile (count < 4) {\n  console.log(count);\n}",
+      "choices": [
+        "Output resets the counter to zero",
+        "The condition starts false",
+        "The counter never changes",
+        "The loop lacks an else branch"
+      ],
+      "correctIndex": 2,
+      "hint": "Look for an update between the braces.",
+      "explanation": "The counter stays at 1, which is always below 4. Incrementing it after the output would let the loop finish."
+    },
+    {
+      "id": 339,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Which condition includes the missing final value 5?",
+      "code": "for (let i = 1; i < 5; i++) {\n  console.log(i);\n}",
+      "choices": [
+        "i < 4",
+        "i <= 5",
+        "i <= 6",
+        "i === 5"
+      ],
+      "correctIndex": 1,
+      "hint": "Decide whether the limit should be included.",
+      "explanation": "The inclusive comparison allows the iteration for 5 and stops at 6."
+    },
+    {
+      "id": 340,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Replace the assignment in the loop to accumulate a total of 6.",
+      "code": "let total = 0;\nfor (let i = 1; i < 4; i++) {\n  total = 0 + i;\n}\nconsole.log(total);",
+      "choices": [
+        "total += i;",
+        "total = i;",
+        "total += 1;",
+        "total *= i;"
+      ],
+      "correctIndex": 0,
+      "hint": "Use the previous total on every iteration.",
+      "explanation": "Starting from zero inside the loop discards earlier terms. Compound addition retains all three terms."
+    },
+    {
+      "id": 404,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Send the doubled value back to the caller.",
+      "code": "function twice(x) {\n  ___ x * 2;\n}\nconsole.log(twice(4));",
+      "choices": [
+        "throw",
+        "break",
+        "continue",
+        "return"
+      ],
+      "correctIndex": 3,
+      "hint": "Choose the keyword that supplies the result of a function call.",
+      "explanation": "return ends the call and provides the product to the output statement."
+    },
+    {
+      "id": 405,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Declare both parameters so that add(3, 5) returns 8.",
+      "code": "function add(___) {\n  return a + b;\n}\nconsole.log(add(3, 5));",
+      "choices": [
+        "a, b",
+        "a; b",
+        "a + b",
+        "a b"
+      ],
+      "correctIndex": 0,
+      "hint": "Each operand needs a separate name in the parameter list.",
+      "explanation": "A comma separates the two parameters. The first receives 3 and the second receives 5."
+    },
+    {
+      "id": 409,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "function greet(player = \"Eden\") {\n  return \"Hello, \" + player;\n}\nconsole.log(greet());",
+      "choices": [
+        "Eden",
+        "Hello, undefined",
+        "Hello, player",
+        "Hello, Eden"
+      ],
+      "correctIndex": 3,
+      "hint": "Check whether the caller provides a player name.",
+      "explanation": "With no argument, the default value Eden supplies the name."
+    },
+    {
+      "id": 410,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let points = 100;\nfunction reset() {\n  let points = 0;\n}\nreset();\nconsole.log(points);",
+      "choices": [
+        "100 0",
+        "0",
+        "100",
+        "No output"
+      ],
+      "correctIndex": 2,
+      "hint": "Identify which variable belongs to the function.",
+      "explanation": "The inner let declaration creates a separate local variable. The outer points still holds 100."
+    },
+    {
+      "id": 413,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "How many characters are in this JavaScript string?",
+      "code": "let word = \"Eden\";\nconsole.log(word.length);",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correctIndex": 1,
+      "hint": "Count the letters between the quotation marks.",
+      "explanation": "The length property counts four code units for these four letters."
+    },
+    {
+      "id": 414,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What is the result of this JavaScript conversion?",
+      "code": "let word = \"Eden\";\nconsole.log(word.toUpperCase());",
+      "choices": [
+        "E D E N",
+        "Eden",
+        "eden",
+        "EDEN"
+      ],
+      "correctIndex": 3,
+      "hint": "Check the direction of the case conversion.",
+      "explanation": "The uppercase conversion changes d, e and n and leaves the capital E unchanged."
+    },
+    {
+      "id": 415,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Select the first character of the word.",
+      "code": "let word = \"Eden\";\nconsole.log(word[___]);",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0,
+      "hint": "Indexing starts one position below one.",
+      "explanation": "Index zero selects E. Index one selects d."
+    },
+    {
+      "id": 416,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Remove spaces from both ends to print [Mia].",
+      "code": "let word = \"  Mia  \";\nconsole.log(\"[\" + word.___() + \"]\");",
+      "choices": [
+        "trim",
+        "trimStart",
+        "trimEnd",
+        "slice"
+      ],
+      "correctIndex": 0,
+      "hint": "A one-sided operation will leave a gap next to one bracket.",
+      "explanation": "trim removes leading and trailing whitespace and preserves the letters in the middle."
+    },
+    {
+      "id": 417,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Change the output to I like dogs.",
+      "code": "let text = \"I like cats\";\nconsole.log(text.___(\"cats\", \"dogs\"));",
+      "choices": [
+        "concat",
+        "slice",
+        "replace",
+        "split"
+      ],
+      "correctIndex": 2,
+      "hint": "The search term comes before its replacement.",
+      "explanation": "replace returns a new string with dogs in place of cats."
+    },
+    {
+      "id": 421,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Which replacement produces Bat without assigning to a string index?",
+      "code": "\"use strict\";\nlet word = \"Cat\";\nword[0] = \"B\";\nconsole.log(word);",
+      "choices": [
+        "word.replace(\"C\", \"B\");",
+        "word = \"B\" + word.slice(1);",
+        "word = word + \"B\";",
+        "word = \"B\" + word.slice(2);"
+      ],
+      "correctIndex": 1,
+      "hint": "Strings are immutable. Build a new value from B and the remaining letters.",
+      "explanation": "The indexed assignment is invalid. The new string starts with B and keeps the suffix \"at\"."
+    },
+    {
+      "id": 422,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Which index replaces 4 to print the last letter?",
+      "code": "let word = \"Eden\";\nconsole.log(word[4]);",
+      "choices": [
+        "3",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 0,
+      "hint": "Subtract one from the number of letters.",
+      "explanation": "The valid positions in Eden run from zero through three. Position four is past the end."
+    },
+    {
+      "id": 426,
+      "region": 3,
+      "topic": "collections",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Append 30 to the end of the array.",
+      "code": "let a = [10, 20];\na.___(30);\nconsole.log(a.join(\",\"));",
+      "choices": [
+        "shift",
+        "unshift",
+        "pop",
+        "push"
+      ],
+      "correctIndex": 3,
+      "hint": "The first two elements must keep their positions.",
+      "explanation": "push appends an element. unshift would place it at the front."
+    },
+    {
+      "id": 431,
+      "region": 3,
+      "topic": "collections",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "const team = [\"Mia\"];\nteam.push(\"Leo\");\nteam.shift();\nteam.push(\"Ana\");\nconsole.log(team.join(\", \"));",
+      "choices": [
+        "Mia, Leo, Ana",
+        "Leo, Ana",
+        "Mia, Ana",
+        "Ana, Leo"
+      ],
+      "correctIndex": 1,
+      "hint": "Track which end shift removes.",
+      "explanation": "shift removes Mia from the front. Ana then follows Leo."
+    },
+    {
+      "id": 432,
+      "region": 3,
+      "topic": "collections",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let team = [\"Mia\", \"Leo\", \"Ana\"];\nfor (let i = 0; i < team.length; i++) {\n  console.log(i, team[i]);\n}",
+      "choices": [
+        "Mia 0 Leo 1 Ana 2",
+        "1 Mia 2 Leo 3 Ana",
+        "0 Mia 1 Leo 2 Ana",
+        "0 Mia 1 Leo"
+      ],
+      "correctIndex": 2,
+      "hint": "Pair each counter value with the item at that index.",
+      "explanation": "The loop visits indices 0, 1 and 2 in order and prints each index before its name."
+    },
+    {
+      "id": 433,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Professional",
+      "type": "OrderLines",
+      "text": "Arrange the lines to set the level, test it and print Strong inside the branch.",
+      "code": "",
+      "lines": [
+        "let level = 7;",
+        "  console.log(\"Strong\");",
+        "if (level > 5)"
+      ],
+      "correctOrder": [
+        0,
+        2,
+        1
+      ],
+      "hint": "The condition reads a variable that must already have a value.",
+      "explanation": "The assignment precedes the test. The next statement prints Strong only when the level exceeds five."
+    },
+    {
+      "id": 434,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Professional",
+      "type": "OrderLines",
+      "text": "Arrange the lines to define a greeting function first, call it and print Hello.",
+      "code": "",
+      "lines": [
+        "};",
+        "console.log(message);",
+        "const greet = () => {",
+        "let message = greet();",
+        "  return \"Hello\";"
+      ],
+      "correctOrder": [
+        2,
+        4,
+        0,
+        3,
+        1
+      ],
+      "hint": "Finish the function expression before using its result.",
+      "explanation": "The function returns Hello. The call stores that string for the final output."
+    },
+    {
+      "id": 435,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to fill an empty array in a loop and print 0,1 after the loop.",
+      "code": "",
+      "lines": [
+        "}",
+        "  a.push(i);",
+        "console.log(a.join(\",\"));",
+        "let a = [];",
+        "for (let i = 0; i < 2; i++) {"
+      ],
+      "correctOrder": [
+        3,
+        4,
+        1,
+        0,
+        2
+      ],
+      "hint": "Create the array before the loop and append inside the braces.",
+      "explanation": "The loop adds the two counter values in order. Joining the finished array places a comma between them."
+    },
+    {
+      "id": 436,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to use the supplied player name to print Hello, Eden.",
+      "code": "",
+      "lines": [
+        "console.log(message);",
+        "let player = \"Eden\";",
+        "let message = \"Hello, \" + player;"
+      ],
+      "correctOrder": [
+        1,
+        2,
+        0
+      ],
+      "hint": "Follow the dependency from the name to the message.",
+      "explanation": "The program needs the player name to construct the greeting and then needs the greeting to print it."
+    },
+    {
+      "id": 437,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to initialise the sum, add each value in the loop and print 7 afterwards.",
+      "code": "",
+      "lines": [
+        "for (const n of [3, 4]) {",
+        "let sum = 0;",
+        "console.log(sum);",
+        "  sum += n;",
+        "}"
+      ],
+      "correctOrder": [
+        1,
+        0,
+        3,
+        4,
+        2
+      ],
+      "hint": "Initialise once outside the loop.",
+      "explanation": "The loop adds 3 and then 4. The output belongs after the closing brace."
+    },
+    {
+      "id": 438,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to define the function first, double 5 and print the stored result.",
+      "code": "",
+      "lines": [
+        "  return n * 2;",
+        "function twice(n) {",
+        "}",
+        "console.log(result);",
+        "let result = twice(5);"
+      ],
+      "correctOrder": [
+        1,
+        0,
+        2,
+        4,
+        3
+      ],
+      "hint": "The return statement belongs inside the function.",
+      "explanation": "The function doubles its parameter. The call supplies 5 and stores 10 for the output."
+    },
+    {
+      "id": 439,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to sort the numbers in ascending order and print the smallest.",
+      "code": "",
+      "lines": [
+        "console.log(a[0]);",
+        "a.sort((a, b) => a - b);",
+        "let a = [5, 2, 10];"
+      ],
+      "correctOrder": [
+        2,
+        1,
+        0
+      ],
+      "hint": "Read the first element after changing the array order.",
+      "explanation": "The comparison function orders numbers by value, giving 2, 5 and 10."
+    },
+    {
+      "id": 440,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to count up to 3 and print only the final counter.",
+      "code": "",
+      "lines": [
+        "let count = 0;",
+        "console.log(count);",
+        "}",
+        "while (count < 3) {",
+        "  count++;"
+      ],
+      "correctOrder": [
+        0,
+        3,
+        4,
+        2,
+        1
+      ],
+      "hint": "The loop must update its own condition.",
+      "explanation": "The counter rises from 0 to 3 inside the braces. The program prints once after the test fails."
+    },
+    {
+      "id": 501,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "How are a JavaScript class and an instance related?",
+      "code": "",
+      "choices": [
+        "An instance defines every class in the current program",
+        "A class is a single value stored inside each instance",
+        "A class defines the structure of its instances",
+        "A class can produce only one instance during a run"
+      ],
+      "correctIndex": 2,
+      "hint": "Imagine two players with different scores and the same actions.",
+      "explanation": "A class defines shared behaviour. Each new instance can keep its own state."
+    },
+    {
+      "id": 502,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "When does the constructor method run?",
+      "code": "",
+      "choices": [
+        "When new creates an instance",
+        "Whenever a field is read",
+        "Only after the last method call",
+        "Once when the source file is saved"
+      ],
+      "correctIndex": 0,
+      "hint": "Consider when the starting state of a new player is needed.",
+      "explanation": "The constructor method initialises an instance as part of its creation with new."
+    },
+    {
+      "id": 503,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "In an ordinary instance method call, what does the expression this refer to?",
+      "code": "",
+      "choices": [
+        "The object receiving the call",
+        "The first argument passed to the method",
+        "The class of the last object created",
+        "The value returned by the method"
+      ],
+      "correctIndex": 0,
+      "hint": "Look at the object through which the method is called.",
+      "explanation": "this lets a method read and update the fields of the receiving object."
+    },
+    {
+      "id": 504,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Create a new Gate instance.",
+      "code": "class Gate {}\nlet gate = ___ Gate();\nconsole.log((gate instanceof Gate) ? \"true\" : \"false\");",
+      "choices": [
+        "make",
+        "new",
+        "class",
+        "create"
+      ],
+      "correctIndex": 1,
+      "hint": "The keyword goes before the class name.",
+      "explanation": "new constructs an instance of Gate, so the instanceof check succeeds."
+    },
+    {
+      "id": 505,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Store the constructor argument in the instance field.",
+      "code": "class Player {\n  label = \"\";\n  constructor(label) { ___ = label; }\n}\nconst p = new Player(\"Mia\");\nconsole.log(p.label);",
+      "choices": [
+        "title",
+        "label",
+        "this.title",
+        "this.label"
+      ],
+      "correctIndex": 3,
+      "hint": "Distinguish the field from the parameter with the same name.",
+      "explanation": "this.label belongs to the object. The parameter supplies its initial value."
+    },
+    {
+      "id": 506,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Call the ring method on the bell.",
+      "code": "class Bell {\n  ring() { return \"Ding\"; }\n}\nconst bell = new Bell();\nconsole.log(bell___ring());",
+      "choices": [
+        ":",
+        "::",
+        ".",
+        "=>"
+      ],
+      "correctIndex": 2,
+      "hint": "Use the instance member access operator.",
+      "explanation": "JavaScript uses . to access a method on an object."
+    },
+    {
+      "id": 507,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Which design keeps the name, score and level of each JavaScript player together?",
+      "code": "",
+      "choices": [
+        "One class per property with no link between the classes",
+        "One global score shared by every player",
+        "Three arrays that must always be reordered together",
+        "A Player class with three instance fields"
+      ],
+      "correctIndex": 3,
+      "hint": "Each player needs independent values that travel together.",
+      "explanation": "One Player instance groups the three related values. Each additional player gets a separate instance."
+    },
+    {
+      "id": 508,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "class Hero {\n  label = \"\";\n  hp = 0;\n  constructor(label, hp) { this.label = label; this.hp = hp; }\n  title() { return this.label; }\n}\nconst p = new Hero(\"Rook\", 30);\nconsole.log(p.title());",
+      "choices": [
+        "30",
+        "Rook",
+        "Rook 30",
+        "Hero"
+      ],
+      "correctIndex": 1,
+      "hint": "Check which of the two fields the method returns.",
+      "explanation": "The constructor stores both values. The title method returns only the label Rook."
+    },
+    {
+      "id": 509,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "class Counter {\n  value = 0;\n  add() { this.value++; }\n}\nconst p = new Counter();\np.add();\np.add();\nconsole.log(p.value);",
+      "choices": [
+        "3",
+        "1",
+        "0",
+        "2"
+      ],
+      "correctIndex": 3,
+      "hint": "Each call acts on the same instance.",
+      "explanation": "The counter starts at zero and each of the two calls adds one."
+    },
+    {
+      "id": 510,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "class Token {\n  value = 1;\n}\nconst a = new Token();\nconst b = new Token();\na.value = 5;\nconsole.log(a.value, b.value);",
+      "choices": [
+        "1 5",
+        "5 5",
+        "5 1",
+        "1 1"
+      ],
+      "correctIndex": 2,
+      "hint": "Count the separate uses of new.",
+      "explanation": "Each new Token starts at 1. Only the first object receives the assignment."
+    },
+    {
+      "id": 513,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to define the class first, create a player and display Rook.",
+      "code": "",
+      "lines": [
+        "  label = \"\";",
+        "class Player {",
+        "const p = new Player(\"Rook\");",
+        "  constructor(label) { this.label = label; }",
+        "console.log(p.label);",
+        "}"
+      ],
+      "correctOrder": [
+        1,
+        0,
+        3,
+        5,
+        2,
+        4
+      ],
+      "hint": "The field declaration belongs before the constructor in this exercise.",
+      "explanation": "The constructor stores the supplied name. The output then reads that field from the new player."
+    },
+    {
+      "id": 514,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to define the gate first, open it and display true.",
+      "code": "",
+      "lines": [
+        "}",
+        "  opened = false;",
+        "p.unlock();",
+        "const p = new Gate();",
+        "console.log((p.opened) ? \"true\" : \"false\");",
+        "class Gate {",
+        "  unlock() { this.opened = true; }"
+      ],
+      "correctOrder": [
+        5,
+        1,
+        6,
+        0,
+        3,
+        2,
+        4
+      ],
+      "hint": "Place the field before the method, then create the object.",
+      "explanation": "The new gate starts closed. Calling unlock changes its state before the final test."
+    },
+    {
+      "id": 515,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does inheritance allow a JavaScript class to do?",
+      "code": "",
+      "choices": [
+        "Copy the current values of an unrelated instance",
+        "Reuse behaviour from a parent class",
+        "Share every instance field with every other object",
+        "Remove all methods from its parent"
+      ],
+      "correctIndex": 1,
+      "hint": "Think of several kinds of animal that can all eat.",
+      "explanation": "A subclass can reuse accessible methods from its parent and add specialised behaviour."
+    },
+    {
+      "id": 516,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "Which class is the parent in class Dog extends Animal {}?",
+      "code": "",
+      "choices": [
+        "Animal",
+        "Dog",
+        "Both classes",
+        "Neither class"
+      ],
+      "correctIndex": 0,
+      "hint": "Look at the class named after extends.",
+      "explanation": "Dog is the subclass. Animal supplies the inherited behaviour."
+    },
+    {
+      "id": 517,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What can super do inside a subclass?",
+      "code": "",
+      "choices": [
+        "Remove the inherited methods from an object",
+        "Create an unrelated class definition",
+        "Make all fields private automatically",
+        "Invoke a parent implementation"
+      ],
+      "correctIndex": 3,
+      "hint": "A subclass can extend an existing method while retaining its original work.",
+      "explanation": "super provides access to a parent constructor or method from the subclass."
+    },
+    {
+      "id": 518,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Which relationship is best represented by a field holding another object?",
+      "code": "",
+      "choices": [
+        "A dog is an animal",
+        "A car has an engine",
+        "A square is a rectangle",
+        "A student is a person"
+      ],
+      "correctIndex": 1,
+      "hint": "Decide whether the second object is a component of the first.",
+      "explanation": "An engine is a component of a car. A field can hold the engine instance."
+    },
+    {
+      "id": 519,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Make Dog inherit the sound method of Animal.",
+      "code": "class Animal {\n  sound() { return \"Quiet\"; }\n}\nclass Dog ___ Animal {}\nconsole.log((new Dog()).sound());",
+      "choices": [
+        "implements",
+        "inherits",
+        "extends",
+        "from"
+      ],
+      "correctIndex": 2,
+      "hint": "Use the keyword for a subclass of an existing class.",
+      "explanation": "extends establishes the parent relationship. Dog can then use the inherited sound method."
+    },
+    {
+      "id": 520,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Pass the name to the parent constructor.",
+      "code": "class Animal {\n  label = \"\";\n  constructor(label) { this.label = label; }\n}\nclass Dog extends Animal {\n  constructor(label) { ___; }\n}\nconst p = new Dog(\"Rex\");\nconsole.log(p.label);",
+      "choices": [
+        "super(\"\")",
+        "super(\"Dog\")",
+        "super(label)",
+        "Animal(label)"
+      ],
+      "correctIndex": 2,
+      "hint": "Use the argument that the Dog constructor received.",
+      "explanation": "super(label) forwards the supplied name to Animal, which stores it in the label field."
+    },
+    {
+      "id": 521,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "CorrectModule",
+      "text": "Which method overrides sound so that a Dog returns Woof?",
+      "code": "class Animal {\n  sound() { return \"Quiet\"; }\n}\nclass Dog extends Animal { /* method here */ }",
+      "choices": [
+        "sound() { return \"Woof\"; }",
+        "bark() { return \"Woof\"; }",
+        "sounds() { return \"Woof\"; }",
+        "sound() { return \"Quiet\"; }"
+      ],
+      "correctIndex": 0,
+      "hint": "Match the parent method name and examine the returned string.",
+      "explanation": "The method named sound replaces the inherited implementation on Dog. A method named bark would be a separate method."
+    },
+    {
+      "id": 522,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "class Animal {\n  sound() { return \"Quiet\"; }\n}\nclass Dog extends Animal {}\nconsole.log((new Dog()).sound());",
+      "choices": [
+        "Woof",
+        "Quiet",
+        "Dog",
+        "No output"
+      ],
+      "correctIndex": 1,
+      "hint": "Look for a sound method declared directly in Dog.",
+      "explanation": "Dog inherits sound unchanged, so the parent implementation returns Quiet."
+    },
+    {
+      "id": 523,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "class Animal {\n  sound() { return \"Quiet\"; }\n}\nclass Dog extends Animal {\n  sound() { return \"Woof\"; }\n}\nconsole.log((new Dog()).sound(), (new Animal()).sound());",
+      "choices": [
+        "Quiet Quiet",
+        "Quiet Woof",
+        "Woof Woof",
+        "Woof Quiet"
+      ],
+      "correctIndex": 3,
+      "hint": "Check the receiver of each call.",
+      "explanation": "Dog supplies its own sound. A separate Animal still uses the parent method."
+    },
+    {
+      "id": 524,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "class Animal {\n  sound() { return \"Quiet\"; }\n}\nclass Dog extends Animal {\n  sound() { return \"Woof\"; }\n}\nclass Cat extends Animal {\n  sound() { return \"Meow\"; }\n}\nfor (const pet of [new Dog(), new Cat(), new Animal()]) {\n  console.log(pet.sound());\n}",
+      "choices": [
+        "Woof Meow Quiet",
+        "Quiet Quiet Quiet",
+        "Meow Woof Quiet",
+        "Woof Meow"
+      ],
+      "correctIndex": 0,
+      "hint": "Follow the array in order and use each actual object.",
+      "explanation": "Method dispatch selects the Dog version, the Cat version and finally the Animal version."
+    },
+    {
+      "id": 525,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Which method name replaces sounds so that the call prints Woof?",
+      "code": "class Animal {\n  sound() { return \"Quiet\"; }\n}\nclass Dog extends Animal {\n  sounds() { return \"Woof\"; }\n}\nconsole.log((new Dog()).sound());",
+      "choices": [
+        "bark",
+        "sound",
+        "speak",
+        "voice"
+      ],
+      "correctIndex": 1,
+      "hint": "Compare the declaration with the method that is called.",
+      "explanation": "The extra s creates a separate method. Using sound overrides the parent method."
+    },
+    {
+      "id": 526,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the placeholder statement so that the parent initialises the label to Rex.",
+      "code": "class Animal {\n  label = \"\";\n  constructor(label) { this.label = label; }\n}\nclass Dog extends Animal {\n  constructor(label) { /* missing call */; }\n}\nconst p = new Dog(\"Rex\");\nconsole.log(p.label);",
+      "choices": [
+        "super(\"\")",
+        "super(\"Animal\")",
+        "super(label)",
+        "this.label = \"Dog\""
+      ],
+      "correctIndex": 2,
+      "hint": "The child constructor must pass its argument to the parent.",
+      "explanation": "The derived constructor must call super before using this. Forwarding label preserves Rex."
+    },
+    {
+      "id": 527,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Which design demonstrates encapsulation in JavaScript?",
+      "code": "",
+      "choices": [
+        "An array of balances with unrestricted writes",
+        "A global balance that every file can overwrite",
+        "A separate public copy of the balance in each screen",
+        "A private balance with a checked deposit method"
+      ],
+      "correctIndex": 3,
+      "hint": "Look for a single place that enforces valid changes.",
+      "explanation": "A private balance and a public method keep validation with the state it protects."
+    },
+    {
+      "id": 528,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does the declaration #points = 0; restrict?",
+      "code": "",
+      "choices": [
+        "The initial value of every other field",
+        "How many instances the class can create",
+        "The number of times a method can read the field",
+        "Direct access from outside the class"
+      ],
+      "correctIndex": 3,
+      "hint": "Think about which code can name the field directly.",
+      "explanation": "The # prefix makes the field private to the declaring class."
+    },
+    {
+      "id": 529,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Why offer a getter for a private score?",
+      "code": "",
+      "choices": [
+        "Allow reading without granting direct writes",
+        "Make a separate public copy for every method",
+        "Remove the need to initialise a score",
+        "Give every caller permission to replace the score"
+      ],
+      "correctIndex": 0,
+      "hint": "Separate permission to read from permission to change.",
+      "explanation": "A getter exposes a result while the class retains control over changes to its stored value."
+    },
+    {
+      "id": 530,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Complete the private field declaration so that getScore can read it.",
+      "code": "class Player {\n  ___points = 5;\n  getScore() { return this.#points; }\n}\nconst p = new Player();\nconsole.log(p.getScore());",
+      "choices": [
+        "@",
+        "#",
+        "%",
+        "&"
+      ],
+      "correctIndex": 1,
+      "hint": "Match the access syntax used by the getter.",
+      "explanation": "The # prefix declares a private field that the method can access as this.#points."
+    },
+    {
+      "id": 531,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Reject negative scores while allowing zero and positive scores.",
+      "code": "class Player {\n  #points = 5;\n  getScore() { return this.#points; }\n  setScore(n) { if (n ___ 0) return; this.#points = n; }\n}\nconst p = new Player();\np.setScore(-2);\nconsole.log(p.getScore());",
+      "choices": [
+        "===",
+        ">",
+        "<",
+        ">="
+      ],
+      "correctIndex": 2,
+      "hint": "Return before assignment only when the new score is below zero.",
+      "explanation": "The guard exits for a negative argument. The original score of 5 remains intact."
+    },
+    {
+      "id": 532,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Call the getter to print the stored score.",
+      "code": "class Player {\n  #points = 5;\n  getScore() { return this.#points; }\n}\nconst p = new Player();\nconsole.log(p.___);",
+      "choices": [
+        "getScore()",
+        "readScore()",
+        "points()",
+        "getScore(, )"
+      ],
+      "correctIndex": 0,
+      "hint": "Use the exact method name and an empty argument list.",
+      "explanation": "Calling getScore() returns the private field through a public method."
+    },
+    {
+      "id": 533,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "CorrectModule",
+      "text": "Which import gives a Node.js class the EventEmitter base class?",
+      "code": "",
+      "choices": [
+        "import { EventEmitter } from \"node:util\";",
+        "import { EventEmitter } from \"node:path\";",
+        "import { EventEmitter } from \"node:events\";",
+        "import { EventEmitter } from \"node:buffer\";"
+      ],
+      "correctIndex": 2,
+      "hint": "Match the requested feature to the exact imported name or type.",
+      "explanation": "The node:events module exports EventEmitter. A class can extend it to emit and receive events."
+    },
+    {
+      "id": 534,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Which JavaScript field suits an ordered inventory that can grow?",
+      "code": "",
+      "choices": [
+        "A fixed field for each of three possible items",
+        "items = [];",
+        "A single integer equal to the number of items",
+        "One Boolean field indicating whether the bag is full"
+      ],
+      "correctIndex": 1,
+      "hint": "The player must be able to retain the names in their original order.",
+      "explanation": "An array preserves the order of item names and can accept additional entries."
+    },
+    {
+      "id": 535,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "How should each bag receive an independent inventory?",
+      "code": "",
+      "choices": [
+        "Store every item in one shared class property",
+        "Use one static array for every instance of Bag",
+        "Return the same global array from every constructor",
+        "Initialise an instance field with a fresh array"
+      ],
+      "correctIndex": 3,
+      "hint": "Two bags must be able to contain different items.",
+      "explanation": "Initialising the field for each new instance gives each bag its own inventory."
+    },
+    {
+      "id": 536,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Where should a class keep a single count of all instances created?",
+      "code": "",
+      "choices": [
+        "A local counter initialised to zero on every call",
+        "A static field incremented by the constructor",
+        "An instance field reset whenever a new object is made",
+        "A parameter discarded at the end of each constructor"
+      ],
+      "correctIndex": 1,
+      "hint": "The count must be shared across instances.",
+      "explanation": "A static field belongs to the class. Each construction can add one to that shared count."
+    },
+    {
+      "id": 537,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What happens when this JavaScript program is checked or run?",
+      "code": "class Player {\n  #points = 5;\n}\nconst p = new Player();\nconsole.log(p.#points);",
+      "choices": [
+        "A syntax error",
+        "5",
+        "0",
+        "undefined"
+      ],
+      "correctIndex": 0,
+      "hint": "Check where the field is accessed.",
+      "explanation": "A private name such as #points cannot be used outside its declaring class body."
+    },
+    {
+      "id": 538,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "class Player {\n  #points = 5;\n  getScore() { return this.#points; }\n  setScore(n) { this.#points = n < 0 ? 0 : n; }\n}\nconst p = new Player();\np.setScore(-8);\nconsole.log(p.getScore());",
+      "choices": [
+        "8",
+        "-8",
+        "5",
+        "0"
+      ],
+      "correctIndex": 3,
+      "hint": "Evaluate the conditional expression in the setter.",
+      "explanation": "The setter stores zero for a negative argument. The getter returns that updated value."
+    },
+    {
+      "id": 539,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "How can this JavaScript class prevent callers from assigning negative points directly?",
+      "code": "class Player {\n  points = 0;\n}\nconst p = new Player();\np.points = -9;\nconsole.log(p.points);",
+      "choices": [
+        "Set the initial value to a larger positive number",
+        "Rename the public field and keep direct writes",
+        "Make the field private and validate updates",
+        "Print a warning only when the value is read"
+      ],
+      "correctIndex": 2,
+      "hint": "Look for the line that bypasses the rules of the class.",
+      "explanation": "An accessible field permits the assignment of -9. A private field with a checked method can reject it."
+    },
+    {
+      "id": 540,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the setter body to ignore negative inputs and keep the previous score.",
+      "code": "class Player {\n  #points = 5;\n  getScore() { return this.#points; }\n  setScore(n) { this.#points = n; }\n}\nconst p = new Player();\np.setScore(-3);\nconsole.log(p.getScore());",
+      "choices": [
+        "if (n >= 0) this.#points = n;",
+        "if (n < 0) this.#points = n;",
+        "if (n !== 0) this.#points = n;",
+        "this.#points = n;"
+      ],
+      "correctIndex": 0,
+      "hint": "Guard the assignment so that only nonnegative values reach it.",
+      "explanation": "The original method accepts every argument. Testing for zero or more keeps the stored score at 5 when the input is negative."
+    },
+    {
+      "id": 601,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "A bubble sort compares three items in two passes. The second pass omits the last item. How many adjacent comparisons occur in total?",
+      "code": "",
+      "choices": [
+        "3",
+        "2",
+        "4",
+        "6"
+      ],
+      "correctIndex": 0,
+      "hint": "Count adjacent pairs in each unsorted section.",
+      "explanation": "The first pass compares two pairs. The second compares one more pair."
+    },
+    {
+      "id": 602,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "Which sequence results from sorting these numbers in descending order?",
+      "code": "let a = [4, 1, 9];\na.sort((a, b) => b - a);\nconsole.log(a.join(\",\"));",
+      "choices": [
+        "4,9,1",
+        "1,4,9",
+        "9,4,1",
+        "9,1,4"
+      ],
+      "correctIndex": 2,
+      "hint": "Read the largest number first.",
+      "explanation": "The descending comparison places 9 before 4 and 4 before 1."
+    },
+    {
+      "id": 603,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Sort the array numerically in ascending order.",
+      "code": "let a = [5, 2, 10];\na.___((a, b) => a - b);\nconsole.log(a.join(\",\"));",
+      "choices": [
+        "map",
+        "reverse",
+        "slice",
+        "sort"
+      ],
+      "correctIndex": 3,
+      "hint": "Use the operation that rearranges the original values from smallest to largest.",
+      "explanation": "sort uses the supplied numeric comparator. The default order compares string representations and would place 10 before 2."
+    },
+    {
+      "id": 604,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Swap adjacent values only when the left value is larger.",
+      "code": "let a = [4, 1, 3];\nfor (let i = 0; i < a.length - 1; i++) {\n  if (a[i] ___ a[i + 1]) {\n    [a[i], a[i + 1]] = [a[i + 1], a[i]];\n  }\n}\nconsole.log(a.join(\",\"));",
+      "choices": [
+        "<",
+        ">",
+        "===",
+        "<="
+      ],
+      "correctIndex": 1,
+      "hint": "A pair in ascending order must stay in place.",
+      "explanation": "Each larger left value moves one position right. The value 4 moves twice."
+    },
+    {
+      "id": 605,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "CorrectLoop",
+      "text": "Which header visits every adjacent pair once from left to right?",
+      "code": "let a = [4, 1, 3, 2];\n/* loop header */ {\n  if (a[i] > a[i + 1]) {\n    [a[i], a[i + 1]] = [a[i + 1], a[i]];\n  }\n}",
+      "choices": [
+        "for (let i = 2; i < a.length - 1; i++)",
+        "for (let i = 1; i < a.length - 1; i++)",
+        "for (let i = 0; i < a.length - 2; i++)",
+        "for (let i = 0; i < a.length - 1; i++)"
+      ],
+      "correctIndex": 3,
+      "hint": "The last left index is two below the array length.",
+      "explanation": "Start at zero and stop before the final index so that each right neighbour exists."
+    },
+    {
+      "id": 606,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let a = [4, 3, 1];\nfor (let i = 0; i < a.length - 1; i++) {\n  if (a[i] > a[i + 1]) {\n    [a[i], a[i + 1]] = [a[i + 1], a[i]];\n  }\n}\nconsole.log(a.join(\",\"));",
+      "choices": [
+        "3,4,1",
+        "1,3,4",
+        "3,1,4",
+        "4,3,1"
+      ],
+      "correctIndex": 2,
+      "hint": "Trace one pass only.",
+      "explanation": "The first swap moves 4 past 3. The next moves 4 past 1. The pair 3 and 1 still needs another pass."
+    },
+    {
+      "id": 607,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let a = [\"pear\", \"Zebra\", \"apple\"];\na.sort();\nconsole.log(a.join(\",\"));",
+      "choices": [
+        "apple,pear,Zebra",
+        "Zebra,apple,pear",
+        "apple,Zebra,pear",
+        "pear,Zebra,apple"
+      ],
+      "correctIndex": 1,
+      "hint": "Consider how the capital Z compares with lowercase letters.",
+      "explanation": "Default string order uses UTF-16 code units. Capital Z precedes lowercase a and p."
+    },
+    {
+      "id": 608,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let a = [-5, 2, 4, -1];\na.sort((x, y) => Math.abs(x) - Math.abs(y));\nconsole.log(a.join(\",\"));",
+      "choices": [
+        "-5,-1,2,4",
+        "-1,2,4,-5",
+        "1,2,4,5",
+        "-5,4,2,-1"
+      ],
+      "correctIndex": 1,
+      "hint": "Use the distance from zero as the sorting key.",
+      "explanation": "The absolute values are ordered as 1, 2, 4 and 5. The original signs remain attached."
+    },
+    {
+      "id": 610,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to perform the first selection sort step and print 1,3,2.",
+      "code": "",
+      "lines": [
+        "console.log(a.join(\",\"));",
+        "let small = a.indexOf(Math.min(...a));",
+        "[a[0], a[small]] = [a[small], a[0]];",
+        "let a = [2, 3, 1];"
+      ],
+      "correctOrder": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "hint": "Find the index of the minimum before swapping.",
+      "explanation": "The minimum is 1 at index 2. Swapping it with the first item fixes the first position. Later passes would sort the suffix."
+    },
+    {
+      "id": 611,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "Why does binary search require data ordered by the search key?",
+      "code": "",
+      "choices": [
+        "The middle value identifies which half can be discarded",
+        "It makes every key unique before the first comparison",
+        "It allows the first element to stand for the entire array",
+        "An unsorted array has no middle index"
+      ],
+      "correctIndex": 0,
+      "hint": "Consider what a smaller middle key tells you about all keys to its left.",
+      "explanation": "In ascending order, if the middle key is too small, every earlier key is also too small."
+    },
+    {
+      "id": 612,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "For 100 sorted items, what are the worst-case probe counts for linear search and standard binary search, respectively?",
+      "code": "",
+      "choices": [
+        "7 and 100",
+        "100 and 50",
+        "50 and 7",
+        "100 and 7"
+      ],
+      "correctIndex": 3,
+      "hint": "Compare removing one candidate per step with halving the range.",
+      "explanation": "Linear search may inspect every item. Seven halvings suffice because 64 is below 100 and 128 is above it."
+    },
+    {
+      "id": 613,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Move the lower bound past a middle value that is too small.",
+      "code": "let a = [1, 3, 5, 7, 9];\nlet low = 0;\nlet high = 4;\nlet mid = Math.floor((low + high) / 2);\nif (a[mid] < 7) {\n  low = ___;\n}\nconsole.log(low);",
+      "choices": [
+        "mid - 1",
+        "mid",
+        "mid + 1",
+        "high"
+      ],
+      "correctIndex": 2,
+      "hint": "The middle item has already been ruled out.",
+      "explanation": "The middle index is 2. The next possible index on the right is 3."
+    },
+    {
+      "id": 614,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Professional",
+      "type": "CorrectLoop",
+      "text": "Which statement completes the loop so that the first matching index is retained?",
+      "code": "let a = [2, 7, 7, 9];\nlet found = -1;\nfor (let i = 0; i < a.length; i++) {\n  if (a[i] === 7) {\n    found = i;\n    ___\n  }\n}\nconsole.log(found);",
+      "choices": [
+        "break;",
+        "continue;",
+        "found = -1;",
+        "found++;"
+      ],
+      "correctIndex": 0,
+      "hint": "A later match must never overwrite the first one.",
+      "explanation": "break leaves the loop as soon as the first 7 is found. The stored index is 1."
+    },
+    {
+      "id": 615,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "function findKey(key) {\n  let a = [6, 3, 8];\n  for (let i = 0; i < a.length; i++) {\n    if (a[i] === key) return i;\n  }\n  return -1;\n}\nconsole.log(findKey(8), findKey(4));",
+      "choices": [
+        "2 0",
+        "3 0",
+        "8 4",
+        "2 -1"
+      ],
+      "correctIndex": 3,
+      "hint": "Follow the return inside the loop before considering the last return.",
+      "explanation": "Eight is at index 2. Four is absent, so the second call reaches the fallback value -1."
+    },
+    {
+      "id": 616,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let a = [1, 3, 5, 7, 9, 11, 13];\nlet low = 0;\nlet high = 6;\nwhile (low <= high) {\n  let mid = Math.floor((low + high) / 2);\n  console.log(mid);\n  if (a[mid] === 11) break;\n  if (a[mid] < 11) low = mid + 1;\n  else high = mid - 1;\n}",
+      "choices": [
+        "7 11",
+        "3 5",
+        "3 4 5",
+        "4 6"
+      ],
+      "correctIndex": 1,
+      "hint": "The output records indices, not the elements stored there.",
+      "explanation": "Index 3 holds 7, so the new range is 4 through 6. Its middle index 5 holds 11."
+    },
+    {
+      "id": 617,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the midpoint expression to select the centre of the inclusive interval from 2 to 6.",
+      "code": "let low = 2;\nlet high = 6;\nlet mid = low + high;\nconsole.log(mid);",
+      "choices": [
+        "low + 1",
+        "high - 1",
+        "Math.floor((low + high) / 2)",
+        "high + 1"
+      ],
+      "correctIndex": 2,
+      "hint": "A midpoint is the rounded-down average of the two bounds.",
+      "explanation": "Adding the indices gives 8, which lies outside the interval. Dividing that sum by two gives 4."
+    },
+    {
+      "id": 618,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to set the bounds, inspect the middle item and print the new lower bound.",
+      "code": "",
+      "lines": [
+        "console.log(low);",
+        "let low = 0, high = a.length - 1;",
+        "let mid = Math.floor((low + high) / 2);",
+        "let a = [1, 3, 5, 7, 9];",
+        "if (a[mid] < 7) low = mid + 1;"
+      ],
+      "correctOrder": [
+        3,
+        1,
+        2,
+        4,
+        0
+      ],
+      "hint": "Compute the middle index from the bounds before accessing the item.",
+      "explanation": "Five is below seven. The update removes indices zero through two and leaves 3 as the lower bound."
+    },
+    {
+      "id": 619,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does ordinary JavaScript number division produce for 5 / 0?",
+      "code": "console.log(5 / 0);",
+      "choices": [
+        "Infinity",
+        "NaN",
+        "0",
+        "A RangeError"
+      ],
+      "correctIndex": 0,
+      "hint": "Distinguish ordinary division from BigInt division.",
+      "explanation": "A positive finite number divided by positive zero gives Infinity. The expression 0 / 0 gives NaN."
+    },
+    {
+      "id": 620,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does a JavaScript try and catch statement provide?",
+      "code": "",
+      "choices": [
+        "Automatic correction of the source code",
+        "A handler for errors thrown in the protected block",
+        "A guarantee that all operations will succeed",
+        "A loop that retries every statement until it works"
+      ],
+      "correctIndex": 1,
+      "hint": "Follow the control flow when an exception occurs.",
+      "explanation": "A matching catch handles an exception and can report the problem or recover from it."
+    },
+    {
+      "id": 621,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Complete the exception handler to display Invalid.",
+      "code": "try {\n  throw new Error(\"Invalid\");\n} ___ (err) {\n  console.log(\"Invalid\");\n}",
+      "choices": [
+        "handle",
+        "except",
+        "catch",
+        "rescue"
+      ],
+      "correctIndex": 2,
+      "hint": "Choose the keyword that introduces a handler after try.",
+      "explanation": "The catch block receives the thrown exception and displays its message."
+    },
+    {
+      "id": 622,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "try {\n  console.log(10n / 0n);\n} catch (err) {\n  console.log(\"Cannot divide\");\n}",
+      "choices": [
+        "0",
+        "Infinity",
+        "NaN",
+        "Cannot divide"
+      ],
+      "correctIndex": 3,
+      "hint": "Identify the numeric type used for division.",
+      "explanation": "BigInt division by zero throws a RangeError. The catch block displays Cannot divide."
+    },
+    {
+      "id": 623,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "try {\n  console.log(\"Start\");\n} catch (err) {\n  console.log(\"Caught\");\n} finally {\n  console.log(\"Done\");\n}",
+      "choices": [
+        "Done Start",
+        "Start Caught Done",
+        "Start Done",
+        "Start"
+      ],
+      "correctIndex": 2,
+      "hint": "Check whether the try block throws.",
+      "explanation": "The first output succeeds, so catch is skipped. The finally block still prints Done."
+    },
+    {
+      "id": 624,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Which replacement for RangeError lets the handler display Handled?",
+      "code": "try { throw new TypeError(\"Bad value\"); }\ncatch (err) {\n  if (!(err instanceof RangeError)) throw err;\n  console.log(\"Handled\");\n}",
+      "choices": [
+        "ReferenceError",
+        "SyntaxError",
+        "URIError",
+        "TypeError"
+      ],
+      "correctIndex": 3,
+      "hint": "Compare the thrown type with the handler filter.",
+      "explanation": "The program throws a TypeError. The original filter excludes it, so the error escapes."
+    },
+    {
+      "id": 625,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why does this JavaScript code report zero after a failed read?",
+      "code": "let score = 0;\ntry {\n  throw new Error(\"Invalid\");\n} catch (err) {\n  // No action\n}\nconsole.log(score);",
+      "choices": [
+        "The empty handler hides the failure",
+        "The exception resets every variable to zero",
+        "The handler repeats the previous operation",
+        "Output always rounds an invalid value down"
+      ],
+      "correctIndex": 0,
+      "hint": "Find what the handler does with the exception.",
+      "explanation": "The handler discards the error. Execution continues with the initial value, which can be mistaken for a successful read."
+    },
+    {
+      "id": 626,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why is the displayed value unreliable for this age input?",
+      "code": "console.log(Number(\"twenty\"));",
+      "choices": [
+        "An invalid conversion yields NaN",
+        "The conversion always removes the last digit",
+        "The value is rounded up to the next integer",
+        "The conversion silently changes years to months"
+      ],
+      "correctIndex": 0,
+      "hint": "Consider what the conversion returns for text with no digits.",
+      "explanation": "Number returns NaN for this input. Check the input and require a finite integer within the allowed range."
+    },
+    {
+      "id": 627,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "A JavaScript program must read a file that may be missing. Which failure does this code overlook?",
+      "code": "const fs = require(\"node:fs\");\nconst text = fs.readFileSync(\"missing.txt\", \"utf8\");\nconsole.log(text);",
+      "choices": [
+        "The call creates an empty file automatically",
+        "A missing file can cause an uncaught exception",
+        "The encoding forces the file to become read-only",
+        "The entire file name is returned as the result"
+      ],
+      "correctIndex": 1,
+      "hint": "Consider the result of trying to read a path that does not exist.",
+      "explanation": "Handle a failed read and report the missing path before processing the contents."
+    },
+    {
+      "id": 628,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the vague message to report Insufficient funds.",
+      "code": "try {\n  throw new Error(\"Problem\");\n} catch (err) {\n  console.log(err.message);\n}",
+      "choices": [
+        "\"Try again\"",
+        "\"Invalid name\"",
+        "\"File missing\"",
+        "\"Insufficient funds\""
+      ],
+      "correctIndex": 3,
+      "hint": "A helpful message identifies the specific cause.",
+      "explanation": "Insufficient funds tells the player that the balance cannot cover the payment."
+    },
+    {
+      "id": 629,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "With fs set to node:fs, which call reads a complete UTF-8 text file by path and manages the file handle?",
+      "code": "",
+      "choices": [
+        "fs.writeFileSync(\"notes.txt\", \"utf8\")",
+        "fs.openSync(\"notes.txt\", \"r\")",
+        "fs.readFileSync(\"notes.txt\", \"utf8\")",
+        "fs.statSync(\"notes.txt\")"
+      ],
+      "correctIndex": 2,
+      "hint": "Choose an operation that returns the contents as a string.",
+      "explanation": "readFileSync with a path manages the handle and decodes the bytes using the requested encoding."
+    },
+    {
+      "id": 630,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Which Node.js fs operation adds a line without erasing the current log?",
+      "code": "",
+      "choices": [
+        "fs.writeFileSync(\"log.txt\", \"Go\\n\")",
+        "fs.appendFileSync(\"log.txt\", \"Go\\n\")",
+        "fs.readFileSync(\"log.txt\", \"utf8\")",
+        "fs.truncateSync(\"log.txt\", 0)"
+      ],
+      "correctIndex": 1,
+      "hint": "Look for an operation that writes at the end.",
+      "explanation": "The append option preserves existing entries and places the new line after them."
+    },
+    {
+      "id": 631,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "With fs imported from node:fs, open the file for reading only from its first byte.",
+      "code": "const fd = fs.openSync(\"notes.txt\", \"___\");\nfs.closeSync(fd);",
+      "choices": [
+        "a",
+        "w",
+        "r",
+        "w+"
+      ],
+      "correctIndex": 2,
+      "hint": "Choose the mode for reading an existing file without creating or truncating it.",
+      "explanation": "The r flag opens an existing file for reading only. The write and append modes permit changes."
+    },
+    {
+      "id": 632,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Split the simple comma-separated line and print the second field.",
+      "code": "let row = \"Rook,85\";\nconsole.log(row.___(\",\")[1]);",
+      "choices": [
+        "split",
+        "slice",
+        "trim",
+        "substring"
+      ],
+      "correctIndex": 0,
+      "hint": "The comma separates the two fields. Index 1 selects the second.",
+      "explanation": "The split method returns two strings. The second contains 85."
+    },
+    {
+      "id": 635,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Which structure supports direct player lookup by a unique numeric ID?",
+      "code": "",
+      "choices": [
+        "A list ordered by player name",
+        "A Map keyed by ID",
+        "A queue of recently active players",
+        "A set containing only the IDs"
+      ],
+      "correctIndex": 1,
+      "hint": "The ID should lead directly to the full record.",
+      "explanation": "A Map associates each ID with its player object."
+    },
+    {
+      "id": 636,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Which expression keeps one copy of each name in first appearance order?",
+      "code": "",
+      "choices": [
+        "names.sort()",
+        "names.slice()",
+        "names.reverse()",
+        "[...new Set(names)]"
+      ],
+      "correctIndex": 3,
+      "hint": "Look for the operation that removes repeated values.",
+      "explanation": "A Set retains each distinct name in insertion order. Spreading it creates a new array."
+    },
+    {
+      "id": 637,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "const counts = new Map();\nfor (const w of [\"red\", \"blue\", \"red\", \"red\"]) {\n  counts.set(w, (counts.get(w) ?? 0) + 1);\n}\nconsole.log(counts.get(\"red\"), counts.size);",
+      "choices": [
+        "3 2",
+        "2 3",
+        "3 4",
+        "4 2"
+      ],
+      "correctIndex": 0,
+      "hint": "Distinguish the frequency of one word from the number of distinct words.",
+      "explanation": "Red occurs three times. The map has two keys because blue also occurs."
+    },
+    {
+      "id": 638,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let even = [];\nlet odd = [];\nfor (const n of [1, 2, 3, 4, 5]) {\n  (n % 2 === 0 ? even : odd).push(n);\n}\nconsole.log(even.join(\",\"), odd.join(\",\"));",
+      "choices": [
+        "1,2,3 4,5",
+        "1,3,5 2,4",
+        "2,4,5 1,3",
+        "2,4 1,3,5"
+      ],
+      "correctIndex": 3,
+      "hint": "The remainder determines the destination for each value.",
+      "explanation": "Two and four have zero remainder. The remaining values enter the odd array in their original order."
+    },
+    {
+      "id": 639,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let sum = 0;\nfor (const row of [\"Mia,90\", \"Leo,80\", \"Ana,80\"]) {\n  sum += Number(row.split(\",\")[1]);\n}\nconsole.log(sum);",
+      "choices": [
+        "170",
+        "250",
+        "908080",
+        "3"
+      ],
+      "correctIndex": 1,
+      "hint": "Read the numeric field after each comma.",
+      "explanation": "Converting the second column to numbers gives 90, 80 and 80. Their sum is 250."
+    },
+    {
+      "id": 640,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why does this JavaScript loop visit a key that was absent at the start?",
+      "code": "const m = new Map([[\"a\", 1], [\"b\", 2]]);\nfor (const key of m.keys()) {\n  if (key === \"a\") m.set(\"c\", 3);\n  console.log(key);\n}",
+      "choices": [
+        "The original map contains an implicit third entry",
+        "The loop sorts the keys before every iteration",
+        "Map iteration can visit newly inserted keys",
+        "Deleting a value always creates a replacement"
+      ],
+      "correctIndex": 2,
+      "hint": "Look for an insertion during iteration.",
+      "explanation": "Map iterators can visit entries added before iteration finishes. Iterate over a copy of the keys to process only the initial set."
+    },
+    {
+      "id": 701,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "A JavaScript score calculation gives an unexpected total. What should you do first?",
+      "code": "",
+      "choices": [
+        "Reproduce the result with known inputs",
+        "Change several operations at the same time",
+        "Delete the test that exposed the discrepancy",
+        "Replace the entire scoring module immediately"
+      ],
+      "correctIndex": 0,
+      "hint": "A repeatable example lets you compare expected and actual results.",
+      "explanation": "Reproduce the issue and record the output or error message. That example can later confirm the correction."
+    },
+    {
+      "id": 702,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does a JavaScript stack trace help you locate?",
+      "code": "",
+      "choices": [
+        "The failure and the calls leading to it",
+        "Every variable written during the entire run",
+        "The time spent on each individual expression",
+        "The last successful version of the source file"
+      ],
+      "correctIndex": 0,
+      "hint": "Look for function names and source locations.",
+      "explanation": "A trace shows where an error surfaced and the chain of active calls. Following that chain can reveal the cause."
+    },
+    {
+      "id": 703,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Display the running totals 4 and 9 while debugging.",
+      "code": "let total = 0;\nfor (const n of [4, 5]) {\n  total += n;\n  ___(total);\n}",
+      "choices": [
+        "console.clear",
+        "console.read",
+        "console.log",
+        "Math.abs"
+      ],
+      "correctIndex": 2,
+      "hint": "Choose a statement that shows the current value without ending the loop.",
+      "explanation": "The output follows each addition, so it shows the intermediate total and then the final sum."
+    },
+    {
+      "id": 704,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Raise an exception when the count is negative so that the handler prints Invalid.",
+      "code": "let count = -1;\ntry {\n  if (count < 0) {\n    ___ new Error(\"Negative count\");\n  }\n} catch (err) {\n  console.log(\"Invalid\");\n}",
+      "choices": [
+        "break",
+        "throw",
+        "catch",
+        "continue"
+      ],
+      "correctIndex": 1,
+      "hint": "Choose the keyword that transfers control to the handler.",
+      "explanation": "throw raises the exception immediately. The surrounding catch handles it and reports Invalid."
+    },
+    {
+      "id": 705,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let sum = 0;\nfor (let i = 1; i < 5; i++) {\n  sum += i;\n}\nconsole.log(sum);",
+      "choices": [
+        "6",
+        "15",
+        "5",
+        "10"
+      ],
+      "correctIndex": 3,
+      "hint": "Check whether the upper endpoint is included.",
+      "explanation": "The strict comparison excludes 5. Only 1, 2, 3 and 4 contribute to the sum."
+    },
+    {
+      "id": 706,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "function award(marks) {\n  marks.push(100);\n}\nlet scores = [70, 80];\naward(scores);\nconsole.log(scores.join(\",\"));",
+      "choices": [
+        "170,180",
+        "70,80",
+        "100",
+        "70,80,100"
+      ],
+      "correctIndex": 3,
+      "hint": "Check whether the function creates a new array.",
+      "explanation": "The parameter refers to the same array as scores. The push operation modifies that array."
+    },
+    {
+      "id": 707,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let x = 5;\nfunction inspect() {\n  let x = 10;\n  console.log(x);\n}\ninspect();\nconsole.log(x);",
+      "choices": [
+        "10 10",
+        "5 10",
+        "10 5",
+        "5 5"
+      ],
+      "correctIndex": 2,
+      "hint": "Compare the scope inside the function with the surrounding scope.",
+      "explanation": "The local variable holds 10 during the call. The outer variable still holds 5 when the call returns."
+    },
+    {
+      "id": 708,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the condition with a strict equality check so that a score of 7 prints Retry.",
+      "code": "let score = 7;\nif (score = 10) {\n  console.log(\"Win\");\n} else {\n  console.log(\"Retry\");\n}",
+      "choices": [
+        "score !== 10",
+        "score === 10",
+        "score <= 10",
+        "score = 10"
+      ],
+      "correctIndex": 1,
+      "hint": "A comparison should preserve the original score.",
+      "explanation": "Assignment stores 10 and makes the branch succeed. The strict comparison fails because 7 differs from 10."
+    },
+    {
+      "id": 709,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the return statement so that twice(4) produces 8.",
+      "code": "function twice(n) {\n  let result = n * 2;\n  return n;\n}\nconsole.log(twice(4));",
+      "choices": [
+        "return result * 2;",
+        "return n + 2;",
+        "return result;",
+        "return n;"
+      ],
+      "correctIndex": 2,
+      "hint": "Find the local variable holding the product.",
+      "explanation": "The original return discards the calculation. Returning the stored product gives 8."
+    },
+    {
+      "id": 710,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why can this JavaScript loop never reach its exit condition?",
+      "code": "let n = 3;\nwhile (n > 0) {\n  let m = n - 1;\n}",
+      "choices": [
+        "Subtraction automatically increases the counter",
+        "The update is stored in a different variable",
+        "The condition initially evaluates to false",
+        "The loop must print the counter before subtraction"
+      ],
+      "correctIndex": 1,
+      "hint": "Compare the name in the condition with the assignment target.",
+      "explanation": "The loop writes to m while n remains 3. Store the result in n to make progress."
+    },
+    {
+      "id": 711,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the calculation to preserve the fractional part of the average.",
+      "code": "let total = 7;\nlet count = 2;\nconsole.log(Math.trunc(total / count));",
+      "choices": [
+        "total / count",
+        "total % count",
+        "count / total",
+        "total - count"
+      ],
+      "correctIndex": 0,
+      "hint": "Remove the operation that discards the fraction.",
+      "explanation": "Math.trunc drops the fraction. Ordinary division gives 3.5."
+    },
+    {
+      "id": 712,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why does 4 remain after this JavaScript loop tries to remove every even number?",
+      "code": "let a = [2, 4, 6, 7];\nfor (let i = 0; i < a.length; i++) {\n  if (a[i] % 2 === 0) {\n    a.splice(i, 1);\n  }\n}\nconsole.log(a.join(\",\"));",
+      "choices": [
+        "Removal shifts an untested item to the previous index",
+        "The remainder operator treats four as an odd number",
+        "The loop processes only the last item in the array",
+        "The operation sorts all remaining items before continuing"
+      ],
+      "correctIndex": 0,
+      "hint": "Trace the index immediately after removing 2.",
+      "explanation": "After 2 is removed, 4 occupies index zero. The next iteration starts at index one, skipping 4."
+    },
+    {
+      "id": 713,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the debugging steps for an incorrect JavaScript total.",
+      "code": "",
+      "lines": [
+        "Trace that input to the first incorrect calculation",
+        "Correct the calculation found in the trace",
+        "Run the recorded example again to verify the correction",
+        "Reproduce the wrong total and record the input"
+      ],
+      "correctOrder": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "hint": "Keep the example constant while investigating the cause.",
+      "explanation": "A repeatable example identifies the failure. Tracing locates the cause, and rerunning the example checks the repair."
+    },
+    {
+      "id": 714,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the steps for a test-driven repair of a JavaScript scoring function.",
+      "code": "",
+      "lines": [
+        "Run the new test and observe the failure",
+        "Run the same test and confirm that it passes",
+        "Change the scoring function to meet the test",
+        "Write a test for the required score"
+      ],
+      "correctOrder": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "hint": "Confirm that the test exposes the defect before editing the function.",
+      "explanation": "A failing test demonstrates the problem. Running it after the change checks the expected behaviour."
+    },
+    {
+      "id": 715,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Why should a JavaScript account service avoid storing passwords as plain text?",
+      "code": "",
+      "choices": [
+        "A password stored as text cannot be compared",
+        "Text fields cannot hold punctuation or digits",
+        "Plain text requires more space than any password hash",
+        "A leaked record exposes the password immediately"
+      ],
+      "correctIndex": 3,
+      "hint": "Consider what someone with a copy of the records could read.",
+      "explanation": "A password hash designed for verification lets the service check a password without storing the original text."
+    },
+    {
+      "id": 716,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "How should a JavaScript application supply a player name as a value in an SQL query?",
+      "code": "",
+      "choices": [
+        "Convert the entire name to uppercase first",
+        "Join it directly to the command text",
+        "Remove the spaces before joining the text",
+        "Bind it to a parameter"
+      ],
+      "correctIndex": 3,
+      "hint": "Keep the statement structure separate from the supplied value.",
+      "explanation": "A parameterised query supplies the player name as data. Punctuation in the name cannot alter the statement structure."
+    },
+    {
+      "id": 717,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What causes an injection vulnerability when handling input?",
+      "code": "",
+      "choices": [
+        "Storing an ordinary name as a parameter",
+        "Treating part of the input as a command",
+        "Rejecting a value outside the permitted range",
+        "Displaying a fixed message after a failed request"
+      ],
+      "correctIndex": 1,
+      "hint": "Consider where data might acquire a second meaning.",
+      "explanation": "Injection occurs when input intended as data is interpreted as part of a command."
+    },
+    {
+      "id": 718,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Which placeholder represents the first bound value in this node-postgres query?",
+      "code": "const sql = \"SELECT id FROM players WHERE name = ___\";\nawait client.query(sql, [\"Mia\"]);",
+      "choices": [
+        "$1",
+        "%s",
+        "{name}",
+        ":first"
+      ],
+      "correctIndex": 0,
+      "hint": "Check the placeholder syntax used by this database library.",
+      "explanation": "node-postgres uses $1 for the first entry in the values array. The player name is supplied separately."
+    },
+    {
+      "id": 719,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "CorrectModule",
+      "text": "Which Node.js function is designed for password-based key derivation?",
+      "code": "",
+      "choices": [
+        "Buffer.from",
+        "crypto.randomUUID",
+        "crypto.scrypt",
+        "JSON.stringify"
+      ],
+      "correctIndex": 2,
+      "hint": "Encoding alone does not protect a password.",
+      "explanation": "scrypt derives a key from a password and salt with configurable resource costs."
+    },
+    {
+      "id": 720,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let player = \"O'Neil\";\nconsole.log(\"SELECT id FROM players WHERE nick = '\" + player + \"'\");",
+      "choices": [
+        "SELECT id FROM players WHERE nick = ?",
+        "SELECT id FROM players WHERE nick = 'O''Neil'",
+        "SELECT id FROM players WHERE nick = 'ONeil'",
+        "SELECT id FROM players WHERE nick = 'O'Neil'"
+      ],
+      "correctIndex": 3,
+      "hint": "Trace the apostrophe in the name separately from the surrounding quotes.",
+      "explanation": "Concatenation copies the apostrophe unchanged into the SQL text. A bound parameter would keep the name separate from the statement."
+    },
+    {
+      "id": 721,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "What information should this JavaScript diagnostic omit?",
+      "code": "let apiKey = \"example-only\";\nconsole.log(\"Starting \" + apiKey);",
+      "choices": [
+        "The entire name of the calling function",
+        "The word Starting",
+        "The API key value",
+        "The current line number"
+      ],
+      "correctIndex": 2,
+      "hint": "Consider who may have access to diagnostic output.",
+      "explanation": "Anyone with access to the log could read a real key. Record the event without the secret value."
+    },
+    {
+      "id": 722,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the condition to reject an out-of-range index and print Invalid. Assume the input is an integer.",
+      "code": "let a = [\"key\", \"map\"];\nlet i = 7;\nif (i >= 0) {\n  console.log(a[i]);\n} else {\n  console.log(\"Invalid\");\n}",
+      "choices": [
+        "i >= 0",
+        "i >= 0 && i < a.length",
+        "i > 0",
+        "i !== 0"
+      ],
+      "correctIndex": 1,
+      "hint": "The lower and upper bounds must both hold.",
+      "explanation": "The last valid position is one less than the array length. The complete range check rejects 7."
+    },
+    {
+      "id": 723,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does the expression n => n * 2 define?",
+      "code": "",
+      "choices": [
+        "A class with a single numeric field",
+        "A variable containing the number two",
+        "A loop that executes twice",
+        "An anonymous function"
+      ],
+      "correctIndex": 3,
+      "hint": "Look for the parameter and the expression after the arrow.",
+      "explanation": "An arrow function can be passed as a value. This one doubles its argument when called."
+    },
+    {
+      "id": 724,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What allows a recursive JavaScript countdown to terminate?",
+      "code": "",
+      "choices": [
+        "A reachable base case that returns directly",
+        "A call that always repeats the same argument",
+        "A new variable declared before each recursive call",
+        "A message printed before each recursive call"
+      ],
+      "correctIndex": 0,
+      "hint": "One path must complete without making another call.",
+      "explanation": "The recursive step must approach a base case that returns without further recursion."
+    },
+    {
+      "id": 725,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Stop the recursion exactly at zero for a nonnegative starting value.",
+      "code": "function down(n) {\n  if (n ___ 0) return 0;\n  return 1 + down(n - 1);\n}\nconsole.log(down(3));",
+      "choices": [
+        ">",
+        "===",
+        ">=",
+        "!=="
+      ],
+      "correctIndex": 1,
+      "hint": "The input decreases by one at each call.",
+      "explanation": "At zero the function returns directly. The three earlier calls each add one."
+    },
+    {
+      "id": 726,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Double every item in a new array.",
+      "code": "let a = [1, 2, 3];\nlet b = a.map(n => ___);\nconsole.log(b.join(\",\"));",
+      "choices": [
+        "n ** 2",
+        "n + 2",
+        "n * 2",
+        "n / 2"
+      ],
+      "correctIndex": 2,
+      "hint": "The callback supplies one result for each input.",
+      "explanation": "Multiplication by two maps 1, 2 and 3 to 2, 4 and 6 in the same order."
+    },
+    {
+      "id": 727,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "CorrectModule",
+      "text": "Which JavaScript call supplies a monotonic time reading for measuring elapsed time?",
+      "code": "",
+      "choices": [
+        "performance.now()",
+        "Date.now()",
+        "new Date().getHours()",
+        "Math.random()"
+      ],
+      "correctIndex": 0,
+      "hint": "A duration should be independent of adjustments to the wall clock.",
+      "explanation": "Subtract two performance.now() readings to measure elapsed milliseconds."
+    },
+    {
+      "id": 728,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "CorrectDataStructure",
+      "text": "Which JavaScript operations process jobs in arrival order?",
+      "code": "",
+      "choices": [
+        "unshift followed by shift",
+        "push followed by pop",
+        "push followed by shift",
+        "sort followed by pop"
+      ],
+      "correctIndex": 2,
+      "hint": "The earliest arrival must leave first.",
+      "explanation": "push adds at the end and shift removes from the front, giving first-in, first-out order."
+    },
+    {
+      "id": 731,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "function* steps() {\n  yield 2;\n  yield 4;\n  yield 6;\n}\nconst it = steps();\nit.next();\nconsole.log(it.next().value);",
+      "choices": [
+        "undefined",
+        "2",
+        "6",
+        "4"
+      ],
+      "correctIndex": 3,
+      "hint": "Each next call advances the generator once.",
+      "explanation": "The first call consumes 2. The second resumes at the next yield and supplies 4."
+    },
+    {
+      "id": 732,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why does this JavaScript countdown fail to return normally?",
+      "code": "function down(n) {\n  return 1 + down(n - 1);\n}\nconsole.log(down(3));",
+      "choices": [
+        "There is no base case",
+        "The argument never changes",
+        "The function is called only once",
+        "The first call returns zero immediately"
+      ],
+      "correctIndex": 0,
+      "hint": "Trace what happens when the argument reaches zero.",
+      "explanation": "The function keeps calling itself with smaller numbers. Add a stopping condition before the recursive call."
+    },
+    {
+      "id": 733,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Which call repairs the misspelling on the final line?",
+      "code": "function greet() {\n  console.log(\"Hello, World\");\n}\ngret();",
+      "choices": [
+        "great();",
+        "greet();",
+        "grete();",
+        "greeting();"
+      ],
+      "correctIndex": 1,
+      "hint": "Compare every letter with the function declaration.",
+      "explanation": "The declared function is greet. Calling it prints the greeting."
+    },
+    {
+      "id": 734,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Return the sum after every value has been processed.",
+      "code": "function total(values) {\n  let result = 0;\n  for (const n of values) {\n    result += n;\n  }\n  ___\n}\nconsole.log(total([2, 3, 4]));",
+      "choices": [
+        "return result + 1;",
+        "return 0;",
+        "return result;",
+        "return -1;"
+      ],
+      "correctIndex": 2,
+      "hint": "Identify the accumulator after the loop.",
+      "explanation": "The accumulator holds 9. Returning it lets the caller print the total."
+    },
+    {
+      "id": 735,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "CorrectDataStructure",
+      "text": "Which structure replaces a scan through name and score pairs when each name is unique?",
+      "code": "",
+      "choices": [
+        "A queue of scores in submission order",
+        "An array of scores without names",
+        "A Set containing the player names alone",
+        "A Map from names to scores"
+      ],
+      "correctIndex": 3,
+      "hint": "Use the known name as the lookup key.",
+      "explanation": "With a Map, scores.get(\"Mia\") retrieves the score associated with Mia."
+    },
+    {
+      "id": 736,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this JavaScript code print?",
+      "code": "let a = [80, 90, 100];\nlet total = 0;\nfor (const n of a) {\n  total += n;\n}\nconsole.log(total / a.length /* corrected divisor */);",
+      "choices": [
+        "270",
+        "90",
+        "135",
+        "100"
+      ],
+      "correctIndex": 1,
+      "hint": "The repaired line divides by the number of scores.",
+      "explanation": "The three scores add to 270. Dividing by three gives 90."
+    },
+    {
+      "id": 737,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Correct the Node.js module name to print eden.txt.",
+      "code": "const path = require(\"node:paths\");\nconsole.log(path.basename(\"game/eden.txt\"));",
+      "choices": [
+        "node:url",
+        "node:fs",
+        "node:util",
+        "node:path"
+      ],
+      "correctIndex": 3,
+      "hint": "Find the module that works with file paths.",
+      "explanation": "The built-in module is node:path. The extra s prevents it from loading."
+    },
+    {
+      "id": 738,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the second expression to add a numeric bonus and print 15.",
+      "code": "let score = \"10\";\nlet total = score + 5;\nconsole.log(total);",
+      "choices": [
+        "Number(score) + 5",
+        "score + 5",
+        "score - 5",
+        "score * 5"
+      ],
+      "correctIndex": 0,
+      "hint": "Convert the text before performing addition.",
+      "explanation": "The original expression joins text and produces 105 as a string. Explicit numeric conversion makes the sum 15."
+    },
+    {
+      "id": 739,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the loop source to visit both scores in order.",
+      "code": "let scores = [4, 8];\nfor (const n of 2) {\n  console.log(n);\n}",
+      "choices": [
+        "scores",
+        "[2]",
+        "[8, 4]",
+        "[4]"
+      ],
+      "correctIndex": 0,
+      "hint": "A count is a number. The loop requires an iterable.",
+      "explanation": "The array contains both scores in order. Its length alone cannot supply either item."
+    },
+    {
+      "id": 740,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the final line to display the returned sum.",
+      "code": "function add(a, b) {\n  return a + b;\n}\nadd(2, 3);",
+      "choices": [
+        "console.log(add(2, 2));",
+        "console.log(add(2, 3));",
+        "console.log(\"add(2, 3)\");",
+        "add(2, 3);"
+      ],
+      "correctIndex": 1,
+      "hint": "Returning a value and displaying it are separate actions.",
+      "explanation": "The call returns 5. Passing it to console.log makes the result visible."
     }
   ],
   "finalChallenge": {

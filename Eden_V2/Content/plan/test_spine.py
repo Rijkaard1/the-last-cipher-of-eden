@@ -5,9 +5,11 @@ import shutil
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spine  # noqa: E402
+import assign_old  # noqa: E402
 
 
 class SpineTests(unittest.TestCase):
@@ -23,9 +25,9 @@ class SpineTests(unittest.TestCase):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def edit(self, name, fn):
-        path = os.path.join(self.tmp, name)
-        text = open(path, encoding="utf-8").read()
-        open(path, "w", encoding="utf-8", newline="\n").write(fn(text))
+        path = Path(self.tmp, name)
+        text = path.read_text(encoding="utf-8")
+        path.write_text(fn(text), encoding="utf-8", newline="\n")
 
     def test_the_slots_add_up_to_the_blueprint(self):
         bp, mx = spine.load("blueprint.json"), spine.load("spine_matrix.json")
@@ -77,10 +79,21 @@ class SpineTests(unittest.TestCase):
         self.assertTrue(marked and all(r["type"] != "order_lines" for r in marked))
         self.assertTrue(any(r["rust"] for r in rows))
 
+    def test_wave_two_leaves_typo_moth_slots_for_authored_choices(self):
+        rows, _ = spine.read_spine("general")
+        marked = {r["id"] for r in rows if "close_choices" in r["tags"]}
+        self.assertGreaterEqual(len(marked), 10)
+        for lang in ("javascript", "typescript", "php"):
+            with self.subTest(lang=lang):
+                plan = assign_old.assign(lang, "general")
+                self.assertTrue(marked.issubset(plan["remaining"]))
+                self.assertTrue(marked.isdisjoint(plan["taken"]))
+
     def test_skeleton_does_not_overwrite(self):
-        before = open(os.path.join(self.tmp, "spine_general.txt"), encoding="utf-8").read()
+        path = Path(self.tmp, "spine_general.txt")
+        before = path.read_text(encoding="utf-8")
         spine.skeleton()
-        self.assertEqual(before, open(os.path.join(self.tmp, "spine_general.txt"), encoding="utf-8").read())
+        self.assertEqual(before, path.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

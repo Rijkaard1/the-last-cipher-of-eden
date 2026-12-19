@@ -1,0 +1,639 @@
+{
+  "language": "php",
+  "checks": {
+    "104": {
+      "mode": "stdout"
+    },
+    "204": {
+      "mode": "stdout"
+    },
+    "206": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "10"
+    },
+    "207": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "13"
+    },
+    "208": {
+      "mode": "stdout"
+    },
+    "209": {
+      "mode": "stdout"
+    },
+    "210": {
+      "mode": "substitute",
+      "find": "echo $Points;",
+      "expected": "12"
+    },
+    "213": {
+      "mode": "template",
+      "template": "echo (get_debug_type(3.5) === \"{choice}\") ? \"true\" : \"false\";",
+      "expected": "true"
+    },
+    "214": {
+      "mode": "template",
+      "template": "echo (get_debug_type(\"42\") === \"{choice}\") ? \"true\" : \"false\";",
+      "expected": "true"
+    },
+    "215": {
+      "mode": "template",
+      "template": "echo (get_debug_type(true) === \"{choice}\") ? \"true\" : \"false\";",
+      "expected": "true"
+    },
+    "216": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Yes"
+    },
+    "217": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "7"
+    },
+    "218": {
+      "mode": "stdout"
+    },
+    "219": {
+      "mode": "stdout"
+    },
+    "220": {
+      "mode": "substitute",
+      "find": "\"Score \" + $n",
+      "expected": "Score 8"
+    },
+    "222": {
+      "mode": "template",
+      "template": "echo (8 + 2 * 3 === {choice}) ? \"true\" : \"false\";",
+      "expected": "true"
+    },
+    "223": {
+      "mode": "template",
+      "template": "echo (intdiv(9, 2) === {choice}) ? \"true\" : \"false\";",
+      "expected": "true"
+    },
+    "224": {
+      "mode": "template",
+      "template": "$total = 200;\necho {choice};",
+      "expected": "30"
+    },
+    "225": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "2"
+    },
+    "226": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "20"
+    },
+    "227": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "5"
+    },
+    "234": {
+      "mode": "template",
+      "template": "{choice}",
+      "expected": "Score: 40"
+    },
+    "235": {
+      "mode": "template",
+      "template": "{choice}",
+      "expected": "3 4"
+    },
+    "236": {
+      "mode": "template",
+      "template": "{choice}",
+      "expected": ""
+    },
+    "237": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Score: 12"
+    },
+    "240": {
+      "mode": "substitute",
+      "find": "echo \"Eden;",
+      "expected": "Eden"
+    },
+    "304": {
+      "mode": "stdout"
+    },
+    "305": {
+      "mode": "stdout"
+    },
+    "306": {
+      "mode": "stdout"
+    },
+    "307": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Enter"
+    },
+    "308": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Wait"
+    },
+    "309": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Low"
+    },
+    "310": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Wait"
+    },
+    "313": {
+      "mode": "stdout"
+    },
+    "314": {
+      "mode": "stdout"
+    },
+    "315": {
+      "mode": "stdout"
+    },
+    "316": {
+      "mode": "substitute",
+      "find": "$keys = 1",
+      "expected": "Empty"
+    },
+    "317": {
+      "mode": "stdout",
+      "expected": "Silver"
+    },
+    "318": {
+      "mode": "stdout",
+      "expected": "Miss"
+    },
+    "320": {
+      "mode": "stdout",
+      "expected": "Go Go Go Go"
+    },
+    "321": {
+      "mode": "stdout",
+      "expected": "1 2 3 4 5"
+    },
+    "322": {
+      "mode": "template",
+      "template": "{choice} {\n  echo \"Go\" . \" \";\n}",
+      "expected": "Go Go Go Go Go Go Go Go Go Go"
+    },
+    "325": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "1 2 3 4 5"
+    },
+    "326": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "0 1 2"
+    },
+    "327": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "3 2 1"
+    },
+    "328": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "8 6 4 2"
+    },
+    "333": {
+      "mode": "stdout"
+    },
+    "334": {
+      "mode": "stdout"
+    },
+    "335": {
+      "mode": "stdout"
+    },
+    "336": {
+      "mode": "stdout"
+    },
+    "337": {
+      "mode": "stdout"
+    },
+    "338": {
+      "mode": "review"
+    },
+    "339": {
+      "mode": "substitute",
+      "find": "$i < 5",
+      "expected": "1 2 3 4 5"
+    },
+    "340": {
+      "mode": "substitute",
+      "find": "$total = 0 + $i;",
+      "expected": "6"
+    },
+    "404": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "8"
+    },
+    "405": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "8"
+    },
+    "410": {
+      "mode": "stdout"
+    },
+    "413": {
+      "mode": "stdout"
+    },
+    "414": {
+      "mode": "stdout"
+    },
+    "415": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "E"
+    },
+    "416": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "[Mia]"
+    },
+    "417": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "I like dogs"
+    },
+    "419": {
+      "mode": "stdout"
+    },
+    "420": {
+      "mode": "stdout"
+    },
+    "421": {
+      "mode": "substitute",
+      "find": "str_replace(\"C\", \"B\", $word);",
+      "expected": "Bat"
+    },
+    "422": {
+      "mode": "substitute",
+      "find": "4",
+      "expected": "n"
+    },
+    "426": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "10,20,30"
+    },
+    "433": {
+      "mode": "order",
+      "expected": "Strong 7"
+    },
+    "434": {
+      "mode": "order",
+      "expected": "Hello"
+    },
+    "435": {
+      "mode": "order",
+      "expected": "0,1"
+    },
+    "436": {
+      "mode": "order",
+      "expected": "Hello, Eden"
+    },
+    "437": {
+      "mode": "order",
+      "expected": "7"
+    },
+    "438": {
+      "mode": "order",
+      "expected": "10"
+    },
+    "439": {
+      "mode": "order",
+      "expected": "2"
+    },
+    "440": {
+      "mode": "order",
+      "expected": "3"
+    },
+    "504": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "true"
+    },
+    "505": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia"
+    },
+    "506": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Ding"
+    },
+    "508": {
+      "mode": "stdout"
+    },
+    "509": {
+      "mode": "stdout"
+    },
+    "510": {
+      "mode": "stdout"
+    },
+    "512": {
+      "mode": "substitute",
+      "find": "echo Cat::meow();",
+      "expected": "Mew"
+    },
+    "513": {
+      "mode": "order",
+      "expected": "Rook"
+    },
+    "514": {
+      "mode": "order",
+      "expected": "true"
+    },
+    "519": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Quiet"
+    },
+    "520": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Rex"
+    },
+    "521": {
+      "mode": "template",
+      "template": "class Animal {\n  public function sound() { return \"Quiet\"; }\n}\nclass Dog extends Animal {\n  {choice}\n}\necho (new Dog())->sound();",
+      "expected": "Woof"
+    },
+    "522": {
+      "mode": "stdout"
+    },
+    "523": {
+      "mode": "stdout"
+    },
+    "524": {
+      "mode": "stdout"
+    },
+    "525": {
+      "mode": "substitute",
+      "find": "sounds",
+      "expected": "Woof"
+    },
+    "526": {
+      "mode": "substitute",
+      "find": "/* missing call */",
+      "expected": "Rex"
+    },
+    "530": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "5"
+    },
+    "531": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "5"
+    },
+    "532": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "5"
+    },
+    "537": {
+      "mode": "stdout"
+    },
+    "538": {
+      "mode": "stdout"
+    },
+    "539": {
+      "mode": "stdout",
+      "expected": "-9"
+    },
+    "540": {
+      "mode": "substitute",
+      "find": "$this->points = $n;",
+      "expected": "5"
+    },
+    "602": {
+      "mode": "stdout"
+    },
+    "603": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "2,5,10"
+    },
+    "604": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "1,3,4"
+    },
+    "605": {
+      "mode": "template",
+      "template": "$a = [4, 1, 3, 2];\n{choice} {\n  if ($a[$i] > $a[$i + 1]) {\n    [$a[$i], $a[$i + 1]] = [$a[$i + 1], $a[$i]];\n  }\n}\necho implode(\",\", $a);",
+      "expected": "1,3,2,4"
+    },
+    "607": {
+      "mode": "stdout"
+    },
+    "608": {
+      "mode": "stdout"
+    },
+    "609": {
+      "mode": "substitute",
+      "find": "$a[1] = $a[0];",
+      "expected": "3,8"
+    },
+    "610": {
+      "mode": "order",
+      "expected": "1,3,2"
+    },
+    "613": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "3"
+    },
+    "614": {
+      "mode": "template",
+      "template": "$a = [2, 7, 7, 9];\n$found = -1;\nfor ($i = 0; $i < count($a); $i++) {\n  if ($a[$i] === 7) {\n    $found = $i;\n    {choice}\n  }\n}\necho $found;",
+      "expected": "1"
+    },
+    "615": {
+      "mode": "stdout"
+    },
+    "616": {
+      "mode": "stdout"
+    },
+    "617": {
+      "mode": "substitute",
+      "find": "$low + $high",
+      "expected": "4"
+    },
+    "618": {
+      "mode": "order",
+      "expected": "3"
+    },
+    "619": {
+      "mode": "stdout"
+    },
+    "621": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Invalid"
+    },
+    "622": {
+      "mode": "stdout"
+    },
+    "623": {
+      "mode": "stdout"
+    },
+    "624": {
+      "mode": "substitute",
+      "find": "ValueError",
+      "expected": "Handled"
+    },
+    "625": {
+      "mode": "stdout",
+      "expected": "0"
+    },
+    "626": {
+      "mode": "stdout",
+      "expected": "0"
+    },
+    "627": {
+      "mode": "review"
+    },
+    "628": {
+      "mode": "substitute",
+      "find": "\"Problem\"",
+      "expected": "Insufficient funds"
+    },
+    "631": {
+      "mode": "template",
+      "template": "file_put_contents(\"notes.txt\", \"Eden\");\n$file = fopen(\"notes.txt\", \"{choice}\");\necho fread($file, 4);\nfclose($file);",
+      "expected": "Eden"
+    },
+    "632": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "85"
+    },
+    "636": {
+      "mode": "template",
+      "template": "$names = [\"Mia\", \"Leo\", \"Mia\"];\necho implode(\",\", {choice});",
+      "expected": "Mia,Leo"
+    },
+    "639": {
+      "mode": "stdout"
+    },
+    "703": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "4 9"
+    },
+    "704": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Invalid"
+    },
+    "706": {
+      "mode": "stdout"
+    },
+    "707": {
+      "mode": "stdout"
+    },
+    "708": {
+      "mode": "substitute",
+      "find": "$score = 10",
+      "expected": "Retry"
+    },
+    "709": {
+      "mode": "substitute",
+      "find": "return $n;",
+      "expected": "8"
+    },
+    "710": {
+      "mode": "review"
+    },
+    "711": {
+      "mode": "substitute",
+      "find": "intdiv($total, $count)",
+      "expected": "3.5"
+    },
+    "712": {
+      "mode": "stdout",
+      "expected": "4,7"
+    },
+    "713": {
+      "mode": "review"
+    },
+    "714": {
+      "mode": "review"
+    },
+    "718": {
+      "mode": "review"
+    },
+    "720": {
+      "mode": "stdout"
+    },
+    "721": {
+      "mode": "stdout",
+      "expected": "Starting example-only"
+    },
+    "722": {
+      "mode": "substitute",
+      "find": "$i >= 0",
+      "expected": "Invalid"
+    },
+    "725": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "3"
+    },
+    "726": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "2,4,6"
+    },
+    "732": {
+      "mode": "review"
+    },
+    "733": {
+      "mode": "template",
+      "template": "function greet() {\n  echo \"Hello, World\";\n}\n{choice}",
+      "expected": "Hello, World"
+    },
+    "734": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "9"
+    },
+    "736": {
+      "mode": "stdout"
+    },
+    "737": {
+      "mode": "substitute",
+      "find": "ArrayObjects",
+      "expected": "Eden"
+    },
+    "738": {
+      "mode": "substitute",
+      "find": "$score . 5",
+      "expected": "15"
+    },
+    "739": {
+      "mode": "substitute",
+      "find": "2",
+      "expected": "4 8"
+    },
+    "740": {
+      "mode": "substitute",
+      "find": "add(2, 3);",
+      "expected": "5"
+    }
+  }
+}
