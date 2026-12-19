@@ -46,7 +46,7 @@ namespace Eden.Core
             if (unlockAll || wonRegions.Contains(2)) modes.Add("time_attack");
             if (unlockAll || wonRegions.Contains(5)) modes.Add("survival");
             if (unlockAll || wonRegions.Contains(7)) modes.Add("boss_rush");
-            if (unlockAll || wonRegions.Contains(3)) modes.Add("code_fixer");
+            if (unlockAll || wonRegions.Contains(3)) modes.Add(GameRules.CodeFixer);
             modes.Add("daily");
             if (unlockAll || wonRegions.Contains(4)) modes.Add("duel");
             modes.Add("class");

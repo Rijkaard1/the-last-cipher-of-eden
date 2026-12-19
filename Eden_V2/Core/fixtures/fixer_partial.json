@@ -1,0 +1,58 @@
+{
+ "name": "fixer_partial",
+ "note": "Two of three Legend lines fixed. 160 + 10 and 160 + 20 give 350 points and 32 XP. An incomplete program gives no coins.",
+ "mode": "code_fixer",
+ "region": 0,
+ "band": 0,
+ "claimedResult": "abandoned",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [],
+ "programs": [
+  {
+   "id": 1,
+   "kind": "fixer",
+   "difficulty": 4,
+   "lines": 4,
+   "errors": [
+    {
+     "line": 1,
+     "fixes": 4,
+     "correct": 1
+    },
+    {
+     "line": 2,
+     "fixes": 4,
+     "correct": 1
+    },
+    {
+     "line": 4,
+     "fixes": 4,
+     "correct": 1
+    }
+   ]
+  }
+ ],
+ "answers": [
+  {
+   "p": 1,
+   "line": 4,
+   "fix": 1,
+   "timeMs": 3000
+  },
+  {
+   "p": 1,
+   "line": 1,
+   "fix": 1,
+   "timeMs": 3000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "abandoned",
+  "score": 350,
+  "xp": 32,
+  "coins": 0,
+  "bugs": 0
+ }
+}

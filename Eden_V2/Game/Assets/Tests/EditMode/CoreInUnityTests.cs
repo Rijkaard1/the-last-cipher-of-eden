@@ -33,6 +33,8 @@ namespace Eden.Game.Tests
                 foreach (var p in ps.EnumerateArray())
                     programs[p.GetProperty("id").GetInt32()] = new ProgramFacts
                     {
+                        Kind = p.TryGetProperty("kind", out var kind) ? kind.GetString()! : "final",
+                        Difficulty = p.TryGetProperty("difficulty", out var difficulty) ? difficulty.GetInt32() : 1,
                         Id = p.GetProperty("id").GetInt32(), LineCount = p.GetProperty("lines").GetInt32(),
                         Errors = p.GetProperty("errors").EnumerateArray().Select(e => new ProgramErrorFacts { Line = e.GetProperty("line").GetInt32(), FixCount = e.GetProperty("fixes").GetInt32(), CorrectFix = e.GetProperty("correct").GetInt32() }).ToList(),
                     };
@@ -59,7 +61,7 @@ namespace Eden.Game.Tests
         }
 
         [Test]
-        public void There_are_the_fixtures_of_the_server() => Assert.GreaterOrEqual(Names().Count(), 41);
+        public void There_are_the_fixtures_of_the_server() => Assert.GreaterOrEqual(Names().Count(), 45);
 
         [TestCaseSource(nameof(Names))]
         public void The_replay_in_Unity_gives_the_numbers_of_the_file(string name)

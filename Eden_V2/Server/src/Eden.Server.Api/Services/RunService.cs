@@ -70,6 +70,7 @@ public sealed class RunService
         };
         record.CounterDeltas = new Dictionary<string, long>
         {
+            [Counters.FixerProgramsCompleted] = replay.FixerProgramsCompleted,
             [Counters.BugsDrivenOut] = replay.BugsRemoved, [Counters.FastCorrectAnswers] = replay.FastCorrect, [Counters.FliesCaught] = replay.FliesCounted,
         };
         record.Result = replay.Result;
@@ -89,7 +90,7 @@ public sealed class RunService
         if (await Store.CountVerifiedSinceAsync(player.Id, _clock.GetUtcNow().AddHours(-1)) >= 40) flag ??= "many_runs";
         record.Flag = flag;
 
-        if (record.Result == "finished" && record.Mode == "time_attack") record.BoardScore = record.Score;
+        if (record.Result == "finished" && record.Mode is GameRules.TimeAttack or GameRules.CodeFixer) record.BoardScore = record.Score;
         if (record.Result == "finished" && record.Mode == "survival") record.BoardScore = Scoring.SurvivalBoardScore(replay.Answers.Count, record.Score);
 
         for (var i = 0; i < replay.Answers.Count; i++)
@@ -220,6 +221,7 @@ public sealed class RunService
         foreach (var a in s.Answers!)
         {
             var answer = new ReplayAnswer { Seq = a.Seq, TimeMs = a.TimeMs, UsedHint = a.UsedHint, PowerUp = a.PowerUp };
+            if ((s.Mode == GameRules.CodeFixer) != (a.ProgramKind == "fixer")) return Checked.Rejected(RejectReasons.BadAnswer, a.Seq);
             ParseGiven(a.Given, answer);
             if (a.QuestionId is { } qid)
             {
@@ -230,7 +232,7 @@ public sealed class RunService
             }
             else
             {
-                if (!bank.Programs.TryGetValue((s.Language!, a.ProgramTitle!), out var p)) return Checked.Rejected("unknown_program", a.Seq);
+                if (!bank.Programs.TryGetValue((s.Language!, a.ProgramKind!, a.ProgramTitle!), out var p)) return Checked.Rejected("unknown_program", a.Seq);
                 answer.Program = p.Facts;
                 usedVersions = Math.Max(usedVersions, p.ContentVersion);
                 resolved.Add(new Resolved(null, p.DbId));
@@ -315,9 +317,10 @@ public sealed class RunService
             for (var i = 0; i < s.Answers.Count; i++)
             {
                 var a = s.Answers[i];
-                var isQuestion = a.QuestionId is not null;
-                var isProgram = a.ProgramKind == "final" && !string.IsNullOrWhiteSpace(a.ProgramTitle);
-                if (isQuestion == isProgram) { f[$"answers[{i}]"] = "Give a questionId, or programKind final with a programTitle."; break; }
+                if (a is null) { f[$"answers[{i}]"] = "An answer is required."; break; }
+                var isQuestion = a.QuestionId is not null && a.ProgramKind is null && a.ProgramTitle is null;
+                var isProgram = a.QuestionId is null && (a.ProgramKind is "final" or "fixer") && !string.IsNullOrWhiteSpace(a.ProgramTitle);
+                if (!isQuestion && !isProgram) { f[$"answers[{i}]"] = "Give a questionId alone, or a programTitle with programKind final or fixer."; break; }
                 if (a.TimeMs is < 0 or > 3_600_000) { f[$"answers[{i}].timeMs"] = "Use 0 to 3600000."; break; }
                 if (a.Given.ValueKind == JsonValueKind.Undefined) { f[$"answers[{i}].given"] = "This field is required (null when the time ran out)."; break; }
             }
@@ -345,8 +348,9 @@ public sealed class RunService
                 answer.GivenOrder = given.EnumerateArray().Select(x => x.ValueKind == JsonValueKind.Number && x.TryGetInt32(out var n) ? n : -99).ToArray();
                 break;
             case JsonValueKind.Object:
-                answer.ProgramLine = given.TryGetProperty("line", out var l) && l.TryGetInt32(out var line) ? line : 0;
-                answer.ProgramFix = given.TryGetProperty("fix", out var x) && x.TryGetInt32(out var fix) ? fix : -1;
+                answer.ProgramLine = given.TryGetProperty("line", out var l) && l.ValueKind == JsonValueKind.Number && l.TryGetInt32(out var line) ? line : 0;
+                if (given.TryGetProperty("fix", out var x))
+                    answer.ProgramFix = x.ValueKind == JsonValueKind.Number && x.TryGetInt32(out var fix) && fix >= 0 ? fix : int.MinValue;
                 break;
             default: answer.GivenIndex = int.MinValue; break;   // not a usable answer: the replay refuses it as bad_answer
         }

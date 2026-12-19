@@ -255,6 +255,104 @@ public sealed class RunApiTests(RunFixture fx) : IClassFixture<RunFixture>
         Assert.Contains("boss_rush", result.GetProperty("player").GetProperty("unlockedModes").EnumerateArray().Select(x => x.GetString()));
     }
 
+    private static readonly Lazy<LanguageContent> Python = new(() =>
+        QuestionFileReader.ReadFolder(ContentFixture.ContentFolder).Languages.Single(l => l.Language == "python"));
+
+    private static object Attempt(int seq, string title, object given, string kind = "fixer", int ms = 3000) =>
+        new { seq, programKind = kind, programTitle = title, given, timeMs = ms };
+
+    private static object[] Repairs(int count) => Python.Value.FixerPrograms.Take(count)
+        .SelectMany(program => program.Errors.Select(e => (program.Title, e.Line, e.CorrectFixIndex)))
+        .Select((e, i) => Attempt(i + 1, e.Title, new { line = e.Line, fix = e.CorrectFixIndex })).ToArray();
+
+    [FactIfDb]
+    public async Task Code_fixer_unlocks_after_chapter_three_and_pays_each_program_once()
+    {
+        var p = await NewPlayer();
+        var attempts = Repairs(10);
+        Assert.Equal("mode_locked", await Rejected(p, RunBody(Guid.NewGuid(), "code_fixer", null, "finished", attempts)));
+        await Unlock(p, 3);
+        await Run("INSERT INTO player_counters (player_id, counter, value) VALUES (@p, 'fixer_programs_completed', 40)", ("p", p.Id));
+        var id = Guid.NewGuid();
+        var run = RunBody(id, "code_fixer", null, "finished", attempts);
+        run["clientScore"] = 999999;
+        var result = await Post(p, run);
+        Assert.Equal("verified", result.GetProperty("status").GetString());
+        // Five Beginner fixes, eight Amateur and two Professional. Base 1740, streak 100 + 11 x 50.
+        Assert.Equal(2390, result.GetProperty("score").GetInt32());
+        Assert.Equal(174, result.GetProperty("xpEarned").GetInt32());
+        Assert.Equal(250, result.GetProperty("coinsEarned").GetInt32());
+        Assert.Equal(2390, result.GetProperty("answers").EnumerateArray().Sum(a => a.GetProperty("points").GetInt32()));
+        Assert.Contains(result.GetProperty("newAchievements").EnumerateArray(), a => a.GetProperty("code").GetString() == "code_fixer_50");
+        Assert.True(result.GetProperty("boardPosition").GetInt32() > 0);
+        Assert.Equal(15, await Scalar<int>("""
+            SELECT count(*)::int FROM run_answers a JOIN programs p ON p.id = a.program_id
+            WHERE a.run_id = @id AND p.kind = 'fixer' AND a.question_id IS NULL AND a.is_correct AND NOT a.bug_added
+            """, ("id", id)));
+
+        var again = await Post(p, run, HttpStatusCode.OK);
+        Assert.Empty(again.GetProperty("newAchievements").EnumerateArray());
+        Assert.Equal(result.GetProperty("player").GetProperty("coins").GetInt32(), again.GetProperty("player").GetProperty("coins").GetInt32());
+        Assert.Equal(50L, await Scalar<long>("SELECT value FROM player_counters WHERE player_id = @p AND counter = 'fixer_programs_completed'", ("p", p.Id)));
+        Assert.Equal(2390, await Scalar<int>("SELECT score FROM leaderboard_best WHERE run_id = @id AND band = 0", ("id", id)));
+    }
+
+    [FactIfDb]
+    public async Task Code_fixer_keeps_partial_rewards_but_only_finished_runs_enter_the_board()
+    {
+        var p = await NewPlayer();
+        await Unlock(p, 3);
+        var partial = await Post(p, RunBody(Guid.NewGuid(), "code_fixer", null, "abandoned", Repairs(1)));
+        Assert.Equal(25, partial.GetProperty("coinsEarned").GetInt32());
+        Assert.Equal(JsonValueKind.Null, partial.GetProperty("boardPosition").ValueKind);
+        Assert.Equal(0, await Scalar<int>("SELECT count(*)::int FROM leaderboard_best WHERE player_id = @p", ("p", p.Id)));
+
+        var next = Python.Value.FixerPrograms[1];
+        var error = next.Errors.Single();
+        var sound = Enumerable.Range(1, next.Lines.Count).First(line => line != error.Line);
+        var wrong = new { line = error.Line, fix = (error.CorrectFixIndex + 1) % 4 };
+        var attempts = Repairs(1).Concat(new[] { Attempt(2, next.Title, wrong), Attempt(3, next.Title, new { line = sound }), Attempt(4, next.Title, wrong) });
+        var stopped = await Post(p, RunBody(Guid.NewGuid(), "code_fixer", null, "finished", attempts));
+        Assert.Equal("verified", stopped.GetProperty("status").GetString());
+        Assert.Equal(110, stopped.GetProperty("score").GetInt32());
+        Assert.Equal(25, stopped.GetProperty("coinsEarned").GetInt32());
+        Assert.True(stopped.GetProperty("boardPosition").GetInt32() > 0);
+        Assert.Equal(2L, await Scalar<long>("SELECT value FROM player_counters WHERE player_id = @p AND counter = 'fixer_programs_completed'", ("p", p.Id)));
+    }
+
+    [FactIfDb]
+    public async Task Code_fixer_rejects_foreign_content_invalid_attempts_and_false_finishes_without_payment()
+    {
+        var p = await NewPlayer();
+        await Unlock(p, 3);
+        var file = Python.Value;
+        var first = file.FixerPrograms[0];
+        var error = first.Errors.Single();
+        var correct = new { line = error.Line, fix = error.CorrectFixIndex };
+        Task<string> Refused(params object[] answers) => Rejected(p, RunBody(Guid.NewGuid(), "code_fixer", null, "abandoned", answers));
+
+        Assert.Equal("unknown_program", await Refused(Attempt(1, "Missing program", correct)));
+        Assert.Equal("unknown_program", await Refused(Attempt(1, file.FinalChallenge!.Title, correct)));
+        Assert.Equal("unknown_program", await Refused(Attempt(1, file.ScorpionPrograms[0].Title, correct)));
+        Assert.Equal("bad_answer", await Refused(Attempt(1, file.FinalChallenge.Title, correct, "final")));
+        Assert.Equal("bad_answer", await Refused(A(1, 1, 1, 3000)));
+        Assert.Equal("bad_answer", await Rejected(p, RunBody(Guid.NewGuid(), "story", 7, "abandoned", Repairs(1))));
+        Assert.Equal("bad_answer", await Refused(Attempt(1, first.Title, new { line = "2", fix = 1 })));
+        Assert.Equal("bad_answer", await Refused(Attempt(1, first.Title, new { line = error.Line, fix = "1" })));
+        Assert.Equal("bad_answer", await Refused(Attempt(1, first.Title, new { line = error.Line })));
+        Assert.Equal("bad_answer", await Refused(Attempt(1, first.Title, new { line = error.Line, fix = 4 })));
+        Assert.Equal("too_fast", await Refused(Attempt(1, first.Title, correct, ms: 299)));
+        Assert.Equal("duplicate_question", await Refused(Attempt(1, first.Title, correct), Attempt(2, first.Title, correct)));
+        Assert.Equal("replay_mismatch", await Rejected(p, RunBody(Guid.NewGuid(), "code_fixer", null, "finished", Repairs(9))));
+        Assert.Equal("too_many_answers", await Refused(Repairs(11)));
+        var mixed = new { seq = 1, questionId = 1, programKind = "fixer", programTitle = first.Title, given = correct, timeMs = 3000 };
+        var malformed = await Post(p, RunBody(Guid.NewGuid(), "code_fixer", null, "abandoned", new[] { mixed }), HttpStatusCode.UnprocessableEntity);
+        Assert.Equal("validation_failed", malformed.GetProperty("code").GetString());
+        Assert.Equal(0, await Scalar<int>("SELECT coins FROM players WHERE id = @p", ("p", p.Id)));
+        Assert.Equal(0, await Scalar<int>("SELECT count(*)::int FROM leaderboard_best WHERE player_id = @p", ("p", p.Id)));
+        Assert.Equal(0, await Scalar<int>("SELECT count(*)::int FROM player_counters WHERE player_id = @p", ("p", p.Id)));
+    }
+
     // ---- the answers of the game are not trusted ---------------------------------------------------------------------------------------
 
     private async Task<string> Rejected(Player p, object run, HttpStatusCode status = HttpStatusCode.Created)

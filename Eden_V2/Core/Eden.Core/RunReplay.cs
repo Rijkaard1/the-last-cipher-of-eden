@@ -8,7 +8,7 @@ namespace Eden.Core
     /// Plays a run again from its answer log, with the real rules, and says what the score, the XP and the coins are (section 8 of the server design).
     /// The game never says which answers were right or how many points they gave: this class finds out. The server uses it to check a run;
     /// the game can use the same class to show the result at once, so the two can never disagree.
-    /// Modes: the Story (the Prologue, the six regions and the finale), Practice, Time Attack and Survival.
+    /// Supported modes are listed in GameRules.SupportedModes.
     /// </summary>
     public static class RunReplay
     {
@@ -56,6 +56,7 @@ namespace Eden.Core
                         : _in.Mode == GameRules.Story ? GameRules.MaxStoryAnswers
                         : _in.Mode == GameRules.Practice ? GameRules.MaxPracticeAnswers
                         : _in.Mode == GameRules.TimeAttack ? GameRules.MaxTimeAttackAnswers
+                        : _in.Mode == GameRules.CodeFixer ? GameRules.MaxFixerAttempts
                      : _in.Mode == GameRules.Daily ? GameRules.DailyQuestions
                      : _in.Mode == GameRules.Duel ? GameRules.DuelQuestions
                      : _in.Mode == GameRules.Class ? GameRules.MaxClassQuestions : GameRules.MaxSurvivalAnswers;
@@ -66,6 +67,7 @@ namespace Eden.Core
                     case GameRules.Story: if (isFinale) Finale(); else Story(); break;
                     case GameRules.Practice: Practice(); break;
                     case GameRules.TimeAttack: TimeAttack(); break;
+                    case GameRules.CodeFixer: CodeFixer(); break;
                     case GameRules.Daily: case GameRules.Duel: case GameRules.Class: FixedSet(); break;
                     default: Survival(); break;
                 }
@@ -101,7 +103,7 @@ namespace Eden.Core
             {
                 _lastSeq = a.Seq;
                 var q = a.Question;
-                if (q == null) { Reject(RejectReasons.BadAnswer, a.Seq); return null; }
+                if (q == null || a.Program != null) { Reject(RejectReasons.BadAnswer, a.Seq); return null; }
 
                 if (!_seen.Add(q.Id))
                 {
@@ -161,14 +163,8 @@ namespace Eden.Core
                 var timeUsed = freeze ? Math.Max(0, a.TimeMs - GameRules.FreezeMs) : a.TimeMs;   // the frozen seconds are not counted against the player
                 if (correct)
                 {
-                    _streak++;
-                    step.Points = Scoring.AnswerPoints(limitMs, timeUsed, multiplierTenths, _streak);
-                    Result.Score += step.Points;
-                    Result.Xp += Scoring.AnswerXp(limitMs, timeUsed, multiplierTenths);
+                    step.Points = AwardCorrect(limitMs, timeUsed, multiplierTenths);
                     Result.Coins += Scoring.AnswerCoins(limitMs, timeUsed);
-                    Result.CorrectAnswers++;
-                    if (timeUsed < 3000) Result.FastCorrect++;
-                    if (_streak > Result.LongestStreak) Result.LongestStreak = _streak;
                     if (useCage && _cage.AddCorrect()) Result.BugsRemoved++;
                 }
                 else
@@ -183,6 +179,18 @@ namespace Eden.Core
                 }
                 Result.Answers.Add(new AnswerOutcome { Seq = a.Seq, IsCorrect = correct, TimedOut = timedOut, Points = step.Points, BugAdded = step.BugAdded });
                 return step;
+            }
+
+            private int AwardCorrect(int limitMs, int timeUsed, int multiplierTenths)
+            {
+                _streak++;
+                var points = Scoring.AnswerPoints(limitMs, timeUsed, multiplierTenths, _streak);
+                Result.Score += points;
+                Result.Xp += Scoring.AnswerXp(limitMs, timeUsed, multiplierTenths);
+                Result.CorrectAnswers++;
+                if (timeUsed < 3000) Result.FastCorrect++;
+                Result.LongestStreak = Math.Max(Result.LongestStreak, _streak);
+                return points;
             }
 
             private readonly int _poolSize;
@@ -263,6 +271,62 @@ namespace Eden.Core
                 }
                 Result.BugsAtEnd = _cage.Bugs;
                 Result.Result = _cage.IsFull ? "finished" : "abandoned";   // Survival ends when the fifth Bug comes
+            }
+
+            // Code Fixer has no Bug cage or countdown. A repair earns points once, and only a completed program pays coins.
+            private void CodeFixer()
+            {
+                ProgramFacts? current = null;
+                var fixedLines = new HashSet<int>();
+                var finished = false;
+                foreach (var a in _in.Answers)
+                {
+                    if (finished) { Reject(RejectReasons.TooManyAnswers, a.Seq); return; }
+                    var program = a.Program;
+                    if (a.Question != null || program == null || program.Kind != "fixer" ||
+                        program.Difficulty is < 1 or > 4 || program.Errors.Count is < 1 or > 3)
+                    { Reject(RejectReasons.BadAnswer, a.Seq); return; }
+                    if (a.PowerUp != null) { Reject(RejectReasons.PowerUpNotAllowed, a.Seq); return; }
+                    if (a.UsedHint) { Reject(RejectReasons.HintNotAllowed, a.Seq); return; }
+                    if (a.TimeMs < GameRules.MinAnswerMs) { Reject(RejectReasons.TooFast, a.Seq); return; }
+
+                    if (current == null)
+                    {
+                        if (!_seen.Add(program.Id)) { Reject(RejectReasons.DuplicateQuestion, a.Seq); return; }
+                        current = program;
+                        fixedLines.Clear();
+                    }
+                    if (current.Id != program.Id || a.ProgramLine < 1 || a.ProgramLine > current.LineCount || fixedLines.Contains(a.ProgramLine))
+                    { Reject(RejectReasons.BadAnswer, a.Seq); return; }
+
+                    var error = current.Errors.FirstOrDefault(e => e.Line == a.ProgramLine);
+                    // A click on a sound line has no choice. On a faulty line the player must choose a real fix.
+                    if (error == null ? a.ProgramFix != -1 : a.ProgramFix < 0 || a.ProgramFix >= error.FixCount)
+                    { Reject(RejectReasons.BadAnswer, a.Seq); return; }
+
+                    var outcome = new AnswerOutcome { Seq = a.Seq };
+                    if (error != null && a.ProgramFix == error.CorrectFix)
+                    {
+                        fixedLines.Add(error.Line);
+                        outcome.IsCorrect = true;
+                        // Beginner through Legend use the first four difficulty multipliers, without a speed bonus.
+                        outcome.Points = AwardCorrect(0, a.TimeMs, Regions.Get(current.Difficulty).MultiplierTenths);
+                        if (fixedLines.Count == current.Errors.Count)
+                        {
+                            Result.FixerProgramsCompleted++;
+                            Result.Coins += GameRules.FixerProgramCoins;
+                            current = null;
+                        }
+                    }
+                    else
+                    {
+                        _streak = 0;
+                        Result.WrongAnswers++;
+                    }
+                    Result.Answers.Add(outcome);
+                    finished = Result.FixerProgramsCompleted == GameRules.FixerPrograms || Result.WrongAnswers == GameRules.FixerMistakes;
+                }
+                Result.Result = finished ? "finished" : "abandoned";
             }
 
             // ------------------------------------------------------------------------------------------------------------- Story: the Prologue and the six regions
@@ -350,7 +414,7 @@ namespace Eden.Core
                 {
                     _lastSeq = a.Seq;
                     if (done || _cage.IsFull) { Reject(RejectReasons.TooManyAnswers, a.Seq); return; }
-                    if (a.Program == null) { Reject(RejectReasons.BadAnswer, a.Seq); return; }
+                    if (a.Program == null || a.Program.Kind != "final" || a.Question != null) { Reject(RejectReasons.BadAnswer, a.Seq); return; }
                     program ??= a.Program;
                     if (a.Program.Id != program.Id) { Reject(RejectReasons.BadAnswer, a.Seq); return; }
                     if (a.PowerUp != null) { Reject(RejectReasons.PowerUpNotAllowed, a.Seq); return; }   // no power-ups in the final challenge

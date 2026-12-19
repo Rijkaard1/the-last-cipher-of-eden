@@ -20,10 +20,12 @@ namespace Eden.Core
         public int CorrectFix { get; set; }
     }
 
-    /// <summary>A final program: how many lines it has and which lines are wrong, with the number of the right fix.</summary>
+    /// <summary>The program and repair choices resolved from the content bank.</summary>
     public sealed class ProgramFacts
     {
         public int Id { get; set; }
+        public string Kind { get; set; } = "final";
+        public int Difficulty { get; set; } = 1;
         public int LineCount { get; set; }
         public List<ProgramErrorFacts> Errors { get; set; } = new List<ProgramErrorFacts>();
     }
@@ -38,7 +40,7 @@ namespace Eden.Core
         public int GivenIndex { get; set; } = -1;
         /// <summary>For lines to put in order: the order of the player; null or empty when the time ran out.</summary>
         public int[]? GivenOrder { get; set; }
-        /// <summary>For the final program: the line that the player accused (1 = first line), and the fix chosen for it (-1 when none).</summary>
+        /// <summary>For a repair attempt: the line that the player accused (1 = first line), and the fix chosen for it (-1 when none).</summary>
         public int ProgramLine { get; set; }
         public int ProgramFix { get; set; } = -1;
         public int TimeMs { get; set; }
@@ -100,6 +102,7 @@ namespace Eden.Core
         public int FastCorrect { get; set; }
         public bool RegionCleared { get; set; }
         public bool GeneralDefeated { get; set; }
+        public int FixerProgramsCompleted { get; set; }
         public bool FinalProgramFixed { get; set; }
         public List<AnswerOutcome> Answers { get; } = new List<AnswerOutcome>();
         /// <summary>How many times each power-up was used, so the server can check that the player owns them.</summary>

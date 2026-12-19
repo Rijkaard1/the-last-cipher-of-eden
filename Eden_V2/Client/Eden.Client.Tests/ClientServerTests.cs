@@ -32,6 +32,49 @@ public sealed class ClientServerTests(ServerFixture fx)
         Assert.Empty(delta.RemovedScorpionPrograms);
     }
 
+    [FactIfServer]
+    public async Task Offline_code_fixer_runs_sync_all_shipped_programs_and_rank_only_finished_runs()
+    {
+        using var game = fx.NewGame("Workshop");
+        foreach (var language in new[] { "python", "java", "csharp", "javascript", "typescript", "php", "cpp", "rust", "sql" })
+        {
+            var content = await game.DownloadQuestionsAsync(language);
+            Assert.Equal(15, content.FixerPrograms.GetArrayLength());
+            foreach (var batch in content.FixerPrograms.EnumerateArray().Chunk(10))
+            {
+                var now = DateTimeOffset.UtcNow;
+                var run = new RunSubmission
+                {
+                    Mode = "code_fixer", Language = language, Result = batch.Length == 10 ? "finished" : "abandoned",
+                    StartedAt = now.AddMinutes(-5), FinishedAt = now, ContentVersion = content.ContentVersion,
+                };
+                foreach (var program in batch)
+                    foreach (var error in program.GetProperty("errors").EnumerateArray())
+                        run.Answers.Add(new AnswerSubmission
+                        {
+                            Seq = run.Answers.Count + 1, ProgramKind = "fixer", ProgramTitle = program.GetProperty("title").GetString(),
+                            Given = new { line = error.GetProperty("line").GetInt32(), fix = error.GetProperty("correctFixIndex").GetInt32() }, TimeMs = 5000,
+                        });
+                game.QueueRun(run);
+            }
+            var sync = await game.SyncAsync();
+            Assert.Equal(2, sync.Runs.Count);
+            Assert.All(sync.Runs, item =>
+            {
+                Assert.True(item.Result.Verified, item.Result.RejectReason);
+                Assert.All(item.Result.Answers, answer => Assert.True(answer.IsCorrect));
+            });
+            Assert.Equal(250, sync.Runs[0].Result.CoinsEarned);
+            Assert.Equal(125, sync.Runs[1].Result.CoinsEarned);
+            Assert.Null(sync.Runs[1].Result.BoardPosition);
+            var board = (await game.GetLeaderboardAsync("code_fixer", language)).Value;
+            Assert.Equal(sync.Runs[0].Result.Score, board.Me!.Score);
+            Assert.Equal(0, board.Band);
+        }
+        Assert.Equal(0, game.PendingCount);
+        Assert.Empty((await game.SyncAsync()).Runs);
+    }
+
     private static object Right(QuestionFile q) => q.CorrectOrder is { } order ? order : q.CorrectIndex!.Value;
     private static object Wrong(QuestionFile q) => q.CorrectOrder is { } order ? order.AsEnumerable().Reverse().ToArray() : (q.CorrectIndex!.Value + 1) % q.Choices!.Count;
 

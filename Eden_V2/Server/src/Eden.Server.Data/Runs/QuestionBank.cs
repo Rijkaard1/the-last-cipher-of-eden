@@ -26,7 +26,7 @@ public sealed class QuestionBank
 {
     public int Version { get; init; }
     public required IReadOnlyDictionary<(string Language, int SourceId), BankQuestion> Questions { get; init; }
-    public required IReadOnlyDictionary<(string Language, string Title), BankProgram> Programs { get; init; }
+    public required IReadOnlyDictionary<(string Language, string Kind, string Title), BankProgram> Programs { get; init; }
     /// <summary>How many different questions Survival can draw from for each language (the active questions of the regions 1 to 6).</summary>
     public required IReadOnlyDictionary<string, int> SurvivalPool { get; init; }
     /// <summary>For each language and each region 1 to 6: the numbers (source ids) of the active questions, in order. The Daily Challenge draws from them.</summary>
@@ -88,6 +88,8 @@ public sealed class QuestionBankCache(NpgsqlDataSource dataSource, TimeProvider 
         public int Id { get; set; }
         public string Language { get; set; } = "";
         public string Title { get; set; } = "";
+        public string Kind { get; set; } = "";
+        public int Difficulty { get; set; }
         public int LineCount { get; set; }
         public string ErrorsJson { get; set; } = "[]";
         public int ContentVersion { get; set; }
@@ -125,19 +127,19 @@ public sealed class QuestionBankCache(NpgsqlDataSource dataSource, TimeProvider 
             }
         }
 
-        var programs = new Dictionary<(string, string), BankProgram>();
+        var programs = new Dictionary<(string, string, string), BankProgram>();
         foreach (var r in await conn.QueryAsync<ProgramRow>("""
-            SELECT p.id, l.code AS language, p.title, jsonb_array_length(p.program_lines) AS line_count, p.errors::text AS errors_json, p.content_version
-            FROM programs p JOIN languages l ON l.id = p.language_id WHERE p.kind = 'final' AND p.active
+            SELECT p.id, l.code AS language, p.kind::text AS kind, p.difficulty, p.title, jsonb_array_length(p.program_lines) AS line_count, p.errors::text AS errors_json, p.content_version
+            FROM programs p JOIN languages l ON l.id = p.language_id WHERE p.kind IN ('final', 'fixer') AND p.active
             """))
         {
             using var doc = JsonDocument.Parse(r.ErrorsJson);
-            programs[(r.Language, r.Title)] = new BankProgram
+            programs[(r.Language, r.Kind, r.Title)] = new BankProgram
             {
                 DbId = r.Id, ContentVersion = r.ContentVersion,
                 Facts = new ProgramFacts
                 {
-                    Id = r.Id, LineCount = r.LineCount,
+                    Id = r.Id, Kind = r.Kind, Difficulty = r.Difficulty, LineCount = r.LineCount,
                     Errors = doc.RootElement.EnumerateArray().Select(e => new ProgramErrorFacts
                     {
                         Line = e.GetProperty("line").GetInt32(), FixCount = e.GetProperty("fixes").GetArrayLength(), CorrectFix = e.GetProperty("correct_fix").GetInt32(),

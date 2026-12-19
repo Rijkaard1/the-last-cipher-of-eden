@@ -39,6 +39,7 @@ namespace Eden.Core
         public const string CoinsEarned = "coins_earned";
         public const string CoinsSpent = "coins_spent";
         public const string FliesCaught = "flies_caught";
+        public const string FixerProgramsCompleted = "fixer_programs_completed";
         public const string DuelsWon = "duels_won";
         public const string GhostWins = "ghost_wins";
         public const string ClassesJoined = "classes_joined";
@@ -60,7 +61,7 @@ namespace Eden.Core
     /// <summary>
     /// The rules of the 30 achievements (section 10.3 of the Game Design Document). The server evaluates them after every checked run and every purchase, in the same
     /// transaction, and the game may show the banner at once with the same code.
-    /// Not earnable yet (they need features that come later): eden_reborn (the epilogues), boss_rusher (Boss Rush), code_fixer_50 (Code Fixer).
+    /// Not earnable yet (they need features that come later): eden_reborn (the epilogues), boss_rusher (Boss Rush).
     /// duelist (5 Duels won against players), rival_friend (the ghost of Rook beaten 3 times) and teachers_pet (a class joined) are earned with the counters of step S6.
     /// </summary>
     public static class Achievements
@@ -93,7 +94,7 @@ namespace Eden.Core
             new AchievementRule("time_master", f => f.Run != null && f.Run.Mode == GameRules.TimeAttack && f.Run.CorrectAnswers >= 30),
             new AchievementRule("survivor", f => f.Run != null && f.Run.Mode == GameRules.Survival && f.Run.Answers >= 100),
             new AchievementRule("boss_rusher", f => false),
-            new AchievementRule("code_fixer_50", f => false),
+            Counter("code_fixer_50", Counters.FixerProgramsCompleted, 50),
             new AchievementRule("daily_seven", f => f.DailyStreak >= 7, f => (Math.Min(f.DailyStreak, 7), 7)),
             Counter("duelist", Counters.DuelsWon, 5),
             Counter("rival_friend", Counters.GhostWins, 3),

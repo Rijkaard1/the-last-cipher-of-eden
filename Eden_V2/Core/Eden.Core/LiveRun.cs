@@ -16,6 +16,7 @@ namespace Eden.Core
         public int CorrectAnswers { get; set; }
         public int WrongAnswers { get; set; }
         public int StagesCleared { get; set; }
+        public int FixerProgramsCompleted { get; set; }
         /// <summary>won, lost, finished or abandoned (abandoned while the run goes on).</summary>
         public string Result { get; set; } = "abandoned";
         /// <summary>The run is over (the region was cleared, or the fifth Bug came): no more answers are taken.</summary>
@@ -63,11 +64,12 @@ namespace Eden.Core
             // a run that is going on is "abandoned" until it ends; the replay then says replay_mismatch against that claim, and its numbers are the ones that we want
             var streak = 0;
             for (var i = result.Answers.Count - 1; i >= 0 && result.Answers[i].IsCorrect; i--) streak++;
-            var ended = result.Result == "won" || result.Result == "lost";
+            var ended = result.Result is "won" or "lost" or "finished";
             return new LiveSnapshot
             {
                 Score = result.Score, Xp = result.Xp, Coins = result.Coins, Bugs = result.BugsAtEnd, Streak = streak, LongestStreak = result.LongestStreak,
                 CorrectAnswers = result.CorrectAnswers, WrongAnswers = result.WrongAnswers, StagesCleared = result.StagesCleared, Result = result.Result == "" ? "abandoned" : result.Result, Ended = ended,
+                FixerProgramsCompleted = result.FixerProgramsCompleted,
                 LastCorrect = result.Answers.Count > 0 && result.Answers[result.Answers.Count - 1].IsCorrect,
             };
         }
@@ -78,8 +80,17 @@ namespace Eden.Core
         /// </summary>
         public LiveSnapshot Answer(QuestionFacts question, int givenIndex, int timeMs, int[]? givenOrder = null, bool usedHint = false, string? powerUp = null)
         {
+            return Add(new ReplayAnswer { Question = question, GivenIndex = givenIndex, GivenOrder = givenOrder, TimeMs = timeMs, UsedHint = usedHint, PowerUp = powerUp });
+        }
+
+        /// <summary>Submit the one-based line and zero-based fix, or -1 for a click on a sound line.</summary>
+        public LiveSnapshot Repair(ProgramFacts program, int line, int fix, int timeMs, bool usedHint = false) =>
+            Add(new ReplayAnswer { Program = program, ProgramLine = line, ProgramFix = fix, TimeMs = timeMs, UsedHint = usedHint });
+
+        private LiveSnapshot Add(ReplayAnswer answer)
+        {
             if (_snapshot.Ended) return With(_snapshot, RejectReasons.TooManyAnswers);
-            var answer = new ReplayAnswer { Seq = _answers.Count + 1, Question = question, GivenIndex = givenIndex, GivenOrder = givenOrder, TimeMs = timeMs, UsedHint = usedHint, PowerUp = powerUp };
+            answer.Seq = _answers.Count + 1;
             var next = new List<ReplayAnswer>(_answers) { answer };
             var check = RunReplay.Run(Input(next, "abandoned"));
             if (!check.Accepted && check.RejectReason != RejectReasons.ReplayMismatch) return With(_snapshot, check.RejectReason);

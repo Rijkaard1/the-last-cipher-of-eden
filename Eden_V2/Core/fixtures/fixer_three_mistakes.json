@@ -1,0 +1,84 @@
+{
+ "name": "fixer_three_mistakes",
+ "note": "A correct Amateur fix, a mistake, then the other correct fix give 130 + 0 + 130 and 24 XP. One program earns 25 coins. A sound line and a wrong fix on the next program end the run.",
+ "mode": "code_fixer",
+ "region": 0,
+ "band": 0,
+ "claimedResult": "finished",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [],
+ "programs": [
+  {
+   "id": 1,
+   "kind": "fixer",
+   "difficulty": 2,
+   "lines": 4,
+   "errors": [
+    {
+     "line": 2,
+     "fixes": 4,
+     "correct": 1
+    },
+    {
+     "line": 4,
+     "fixes": 4,
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "kind": "fixer",
+   "difficulty": 1,
+   "lines": 4,
+   "errors": [
+    {
+     "line": 2,
+     "fixes": 4,
+     "correct": 1
+    }
+   ]
+  }
+ ],
+ "answers": [
+  {
+   "p": 1,
+   "line": 4,
+   "fix": 1,
+   "timeMs": 3000
+  },
+  {
+   "p": 1,
+   "line": 2,
+   "fix": 3,
+   "timeMs": 3000
+  },
+  {
+   "p": 1,
+   "line": 2,
+   "fix": 1,
+   "timeMs": 3000
+  },
+  {
+   "p": 2,
+   "line": 1,
+   "fix": -1,
+   "timeMs": 3000
+  },
+  {
+   "p": 2,
+   "line": 2,
+   "fix": 0,
+   "timeMs": 3000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "finished",
+  "score": 260,
+  "xp": 24,
+  "coins": 25,
+  "bugs": 0
+ }
+}

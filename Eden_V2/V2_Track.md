@@ -43,7 +43,7 @@ The diagrams also received feedback (the comments are to be pasted and added in 
 | 4 | 3D vertical slice (one room, one gate, one question) | Done: built, tested, and played by hand (grey boxes, placeholder shapes); see `Game/README.md` |
 | 5 | Low-poly art (characters, environments) | All 17 character designs settled (the Coder and the Girl are faithful 3D copies; the user still to confirm they match) |
 | 6 | Story and questions (6 chapters, about 2,250 questions) | Question tools and all three waves complete (nine languages with 250 slots each, 2,284 questions). Code Fixer (135) and Scorpion (27) content complete. Dialogue, gameplay and chapters remain |
-| 7 | The 9 modes | To do |
+| 7 | The 9 modes | Server validation covers eight modes, including Code Fixer. Boss Rush validation and Unity screens remain open. |
 | 8 | Progression features (coins, XP, shop, power-ups, achievements, statistics) | To do |
 | 9 | Polish (music, effects, settings) | To do |
 | 10 | Testing and the Windows build | To do |
@@ -125,7 +125,8 @@ The steps follow section 19 of `Design/Eden_V2_Server_Design.pdf`.
 
 ### Phase 7: Modes
 
-- [ ] Story, Practice, Time Attack, Survival, Boss Rush, Code Fixer, Daily Challenge, Duel, Class Mode (Code Fixer: the 135 programs and their server import and content call exist; the run check (`programKind fixer` in `POST /runs`), the score rules in `Core`, the screen and the leaderboard are not built)
+- [x] Code Fixer scoring, `POST /runs` validation, offline sync, points leaderboard and Code Fixer 50 achievement.
+- [ ] Unity mode screens for Story, Practice, Time Attack, Survival, Boss Rush, Code Fixer, Daily Challenge, Duel and Class Mode. Boss Rush still needs server validation.
 
 ### Phase 8: Progression features
 
@@ -342,3 +343,5 @@ section 6); keeping the question quality while the number grows.
   - The first exhaustive check found that two wrong repair combinations could produce the Watchtower passcode. The sample readings were changed in all eight procedural versions. All nine Watchtower checks passed again. The new `Content/tools/test_scorpion_combinations.py` confirms one solution per puzzle across 3,375 combinations, including unchanged lines.
   - The full strict checker reported zero errors and zero warnings across the nine languages. All 27 Scorpion and 135 Code Fixer programs passed. Rebuilding gave identical files and preserved the previous questions, fixes and finales. Passed 45 checker tests, 10 spine tests, 141 database checks, 147 Core tests, 267 server tests and 37 client tests. Four backup tests were skipped because they require standalone PostgreSQL. Both PGlite instances were stopped.
   - Remaining work includes human review of the new feedback, Chapter 6 replay and the Unity fight. The timer still needs a playtest. Unity was not run. No push or deployment.
+- **19 Dec 2026 — Code Fixer scoring and validation.** The shared replay checks up to 80 attempts, ten distinct programs or three mistakes, one repair per faulty line and 25 coins per completed program. Wrong choices and clicks on sound lines reset the streak. Provisional rules use the first four difficulty multipliers and the standard streak bonus per correct line, with no speed bonus, hints, power-ups or Bugs. Verified early exits retain earned rewards. Only finished runs reach the language board. The Code Fixer 50 counter tracks completed programs. The server uses the active program for the submitted language, kind and title, keeping Story finales separate.
+  - All 167 Core tests passed, including four new shared fixtures (45 total). On PGlite, 270 server and 38 client tests passed, including rejected runs, repeated submissions, the achievement and offline sync of all 135 programs across nine languages. Four backup tests require standalone PostgreSQL and were skipped. PGlite was stopped. The Unity fixture reader was updated. Unity tests, game screens and scoring playtests remain open. No deployment.

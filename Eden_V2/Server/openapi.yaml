@@ -716,10 +716,17 @@ components:
         player: { $ref: '#/components/schemas/Me' }
     RunSubmission:
       type: object
+      description: |
+        For code_fixer, submit at most 80 attempts on distinct programs in the selected language.
+        Repair each program fully before starting the next. A click on a sound line or an incorrect
+        fix costs one mistake. The tenth completed program or third mistake ends the run as finished.
+        Earlier exits are abandoned. Only finished runs enter the language leaderboard.
+        Each correct repair earns difficulty points, a streak bonus and XP. Each completed program
+        earns 25 coins. There are no hints, power-ups, Bugs or speed bonuses. Allow at least 300 ms per attempt.
       required: [id, mode, language, startedAt, result, clientVersion, answers]
       properties:
         id: { type: string, format: uuid, description: Made by the game. }
-        mode: { type: string, enum: [story, practice, time_attack, survival, boss_rush, code_fixer, daily, duel, class], description: 'Checked so far: story, practice, time_attack, survival, daily (needs dailyDate, the Bangkok date of today), duel (needs duelId) and class (needs classId). A run of another mode gets 422 mode_not_supported.' }
+        mode: { type: string, enum: [story, practice, time_attack, survival, boss_rush, code_fixer, daily, duel, class], description: 'Checked so far: story, practice, time_attack, survival, code_fixer (after Chapter 3), daily (needs dailyDate, the Bangkok date of today), duel (needs duelId) and class (needs classId). A run of another mode gets 422 mode_not_supported.' }
         language: { type: string }
         regionId: { type: integer, nullable: true, minimum: 0, maximum: 7 }
         band: { type: integer, minimum: 0, maximum: 3, default: 0 }
@@ -741,9 +748,9 @@ components:
       properties:
         seq: { type: integer, minimum: 1 }
         questionId: { type: integer, description: The number of the question in the question file of the language (source id). }
-        programKind: { type: string, enum: [final, fixer] }
-        programTitle: { type: string }
-        given: { description: 'What the player chose: the index of the answer (null or -1 when the time ran out), the order of the lines [2,0,1], or for the final program an object {line, fix} (fix is the number of the fix that was chosen for that line; a click on a line that has no error is {line}).' }
+        programKind: { type: string, enum: [final, fixer], description: 'Use final for the Story finale and fixer for Code Fixer. Omit questionId for a program.' }
+        programTitle: { type: string, description: Exact title in the requested language and program kind. }
+        given: { description: 'What the player chose: the index of the answer (null or -1 when the time ran out), the order of the lines [2,0,1], or a program attempt {line, fix} with a one-based line and zero-based fix. A click on a line without an error is {line}.' }
         timeMs: { type: integer, minimum: 0 }
         usedHint: { type: boolean }
         powerUp: { type: string, nullable: true, example: fifty_fifty }

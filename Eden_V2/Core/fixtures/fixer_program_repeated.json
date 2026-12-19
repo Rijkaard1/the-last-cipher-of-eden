@@ -1,0 +1,45 @@
+{
+ "name": "fixer_program_repeated",
+ "note": "A completed program cannot be used twice in the same run.",
+ "mode": "code_fixer",
+ "region": 0,
+ "band": 0,
+ "claimedResult": "abandoned",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [],
+ "programs": [
+  {
+   "id": 1,
+   "kind": "fixer",
+   "difficulty": 1,
+   "lines": 4,
+   "errors": [
+    {
+     "line": 2,
+     "fixes": 4,
+     "correct": 1
+    }
+   ]
+  }
+ ],
+ "answers": [
+  {
+   "p": 1,
+   "line": 2,
+   "fix": 1,
+   "timeMs": 3000
+  },
+  {
+   "p": 1,
+   "line": 2,
+   "fix": 1,
+   "timeMs": 3000
+  }
+ ],
+ "expect": {
+  "accepted": false,
+  "rejectReason": "duplicate_question",
+  "rejectSeq": 2
+ }
+}

@@ -140,11 +140,22 @@ public class AchievementTests
     }
 
     [Fact]
+    public void Code_fixer_50_counts_completed_programs_and_caps_displayed_progress()
+    {
+        var rule = Achievements.Rules.Single(r => r.Code == "code_fixer_50");
+        AchievementFacts With(long n) => Facts(totals: new() { [Counters.FixerProgramsCompleted] = n });
+        Assert.False(rule.Earned(With(49)));
+        Assert.True(rule.Earned(With(50)));
+        Assert.Equal((49L, 50L), rule.Progress!(With(49)));
+        Assert.Equal((50L, 50L), rule.Progress!(With(52)));
+    }
+
+    [Fact]
     public void The_achievements_that_need_later_features_are_not_earned_yet()
     {
         var everything = Facts(r => { r.Mode = "story"; r.RegionId = 7; r.WrongAnswers = 0; r.LongestStreak = 99; r.PerfectStages = 3; r.CorrectAnswers = 99; r.Answers = 200; },
             new() { [Counters.FastCorrectAnswers] = 999, [Counters.CoinsEarned] = 99999, [Counters.BugsDrivenOut] = 999, [Counters.FliesCaught] = 999, [Counters.CoinsSpent] = 99999 }, 9, 6, 99);
         var earned = Earned(everything);
-        foreach (var later in new[] { "eden_reborn", "boss_rusher", "code_fixer_50", "duelist", "rival_friend", "teachers_pet" }) Assert.DoesNotContain(later, earned);
+        foreach (var later in new[] { "eden_reborn", "boss_rusher", "duelist", "rival_friend", "teachers_pet" }) Assert.DoesNotContain(later, earned);
     }
 }

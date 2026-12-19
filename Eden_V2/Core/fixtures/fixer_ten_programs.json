@@ -1,0 +1,213 @@
+{
+ "name": "fixer_ten_programs",
+ "note": "Ten Beginner programs with one fix each. Base 1000 plus streak bonuses 10 + 20 + 30 + 40 + 6 x 50 = 1400. Ten times 10 XP and 25 coins.",
+ "mode": "code_fixer",
+ "region": 0,
+ "band": 0,
+ "claimedResult": "finished",
+ "durationMs": 60000,
+ "claimedFlies": 0,
+ "questions": [],
+ "programs": [
+  {
+   "id": 1,
+   "kind": "fixer",
+   "difficulty": 1,
+   "lines": 4,
+   "errors": [
+    {
+     "line": 2,
+     "fixes": 4,
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "kind": "fixer",
+   "difficulty": 1,
+   "lines": 4,
+   "errors": [
+    {
+     "line": 2,
+     "fixes": 4,
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "kind": "fixer",
+   "difficulty": 1,
+   "lines": 4,
+   "errors": [
+    {
+     "line": 2,
+     "fixes": 4,
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "kind": "fixer",
+   "difficulty": 1,
+   "lines": 4,
+   "errors": [
+    {
+     "line": 2,
+     "fixes": 4,
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "kind": "fixer",
+   "difficulty": 1,
+   "lines": 4,
+   "errors": [
+    {
+     "line": 2,
+     "fixes": 4,
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "kind": "fixer",
+   "difficulty": 1,
+   "lines": 4,
+   "errors": [
+    {
+     "line": 2,
+     "fixes": 4,
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "kind": "fixer",
+   "difficulty": 1,
+   "lines": 4,
+   "errors": [
+    {
+     "line": 2,
+     "fixes": 4,
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "kind": "fixer",
+   "difficulty": 1,
+   "lines": 4,
+   "errors": [
+    {
+     "line": 2,
+     "fixes": 4,
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "kind": "fixer",
+   "difficulty": 1,
+   "lines": 4,
+   "errors": [
+    {
+     "line": 2,
+     "fixes": 4,
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "kind": "fixer",
+   "difficulty": 1,
+   "lines": 4,
+   "errors": [
+    {
+     "line": 2,
+     "fixes": 4,
+     "correct": 1
+    }
+   ]
+  }
+ ],
+ "answers": [
+  {
+   "p": 1,
+   "line": 2,
+   "fix": 1,
+   "timeMs": 3000
+  },
+  {
+   "p": 2,
+   "line": 2,
+   "fix": 1,
+   "timeMs": 3000
+  },
+  {
+   "p": 3,
+   "line": 2,
+   "fix": 1,
+   "timeMs": 3000
+  },
+  {
+   "p": 4,
+   "line": 2,
+   "fix": 1,
+   "timeMs": 3000
+  },
+  {
+   "p": 5,
+   "line": 2,
+   "fix": 1,
+   "timeMs": 3000
+  },
+  {
+   "p": 6,
+   "line": 2,
+   "fix": 1,
+   "timeMs": 3000
+  },
+  {
+   "p": 7,
+   "line": 2,
+   "fix": 1,
+   "timeMs": 3000
+  },
+  {
+   "p": 8,
+   "line": 2,
+   "fix": 1,
+   "timeMs": 3000
+  },
+  {
+   "p": 9,
+   "line": 2,
+   "fix": 1,
+   "timeMs": 3000
+  },
+  {
+   "p": 10,
+   "line": 2,
+   "fix": 1,
+   "timeMs": 3000
+  }
+ ],
+ "expect": {
+  "accepted": true,
+  "result": "finished",
+  "score": 1400,
+  "xp": 100,
+  "coins": 250,
+  "bugs": 0
+ }
+}

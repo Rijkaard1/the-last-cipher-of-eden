@@ -24,6 +24,12 @@ namespace Eden.Core
         public const int MaxFinalMistakes = 3;           // 3 mistakes are allowed, the 4th seals the cipher
         public const int FinalHints = 1;
 
+        // ---- Code Fixer
+        public const int FixerPrograms = 10;
+        public const int FixerMistakes = 3;              // the third mistake ends the run
+        public const int MaxFixerAttempts = 80;
+        public const int FixerProgramCoins = 25;
+
         // ---- scoring
         public const int StreakBonusStep = 10;
         public const int StreakBonusMax = 50;
@@ -86,12 +92,13 @@ namespace Eden.Core
         public const string Story = "story";
         public const string Practice = "practice";
         public const string TimeAttack = "time_attack";
+        public const string CodeFixer = "code_fixer";
         public const string Daily = "daily";
         public const string Survival = "survival";
         public const string Duel = "duel";
         public const string Class = "class";
 
-        public static readonly IReadOnlyList<string> SupportedModes = new[] { Story, Practice, TimeAttack, Survival, Daily, Duel, Class };
+        public static readonly IReadOnlyList<string> SupportedModes = new[] { Story, Practice, TimeAttack, Survival, CodeFixer, Daily, Duel, Class };
 
         /// <summary>The regions of the three bands of Time Attack (chapters 1 to 2, 3 to 4, 5 to 6).</summary>
         public static int[] RegionsOfBand(int band)

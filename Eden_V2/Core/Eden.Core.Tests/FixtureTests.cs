@@ -27,6 +27,8 @@ public class FixtureTests
             foreach (var p in ps.EnumerateArray())
                 programs[p.GetProperty("id").GetInt32()] = new ProgramFacts
                 {
+                    Kind = p.TryGetProperty("kind", out var kind) ? kind.GetString()! : "final",
+                    Difficulty = p.TryGetProperty("difficulty", out var difficulty) ? difficulty.GetInt32() : 1,
                     Id = p.GetProperty("id").GetInt32(), LineCount = p.GetProperty("lines").GetInt32(),
                     Errors = p.GetProperty("errors").EnumerateArray().Select(e => new ProgramErrorFacts { Line = e.GetProperty("line").GetInt32(), FixCount = e.GetProperty("fixes").GetInt32(), CorrectFix = e.GetProperty("correct").GetInt32() }).ToList(),
                 };
@@ -54,7 +56,7 @@ public class FixtureTests
     }
 
     [Fact]
-    public void There_are_fixtures() => Assert.True(Names().Count() >= 41);
+    public void There_are_fixtures() => Assert.True(Names().Count() >= 45);
 
     [Theory]
     [MemberData(nameof(Names))]
