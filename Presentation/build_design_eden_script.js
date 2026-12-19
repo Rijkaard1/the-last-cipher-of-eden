@@ -1,8 +1,8 @@
 // Builds Design_Eden_Script.docx: the spoken script for the 4-person presentation of Design_Eden.pptx (6 slides).
-//   Paing Htoo Kyaw  the introduction (slides 1 and 2) and the summary (slide 6)
+//   Paing Htoo Kyaw  the introduction (slides 1 and 2)
 //   Kaung Htoo Tint  the use case diagram (slide 3)
 //   Htin Lin Aung    the sequence diagram (slide 4)
-//   Linn Thant       the activity diagram (slide 5)
+//   Linn Thant       the activity diagram (slide 5) and the summary (slide 6)
 // Usage (inside this Presentation folder):  node build_design_eden_script.js [output.docx]
 const fs = require("fs");
 const path = require("path");
@@ -18,7 +18,7 @@ const SLIDES = 6;
 
 // ---------------------------------------------------------------------------
 // The script, in speaking order. Each part: speaker, slides, topic, a list of [slide label, paragraphs],
-// and the handover to the next speaker. Paing Htoo Kyaw speaks first and last.
+// and the handover to the next speaker.
 // ---------------------------------------------------------------------------
 const SPEAKERS = [
   {
@@ -29,7 +29,7 @@ const SPEAKERS = [
         "will present the system design of our project, a game called The Last Cipher of Eden.",
         "I will begin with a short overview of the project. Then each of my teammates will present one design " +
         "diagram: Kaung Htoo Tint will present the use case diagram, Htin Lin Aung the sequence diagram, and Linn " +
-        "Thant the activity diagram. At the end, I will summarise what we have shown.",
+        "Thant the activity diagram. Linn Thant will then close our presentation with a summary.",
       ]],
       ["Slide 2. The Project in Brief", [
         "The Last Cipher of Eden is a single-player 2D adventure quiz game. It is played offline, and it runs on " +
@@ -57,7 +57,7 @@ const SPEAKERS = [
         "The ten use cases in the left column are connected directly to the player. The player can start an " +
         "adventure, answer a question, fix the final program, pause and resume the game, view How to Play, turn the " +
         "sound on or off, try again, return to the main menu and exit the game.",
-        "The use cases on the right are linked by two kinds of dotted arrows. A black include arrow means that the " +
+        "The use cases on the right are linked by two kinds of dotted arrows. A cream include arrow means that the " +
         "step always happens. Start Adventure always includes reading the story and briefing and choosing a " +
         "programming language. Answer Question always includes the warning card that shows the question type and " +
         "the time limit, and Fix Final Program always includes a story scene.",
@@ -76,7 +76,7 @@ const SPEAKERS = [
         "Thank you. This sequence diagram shows what happens when the player answers one question, which is the core " +
         "loop of the game. Across the top are the player and four parts of our code: QuestionUI, the screen; the " +
         "GameManager; the GameSession, which holds the rules; and the BugCell, which counts the Bugs in her cell. " +
-        "Time runs from top to bottom. A solid black arrow is a call, and a dashed gold arrow is a reply.",
+        "Time runs from top to bottom. A solid cream arrow is a call, and a dashed gold arrow is a reply.",
         "After the warning card, the player presses Ready. QuestionUI calls BeginQuestion on the GameManager, which " +
         "passes it to the GameSession, and the timer starts. QuestionUI then shows the question, the code and the " +
         "four answers.",
@@ -93,12 +93,12 @@ const SPEAKERS = [
     handover: "Now Linn Thant will present the activity diagram, which shows the whole game.",
   },
   {
-    name: "Linn Thant", slides: "Slide 5", topic: "Activity diagram",
+    name: "Linn Thant", slides: "Slides 5 and 6", topic: "Activity diagram and summary",
     parts: [
       ["Slide 5. Activity Diagram: The Whole Game", [
         "Thank you. The activity diagram shows the whole game from start to end. Each rounded box is an action, and " +
         "each gold diamond is a decision.",
-        "The game starts at the black circle. The player goes from the main menu to the briefing and chooses one of " +
+        "The game starts at the gold circle. The player goes from the main menu to the briefing and chooses one of " +
         "the nine languages. The Bugs are set to zero, and the first level, Beginner, begins.",
         "Each level draws its questions at random. For every question, the player sees the warning card, the " +
         "question and the timer. At the first decision, the game asks whether the answer is correct. If it is, the " +
@@ -111,14 +111,8 @@ const SPEAKERS = [
         "cell opens; the bad ending, after the fourth wrong fix; and game over, when five Bugs are in her cell. Every " +
         "ending offers Main Menu or Try Again.",
       ]],
-    ],
-    handover: "Paing Htoo Kyaw will now close our presentation with a summary.",
-  },
-  {
-    name: "Paing Htoo Kyaw", slides: "Slide 6", topic: "Summary",
-    parts: [
       ["Slide 6. Summary", [
-        "Thank you. To sum up, we built a complete adventure quiz game in nine languages, with four hundred and " +
+        "Let me now close our presentation. To sum up, we built a complete adventure quiz game in nine languages, with four hundred and " +
         "ninety-five checked questions, and we have tested it on other computers, on Android and with students.",
         "Our three diagrams describe its design. The use case diagram showed what the player can do, the sequence " +
         "diagram showed how one answer travels through our code, and the activity diagram showed the whole game, " +
@@ -187,7 +181,7 @@ const children = [
   new Paragraph({ spacing: { before: 200, after: 120 }, children: [new TextRun({ text:
     `Times are the speaking time at a calm pace of ${WPM} words per minute (${totalWords} words in total); pauses and ` +
     "slide changes add about a minute. Each speaker's part " +
-    "starts on a new page, so it can be printed on its own. Paing Htoo Kyaw speaks first and last. Each speaker " +
+    "starts on a new page, so it can be printed on its own. Each speaker " +
     "moves to the next slide when starting a new slide section.", size: 22, color: MUTED })] }),
 ];
 

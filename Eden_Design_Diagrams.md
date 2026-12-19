@@ -79,7 +79,10 @@ Notes:
 
 ## 2. Sequence Diagrams
 
-### 2.1 Start Adventure and Choose Language
+One sequence diagram for each of the 17 use cases of section 1 (UC1 to UC17). Diagram 2.n is the use case UCn.
+When a use case includes or extends another one, the diagram shows it as a note that points to the diagram of that use case.
+
+### 2.1 UC1 Start Adventure
 
 ```mermaid
 sequenceDiagram
@@ -92,26 +95,103 @@ sequenceDiagram
     participant QB as QuestionBank
     participant Cell as BugCell
 
-    Player->>UI: Select Start Adventure
-    UI->>BR: ShowPage(story)
-    BR-->>Player: The sad Coder tells the story
-    Player->>BR: Next
-    BR-->>Player: How it works, then the warning with the Byte Spider
-    Player->>UI: Confirm the briefing
-    UI-->>Player: Show the 9 programming languages
-    Player->>UI: Choose one language
+    Player->>UI: Select Start Adventure on the main menu
+    UI->>UI: OpenBriefing()
+    UI->>BR: ShowPage(0)
+    BR-->>Player: Briefing page 1 of 3
+    Note over Player,BR: include UC3 Read Story and Briefing (diagram 2.3)
+    Note over Player,UI: include UC4 Choose Programming Language (diagram 2.4)
+    Player->>UI: Begin
     UI->>GM: StartAdventure(language)
     GM->>QL: Load(language)
-    QL-->>GM: QuestionBank (55 questions and the final program)
-    GM->>GS: new GameSession(bank), Start()
-    GS->>Cell: Reset() bugs = 0, streak = 0
-    GS->>QB: DrawLevel(Beginner)
-    QB-->>GS: 12 of the 17 Beginner questions, in a random order
-    GM-->>UI: LevelStarted(Beginner)
-    UI-->>Player: Level introduction with her cell (no Byte Spiders yet)
+    alt The question file is found
+        QL-->>GM: QuestionBank (55 questions and the final program)
+        GM->>GS: new GameSession(bank)
+        GM->>GS: Start()
+        GS->>Cell: Reset() bugs = 0, streak = 0
+        GS->>QB: DrawLevel(Beginner)
+        QB-->>GS: 12 of the 17 Beginner questions in a random order
+        GM-->>UI: LevelStarted(Beginner)
+        UI-->>Player: Level introduction with her cell (no Byte Spiders yet)
+    else No question file
+        GM-->>UI: false (nothing changes)
+    end
 ```
 
-### 2.2 Answer a Question
+### 2.2 UC2 View How to Play
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant UI as UIManager
+
+    Player->>UI: Select How to Play on the main menu
+    UI->>UI: Show(howToPlayPanel)
+    UI-->>Player: The instructions screen fades in
+    Player->>UI: Back
+    UI->>UI: ShowMainMenu()
+    UI-->>Player: The main menu fades in
+```
+
+### 2.3 UC3 Read Story and Briefing
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant UI as UIManager
+    participant GT as GameText
+    participant BR as BriefingScene
+
+    UI->>UI: OpenBriefing() starts at page 1
+    loop until the last page
+        UI->>GT: BriefingHeadings and BriefingBodies for the page
+        GT-->>UI: Heading and text
+        UI->>BR: ShowPage(page)
+        BR-->>Player: Page 1 the sad Coder tells the story, page 2 how the game works
+        alt Next
+            Player->>UI: Next
+            UI->>UI: page = page + 1
+        else Back on page 2 or 3
+            Player->>UI: Back
+            UI->>UI: page = page - 1
+        end
+    end
+    UI->>BR: ShowPage(last page)
+    BR-->>Player: Page 3 the warning with the Byte Spider. The button now says I Understand
+    Player->>UI: I Understand
+    UI->>UI: OpenLanguageChoice()
+    UI-->>Player: The language screen
+    Note over Player,UI: Back on page 1 returns to the main menu
+```
+
+### 2.4 UC4 Choose Programming Language
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant UI as UIManager
+    participant QL as QuestionLoader
+    participant GM as GameManager
+
+    UI->>UI: OpenLanguageChoice() with no language chosen
+    loop for each of the 9 languages
+        UI->>QL: Exists(language)
+        QL-->>UI: true or false
+    end
+    UI-->>Player: 9 language buttons (Ready or Coming soon). Begin is disabled
+    Player->>UI: Choose one language
+    UI->>UI: SelectLanguage(language)
+    UI-->>Player: The language is marked Selected and Begin is enabled
+    opt The player changes the mind
+        Player->>UI: Choose another language
+        UI-->>Player: The new language is marked Selected
+    end
+    Player->>UI: Begin
+    UI->>GM: StartAdventure(language)
+    Note over UI,GM: The language stays the same until the adventure ends. The adventure then goes on as in diagram 2.1
+```
+
+### 2.5 UC5 Answer Question
 
 ```mermaid
 sequenceDiagram
@@ -124,11 +204,7 @@ sequenceDiagram
     participant RE as ReactionUI
 
     GM->>QUI: QuestionReady(question)
-    QUI-->>Player: Warning card: type, time limit, her cell
-    Player->>QUI: Ready
-    QUI->>GM: BeginQuestion()
-    GM->>GS: BeginQuestion()
-    GS->>T: Start(timeLimit)
+    Note over Player,QUI: include UC6 View Question Warning (diagram 2.6)
     QUI-->>Player: Question, code and 4 answers
 
     loop every frame while the timer runs
@@ -137,26 +213,24 @@ sequenceDiagram
     end
 
     opt Professional or Legend level
-        Player->>QUI: Show Hint
-        QUI->>GM: UseHint()
-        GM-->>QUI: hint text
+        Note over Player,QUI: extend UC7 Use Hint (diagram 2.7)
     end
 
-    alt Player answers in time
+    alt The player answers in time
         Player->>QUI: Select an answer
         QUI->>GM: SubmitAnswer(choice)
         GM->>GS: SubmitAnswer(choice)
-    else Time runs out
+    else The time runs out
         GM->>GS: TimeUp() counts as wrong
     end
     GS->>T: Stop()
 
-    alt Answer is correct
+    alt The answer is correct
         GS->>Cell: AddCorrect()
         opt 3 correct in a row and bugs above 0
             Cell->>Cell: remove 1 bug, streak = 0
         end
-    else Answer is wrong or the time ran out
+    else The answer is wrong or the time ran out
         GS->>Cell: AddBug(), streak = 0
     end
     GS-->>GM: AnswerResult
@@ -174,41 +248,122 @@ sequenceDiagram
         GM-->>QUI: QuestionReady(next question)
     else The level is complete
         GM-->>QUI: LevelCompleted(level)
-        QUI-->>Player: Treasure Map: the Coder walks to the next stop
+        Note over Player,QUI: extend UC8 Receive Map Reward (diagram 2.8)
     end
 ```
 
-### 2.3 Final Challenge and the Endings
+### 2.6 UC6 View Question Warning
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant GM as GameManager
+    participant QUI as QuestionUI
+    participant GS as GameSession
+    participant T as CountdownTimer
+
+    GM->>QUI: QuestionReady(question)
+    QUI->>GS: Level, QuestionNumber, TimeLimit, HintAvailable, Cell
+    GS-->>QUI: The details of the question
+    QUI-->>Player: Warning card: level and question number, type of question, time limit, her cell with the Bugs
+    Note over QUI,T: The timer has not started. The player can read the card for as long as needed
+    Player->>QUI: Ready
+    QUI->>GM: BeginQuestion()
+    GM->>GS: BeginQuestion()
+    GS->>T: Start(timeLimit)
+    QUI-->>Player: The question appears with its 4 answers
+```
+
+### 2.7 UC7 Use Hint
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant QUI as QuestionUI
+    participant FUI as FinalUI
+    participant GM as GameManager
+    participant GS as GameSession
+    participant FC as FinalChallenge
+
+    alt A question in the Professional or Legend level (extends UC5)
+        Player->>QUI: Show Hint
+        QUI->>GM: UseHint()
+        GM->>GS: UseHint()
+        GS->>GS: hintUsed = true
+        GS-->>GM: The hint of the question
+        GM-->>QUI: Hint text
+        QUI-->>Player: Hint: the clue is shown and the button is disabled
+        Note over Player,QUI: One hint for each question. Beginner and Amateur have no hint button
+    else The final challenge (extends UC9)
+        Player->>FUI: Show Hint
+        FUI->>GS: UseFinalHint()
+        GS->>FC: UseHint()
+        FC-->>GS: The first error that is not fixed (HintsLeft = 0)
+        GS-->>FUI: ProgramError with its line and clue
+        FUI-->>Player: The line turns gold and the clue is shown
+        Note over Player,FUI: One free hint. It costs no Bug and no mistake
+    end
+```
+
+### 2.8 UC8 Receive Map Reward
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant QUI as QuestionUI
+    participant GM as GameManager
+    participant AU as AudioManager
+    participant MW as MapWalker
+    participant GS as GameSession
+    participant UI as UIManager
+
+    Player->>QUI: Continue after the last answer of the level
+    QUI->>GM: Continue()
+    GM-->>QUI: LevelCompleted(level)
+    GM-->>AU: LevelCompleted(level)
+    AU-->>Player: The level complete sound
+    QUI->>QUI: ShowMap(session)
+    QUI-->>Player: Level Complete: Correct, Wrong and Bugs in the cell
+    QUI->>MW: Play(stop, line)
+    MW-->>Player: The Coder says You have done it, walks along the red route to the next stop and hops
+    Player->>QUI: Follow the Map
+    QUI->>GM: NextLevel()
+    alt The Legend level was finished
+        GM->>GS: StartFinalChallenge()
+        GM-->>QUI: FinalStarted(final) goes to FinalUI
+        Note over Player,GM: The adventure goes on as in diagram 2.9
+    else Another level follows
+        GM->>GS: NextLevel() draws the questions of the next level
+        GM-->>UI: LevelStarted(next level)
+        UI-->>Player: Level introduction (before Professional, a story scene first)
+    end
+```
+
+### 2.9 UC9 Fix Final Program
 
 ```mermaid
 sequenceDiagram
     actor Player
     participant FUI as FinalUI
-    participant ST as StoryUI
     participant BW as BossWatcher
     participant GS as GameSession
     participant FC as FinalChallenge
     participant Cell as BugCell
 
     GS->>FC: StartFinalChallenge() after the Legend map
-    FUI->>ST: Play(BossScene)
-    ST-->>Player: The darkness, the Overlord laughs, the shivering Coder asks for help
-    Player->>ST: READY TO GO
+    Note over Player,FUI: include UC10 Watch Story Scene: the Overlord appears (diagram 2.10)
     FUI-->>Player: The broken program, Wrong fixes 0 / 3
-    BW-->>Player: I am watching you, little coder.
+    BW-->>Player: I am watching you, little coder
 
     loop until all errors are fixed, the 4th wrong fix, or 5 bugs
-        opt once: Show Hint
-            Player->>FUI: Show Hint
-            FUI->>GS: UseFinalHint()
-            GS->>FC: UseHint()
-            FC-->>FUI: first line with an error and its clue (the line turns gold)
+        opt Once
+            Note over Player,FUI: extend UC7 Use Hint (diagram 2.7)
         end
         Player->>FUI: Click a line
         FUI->>GS: SelectLine(line)
         alt The line has no error
             GS->>Cell: AddBug()
-            BW-->>Player: Another Byte Spider enters her cell.
+            BW-->>Player: Another Byte Spider enters her cell
         else The line has an error
             FUI-->>Player: Show 4 possible fixes
             Player->>FUI: Choose a fix
@@ -223,24 +378,43 @@ sequenceDiagram
         end
     end
 
-    alt All errors fixed (Victory)
+    alt All errors are fixed (Victory)
         FC-->>FUI: RevealPasscode()
-        FUI->>ST: Play(VictoryBattle)
-        ST-->>Player: The power ball hits the Overlord, he growls and gives the passcode
-        FUI-->>Player: The map: the Coder walks to her cell
-        FUI->>ST: Play(VictoryRescue)
-        ST-->>Player: Firewall Dungeon: the passcode is typed, the cell opens, the hug
+        Note over Player,FUI: include UC10 Watch Story Scene: the battle, the rescue (diagram 2.10)
         FUI-->>Player: Victory screen: Main Menu or Try Again
     else The 4th wrong fix (BadEnding)
-        FUI->>ST: Play(DefeatScene)
-        ST-->>Player: The Coder cries, the Overlord laughs
-        FUI-->>Player: Bad ending screen: the girl cries, Main Menu or Try Again
+        Note over Player,FUI: include UC10 Watch Story Scene: the defeat (diagram 2.10)
+        FUI-->>Player: Bad ending screen: Main Menu or Try Again
     else 5 bugs in the cell (GameOver)
         FUI-->>Player: Defeat scene, then the game over screen
     end
 ```
 
-### 2.4 Pause, Resume and Leave the Adventure
+### 2.10 UC10 Watch Story Scene
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant SC as FinalUI or UIManager
+    participant ST as StoryUI
+    participant AU as AudioManager
+
+    SC->>ST: Play(scene, lastButtonText, onDone)
+    ST->>ST: Show the first Beat
+    loop for each Beat of the scene
+        ST-->>Player: The characters with their faces, the speech bubble and the effects
+        ST->>AU: Play(sound cues of the Beat)
+        AU-->>Player: The sound effects of the Beat
+        Player->>ST: Next
+    end
+    ST-->>Player: The last Beat: the button shows Continue, READY TO GO or Follow the Map
+    Player->>ST: The last button
+    ST->>SC: onDone()
+    SC-->>Player: The screen that follows the scene
+    Note over Player,SC: The scenes: before Professional, the Overlord, the victory battle, the rescue, the defeat
+```
+
+### 2.11 UC11 Pause Game
 
 ```mermaid
 sequenceDiagram
@@ -249,32 +423,162 @@ sequenceDiagram
     participant GM as GameManager
     participant T as CountdownTimer
     participant AU as AudioManager
-    participant UI as UIManager
 
     Player->>PU: Pause button or Esc
-    PU->>GM: PauseGame()
-    GM->>T: Pause()
-    AU-->>Player: The music becomes quieter
-    PU-->>Player: Pause screen: Resume, Sound, Leave the Adventure
-
-    alt Resume
-        Player->>PU: Resume (or Esc)
-        PU->>GM: ResumeGame()
-        GM->>T: Resume() only if it was running before
-        PU-->>Player: Back to the same screen
-    else Leave the Adventure
-        Player->>PU: Leave the Adventure
-        PU-->>Player: Leave the Adventure? All progress will be lost.
-        alt Yes
-            Player->>PU: Confirm
-            PU->>UI: LeaveAdventure()
-            UI->>GM: AbandonAdventure()
-            UI-->>Player: Main menu
-        else No
-            Player->>PU: Cancel
-            PU-->>Player: Back to the pause screen
-        end
+    PU->>PU: OpenPause() checks that an adventure is going on
+    alt No adventure (menus and ending screens)
+        PU-->>Player: Nothing happens
+    else An adventure is going on
+        PU->>GM: PauseGame()
+        GM->>GM: IsPaused = true
+        GM->>T: Pause() holds a running countdown
+        AU->>GM: Reads IsPaused
+        AU-->>Player: The music drops to 30 percent
+        PU-->>Player: Paused pop-up: Back to Menu, Resume, Sound. The question is hidden
     end
+```
+
+### 2.12 UC12 Resume Game
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant PU as PauseUI
+    participant GM as GameManager
+    participant T as CountdownTimer
+    participant AU as AudioManager
+
+    Note over PU,GM: The Paused pop-up is open (diagram 2.11)
+    Player->>PU: Resume or Esc
+    PU->>GM: ResumeGame()
+    GM->>GM: IsPaused = false
+    alt The state is Playing
+        GM->>T: Resume()
+        Note over GM,T: The countdown goes on only if Pause() held it. A stopped timer stays stopped
+    else Level introduction, map or final challenge
+        Note over GM,T: There is no countdown to continue
+    end
+    PU->>PU: Close()
+    AU->>GM: Reads IsPaused
+    AU-->>Player: The music returns to full volume
+    PU-->>Player: Back to the same screen
+```
+
+### 2.13 UC13 Leave Adventure
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant PU as PauseUI
+    participant UI as UIManager
+    participant GM as GameManager
+
+    Note over PU,GM: extend UC11 Pause Game: the Paused pop-up is open. The Menu button of the level introduction starts here too
+    Player->>PU: Back to Menu
+    PU->>PU: ConfirmLeave()
+    PU-->>Player: Leave the Adventure? All progress will be lost. Leave or Stay
+    alt Leave
+        Player->>PU: Leave
+        PU->>PU: Close()
+        PU->>UI: LeaveAdventure()
+        UI->>GM: AbandonAdventure()
+        GM->>GM: Session = null, IsPaused = false
+        UI->>UI: ShowMainMenu()
+        UI-->>Player: The main menu
+    else Stay or Esc
+        Player->>PU: Stay
+        PU->>PU: OpenPause()
+        PU-->>Player: Back to the Paused pop-up
+    end
+```
+
+### 2.14 UC14 Turn Sound On or Off
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant ST as SoundToggle
+    participant AU as AudioManager
+    participant PP as PlayerPrefs
+
+    alt The Sound button (main menu or Paused pop-up)
+        Player->>ST: Click Sound
+        ST->>AU: ToggleSound()
+    else The M key on any screen
+        Player->>AU: Press M
+        AU->>AU: ToggleSound()
+    end
+    AU->>AU: SetSound(not SoundOn)
+    AU->>PP: SetInt(Eden.SoundOn, 1 or 0)
+    AU->>PP: Save()
+    AU-->>Player: All music and sound effects are muted or play again
+    AU-->>ST: SoundChanged
+    ST->>ST: Refresh()
+    ST-->>Player: The button shows Sound: On or Sound: Off
+    Note over AU,PP: The next time the game starts, AudioManager reads the saved choice
+```
+
+### 2.15 UC15 Try Again
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant ES as FinalUI or QuestionUI
+    participant GM as GameManager
+    participant QL as QuestionLoader
+    participant GS as GameSession
+    participant Cell as BugCell
+    participant QB as QuestionBank
+    participant UI as UIManager
+
+    Note over ES,GM: An ending screen is open: victory, bad ending or game over
+    Player->>ES: Try Again
+    ES->>GM: RestartGame()
+    GM->>GM: language = Session.Language
+    GM->>GM: StartAdventure(language)
+    GM->>QL: Load(language)
+    QL-->>GM: QuestionBank
+    GM->>GS: new GameSession(bank)
+    GM->>GS: Start()
+    GS->>Cell: Reset() bugs = 0, streak = 0
+    GS->>QB: DrawLevel(Beginner)
+    QB-->>GS: 12 questions in a new random order
+    GM-->>UI: LevelStarted(Beginner)
+    UI-->>Player: Level introduction of the Beginner level (the same language)
+```
+
+### 2.16 UC16 Return to Main Menu
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant ES as FinalUI or QuestionUI
+    participant UI as UIManager
+    participant GM as GameManager
+
+    Note over ES,UI: An ending screen is open: victory, bad ending or game over
+    Player->>ES: Main Menu
+    ES->>UI: LeaveAdventure()
+    UI->>GM: AbandonAdventure()
+    GM->>GM: Session = null, IsPaused = false
+    UI->>UI: ShowMainMenu()
+    UI-->>Player: The main menu
+    Note over Player,UI: There is no question here: the adventure is over, so nothing can be lost
+```
+
+### 2.17 UC17 Exit Game
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant UI as UIManager
+    participant GM as GameManager
+    participant APP as Application
+
+    Player->>UI: Exit on the main menu
+    UI->>GM: ExitGame()
+    GM->>APP: Quit()
+    APP-->>Player: The game window closes
 ```
 
 ---
@@ -353,7 +657,7 @@ flowchart TD
 ```
 
 Pause is possible at any moment of an adventure (Pause button or Esc): the timer stops and the game
-waits; Resume continues, and Leave the Adventure goes back to the main menu (see sequence diagram 2.4).
+waits; Resume continues, and Leave the Adventure goes back to the main menu (see sequence diagrams 2.11 to 2.13).
 
 ---
 

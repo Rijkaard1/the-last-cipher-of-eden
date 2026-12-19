@@ -1,7 +1,7 @@
 // Draws the diagrams of ../Eden_Design_Diagrams.md as PNG pictures in ./png, using Mermaid and Microsoft Edge
 // (already on Windows). The Mermaid code is read from the .md file, so the pictures always match it.
 //
-//   01 to 08  the eight diagrams of the .md file (the complete diagrams)
+//   01, seq_01 to seq_17, 06 to 08  the diagrams of the .md file (use case, one sequence diagram for each use case, activity, class)
 //   09 to 13  the whole-game activity diagram cut into its five stages (./views/*.mmd), big enough to read
 //   14 to 18  the two class diagrams cut into focused views; they are made from the .md file too: each view takes
 //             some classes with all their members, and the other classes it needs as plain boxes
@@ -16,8 +16,12 @@ const EDGE = ["C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe
   "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe"].find((p) => fs.existsSync(p));
 if (!EDGE) throw new Error("Microsoft Edge was not found.");
 
-const MASTER_NAMES = ["01_use_case", "02_sequence_start_adventure", "03_sequence_answer_question",
-  "04_sequence_final_challenge", "05_sequence_pause", "06_activity_whole_game", "07_class_game_rules", "08_class_screens"];
+const SEQ_NAMES = ["start_adventure", "view_how_to_play", "read_story_and_briefing", "choose_language", "answer_question",
+  "view_question_warning", "use_hint", "receive_map_reward", "fix_final_program", "watch_story_scene", "pause_game", "resume_game",
+  "leave_adventure", "turn_sound_on_or_off", "try_again", "return_to_main_menu", "exit_game"];   // one for each use case UC1 to UC17
+const MASTER_NAMES = ["01_use_case",
+  ...SEQ_NAMES.map((n, i) => "seq_" + String(i + 1).padStart(2, "0") + "_" + n),
+  "06_activity_whole_game", "07_class_game_rules", "08_class_screens"];
 
 // ---------- class views ----------
 // from: index (0 or 1) of the class diagram in the .md file (0 = game rules, 1 = screens)
@@ -101,8 +105,8 @@ function config(job) {
     theme: "neutral", securityLevel: "loose", themeVariables: { fontFamily: "Calibri, Arial, sans-serif" },
     flowchart: flow,
     class: { useMaxWidth: false },
-    sequence: { useMaxWidth: false, mirrorActors: false, actorMargin: 30, width: 150, height: 40, boxMargin: 8, boxTextMargin: 4,
-      noteMargin: 8, messageMargin: 28, diagramMarginX: 10, diagramMarginY: 10 },
+    sequence: { useMaxWidth: false, wrap: true, mirrorActors: false, actorMargin: 60, width: 200, height: 44, boxMargin: 8, boxTextMargin: 6,
+      noteMargin: 8, messageMargin: 42, diagramMarginX: 10, diagramMarginY: 10 },
   };
 }
 

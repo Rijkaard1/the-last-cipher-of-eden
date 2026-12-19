@@ -12,10 +12,10 @@ area (the `X0`, `XW`, `Y0`, `Y1` grid at the top of `build_design_eden.js`).
 
 | Speaker | Slides |
 |---------|--------|
-| Paing Htoo Kyaw | 1-2 (introduction) and 6 (summary) |
+| Paing Htoo Kyaw | 1-2, the introduction |
 | Kaung Htoo Tint | 3, the use case diagram |
 | Htin Lin Aung | 4, the sequence diagram |
-| Linn Thant | 5, the activity diagram |
+| Linn Thant | 5-6, the activity diagram and the summary |
 
 | File | What it is |
 |------|------------|

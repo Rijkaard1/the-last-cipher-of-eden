@@ -1,8 +1,8 @@
 // Builds Design_Eden.pptx, the short design presentation of The Last Cipher of Eden: 6 slides for 4 speakers.
-//   Speaker 1  title, the project in brief, and the summary at the end
+//   Speaker 1  the title and the project in brief
 //   Speaker 2  the use case diagram
 //   Speaker 3  the sequence diagram (answering a question)
-//   Speaker 4  the activity diagram (the whole game)
+//   Speaker 4  the activity diagram (the whole game) and the summary at the end
 //
 // The look follows the game's own screens:
 //   - night-blue slides inside a thin gold frame, the logo in the top-left corner
@@ -24,10 +24,10 @@ const sizeOf = require("./img/sizes.json");
 
 // the four speakers, in the order they speak
 const TEAM = [
-  ["Paing Htoo Kyaw", "24-07024-04711", "Introduction and summary"],
+  ["Paing Htoo Kyaw", "24-07024-04711", "Introduction"],
   ["Kaung Htoo Tint", "24-07024-04707", "Use case diagram"],
   ["Htin Lin Aung", "24-07024-04612", "Sequence diagram"],
-  ["Linn Thant", "24-07024-03222", "Activity diagram"],
+  ["Linn Thant", "24-07024-03222", "Activity diagram and summary"],
 ];
 
 // ---------- colours (from the game) ----------
@@ -221,7 +221,8 @@ section("Introduction");
   });
   s.addNotes("Paing Htoo Kyaw: introduce the team and the project, The Last Cipher of Eden, an adventure quiz game " +
     "that teaches programming languages. After a short look at the project, each of the other three members presents " +
-    "one design diagram: the use case diagram, the sequence diagram and the activity diagram.");
+    "one design diagram: the use case diagram, the sequence diagram and the activity diagram. Linn Thant also " +
+    "gives the summary at the end.");
 }
 
 // =====================================================================
@@ -450,7 +451,7 @@ section("Summary");
 // 6. Summary and thank you
 // =====================================================================
 {
-  const s = content("Summary", "Paing Htoo Kyaw  |  Summary");
+  const s = content("Summary", "Linn Thant  |  Summary");
   const lw = 7.35;
   card(s, X0, Y0, lw, YH, "summary_card");
   head(s, "What we built", X0 + 0.4, Y0 + 0.25, lw - 0.8);
@@ -473,7 +474,7 @@ section("Summary");
   text(s, "Thank you", tx + 0.2, Y0 + 3.45, tw - 0.4, 0.8, { fontFace: HEAD, align: "center", valign: "middle", fontSize: 32,
     bold: true, color: GOLD });
   text(s, "Any questions?", tx + 0.2, Y0 + 4.3, tw - 0.4, 0.5, { align: "center", valign: "middle", fontSize: 18 });
-  s.addNotes("Paing Htoo Kyaw: to sum up, the game is complete in nine languages, with 495 checked questions, and " +
+  s.addNotes("Linn Thant: to sum up, the game is complete in nine languages, with 495 checked questions, and " +
     "it has been tested on other computers, on Android and with students. The use case diagram showed what the " +
     "player can do, the sequence diagram showed how one answer travels through the code, and the activity diagram " +
     "showed the whole game from start to end. Thank you for your attention; we are happy to answer your questions.");

@@ -59,8 +59,7 @@ Bugs. The player helps him by answering programming questions in one of nine pro
 answer puts another Bug into her cell; five Bugs mean she can no longer be saved. After four levels, the Overlord
 (the Boss Bug) gives the player a broken program. Fixing it reveals the passcode that opens her cell.</p>
 <p>This document explains how the team built the game: the tools and languages, the structure of the code, how the
-questions were written and checked, how the pictures were drawn, how the sound and music were made, and how the
-Windows version is produced. It then describes every function of the finished game.</p>""")
+questions were written and checked, how the pictures were drawn, and how the sound and music were made. It then describes every function of the finished game.</p>""")
 
     # ---------------------------------------------------------------- 2
     a("<h2>2. Tools and Languages Used</h2>")
@@ -314,48 +313,7 @@ pass.</li>
 map and cell, story, story sounds and polish. Everything passed on 19 November 2026.</li>
 <li>The Windows version was built and played on the team's computer, and it works well.</li>
 </ul>""")
-    a(table(["Test key", "What it does (for testing only)"], [
-        ["F7", "Skips to the next question; a question on screen counts as correct"],
-        ["F8", "Gives a wrong answer to the question on screen (adds one Bug)"],
-        ["F9", "Finishes the current level with every remaining answer correct"],
-        ["F10", "Jumps straight to the Overlord and the final challenge"],
-        ["F11", "Solves the final program (to watch the victory)"],
-        ["F12", "Loses the final program (to watch the bad ending)"],
-    ]))
-    a("<p>The test keys help the team reach every part of the game quickly. They will be removed when the team "
-      "decides, before the game is shared with players.</p>")
 
-    # ---------------------------------------------------------------- 9
-    a(f"""<h2>9. Building the Windows Version</h2>
-<ol>
-<li>Open the TheLastCipherOfEden folder in Unity Hub with Unity 6000.6.9f1.</li>
-<li>If the layout has changed, choose Eden &gt; Build Main Scene.</li>
-<li>Choose Eden &gt; Build Windows Game. The script EdenWindowsBuilder.cs sets the game name, the logo as the
-icon, and full screen mode, then builds the 64-bit Windows version.</li>
-<li>When the build is finished, the folder Build/Windows opens. It contains The Last Cipher of Eden.exe with its
-data folder and Unity's player files (about 191 MB).</li>
-<li>To play on another computer, copy the whole Windows folder and run the .exe. The game starts in full screen;
-Alt+Enter switches to a window that can be resized. No installation and no internet connection are needed.</li>
-</ol>""")
-
-    # ---------------------------------------------------------------- 10
-    a("<h2>10. Where Everything Is</h2>")
-    a(table(["What", "Where (inside the DTI413 Project folder)"], [
-        ["Unity game project", "TheLastCipherOfEden"],
-        ["Game rules, manager and screens", "TheLastCipherOfEden/Assets/Scripts (Core, Game, UI)"],
-        ["Scene builder and Windows build menu", "TheLastCipherOfEden/Assets/Editor"],
-        ["All game text", "TheLastCipherOfEden/Assets/Scripts/UI/GameText.cs"],
-        ["Question files", "TheLastCipherOfEden/Assets/Resources/Questions"],
-        ["Question checkers", "TheLastCipherOfEden/Tools/QuestionCheck"],
-        ["Rules test", "TheLastCipherOfEden/Tools/RulesTest"],
-        ["Sounds and the sound maker", "TheLastCipherOfEden/Assets/Resources/Sounds, TheLastCipherOfEden/Tools/SoundMaker"],
-        ["Character drawings and scripts", "Characters (SVG drawings, options pages, export_png.py)"],
-        ["Character pictures used by the game", "TheLastCipherOfEden/Assets/Art/Characters"],
-        ["Logo", "Logo"],
-        ["Windows game", "TheLastCipherOfEden/Build/Windows"],
-        ["Design diagrams", "Eden_Design_Diagrams.md, Eden_Design_Diagrams.html"],
-        ["Project track", "Project_Track.md, Project_Track.pdf"],
-    ]))
     return "\n".join(s)
 
 

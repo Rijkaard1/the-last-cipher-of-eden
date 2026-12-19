@@ -258,6 +258,7 @@ Unity editor, with the characters, story scenes, sound and music.
 | Question sources and checkers | `TheLastCipherOfEden/Tools/QuestionCheck` (one `<language>_questions.py` for each of the 9 languages) |
 | Sounds and the script that makes them | `TheLastCipherOfEden/Assets/Resources/Sounds`, `TheLastCipherOfEden/Tools/SoundMaker` |
 | Character pictures used by the game | `TheLastCipherOfEden/Assets/Art/Characters` |
+| Version 2 (3D, online): tracker, character sheets, design, game, server, database | `Eden_V2` (start with `Eden_V2/V2_Track.md`) |
 
 ### Useful commands
 
@@ -272,3 +273,11 @@ Rebuild the game scene after a layout change: in Unity, menu **Eden > Build Main
 Build the Windows game: in Unity, menu **Eden > Build Windows Game** (the folder opens when it is done).
 
 Build the Android game: in Unity, menu **Eden > Build Android Game (APK)** (needs Android Build Support).
+
+---
+
+## 6. Version 2 (after the presentation, started 18 December 2026)
+
+Version 2 is tracked in its own file: `Eden_V2/V2_Track.md`. Everything new lives in the `Eden_V2` folder:
+the 3D character sheets (`Eden_V2/Characters3D`), and later the design documents, the 3D game, the server and
+the database. Version 1 (this game) stays unchanged as the safe fallback.
