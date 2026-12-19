@@ -24,7 +24,7 @@
       "region": 1,
       "topic": "arithmetic",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "std::cout << 10 - 2 * 3;",
       "choices": [
@@ -96,7 +96,7 @@
       "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
-      "type": "FindError",
+      "type": "MultipleChoice",
       "text": "This code does not compile. What is the error?",
       "code": "int x = 10\nstd::cout << x;",
       "choices": [
@@ -114,7 +114,7 @@
       "region": 1,
       "topic": "arithmetic",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "std::cout << 7 / 2;",
       "choices": [
@@ -132,7 +132,7 @@
       "region": 5,
       "topic": "data_handling",
       "difficulty": "Beginner",
-      "type": "QuickQuestion",
+      "type": "MultipleChoice",
       "text": "What does the line #include <iostream> do?",
       "code": "",
       "choices": [
@@ -168,7 +168,7 @@
       "region": 1,
       "topic": "data_types",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "int a = 17;\nstd::cout << a % 5;",
       "choices": [
@@ -186,7 +186,7 @@
       "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
-      "type": "FindError",
+      "type": "MultipleChoice",
       "text": "Why does this code not compile?",
       "code": "std::cout >> \"Hi\";",
       "choices": [
@@ -258,7 +258,7 @@
       "region": 3,
       "topic": "collections",
       "difficulty": "Amateur",
-      "type": "FindError",
+      "type": "MultipleChoice",
       "text": "This code compiles, but what goes wrong when it runs?",
       "code": "std::vector<int> v = {1, 2, 3};\nstd::cout << v.at(3);",
       "choices": [
@@ -330,7 +330,7 @@
       "region": 1,
       "topic": "data_types",
       "difficulty": "Amateur",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "void add(int x) {\n    x += 5;\n}\n\n// in main:\nint n = 1;\nadd(n);\nstd::cout << n;",
       "choices": [
@@ -384,7 +384,7 @@
       "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
-      "type": "CorrectModule",
+      "type": "MultipleChoice",
       "text": "You want std::sort() to sort a vector. Which header do you include?",
       "code": "",
       "choices": [
@@ -438,7 +438,7 @@
       "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
-      "type": "CorrectModule",
+      "type": "MultipleChoice",
       "text": "You want std::unique_ptr, so memory is freed by itself. Which header do you include?",
       "code": "",
       "choices": [
@@ -528,7 +528,7 @@
       "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
-      "type": "CorrectDataStructure",
+      "type": "MultipleChoice",
       "text": "You count words, need very fast lookup, and do not care about the order. Which fits best?",
       "code": "",
       "choices": [
@@ -546,7 +546,7 @@
       "region": 0,
       "topic": "printing",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "std::cout << \"Hello\" + 1;",
       "choices": [
@@ -564,7 +564,7 @@
       "region": 4,
       "topic": "classes",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "struct Animal {\n    std::string s() { return \"...\"; }\n};\nstruct Dog : Animal {\n    std::string s() { return \"Woof\"; }\n};\n\n// in main:\nDog d;\nAnimal& a = d;\nstd::cout << a.s();",
       "choices": [
@@ -582,7 +582,7 @@
       "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
-      "type": "CorrectDataStructure",
+      "type": "MultipleChoice",
       "text": "Tasks are added all the time, and you must always take out the task with the smallest number first. Which is the right tool?",
       "code": "",
       "choices": [
@@ -597,8 +597,8 @@
     },
     {
       "id": 34,
-      "region": 3,
-      "topic": "collections",
+      "region": 5,
+      "topic": "data_handling",
       "difficulty": "Legend",
       "type": "FindError",
       "text": "This should print smaller but prints bigger. Which change fixes it?",
@@ -618,7 +618,7 @@
       "region": 3,
       "topic": "functions",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "int counter() {\n    static int c = 0;\n    return ++c;\n}\n\n// in main:\ncounter();\ncounter();\nstd::cout << counter();",
       "choices": [
@@ -636,7 +636,7 @@
       "region": 3,
       "topic": "strings",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "std::string s = \"Eden\";\nstd::cout << s.size();",
       "choices": [
@@ -690,7 +690,7 @@
       "region": 2,
       "topic": "conditions",
       "difficulty": "Beginner",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "std::cout << (3 > 2 && 2 > 5);",
       "choices": [
@@ -762,7 +762,7 @@
       "region": 2,
       "topic": "conditions",
       "difficulty": "Amateur",
-      "type": "FindError",
+      "type": "MultipleChoice",
       "text": "Why does this code not compile?",
       "code": "const int max = 5;\nmax = 6;",
       "choices": [
@@ -798,7 +798,7 @@
       "region": 5,
       "topic": "sorting",
       "difficulty": "Amateur",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "std::vector<int> v = {3, 7, 2};\nstd::sort(v.begin(), v.end());\nstd::cout << v[0] << v[2];",
       "choices": [
@@ -816,7 +816,7 @@
       "region": 3,
       "topic": "strings",
       "difficulty": "Professional",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "std::map<std::string, int> m;\nm[\"pear\"] = 3;\nm[\"apple\"] = 5;\nfor (auto& [k, v] : m) std::cout << k[0];",
       "choices": [
@@ -834,7 +834,7 @@
       "region": 2,
       "topic": "conditions",
       "difficulty": "Professional",
-      "type": "FindError",
+      "type": "MultipleChoice",
       "text": "Why does this code not compile?",
       "code": "struct Box {\n    int n = 1;\n    void grow() { n++; }\n};\n\nvoid use(const Box& b) {\n    b.grow();\n}",
       "choices": [
@@ -852,7 +852,7 @@
       "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
-      "type": "CorrectModule",
+      "type": "MultipleChoice",
       "text": "You want std::accumulate() to add up all the numbers in a vector. Which header do you need?",
       "code": "",
       "choices": [
@@ -885,8 +885,8 @@
     },
     {
       "id": 50,
-      "region": 3,
-      "topic": "collections",
+      "region": 5,
+      "topic": "data_handling",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
       "text": "You must check many times whether a word is one of 100 000 banned words, and the order does not matter. Which container is the fastest?",
@@ -906,7 +906,7 @@
       "region": 4,
       "topic": "inheritance",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "struct A {\n    virtual std::string f() { return \"A\"; }\n};\nstruct B : A {\n    std::string f() override { return \"B\"; }\n};\n\n// in main:\nB b;\nA& ref = b;\nA copy = b;\nstd::cout << ref.f() << copy.f();",
       "choices": [
@@ -942,7 +942,7 @@
       "region": 2,
       "topic": "conditions",
       "difficulty": "Legend",
-      "type": "FindError",
+      "type": "MultipleChoice",
       "text": "Why does this code not compile?",
       "code": "auto a = std::make_unique<int>(5);\nauto b = a;",
       "choices": [
@@ -960,7 +960,7 @@
       "region": 3,
       "topic": "functions",
       "difficulty": "Legend",
-      "type": "MultipleChoice",
+      "type": "PredictOutput",
       "text": "What does this code print?",
       "code": "int x = 1;\nauto byVal = [x] { return x; };\nauto byRef = [&x] { return x; };\nx = 5;\nstd::cout << byVal() << byRef();",
       "choices": [
@@ -975,8 +975,8 @@
     },
     {
       "id": 55,
-      "region": 3,
-      "topic": "collections",
+      "region": 5,
+      "topic": "data_handling",
       "difficulty": "Legend",
       "type": "CorrectDataStructure",
       "text": "You must keep numbers in sorted order, allow the same number more than once, and find every copy of a number quickly. Which container fits?",
@@ -990,6 +990,3755 @@
       "correctIndex": 0,
       "hint": "A plain std::set keeps only one copy of each value.",
       "explanation": "A multiset keeps its items sorted and allows duplicates; equal_range() finds every copy of a value."
+    },
+    {
+      "id": 105,
+      "region": 0,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which operator assigns a value to an existing C++ variable?",
+      "code": "",
+      "choices": [
+        "<=",
+        "==",
+        "!=",
+        "="
+      ],
+      "correctIndex": 3,
+      "hint": "Compare a single equals sign with a pair.",
+      "explanation": "The assignment x = 7 stores 7 in x. The expression x == 7 tests equality."
+    },
+    {
+      "id": 106,
+      "region": 0,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which declaration creates an integer named level with the value 7?",
+      "code": "",
+      "choices": [
+        "int 7 = level;",
+        "int level = 7;",
+        "int level == 7;",
+        "int level = 17;"
+      ],
+      "correctIndex": 1,
+      "hint": "Read the type and the variable name before checking the initial value.",
+      "explanation": "The declaration begins with int and initialises level to 7."
+    },
+    {
+      "id": 107,
+      "region": 0,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int score = 12;\nstd::cout << score;",
+      "choices": [
+        "score = 12",
+        "score",
+        "12",
+        "0"
+      ],
+      "correctIndex": 2,
+      "hint": "Check whether the name is in quotation marks.",
+      "explanation": "The stream receives the value stored in score, which is 12."
+    },
+    {
+      "id": 108,
+      "region": 0,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which C++ keyword introduces a conditional branch?",
+      "code": "",
+      "choices": [
+        "decide",
+        "when",
+        "then",
+        "if"
+      ],
+      "correctIndex": 3,
+      "hint": "A condition in parentheses follows this keyword.",
+      "explanation": "An if statement runs its first branch when the condition is true."
+    },
+    {
+      "id": 201,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which character cannot start a C++ variable name?",
+      "code": "",
+      "choices": [
+        "A digit",
+        "An underscore",
+        "A lowercase letter",
+        "An uppercase letter"
+      ],
+      "correctIndex": 0,
+      "hint": "A name may contain numbers after its first character.",
+      "explanation": "A digit can follow a letter or an underscore in a variable name. It cannot come first."
+    },
+    {
+      "id": 202,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "What does the assignment score = 10 do?",
+      "code": "",
+      "choices": [
+        "Tests whether score equals 10",
+        "Stores 10 in score",
+        "Adds 10 to the current score",
+        "Displays the value of score"
+      ],
+      "correctIndex": 1,
+      "hint": "Read the expression on the right before looking at the variable on the left.",
+      "explanation": "The single equals sign assigns the value on the right to score."
+    },
+    {
+      "id": 203,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which name is valid for a C++ variable?",
+      "code": "",
+      "choices": [
+        "my Score",
+        "1yScore",
+        "myScore",
+        "my-Score"
+      ],
+      "correctIndex": 2,
+      "hint": "Look at the first character and check for punctuation.",
+      "explanation": "myScore starts with a letter. The other options start with a digit or contain a space or hyphen.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 204,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which value remains after these assignments?",
+      "code": "int level = 2;\nlevel = 9;\nstd::cout << level;",
+      "choices": [
+        "29",
+        "2",
+        "11",
+        "9"
+      ],
+      "correctIndex": 3,
+      "hint": "Follow the assignments from top to bottom.",
+      "explanation": "The second assignment replaces 2 with 9."
+    },
+    {
+      "id": 205,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which variable name correctly spells both words in player score using camel case?",
+      "code": "",
+      "choices": [
+        "playerScore",
+        "playerScroe",
+        "plaerScore",
+        "playerscore"
+      ],
+      "correctIndex": 0,
+      "hint": "The second word begins with an uppercase letter.",
+      "explanation": "playerScore preserves both words and capitalises the S in Score.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 206,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Assign 10 to lives.",
+      "code": "int lives = 3;\nlives ___ 10;\nstd::cout << lives;",
+      "choices": [
+        "+=",
+        "==",
+        "-=",
+        "="
+      ],
+      "correctIndex": 3,
+      "hint": "The old value must be replaced.",
+      "explanation": "The assignment operator = stores 10 regardless of the previous value.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 207,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Which operator increases the balance by 5?",
+      "code": "int coins = 8;\ncoins ___ 5;\nstd::cout << coins;",
+      "choices": [
+        "=",
+        "+=",
+        "-=",
+        "*="
+      ],
+      "correctIndex": 1,
+      "hint": "Keep the original eight coins and add five more.",
+      "explanation": "coins += 5 adds 5 to the current value and stores 13."
+    },
+    {
+      "id": 208,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int hp = 20;\nhp = 7;\nhp = 14;\nstd::cout << hp;",
+      "choices": [
+        "14",
+        "20",
+        "7",
+        "41"
+      ],
+      "correctIndex": 0,
+      "hint": "Trace the assignments in order.",
+      "explanation": "Both assignments replace the previous value. The last one stores 14."
+    },
+    {
+      "id": 209,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int a = 4;\nint b = a;\na = 9;\nstd::cout << a << \" \" << b;",
+      "choices": [
+        "4 4",
+        "9 9",
+        "9 4",
+        "4 9"
+      ],
+      "correctIndex": 2,
+      "hint": "Consider when the second variable receives its value.",
+      "explanation": "b receives the number 4. Updating a leaves that copy unchanged."
+    },
+    {
+      "id": 210,
+      "region": 1,
+      "topic": "variables",
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "Which identifier should replace Points to display 12?",
+      "code": "int points = 12;\nstd::cout << Points;",
+      "choices": [
+        "point",
+        "POINTS",
+        "points",
+        "Points"
+      ],
+      "correctIndex": 2,
+      "hint": "Compare the upper and lower case letters in the two lines.",
+      "explanation": "C++ identifiers are case-sensitive. Only points matches the declaration."
+    },
+    {
+      "id": 211,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which built-in C++ type does the literal 42 have?",
+      "code": "",
+      "choices": [
+        "int",
+        "double",
+        "bool",
+        "char"
+      ],
+      "correctIndex": 0,
+      "hint": "The literal has no decimal point, quotation marks or suffix.",
+      "explanation": "An unsuffixed decimal integer literal has type int when its value fits in that type."
+    },
+    {
+      "id": 212,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which standard C++ type stores a sequence of characters that can grow?",
+      "code": "",
+      "choices": [
+        "std::size_t",
+        "char",
+        "double",
+        "std::string"
+      ],
+      "correctIndex": 3,
+      "hint": "A player name can contain more than one character.",
+      "explanation": "A std::string owns a sequence of characters and can grow as text is appended."
+    },
+    {
+      "id": 213,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which type does C++ infer for the literal 3.5?",
+      "code": "",
+      "choices": [
+        "Double",
+        "double",
+        "duble",
+        "dobule"
+      ],
+      "correctIndex": 1,
+      "hint": "The literal has a decimal point and no suffix.",
+      "explanation": "An unsuffixed floating-point literal has type double. The type name uses lowercase letters.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 216,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Declare lives as a signed integer using the standard keyword.",
+      "code": "___ lives = 8;\nstd::cout << lives;",
+      "choices": [
+        "in",
+        "Int",
+        "itn",
+        "int"
+      ],
+      "correctIndex": 3,
+      "hint": "The keyword has three lowercase letters.",
+      "explanation": "The int type holds whole numbers, including negative values.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 217,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Convert the text \"5\" to an integer so that the result is 7.",
+      "code": "std::string digits = \"5\";\nstd::cout << ___(digits) + 2;",
+      "choices": [
+        "std::to_string",
+        "std::stoi",
+        "std::size",
+        "std::abs"
+      ],
+      "correctIndex": 1,
+      "hint": "Look for the function that reads an integer from a string.",
+      "explanation": "std::stoi converts the string to the integer 5 before addition."
+    },
+    {
+      "id": 220,
+      "region": 1,
+      "topic": "data_types",
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "Which replacement for the final part of the output line, starting at +, prints Score 8?",
+      "code": "std::string label = \"Score \";\nint n = 8;\nstd::cout << label + n;",
+      "choices": [
+        "+ std::to_string(n + 1);",
+        "+ \"n\";",
+        "+ std::to_string(n);",
+        "+ n;"
+      ],
+      "correctIndex": 2,
+      "hint": "The label is a string and n is an integer.",
+      "explanation": "std::to_string converts the integer to its decimal digits, which can be appended to label."
+    },
+    {
+      "id": 222,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What value does this C++ expression print?",
+      "code": "std::cout << 8 + 2 * 3;",
+      "choices": [
+        "14",
+        "30",
+        "24",
+        "18"
+      ],
+      "correctIndex": 0,
+      "hint": "Evaluate the multiplication first.",
+      "explanation": "The product is 6. Adding 8 gives 14.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 223,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "What value does this C++ expression print?",
+      "code": "std::cout << 9 / 2;",
+      "choices": [
+        "5",
+        "4.5",
+        "4",
+        "3"
+      ],
+      "correctIndex": 2,
+      "hint": "Check the type of each operand.",
+      "explanation": "Both operands are integers, so the quotient is truncated towards zero.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 224,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which expression calculates 15 percent of total?",
+      "code": "",
+      "choices": [
+        "total * 0.15",
+        "total * 1.5",
+        "total / 0.15",
+        "total * 0.05"
+      ],
+      "correctIndex": 0,
+      "hint": "Convert 15 percent to a fraction of one hundred.",
+      "explanation": "The decimal factor 0.15 represents fifteen hundredths. Multiplying 200 by that factor gives 30.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 225,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Complete the expression to print the remainder of 17 divided by 5.",
+      "code": "std::cout << 17 ___ 5;",
+      "choices": [
+        "*",
+        "/",
+        "-",
+        "%"
+      ],
+      "correctIndex": 3,
+      "hint": "Three groups of five account for fifteen.",
+      "explanation": "The % operator returns the two units left over.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 226,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Beginner",
+      "type": "FillBlank",
+      "text": "Add 2 and 3 before multiplying the sum by 4.",
+      "code": "std::cout << ___ * 4;",
+      "choices": [
+        "2 + 3",
+        "(2 + 3)",
+        "(2 - 3)",
+        "(2 * 3)"
+      ],
+      "correctIndex": 1,
+      "hint": "Group the operation that must happen first.",
+      "explanation": "Parentheses make the addition run first. The product is 5 times 4.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 227,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Increase the counter by one using a compound assignment.",
+      "code": "int n = 4;\nn ___ 1;\nstd::cout << n;",
+      "choices": [
+        "+=",
+        "-=",
+        "*=",
+        "/="
+      ],
+      "correctIndex": 0,
+      "hint": "Choose the operator that combines addition and assignment.",
+      "explanation": "n += 1 stores the previous value plus one.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 230,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "std::cout << 9.0 / 2;",
+      "choices": [
+        "4",
+        "4.5",
+        "5",
+        "4.0"
+      ],
+      "correctIndex": 1,
+      "hint": "Compare the types of the two operands.",
+      "explanation": "The literal 9.0 has type double. The division uses floating-point arithmetic and preserves the fraction."
+    },
+    {
+      "id": 231,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int x = 2;\nx += 3;\nx *= 2;\nstd::cout << x;",
+      "choices": [
+        "7",
+        "8",
+        "10",
+        "12"
+      ],
+      "correctIndex": 2,
+      "hint": "Each compound assignment updates x.",
+      "explanation": "Adding three gives five. Multiplying the new value by two gives ten."
+    },
+    {
+      "id": 232,
+      "region": 1,
+      "topic": "arithmetic",
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "Which replacement computes the mean of a and b?",
+      "code": "double a = 6, b = 10;\nstd::cout << a + b / 2;",
+      "choices": [
+        "a + (b / 2)",
+        "a / 2 + b",
+        "(a - b) / 2",
+        "(a + b) / 2"
+      ],
+      "correctIndex": 3,
+      "hint": "Divide the entire sum by the number of values.",
+      "explanation": "The parentheses put addition first. Without them only b is halved."
+    },
+    {
+      "id": 233,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which delimiters enclose an ordinary C++ string literal?",
+      "code": "",
+      "choices": [
+        "Single quotation marks",
+        "Double quotation marks",
+        "Square brackets",
+        "Angle brackets"
+      ],
+      "correctIndex": 1,
+      "hint": "Think of the difference between a single character and a word.",
+      "explanation": "Double quotation marks delimit a string literal such as \"Eden\". Single quotation marks delimit a character literal such as 'E'."
+    },
+    {
+      "id": 234,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which statement displays Score: 40 exactly?",
+      "code": "",
+      "choices": [
+        "std::cout << \"Score \" << 40;",
+        "std::cout << \"score: \" << 40;",
+        "std::cout << \"Score: \" << 40;",
+        "std::cout << \"Score:\" << 40;"
+      ],
+      "correctIndex": 2,
+      "hint": "Check the capital letter, colon and space.",
+      "explanation": "The first insertion supplies the label and a space. The second inserts the number 40.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 235,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which statement displays 3 and 4 separated by one space?",
+      "code": "",
+      "choices": [
+        "std::cout << 3 << \" \" << 4;",
+        "std::cout << 3 << \"\" << 4;",
+        "std::cout << 3 << \",\" << 4;",
+        "std::cout << 3 << \"-\" << 4;"
+      ],
+      "correctIndex": 0,
+      "hint": "Examine the string inserted between the values.",
+      "explanation": "The stream inserts the quoted space between the two numbers.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 236,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which statement prints a single empty line?",
+      "code": "",
+      "choices": [
+        "std::cout << \"/n\";",
+        "std::cout << \"n\";",
+        "std::cout << \"0\";",
+        "std::cout << \"\\n\";"
+      ],
+      "correctIndex": 3,
+      "hint": "The newline escape begins with a backslash.",
+      "explanation": "The escape sequence \\n writes one newline character.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 237,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Display the variable after the label to print Score: 12.",
+      "code": "int score = 12;\nstd::cout << \"Score: \" << ___;",
+      "choices": [
+        "Score",
+        "score",
+        "socre",
+        "scores"
+      ],
+      "correctIndex": 1,
+      "hint": "Match the variable name exactly.",
+      "explanation": "score has the same spelling and case as the name in the assignment.",
+      "tags": [
+        "close_choices"
+      ]
+    },
+    {
+      "id": 238,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "Which standard header declares std::cout?",
+      "code": "",
+      "choices": [
+        "<iomanip>",
+        "<fstream>",
+        "<iostream>",
+        "<sstream>"
+      ],
+      "correctIndex": 2,
+      "hint": "The standard output stream belongs to the input and output library.",
+      "explanation": "Including <iostream> provides the declaration of std::cout for console output."
+    },
+    {
+      "id": 239,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Amateur",
+      "type": "CorrectModule",
+      "text": "Which call reads a complete line, including spaces, into a std::string named player?",
+      "code": "",
+      "choices": [
+        "std::getline(std::cin, player);",
+        "std::cin >> player;",
+        "std::cout << player;",
+        "std::cin.ignore();"
+      ],
+      "correctIndex": 0,
+      "hint": "Formatted extraction normally stops at whitespace.",
+      "explanation": "std::getline reads up to the newline and preserves spaces within the name."
+    },
+    {
+      "id": 240,
+      "region": 1,
+      "topic": "printing",
+      "difficulty": "Amateur",
+      "type": "FindError",
+      "text": "Which replacement line closes the string and prints Eden?",
+      "code": "std::cout << \"Eden;",
+      "choices": [
+        "std::cout << \"End\";",
+        "std::cout << \"Eden;",
+        "std::cout << Eden\";",
+        "std::cout << \"Eden\";"
+      ],
+      "correctIndex": 3,
+      "hint": "Find the matching quotation mark after the last letter.",
+      "explanation": "A closing double quotation mark ends the literal before the semicolon."
+    },
+    {
+      "id": 301,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "Which keyword introduces the alternative branch of a C++ if statement?",
+      "code": "",
+      "choices": [
+        "otherwise",
+        "then",
+        "case",
+        "else"
+      ],
+      "correctIndex": 3,
+      "hint": "This branch runs when the condition is false.",
+      "explanation": "An else clause provides a path for the false case."
+    },
+    {
+      "id": 304,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which result does this C++ comparison display?",
+      "code": "std::cout << std::boolalpha << (5 >= 5);",
+      "choices": [
+        "true",
+        "false",
+        "0",
+        "1"
+      ],
+      "correctIndex": 0,
+      "hint": "Consider the case where both numbers are equal.",
+      "explanation": "The operator >= includes equality."
+    },
+    {
+      "id": 305,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Beginner",
+      "type": "MultipleChoice",
+      "text": "Which result does this C++ comparison display?",
+      "code": "std::cout << std::boolalpha << ((7 > 3) && (2 > 8));",
+      "choices": [
+        "0",
+        "true",
+        "false",
+        "1"
+      ],
+      "correctIndex": 2,
+      "hint": "Both comparisons must succeed.",
+      "explanation": "The second comparison is false, which makes the whole conjunction false."
+    },
+    {
+      "id": 307,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Admit every player aged 18 or older.",
+      "code": "int age = 18;\nif (age ___ 18) {\n  std::cout << \"Enter\";\n} else {\n  std::cout << \"Wait\";\n}",
+      "choices": [
+        ">",
+        ">=",
+        "<",
+        "!="
+      ],
+      "correctIndex": 1,
+      "hint": "Include the boundary value.",
+      "explanation": "The >= comparison includes age 18 and all greater ages."
+    },
+    {
+      "id": 308,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Require both a key and a pass to enter.",
+      "code": "bool keyFound = true;\nbool hasPass = false;\nif (keyFound ___ hasPass) {\n  std::cout << \"Enter\";\n} else {\n  std::cout << \"Wait\";\n}",
+      "choices": [
+        "&&",
+        "||",
+        "!=",
+        ">"
+      ],
+      "correctIndex": 0,
+      "hint": "The rule must fail if either requirement is missing.",
+      "explanation": "Logical AND requires two true operands. The pass is missing."
+    },
+    {
+      "id": 309,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Test the second condition only if the first test fails.",
+      "code": "int hp = 5;\nif (hp == 0) {\n  std::cout << \"Lost\";\n} ___ (hp < 10) {\n  std::cout << \"Low\";\n} else {\n  std::cout << \"Safe\";\n}",
+      "choices": [
+        "else if",
+        "elif",
+        "else",
+        "case"
+      ],
+      "correctIndex": 0,
+      "hint": "The next branch needs its own condition.",
+      "explanation": "An else if branch tests the second condition only after the first condition is false."
+    },
+    {
+      "id": 310,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Reverse the condition so that a closed gate prints Wait.",
+      "code": "bool openGate = false;\nif (___openGate) {\n  std::cout << \"Wait\";\n} else {\n  std::cout << \"Enter\";\n}",
+      "choices": [
+        "-",
+        "+",
+        "!",
+        "!!"
+      ],
+      "correctIndex": 2,
+      "hint": "Negate the Boolean value once.",
+      "explanation": "The ! operator turns false into true, selecting Wait."
+    },
+    {
+      "id": 312,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int temperature = 25;\nif (temperature > 30) std::cout << \"Hot\";\nelse if (temperature > 20) std::cout << \"Warm\";\nelse std::cout << \"Cool\";",
+      "choices": [
+        "Hot Warm",
+        "Hot",
+        "Cool",
+        "Warm"
+      ],
+      "correctIndex": 3,
+      "hint": "Test the conditions from top to bottom.",
+      "explanation": "The first test fails at 25. The second succeeds, so the final branch is skipped."
+    },
+    {
+      "id": 313,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int age = 20;\nbool ticket = false;\nif (age >= 18) {\n  if (ticket) {\n    std::cout << \"Enter\";\n  } else {\n    std::cout << \"Buy a ticket\";\n  }\n} else {\n  std::cout << \"Too young\";\n}",
+      "choices": [
+        "Enter",
+        "Buy a ticket",
+        "Too young",
+        "Enter Buy a ticket"
+      ],
+      "correctIndex": 1,
+      "hint": "Start with the outer age check.",
+      "explanation": "The age check succeeds. The inner test fails because the player has no ticket."
+    },
+    {
+      "id": 314,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int gold = 8;\nint keys = 0;\nif (gold >= 5 && keys > 0) {\n  std::cout << \"Both\";\n} else {\n  std::cout << \"Not both\";\n}",
+      "choices": [
+        "Not both",
+        "Both",
+        "Both Not both",
+        "0"
+      ],
+      "correctIndex": 0,
+      "hint": "Evaluate each side of && separately.",
+      "explanation": "Eight coins meet the first condition. Zero keys fail the second, so the else branch runs."
+    },
+    {
+      "id": 315,
+      "region": 2,
+      "topic": "conditions",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int n = 26;\nif (n % 2 == 0) {\n  std::cout << \"Even\";\n} else {\n  std::cout << \"Odd\";\n}",
+      "choices": [
+        "13",
+        "Odd",
+        "0",
+        "Even"
+      ],
+      "correctIndex": 3,
+      "hint": "Check the remainder after division by two.",
+      "explanation": "Twenty-six divides evenly by two, so the test against zero succeeds."
+    },
+    {
+      "id": 319,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Beginner",
+      "type": "QuickQuestion",
+      "text": "What is the purpose of a loop in C++?",
+      "code": "",
+      "choices": [
+        "To declare a new data type",
+        "To repeat a block of code",
+        "To rename a function",
+        "To choose exactly one of two branches"
+      ],
+      "correctIndex": 1,
+      "hint": "Consider how a program processes several items using the same instructions.",
+      "explanation": "A loop repeats its body according to a condition or the available items."
+    },
+    {
+      "id": 320,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "How many times does this loop display Go?",
+      "code": "for (int i = 0; i < 4; i++) {\n  std::cout << \"Go \";\n}",
+      "choices": [
+        "5",
+        "3",
+        "4",
+        "0"
+      ],
+      "correctIndex": 2,
+      "hint": "List the counter values that are less than four.",
+      "explanation": "The body runs for 0, 1, 2 and 3. The test fails at 4."
+    },
+    {
+      "id": 321,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What is the last number this loop prints?",
+      "code": "for (int i = 1; i < 6; i++) {\n  std::cout << i << \" \";\n}",
+      "choices": [
+        "5",
+        "6",
+        "4",
+        "1"
+      ],
+      "correctIndex": 0,
+      "hint": "Find the largest counter value below the limit.",
+      "explanation": "The counter reaches 6 only after 5 has been printed. The next test fails."
+    },
+    {
+      "id": 322,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "Which loop header repeats the body exactly ten times?",
+      "code": "",
+      "choices": [
+        "for (int i = 0; i < 9; i++)",
+        "for (int i = 0; i < 10; i++)",
+        "for (int i = 0; i < 11; i++)",
+        "for (int i = 0; i < 12; i++)"
+      ],
+      "correctIndex": 1,
+      "hint": "The first iteration uses zero.",
+      "explanation": "The ten counter values run from zero through nine."
+    },
+    {
+      "id": 323,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does break do in a single C++ loop?",
+      "code": "",
+      "choices": [
+        "Restarts the counter from zero",
+        "Skips only the current iteration",
+        "Exits the loop immediately",
+        "Terminates the entire application"
+      ],
+      "correctIndex": 2,
+      "hint": "Consider where execution resumes after the statement.",
+      "explanation": "Execution continues with the first statement after the loop."
+    },
+    {
+      "id": 324,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does continue do in a counting loop?",
+      "code": "",
+      "choices": [
+        "Resets the counter to its initial value",
+        "Leaves the loop permanently",
+        "Repeats the same iteration without updating the counter",
+        "Skips the rest of this iteration"
+      ],
+      "correctIndex": 3,
+      "hint": "The loop can still perform further iterations.",
+      "explanation": "Execution proceeds to the loop update and then the next condition check."
+    },
+    {
+      "id": 325,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Print the numbers 1 through 5 exactly once.",
+      "code": "for (int i = 1; i < ___; i++) {\n  std::cout << i << \" \";\n}",
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "correctIndex": 2,
+      "hint": "The upper bound is excluded.",
+      "explanation": "The last counter below 6 is 5. A bound of 5 would stop one iteration early."
+    },
+    {
+      "id": 326,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Run this loop exactly three times.",
+      "code": "int i = 0;\nwhile (i ___ 3) {\n  std::cout << i << \" \";\n  i++;\n}",
+      "choices": [
+        "<=",
+        "<",
+        ">",
+        "=="
+      ],
+      "correctIndex": 1,
+      "hint": "The counter starts at zero.",
+      "explanation": "The counter values below 3 are 0, 1 and 2."
+    },
+    {
+      "id": 327,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Count down from 3 to 1 in steps of one.",
+      "code": "int n = 3;\nwhile (n > 0) {\n  std::cout << n << \" \";\n  ___\n}",
+      "choices": [
+        "n = 0;",
+        "n -= 2;",
+        "n -= 3;",
+        "n--;"
+      ],
+      "correctIndex": 3,
+      "hint": "Each iteration must move one step closer to zero.",
+      "explanation": "The decrement operator removes one after each output. The condition becomes false at zero."
+    },
+    {
+      "id": 328,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Count down from 8 to 2 in steps of two.",
+      "code": "for (int i = 8; i > 0; i -= ___) {\n  std::cout << i << \" \";\n}",
+      "choices": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "correctIndex": 0,
+      "hint": "The update already contains subtraction.",
+      "explanation": "Subtracting 2 gives 8, 6, 4 and 2 before the counter reaches zero."
+    },
+    {
+      "id": 333,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "for (int i = 0; i < 3; i++) {\n  std::cout << \"Round \" << i << \" \";\n}",
+      "choices": [
+        "0 1 2",
+        "Round 1 Round 2 Round 3",
+        "Round 0 Round 1 Round 2",
+        "Round 0 Round 1"
+      ],
+      "correctIndex": 2,
+      "hint": "Track the starting counter and the exclusive limit.",
+      "explanation": "The label precedes each of the three counter values, starting with zero."
+    },
+    {
+      "id": 334,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int total = 0;\nfor (int i = 1; i < 4; i++) {\n  total += 2 * i;\n}\nstd::cout << total;",
+      "choices": [
+        "20",
+        "6",
+        "8",
+        "12"
+      ],
+      "correctIndex": 3,
+      "hint": "Write down the amount added on each iteration.",
+      "explanation": "The loop adds 2, 4 and 6 to the initial zero."
+    },
+    {
+      "id": 335,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Amateur",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "for (int i = 1; i < 6; i++) {\n  if (i == 3) continue;\n  std::cout << i << \" \";\n}",
+      "choices": [
+        "1 2",
+        "1 2 4 5",
+        "1 2 3 4 5",
+        "3 4 5"
+      ],
+      "correctIndex": 1,
+      "hint": "Check whether continue runs before or after the output.",
+      "explanation": "Only the iteration for 3 skips its output. The loop resumes at 4."
+    },
+    {
+      "id": 336,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "for (int i = 1; i < 6; i++) {\n  if (i == 4) break;\n  std::cout << i << \" \";\n}",
+      "choices": [
+        "4 5",
+        "1 2 3 4",
+        "1 2 3 5",
+        "1 2 3"
+      ],
+      "correctIndex": 3,
+      "hint": "Check whether break runs before or after the output.",
+      "explanation": "The loop ends before 4 is printed. The last output is 3."
+    },
+    {
+      "id": 337,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "for (int i = 1; i < 3; i++) {\n  for (int j = 1; j < 4; j++) {\n    std::cout << i * j << \" \";\n  }\n}",
+      "choices": [
+        "1 2 3 2 4 6",
+        "1 2 3 4 5 6",
+        "1 2 2 4 3 6",
+        "2 4 6"
+      ],
+      "correctIndex": 0,
+      "hint": "Complete the inner loop for one outer value at a time.",
+      "explanation": "The first pass multiplies 1, 2 and 3 by one. The second multiplies them by two."
+    },
+    {
+      "id": 338,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Why does this C++ loop never finish?",
+      "code": "int count = 1;\nwhile (count < 4) {\n  std::cout << count;\n}",
+      "choices": [
+        "The condition starts false",
+        "The counter never changes",
+        "Output resets the counter to zero",
+        "The loop lacks an else branch"
+      ],
+      "correctIndex": 1,
+      "hint": "Look for an update between the braces.",
+      "explanation": "The counter stays at 1, which is always below 4. Incrementing it after the output would let the loop finish."
+    },
+    {
+      "id": 339,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Which condition includes the missing final value 5?",
+      "code": "for (int i = 1; i < 5; i++) {\n  std::cout << i << \" \";\n}",
+      "choices": [
+        "i <= 6",
+        "i < 4",
+        "i <= 5",
+        "i == 5"
+      ],
+      "correctIndex": 2,
+      "hint": "Decide whether the limit should be included.",
+      "explanation": "The inclusive comparison allows the iteration for 5 and stops at 6."
+    },
+    {
+      "id": 340,
+      "region": 2,
+      "topic": "loops",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Replace the assignment in the loop to accumulate a total of 6.",
+      "code": "int total = 0;\nfor (int i = 1; i < 4; i++) {\n  total = 0 + i;\n}\nstd::cout << total;",
+      "choices": [
+        "total += i;",
+        "total = i;",
+        "total += 1;",
+        "total *= i;"
+      ],
+      "correctIndex": 0,
+      "hint": "Use the previous total on every iteration.",
+      "explanation": "Starting from zero inside the loop discards earlier terms. Compound addition retains all three terms."
+    },
+    {
+      "id": 404,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Send the doubled value back to the caller.",
+      "code": "int twice(int x) {\n  ___ x * 2;\n}\nstd::cout << twice(4);",
+      "choices": [
+        "returns",
+        "return",
+        "break",
+        "continue"
+      ],
+      "correctIndex": 1,
+      "hint": "A function with result type int must supply an integer to its caller.",
+      "explanation": "return evaluates x * 2 and passes the resulting integer to the output statement."
+    },
+    {
+      "id": 405,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Declare both integer parameters so that add(3, 5) returns 8.",
+      "code": "int add(___) {\n  return a + b;\n}\nstd::cout << add(3, 5);",
+      "choices": [
+        "int a, int b",
+        "int a, b",
+        "a, b",
+        "int a; int b"
+      ],
+      "correctIndex": 0,
+      "hint": "Check that each parameter has its own type.",
+      "explanation": "The comma separates two parameter declarations. Each needs the type int."
+    },
+    {
+      "id": 410,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "inline int points = 100;\nvoid reset() { int points = 0; }\nreset();\nstd::cout << points;",
+      "choices": [
+        "5",
+        "0",
+        "100 0",
+        "100"
+      ],
+      "correctIndex": 3,
+      "hint": "Look at the scope of the declaration inside the function.",
+      "explanation": "The declaration inside reset creates a local variable named points. The global variable still holds 100."
+    },
+    {
+      "id": 411,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Why does the assignment to result fail to compile?",
+      "code": "void twice(int n) {\n  std::cout << n * 2;\n}\nint result = twice(4);",
+      "choices": [
+        "The caller must pass two arguments",
+        "An integer cannot store a product",
+        "The function returns void",
+        "The function needs another output stream"
+      ],
+      "correctIndex": 2,
+      "hint": "Compare the function return type with the type of result.",
+      "explanation": "Writing to std::cout does not return the product. Declare an int result type and return n * 2 from the function."
+    },
+    {
+      "id": 412,
+      "region": 3,
+      "topic": "functions",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Replace the call to compute the area of a rectangle of width 4 and height 3.",
+      "code": "int area(int w, int h) { return w * h; }\nstd::cout << area(4);",
+      "choices": [
+        "area(4, 4)",
+        "area(4 + 3)",
+        "area(4, 3)",
+        "area(4, 3, 1)"
+      ],
+      "correctIndex": 2,
+      "hint": "Count the parameters in the declaration.",
+      "explanation": "The function expects two integers. Passing 4 and 3 supplies both dimensions and returns 12."
+    },
+    {
+      "id": 414,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What is the result of this C++ conversion?",
+      "code": "std::string word = \"Eden\";\nfor (char& c : word) {\n  c = std::toupper(static_cast<unsigned char>(c));\n}\nstd::cout << word;",
+      "choices": [
+        "E D E N",
+        "Eden",
+        "eden",
+        "EDEN"
+      ],
+      "correctIndex": 3,
+      "hint": "Check the direction of the case conversion.",
+      "explanation": "Each reference c changes the corresponding letter in word. The first E is already uppercase."
+    },
+    {
+      "id": 415,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Select the first character of the word.",
+      "code": "std::string word = \"Eden\";\nstd::cout << word.at(___);",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0,
+      "hint": "The first position has no characters before it.",
+      "explanation": "Index zero selects E. Index one selects d."
+    },
+    {
+      "id": 416,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Amateur",
+      "type": "FillBlank",
+      "text": "Trim the spaces at both ends of the name to display [Mia].",
+      "code": "std::string s = \"  Mia  \";\nauto first = s.find_first_not_of(\" \");\nauto last = s.find_last_not_of(\" \");\nstd::cout << \"[\" << s.___(first, last - first + 1) << \"]\";",
+      "choices": [
+        "substr",
+        "erase",
+        "append",
+        "find"
+      ],
+      "correctIndex": 0,
+      "hint": "The second argument is the number of characters to keep.",
+      "explanation": "substr extracts the three characters from the first nonspace through the last one, inclusive."
+    },
+    {
+      "id": 417,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Change the output to I like dogs.",
+      "code": "std::string s = \"I like cats\";\ns.___(7, 4, \"dogs\");\nstd::cout << s;",
+      "choices": [
+        "remove",
+        "replace",
+        "swap",
+        "change"
+      ],
+      "correctIndex": 1,
+      "hint": "The arguments identify the starting index, the number of characters and the new word.",
+      "explanation": "replace substitutes dogs for the four characters starting at index 7."
+    },
+    {
+      "id": 420,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "std::string text = \"Red Gate\";\nstd::cout << text.find(\"Gate\");",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "7"
+      ],
+      "correctIndex": 1,
+      "hint": "Count the space after Red and start at zero.",
+      "explanation": "G follows three letters and one space. Its position is 4."
+    },
+    {
+      "id": 421,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Replace the declaration so the first letter can be changed to print Bat.",
+      "code": "const std::string word = \"Cat\";\nword.at(0) = 'B';\nstd::cout << word;",
+      "choices": [
+        "std::string word = \"Cat\";",
+        "const auto word = std::string(\"Cat\");",
+        "std::string word = \"Cot\";",
+        "const std::string word = \"Cat\";"
+      ],
+      "correctIndex": 0,
+      "hint": "Check whether the object can be modified.",
+      "explanation": "Removing const creates a mutable string. The assignment then replaces C with B."
+    },
+    {
+      "id": 422,
+      "region": 3,
+      "topic": "strings",
+      "difficulty": "Professional",
+      "type": "FindError",
+      "text": "Which index replaces 4 to print the last letter?",
+      "code": "std::string word = \"Eden\";\nstd::cout << word.at(4);",
+      "choices": [
+        "3",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 0,
+      "hint": "Subtract one from the number of letters.",
+      "explanation": "The valid positions are 0 through 3. The checked access at(4) would throw std::out_of_range."
+    },
+    {
+      "id": 426,
+      "region": 3,
+      "topic": "collections",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Append 30 to the vector without changing the earlier values.",
+      "code": "std::vector<int> a{10, 20};\na.___(30);\nfor (int n : a) std::cout << n << \" \";",
+      "choices": [
+        "erase",
+        "reserve",
+        "push_front",
+        "push_back"
+      ],
+      "correctIndex": 3,
+      "hint": "Choose the operation that increases the size by one at the back.",
+      "explanation": "push_back adds one element. Calling reserve would change the capacity without appending 30."
+    },
+    {
+      "id": 431,
+      "region": 3,
+      "topic": "collections",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "std::vector<std::string> team{\"Mia\"};\nteam.push_back(\"Leo\");\nteam.erase(team.begin());\nteam.push_back(\"Ana\");\nstd::cout << team.at(0) << \", \" << team.at(1);",
+      "choices": [
+        "Mia, Ana",
+        "Mia, Leo, Ana",
+        "Leo, Ana",
+        "Ana, Leo"
+      ],
+      "correctIndex": 2,
+      "hint": "Which element does begin() identify?",
+      "explanation": "erase removes Mia at the beginning. Leo becomes the first name, and Ana is appended after Leo."
+    },
+    {
+      "id": 432,
+      "region": 3,
+      "topic": "collections",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "std::vector<std::string> team{\"Mia\", \"Leo\", \"Ana\"};\nfor (std::size_t i = 0; i < team.size(); ++i) {\n  std::cout << i << \" \" << team[i] << \" \";\n}",
+      "choices": [
+        "Mia 0 Leo 1 Ana 2",
+        "1 Mia 2 Leo 3 Ana",
+        "0 Mia 1 Leo 2 Ana",
+        "0 Mia 1 Leo"
+      ],
+      "correctIndex": 2,
+      "hint": "Pair each counter value with the item at that index.",
+      "explanation": "The loop visits indices 0, 1 and 2 in order and prints each index before its name."
+    },
+    {
+      "id": 433,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Professional",
+      "type": "OrderLines",
+      "text": "Arrange the lines to set the level, test it and print Strong 7 inside the branch.",
+      "code": "",
+      "lines": [
+        "if (level > 5)",
+        "int level = 7;",
+        "  std::cout << \"Strong \" << level;"
+      ],
+      "correctOrder": [
+        1,
+        0,
+        2
+      ],
+      "hint": "Declare the variable before reading it.",
+      "explanation": "The declaration gives level the value 7. The test succeeds, so the following statement prints the label and level."
+    },
+    {
+      "id": 434,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Professional",
+      "type": "OrderLines",
+      "text": "Arrange the lines to define the greeting function, call it and print Hello.",
+      "code": "",
+      "lines": [
+        "  return std::string(\"Hello\");",
+        "auto greet = [] {",
+        "std::string message = greet();",
+        "std::cout << message;",
+        "};"
+      ],
+      "correctOrder": [
+        1,
+        0,
+        4,
+        2,
+        3
+      ],
+      "hint": "Finish the lambda expression before calling it.",
+      "explanation": "The lambda returns a string. Its return value initialises message before the stream reads it."
+    },
+    {
+      "id": 435,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to create an empty vector, fill it in a loop and display 0 1.",
+      "code": "",
+      "lines": [
+        "for (int i = 0; i < 2; ++i) {",
+        "  a.push_back(i);",
+        "std::vector<int> a;",
+        "std::cout << a.at(0) << \" \" << a.at(1);",
+        "}"
+      ],
+      "correctOrder": [
+        2,
+        0,
+        1,
+        4,
+        3
+      ],
+      "hint": "Append the counter inside the loop and read the vector after both iterations.",
+      "explanation": "The vector must exist before the loop starts. Two calls to push_back store 0 and 1 in that order."
+    },
+    {
+      "id": 436,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to use the supplied player name to print Hello, Eden.",
+      "code": "",
+      "lines": [
+        "std::cout << greeting;",
+        "std::string player = \"Eden\";",
+        "std::string greeting = \"Hello, \" + player;"
+      ],
+      "correctOrder": [
+        1,
+        2,
+        0
+      ],
+      "hint": "Trace the names that each statement reads.",
+      "explanation": "The second declaration uses player to form the greeting. The output then uses the completed string."
+    },
+    {
+      "id": 437,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to initialise a total, add both values and print 7 outside the loop.",
+      "code": "",
+      "lines": [
+        "int total = 0;",
+        "std::cout << total;",
+        "for (int n : {3, 4}) {",
+        "}",
+        "  total += n;"
+      ],
+      "correctOrder": [
+        0,
+        2,
+        4,
+        3,
+        1
+      ],
+      "hint": "Only the addition belongs inside the loop.",
+      "explanation": "Initialising total once allows it to accumulate both 3 and 4 before the final output."
+    },
+    {
+      "id": 438,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to define a function that doubles its argument, call it and display 10.",
+      "code": "",
+      "lines": [
+        "};",
+        "  return n * 2;",
+        "int result = twice(5);",
+        "std::cout << result;",
+        "auto twice = [](int n) {"
+      ],
+      "correctOrder": [
+        4,
+        1,
+        0,
+        2,
+        3
+      ],
+      "hint": "The return statement belongs inside the lambda.",
+      "explanation": "The function must be defined before the call. The argument 5 produces 10, which the stream then displays."
+    },
+    {
+      "id": 439,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to sort the numbers in ascending order and print the smallest.",
+      "code": "",
+      "lines": [
+        "std::cout << a.front();",
+        "std::sort(a.begin(), a.end());",
+        "std::vector<int> a{5, 2, 10};"
+      ],
+      "correctOrder": [
+        2,
+        1,
+        0
+      ],
+      "hint": "Read the front of the vector after sorting.",
+      "explanation": "std::sort puts the three integers in ascending order. The first element is then 2."
+    },
+    {
+      "id": 440,
+      "region": 3,
+      "topic": "order_lines",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to increment the counter inside the loop and print only its final value.",
+      "code": "",
+      "lines": [
+        "}",
+        "  ++count;",
+        "while (count < 3) {",
+        "std::cout << count;",
+        "int count = 0;"
+      ],
+      "correctOrder": [
+        4,
+        2,
+        1,
+        0,
+        3
+      ],
+      "hint": "The counter must change before the loop condition is tested again.",
+      "explanation": "The counter rises from 0 to 3. After the loop finishes, the stream receives 3."
+    },
+    {
+      "id": 501,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "How are a C++ class and an instance related?",
+      "code": "",
+      "choices": [
+        "A class can produce only one instance during a run",
+        "A class is a single value stored inside each instance",
+        "An instance defines every class in the current program",
+        "A class defines the structure of its instances"
+      ],
+      "correctIndex": 3,
+      "hint": "Imagine two players with different scores and the same actions.",
+      "explanation": "A class defines shared behaviour. Each new instance can keep its own state."
+    },
+    {
+      "id": 502,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "A declaration creates an object named hero of class Player. When does its constructor run?",
+      "code": "",
+      "choices": [
+        "Whenever a member function is called",
+        "During initialisation of hero",
+        "When hero goes out of scope",
+        "Only when the program terminates"
+      ],
+      "correctIndex": 1,
+      "hint": "Consider how the object receives its starting state.",
+      "explanation": "The constructor establishes the initial state of hero as part of creating the object."
+    },
+    {
+      "id": 503,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does the keyword this denote inside an ordinary non-static C++ member function?",
+      "code": "",
+      "choices": [
+        "A pointer to the current object",
+        "A copy of the current object",
+        "A reference to the first argument",
+        "The address of the class definition"
+      ],
+      "correctIndex": 0,
+      "hint": "Consider the operator used in this->score.",
+      "explanation": "The expression this points to the object for which the member function was called."
+    },
+    {
+      "id": 504,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Complete the expression that allocates a Gate and gives ownership to a smart pointer.",
+      "code": "struct Gate { int level = 3; };\nstd::unique_ptr<Gate> gate(___ Gate{});\nstd::cout << gate->level;",
+      "choices": [
+        "make",
+        "create",
+        "new",
+        "alloc"
+      ],
+      "correctIndex": 2,
+      "hint": "The missing keyword creates an object and returns a pointer.",
+      "explanation": "new Gate{} constructs a Gate. The unique_ptr owns it and releases it when the pointer leaves scope."
+    },
+    {
+      "id": 505,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Assign the parameter to the member with the same name.",
+      "code": "struct Player {\n  std::string label;\n  Player(std::string label) { ___ = label; }\n};\nPlayer p(\"Mia\");\nstd::cout << p.label;",
+      "choices": [
+        "this.label",
+        "this->label",
+        "label",
+        "Player.label"
+      ],
+      "correctIndex": 1,
+      "hint": "The parameter hides the member unless you qualify the member name.",
+      "explanation": "this points to the current object. The arrow selects its label member while the right side reads the parameter."
+    },
+    {
+      "id": 506,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Call ring on the bell object.",
+      "code": "struct Bell { int ring() { return 7; } };\nBell bell;\nstd::cout << bell___ring();",
+      "choices": [
+        ":",
+        "->",
+        "::",
+        "."
+      ],
+      "correctIndex": 3,
+      "hint": "bell is an object declared directly, so check the operator for object access.",
+      "explanation": "The dot selects a member of an object. An arrow would require a pointer or an overloaded operator."
+    },
+    {
+      "id": 507,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Which design keeps the name, score and level of each C++ player together?",
+      "code": "",
+      "choices": [
+        "One class per property with no link between the classes",
+        "One global score shared by every player",
+        "Three arrays that must always be reordered together",
+        "A Player class with three instance fields"
+      ],
+      "correctIndex": 3,
+      "hint": "Each player needs independent values that travel together.",
+      "explanation": "One Player instance groups the three related values. Each additional player gets a separate instance."
+    },
+    {
+      "id": 509,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "struct Counter {\n  int value = 0;\n  void add() { ++value; }\n};\nCounter c;\nc.add();\nc.add();\nstd::cout << c.value;",
+      "choices": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 1,
+      "hint": "Each call acts on the same instance.",
+      "explanation": "The counter starts at zero and each of the two calls adds one."
+    },
+    {
+      "id": 510,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "struct Token { int value = 1; };\nToken a, b;\na.value = 5;\nstd::cout << a.value << \" \" << b.value;",
+      "choices": [
+        "1 5",
+        "5 5",
+        "5 1",
+        "1 1"
+      ],
+      "correctIndex": 2,
+      "hint": "Count the separate uses of new.",
+      "explanation": "Each new Token starts at 1. Only the first object receives the assignment."
+    },
+    {
+      "id": 511,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Which expression replaces points in the return statement to read the member instead of the parameter?",
+      "code": "struct Player {\n  int points = 8;\n  int read(int points) { return points; }\n};\nPlayer p;\nstd::cout << p.read(3);",
+      "choices": [
+        "return points;",
+        "return this.points;",
+        "return this->points;",
+        "return points + 1;"
+      ],
+      "correctIndex": 2,
+      "hint": "The parameter hides the member of the same name.",
+      "explanation": "The unqualified name refers to the argument 3. Using this->points reads the member holding 8."
+    },
+    {
+      "id": 512,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the last line to call meow on a newly constructed cat.",
+      "code": "struct Cat { std::string meow() { return \"Mew\"; } };\nstd::cout << Cat::meow();",
+      "choices": [
+        "std::cout << Cat{}.meow();",
+        "std::cout << Cat.meow();",
+        "std::cout << Cat::meow();",
+        "std::cout << Cat{}.speak();"
+      ],
+      "correctIndex": 0,
+      "hint": "A non-static member function needs a receiving object.",
+      "explanation": "Cat{} constructs a temporary object. The dot selects its meow function."
+    },
+    {
+      "id": 513,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to declare the field before the constructor, then create the player and print Rook.",
+      "code": "",
+      "lines": [
+        "std::cout << p.label;",
+        "Player p(\"Rook\");",
+        "  std::string label;",
+        "};",
+        "  Player(std::string s) : label(s) {}",
+        "struct Player {"
+      ],
+      "correctOrder": [
+        5,
+        2,
+        4,
+        3,
+        1,
+        0
+      ],
+      "hint": "Close the structure definition before declaring p.",
+      "explanation": "The constructor initialises label from its argument. The stream reads the member of the completed object."
+    },
+    {
+      "id": 514,
+      "region": 4,
+      "topic": "classes",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to define the gate with its field first, open it and print true.",
+      "code": "",
+      "lines": [
+        "  void unlock() { opened = true; }",
+        "gate.unlock();",
+        "struct Gate {",
+        "};",
+        "  bool opened = false;",
+        "Gate gate;",
+        "std::cout << std::boolalpha << gate.opened;"
+      ],
+      "correctOrder": [
+        2,
+        4,
+        0,
+        3,
+        5,
+        1,
+        6
+      ],
+      "hint": "Call the member function after creating the object and before reading the field.",
+      "explanation": "The gate starts closed. The call changes opened to true, and std::boolalpha displays the Boolean as a word."
+    },
+    {
+      "id": 515,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "What does inheritance allow a C++ class to do?",
+      "code": "",
+      "choices": [
+        "Remove all methods from its parent",
+        "Copy the current values of an unrelated instance",
+        "Share every instance field with every other object",
+        "Reuse behaviour from a parent class"
+      ],
+      "correctIndex": 3,
+      "hint": "Think of several kinds of animal that can all eat.",
+      "explanation": "A subclass can reuse accessible methods from its parent and add specialised behaviour."
+    },
+    {
+      "id": 516,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "Which type is the base class in this declaration?",
+      "code": "class Dog : public Animal {};",
+      "choices": [
+        "Animal",
+        "Dog",
+        "Both types",
+        "Neither type"
+      ],
+      "correctIndex": 0,
+      "hint": "Read the name following the access specifier.",
+      "explanation": "Dog is derived from Animal. Public inheritance permits a Dog to be used as an Animal."
+    },
+    {
+      "id": 517,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "Inside Dog::speak, how can you explicitly call the inherited implementation of speak from Animal?",
+      "code": "",
+      "choices": [
+        "super.speak();",
+        "Animal::speak();",
+        "base->speak();",
+        "this->speak();"
+      ],
+      "correctIndex": 1,
+      "hint": "Qualify the member name with the base class name.",
+      "explanation": "Animal::speak() selects the base implementation. Calling this->speak() here could call the overriding function again."
+    },
+    {
+      "id": 518,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Which relationship is best represented by a field holding another object?",
+      "code": "",
+      "choices": [
+        "A student is a person",
+        "A dog is an animal",
+        "A square is a rectangle",
+        "A car has an engine"
+      ],
+      "correctIndex": 3,
+      "hint": "Decide whether the second object is a component of the first.",
+      "explanation": "An engine is a component of a car. A field can hold the engine instance."
+    },
+    {
+      "id": 519,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Use public inheritance so that the call to sound is accessible.",
+      "code": "struct Animal {\n  virtual std::string sound() const { return \"Quiet\"; }\n};\nclass Dog ___ Animal {};\nDog d;\nstd::cout << d.sound();",
+      "choices": [
+        ": protected",
+        ": private",
+        ": public",
+        "extends"
+      ],
+      "correctIndex": 2,
+      "hint": "The inheritance list begins with a colon. The caller is outside the class.",
+      "explanation": "Public inheritance keeps the public sound function accessible through Dog."
+    },
+    {
+      "id": 520,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Forward the supplied name to the Animal constructor.",
+      "code": "struct Animal {\n  std::string label;\n  Animal(std::string s) : label(s) {}\n};\nstruct Dog : Animal {\n  Dog(std::string s) : ___ {}\n};\nDog d(\"Rex\");\nstd::cout << d.label;",
+      "choices": [
+        "label(s)",
+        "Animal(s)",
+        "Animal(\"\")",
+        "Animal(\"Dog\")"
+      ],
+      "correctIndex": 1,
+      "hint": "Initialise the base part by naming its type in the initialiser list.",
+      "explanation": "Animal(s) passes Rex to the base constructor, which stores it in label."
+    },
+    {
+      "id": 521,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "CorrectModule",
+      "text": "Which definition correctly overrides sound and returns Woof through an Animal reference?",
+      "code": "struct Animal {\n  virtual std::string sound() const { return \"Quiet\"; }\n};\nstruct Dog : Animal { /* definition here */ };",
+      "choices": [
+        "std::string sound() const override { return \"Quiet\"; }",
+        "std::string bark() const override { return \"Woof\"; }",
+        "std::string sound() override { return \"Woof\"; }",
+        "std::string sound() const override { return \"Woof\"; }"
+      ],
+      "correctIndex": 3,
+      "hint": "Match the name, parameters and const qualification of the virtual function.",
+      "explanation": "The matching const member overrides the base function. The override specifier lets the compiler verify the match."
+    },
+    {
+      "id": 523,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "struct Animal {\n  virtual std::string sound() const { return \"Quiet\"; }\n};\nstruct Dog : public Animal {\n  std::string sound() const override { return \"Woof\"; }\n};\nDog d;\nAnimal a;\nstd::cout << d.sound() << \" \" << a.sound();",
+      "choices": [
+        "Quiet Woof",
+        "Woof Quiet",
+        "Woof Woof",
+        "Quiet Quiet"
+      ],
+      "correctIndex": 1,
+      "hint": "Check the receiver of each call.",
+      "explanation": "Dog supplies its own sound. A separate Animal still uses the parent method."
+    },
+    {
+      "id": 524,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "struct Animal {\n  virtual std::string sound() const { return \"Quiet\"; }\n};\nstruct Dog : public Animal {\n  std::string sound() const override { return \"Woof\"; }\n};\nstruct Cat : Animal {\n  std::string sound() const override { return \"Meow\"; }\n};\nDog d; Cat c; Animal a;\nstd::vector<Animal*> pets{&d, &c, &a};\nfor (auto p : pets) std::cout << p->sound() << \" \";",
+      "choices": [
+        "Meow Woof Quiet",
+        "Quiet Quiet Quiet",
+        "Woof Meow Quiet",
+        "Woof Meow"
+      ],
+      "correctIndex": 2,
+      "hint": "The pointers refer to three different objects. Follow them in vector order.",
+      "explanation": "Method dispatch selects the Dog version, the Cat version and finally the Animal version."
+    },
+    {
+      "id": 525,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Which method name replaces sounds so that the call prints Woof?",
+      "code": "struct Animal {\n  virtual std::string sound() const { return \"Quiet\"; }\n};\nstruct Dog : public Animal {\n  std::string sounds() const { return \"Woof\"; }\n};\nDog d;\nstd::cout << d.sound();",
+      "choices": [
+        "voice",
+        "bark",
+        "speak",
+        "sound"
+      ],
+      "correctIndex": 3,
+      "hint": "Compare the declaration with the method that is called.",
+      "explanation": "The extra s creates a separate method. Using sound overrides the parent method."
+    },
+    {
+      "id": 526,
+      "region": 4,
+      "topic": "inheritance",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the constructor line to initialise the base class with Rex.",
+      "code": "struct Animal {\n  std::string label;\n  Animal(std::string s) : label(s) {}\n};\nstruct Dog : Animal {\n  Dog(std::string s) {}\n};\nDog d(\"Rex\");\nstd::cout << d.label;",
+      "choices": [
+        "Dog(std::string s) : Animal(\"\") {}",
+        "Dog(std::string s) : Animal(s) {}",
+        "Dog(std::string s) : label(s) {}",
+        "Dog(std::string s) { label = s; }"
+      ],
+      "correctIndex": 1,
+      "hint": "The base class has no default constructor. It must be initialised before the body runs.",
+      "explanation": "Naming Animal(s) in the initialiser list constructs the base part with the supplied label."
+    },
+    {
+      "id": 527,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Which design demonstrates encapsulation in C++?",
+      "code": "",
+      "choices": [
+        "A separate public copy of the balance in each screen",
+        "A global balance that every file can overwrite",
+        "A private balance with a checked deposit method",
+        "An array of balances with unrestricted writes"
+      ],
+      "correctIndex": 2,
+      "hint": "Look for a single place that enforces valid changes.",
+      "explanation": "A private balance and a public method keep validation with the state it protects."
+    },
+    {
+      "id": 528,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Who may directly access a private member of a C++ class?",
+      "code": "",
+      "choices": [
+        "Members and friends of that class",
+        "Every function in the same source file",
+        "All derived classes automatically",
+        "Any function with a pointer to the object"
+      ],
+      "correctIndex": 0,
+      "hint": "Consider which functions the class explicitly trusts.",
+      "explanation": "Private access is granted to members and declared friends. Deriving from the class alone does not grant access."
+    },
+    {
+      "id": 529,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Why offer a getter for a private score?",
+      "code": "",
+      "choices": [
+        "Give every caller permission to replace the score",
+        "Make a separate public copy for every method",
+        "Remove the need to initialise a score",
+        "Allow reading without granting direct writes"
+      ],
+      "correctIndex": 3,
+      "hint": "Separate permission to read from permission to change.",
+      "explanation": "A getter exposes a result while the class retains control over changes to its stored value."
+    },
+    {
+      "id": 530,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Complete the access label to make points private.",
+      "code": "class Player {\n___:\n  int points = 5;\npublic:\n  int getScore() const { return points; }\n};\nPlayer p;\nstd::cout << p.getScore();",
+      "choices": [
+        "private",
+        "hidden",
+        "internal",
+        "secret"
+      ],
+      "correctIndex": 0,
+      "hint": "Choose the standard C++ access specifier for class-only access and friends.",
+      "explanation": "The private section contains points. The public getter can read that member."
+    },
+    {
+      "id": 531,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Reject negative scores while allowing zero and positive scores.",
+      "code": "class Player {\nprivate:\n  int points = 5;\npublic:\n  int getScore() const { return points; }\n  void setScore(int n) { if (n ___ 0) return; points = n; }\n};\nPlayer p;\np.setScore(-2);\nstd::cout << p.getScore();",
+      "choices": [
+        "==",
+        ">",
+        "<",
+        ">="
+      ],
+      "correctIndex": 2,
+      "hint": "Return before assignment only when the new score is below zero.",
+      "explanation": "The guard exits for a negative argument. The original score of 5 remains intact."
+    },
+    {
+      "id": 532,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Call the getter to print the stored score.",
+      "code": "class Player {\nprivate:\n  int points = 5;\npublic:\n  int getScore() const { return points; }\n};\nPlayer p;\nstd::cout << p.___;",
+      "choices": [
+        "readScore()",
+        "getScore()",
+        "points",
+        "getScore(1)"
+      ],
+      "correctIndex": 1,
+      "hint": "Use the exact method name and an empty argument list.",
+      "explanation": "Calling getScore() returns the private field through a public method."
+    },
+    {
+      "id": 533,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "CorrectModule",
+      "text": "Which standard header should an inventory class include to use std::vector directly?",
+      "code": "",
+      "choices": [
+        "<list>",
+        "<array>",
+        "<vector>",
+        "<utility>"
+      ],
+      "correctIndex": 2,
+      "hint": "Choose the header that declares the resizable sequence container.",
+      "explanation": "The <vector> header declares std::vector. Including it directly avoids dependence on other headers."
+    },
+    {
+      "id": 534,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Which member can store a growing sequence of item names in pickup order, including duplicates?",
+      "code": "",
+      "choices": [
+        "std::size_t itemCount;",
+        "std::set<std::string> items;",
+        "std::array<std::string, 3> items;",
+        "std::vector<std::string> items;"
+      ],
+      "correctIndex": 3,
+      "hint": "A player may collect more than three items and may collect the same item twice.",
+      "explanation": "A vector can grow as names are appended. It preserves insertion order and permits repeated names."
+    },
+    {
+      "id": 535,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Which declaration inside Bag gives each instance its own initially empty vector?",
+      "code": "",
+      "choices": [
+        "inline static std::vector<int> items;",
+        "std::vector<int> items;",
+        "static int items;",
+        "std::vector<int>& items;"
+      ],
+      "correctIndex": 1,
+      "hint": "Look for an object held by value with no static modifier.",
+      "explanation": "A non-static vector member is constructed separately for each Bag. A static member would be shared."
+    },
+    {
+      "id": 536,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Where should a class keep a single count of all instances created?",
+      "code": "",
+      "choices": [
+        "A static field incremented by the constructor",
+        "A local counter initialised to zero on every call",
+        "An instance field reset whenever a new object is made",
+        "A parameter discarded at the end of each constructor"
+      ],
+      "correctIndex": 0,
+      "hint": "The count must be shared across instances.",
+      "explanation": "A static field belongs to the class. Each construction can add one to that shared count."
+    },
+    {
+      "id": 537,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "class Player {\n  int points = 5;\n};\nPlayer p;\nstd::cout << p.points;",
+      "choices": [
+        "0",
+        "5",
+        "A compile error",
+        "No output"
+      ],
+      "correctIndex": 2,
+      "hint": "Recall the default access level of members declared with class.",
+      "explanation": "Members of a class are private by default. Direct access from outside the class fails at compile time."
+    },
+    {
+      "id": 538,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "class Player {\nprivate:\n  int points = 5;\npublic:\n  int getScore() const { return points; }\n  void setScore(int n) { points = n < 0 ? 0 : n; }\n};\nPlayer p;\np.setScore(-2);\nstd::cout << p.getScore();",
+      "choices": [
+        "-8",
+        "0",
+        "5",
+        "8"
+      ],
+      "correctIndex": 1,
+      "hint": "Evaluate the conditional expression in the setter.",
+      "explanation": "The setter stores zero for a negative argument. The getter returns that updated value."
+    },
+    {
+      "id": 539,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "How can this C++ class prevent callers from assigning negative points directly?",
+      "code": "struct Player { int points = 0; };\nPlayer p;\np.points = -9;\nstd::cout << p.points;",
+      "choices": [
+        "Make the field private and validate updates",
+        "Rename the public field and keep direct writes",
+        "Set the initial value to a larger positive number",
+        "Print a warning only when the value is read"
+      ],
+      "correctIndex": 0,
+      "hint": "Look for the line that bypasses the rules of the class.",
+      "explanation": "A struct has public members by default. Making points private and validating each update prevents this direct assignment."
+    },
+    {
+      "id": 540,
+      "region": 4,
+      "topic": "encapsulation",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Which setter body preserves the previous score for negative inputs?",
+      "code": "class Player {\nprivate:\n  int points = 5;\npublic:\n  int getScore() const { return points; }\n  void setScore(int n) { points = n; }\n};\nPlayer p;\np.setScore(-2);\nstd::cout << p.getScore();",
+      "choices": [
+        "if (n >= 0) points = n;",
+        "points = n;",
+        "if (n < 0) points = n;",
+        "points = 0;"
+      ],
+      "correctIndex": 0,
+      "hint": "The assignment must run only for valid inputs.",
+      "explanation": "The guard skips the assignment for -2. The getter therefore returns the original score of 5."
+    },
+    {
+      "id": 601,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "A bubble sort compares three items in two passes. The second pass omits the last item. How many adjacent comparisons occur in total?",
+      "code": "",
+      "choices": [
+        "3",
+        "2",
+        "4",
+        "6"
+      ],
+      "correctIndex": 0,
+      "hint": "Count adjacent pairs in each unsorted section.",
+      "explanation": "The first pass compares two pairs. The second compares one more pair."
+    },
+    {
+      "id": 602,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "Which sequence results from sorting these numbers in descending order?",
+      "code": "std::vector<int> a{4, 1, 9};\nstd::sort(a.begin(), a.end(), std::greater<int>{});\nstd::cout << a.at(0) << \",\" << a.at(1) << \",\" << a.at(2);",
+      "choices": [
+        "9,1,4",
+        "1,4,9",
+        "4,9,1",
+        "9,4,1"
+      ],
+      "correctIndex": 3,
+      "hint": "Read the largest number first.",
+      "explanation": "The descending comparison places 9 before 4 and 4 before 1."
+    },
+    {
+      "id": 603,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Sort the entire vector in ascending order.",
+      "code": "std::vector<int> a{5, 2, 10};\nstd::___(a.begin(), a.end());\nstd::cout << a.at(0) << \",\" << a.at(1) << \",\" << a.at(2);",
+      "choices": [
+        "is_sorted",
+        "reverse",
+        "sort",
+        "count"
+      ],
+      "correctIndex": 2,
+      "hint": "Select the algorithm that rearranges all elements from the smallest to the largest.",
+      "explanation": "std::sort orders the half-open range from begin() up to end(). The default comparison orders integers numerically."
+    },
+    {
+      "id": 604,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Swap adjacent values only when the left value is larger.",
+      "code": "std::vector<int> a{4, 1, 3};\nfor (int i = 0; i < 2; ++i) {\n  if (a[i] ___ a[i + 1]) std::swap(a[i], a[i + 1]);\n}\nstd::cout << a.at(0) << \",\" << a.at(1) << \",\" << a.at(2);",
+      "choices": [
+        "<=",
+        "<",
+        "==",
+        ">"
+      ],
+      "correctIndex": 3,
+      "hint": "A pair in ascending order must stay in place.",
+      "explanation": "Each larger left value moves one position right. The value 4 moves twice."
+    },
+    {
+      "id": 605,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "CorrectLoop",
+      "text": "Which loop header compares each adjacent pair once from left to right?",
+      "code": "std::vector<int> a{4, 1, 3, 2};\n/* header */ {\n  if (a[i] > a[i + 1]) std::swap(a[i], a[i + 1]);\n}",
+      "choices": [
+        "for (int i = 1; i < 3; ++i)",
+        "for (int i = 0; i < 3; ++i)",
+        "for (int i = 0; i < 2; ++i)",
+        "for (int i = 2; i < 3; ++i)"
+      ],
+      "correctIndex": 1,
+      "hint": "The last legal right index is 3.",
+      "explanation": "The left indices 0, 1 and 2 pair with 1, 2 and 3. One pass moves the maximum to the final position."
+    },
+    {
+      "id": 607,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print with ASCII character ordering?",
+      "code": "std::vector<std::string> a{\"pear\", \"Zebra\", \"apple\"};\nstd::sort(a.begin(), a.end());\nstd::cout << a.at(0) << \",\" << a.at(1) << \",\" << a.at(2);",
+      "choices": [
+        "pear,Zebra,apple",
+        "apple,pear,Zebra",
+        "apple,Zebra,pear",
+        "Zebra,apple,pear"
+      ],
+      "correctIndex": 3,
+      "hint": "Consider how the capital Z compares with lowercase letters.",
+      "explanation": "std::string compares these names lexicographically. In ASCII the uppercase Z precedes the lowercase a and p."
+    },
+    {
+      "id": 608,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "std::vector<int> a{-5, 2, 4, -1};\nstd::sort(a.begin(), a.end(), [](int x, int y) {\n  return std::abs(x) < std::abs(y);\n});\nstd::cout << a.at(0) << \",\" << a.at(1) << \",\" << a.at(2) << \",\" << a.at(3);",
+      "choices": [
+        "-5,-1,2,4",
+        "-1,2,4,-5",
+        "1,2,4,5",
+        "-5,4,2,-1"
+      ],
+      "correctIndex": 1,
+      "hint": "Use the distance from zero as the sorting key.",
+      "explanation": "The absolute values are ordered as 1, 2, 4 and 5. The original signs remain attached."
+    },
+    {
+      "id": 609,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the last assignment to complete the swap without losing a value.",
+      "code": "std::vector<int> a{8, 3};\nint temp = a[0];\na[0] = a[1];\na[1] = a[0];\nstd::cout << a.at(0) << \",\" << a.at(1);",
+      "choices": [
+        "a[1] = temp;",
+        "a[0] = temp;",
+        "a[1] = a[1];",
+        "a[1] = 0;"
+      ],
+      "correctIndex": 0,
+      "hint": "Locate the saved copy of the original first value.",
+      "explanation": "The first position already contains 3. The temporary variable still holds 8 for the second position."
+    },
+    {
+      "id": 610,
+      "region": 5,
+      "topic": "sorting",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to perform the first step of selection sort and display 1,3,2.",
+      "code": "",
+      "lines": [
+        "std::cout << a.at(0) << \",\" << a.at(1) << \",\" << a.at(2);",
+        "auto smallest = std::min_element(a.begin(), a.end());",
+        "std::vector<int> a{2, 3, 1};",
+        "std::iter_swap(a.begin(), smallest);"
+      ],
+      "correctOrder": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "hint": "Find the iterator to the smallest value before swapping.",
+      "explanation": "std::min_element identifies 1 in the final position. The swap places 1 first. Later passes would sort the remaining two values."
+    },
+    {
+      "id": 611,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "Why does binary search require data ordered by the search key?",
+      "code": "",
+      "choices": [
+        "The middle value identifies which half can be discarded",
+        "It makes every key unique before the first comparison",
+        "It allows the first element to stand for the entire array",
+        "An unsorted array has no middle index"
+      ],
+      "correctIndex": 0,
+      "hint": "Consider what a smaller middle key tells you about all keys to its left.",
+      "explanation": "In ascending order, if the middle key is too small, every earlier key is also too small."
+    },
+    {
+      "id": 612,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Amateur",
+      "type": "MultipleChoice",
+      "text": "For 100 sorted items, what are the worst-case probe counts for linear search and standard binary search, respectively?",
+      "code": "",
+      "choices": [
+        "50 and 7",
+        "100 and 50",
+        "100 and 7",
+        "7 and 100"
+      ],
+      "correctIndex": 2,
+      "hint": "Compare removing one candidate per step with halving the range.",
+      "explanation": "Linear search may inspect every item. Seven halvings suffice because 64 is below 100 and 128 is above it."
+    },
+    {
+      "id": 613,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Move the lower bound past a middle value that is too small.",
+      "code": "std::vector<int> a{1, 3, 5, 7, 9};\nint low = 0, high = 4;\nint mid = std::midpoint(low, high);\nif (a[mid] < 7) low = ___;\nstd::cout << low;",
+      "choices": [
+        "mid",
+        "mid + 1",
+        "mid - 1",
+        "high"
+      ],
+      "correctIndex": 1,
+      "hint": "The middle item has already been ruled out.",
+      "explanation": "The middle index is 2. The next possible index on the right is 3."
+    },
+    {
+      "id": 614,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Professional",
+      "type": "CorrectLoop",
+      "text": "Which statement stops the search at the first 7?",
+      "code": "std::vector<int> a{2, 7, 7, 9};\nint found = -1;\nfor (int i = 0; i < 4; ++i) {\n  if (a[i] == 7) {\n    found = i;\n    ___\n  }\n}\nstd::cout << found;",
+      "choices": [
+        "break;",
+        "continue;",
+        "found = -1;",
+        "++found;"
+      ],
+      "correctIndex": 0,
+      "hint": "A second match must never replace the first index.",
+      "explanation": "break exits the loop at index 1. Continuing would allow the second 7 to overwrite found."
+    },
+    {
+      "id": 615,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int findKey(int key) {\n  int a[] = {6, 3, 8};\n  for (int i = 0; i < 3; ++i)\n    if (a[i] == key) return i;\n  return -1;\n}\nstd::cout << findKey(8) << \" \" << findKey(4);",
+      "choices": [
+        "8 4",
+        "3 0",
+        "2 -1",
+        "2 0"
+      ],
+      "correctIndex": 2,
+      "hint": "Follow the return inside the loop before considering the last return.",
+      "explanation": "Eight is at index 2. Four is absent, so the second call reaches the fallback value -1."
+    },
+    {
+      "id": 616,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "std::vector<int> a{1, 3, 5, 7, 9, 11, 13};\nint low = 0, high = 6;\nwhile (low <= high) {\n  int mid = std::midpoint(low, high);\n  std::cout << mid << \" \";\n  if (a[mid] == 11) break;\n  if (a[mid] < 11) low = mid + 1;\n  else high = mid - 1;\n}",
+      "choices": [
+        "4 6",
+        "7 11",
+        "3 4 5",
+        "3 5"
+      ],
+      "correctIndex": 3,
+      "hint": "Each output shows a position in the vector. Track the bounds after the first comparison.",
+      "explanation": "Index 3 holds 7, so the new range is 4 through 6. Its middle index 5 holds 11."
+    },
+    {
+      "id": 617,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Which replacement finds the middle index of the inclusive interval from 2 through 6?",
+      "code": "int low = 2, high = 6;\nint mid = low + high;\nstd::cout << mid;",
+      "choices": [
+        "high + 1",
+        "high - 1",
+        "low + 1",
+        "std::midpoint(low, high)"
+      ],
+      "correctIndex": 3,
+      "hint": "The midpoint must be the same distance from both ends here.",
+      "explanation": "std::midpoint computes the middle index without overflowing the sum. Adding the endpoints directly gives 8, outside the interval."
+    },
+    {
+      "id": 618,
+      "region": 5,
+      "topic": "searching",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the lines to initialise the search, discard the lower half and print the new lower bound.",
+      "code": "",
+      "lines": [
+        "int mid = std::midpoint(low, high);",
+        "std::cout << low;",
+        "if (a[mid] < 7) low = mid + 1;",
+        "int low = 0, high = int(a.size()) - 1;",
+        "std::vector<int> a{1, 3, 5, 7, 9};"
+      ],
+      "correctOrder": [
+        4,
+        3,
+        0,
+        2,
+        1
+      ],
+      "hint": "Compute the bounds from the vector before using them to locate the midpoint.",
+      "explanation": "The middle value 5 is too small. Index 3 is the next candidate after index 2."
+    },
+    {
+      "id": 619,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does C++ specify for integer division by zero when the expression is evaluated?",
+      "code": "",
+      "choices": [
+        "A guaranteed std::domain_error",
+        "Undefined behaviour",
+        "The integer value zero",
+        "A positive infinity value"
+      ],
+      "correctIndex": 1,
+      "hint": "Consider whether integer division guarantees an exception.",
+      "explanation": "Integer division by zero has undefined behaviour. Check the divisor before dividing and handle zero explicitly."
+    },
+    {
+      "id": 620,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does a C++ try and catch statement provide?",
+      "code": "",
+      "choices": [
+        "A guarantee that all operations will succeed",
+        "Automatic correction of the source code",
+        "A handler for errors thrown in the protected block",
+        "A loop that retries every statement until it works"
+      ],
+      "correctIndex": 2,
+      "hint": "Follow the control flow when an exception occurs.",
+      "explanation": "A matching catch handles an exception and can report the problem or recover from it."
+    },
+    {
+      "id": 621,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Complete the handler to print Invalid.",
+      "code": "try {\n  throw std::invalid_argument(\"Invalid\");\n} ___ (const std::exception& e) {\n  std::cout << e.what();\n}",
+      "choices": [
+        "except",
+        "catch",
+        "handle",
+        "rescue"
+      ],
+      "correctIndex": 1,
+      "hint": "Use the keyword that introduces a C++ exception handler.",
+      "explanation": "catch receives the exception by reference. The call to what() provides the message."
+    },
+    {
+      "id": 622,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Professional",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int divisor = 0;\ntry {\n  if (divisor == 0) throw std::domain_error(\"Zero\");\n  std::cout << 10 / divisor;\n} catch (const std::domain_error&) {\n  std::cout << \"Cannot divide\";\n}",
+      "choices": [
+        "0",
+        "Zero",
+        "Cannot divide",
+        "Infinity"
+      ],
+      "correctIndex": 2,
+      "hint": "Check whether execution reaches the division.",
+      "explanation": "The explicit guard throws before division. The matching handler prints Cannot divide."
+    },
+    {
+      "id": 623,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "struct Guard {\n  ~Guard() { std::cout << \"Clean \"; }\n};\ntry {\n  Guard g;\n  std::cout << \"Start \";\n  throw 1;\n} catch (int) {\n  std::cout << \"Caught\";\n}",
+      "choices": [
+        "Clean Start Caught",
+        "Start Caught Clean",
+        "Start Caught",
+        "Start Clean Caught"
+      ],
+      "correctIndex": 3,
+      "hint": "When is the local guard destroyed as control leaves the try block?",
+      "explanation": "Stack unwinding destroys g before the handler begins. Its destructor prints Clean between Start and Caught."
+    },
+    {
+      "id": 624,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Which type replaces std::out_of_range so that the handler prints Handled?",
+      "code": "try {\n  throw std::invalid_argument(\"Bad age\");\n} catch (const std::out_of_range&) {\n  std::cout << \"Handled\";\n}",
+      "choices": [
+        "std::range_error",
+        "std::overflow_error",
+        "std::invalid_argument",
+        "std::bad_alloc"
+      ],
+      "correctIndex": 2,
+      "hint": "Match the exception type to the object being thrown.",
+      "explanation": "std::invalid_argument and std::out_of_range are distinct types. A handler for the thrown type catches this error."
+    },
+    {
+      "id": 625,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why does this C++ code report zero after a failed read?",
+      "code": "int score = 0;\ntry {\n  score = std::stoi(\"invalid\");\n} catch (const std::exception&) {\n  // No action\n}\nstd::cout << score;",
+      "choices": [
+        "The empty handler hides the failure",
+        "The exception resets every variable to zero",
+        "The handler repeats the previous operation",
+        "Output always rounds an invalid value down"
+      ],
+      "correctIndex": 0,
+      "hint": "Find what the handler does with the exception.",
+      "explanation": "The handler discards the error. Execution continues with the initial value, which can be mistaken for a successful read."
+    },
+    {
+      "id": 626,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why does this conversion terminate the program?",
+      "code": "std::string age = \"twenty\";\nstd::cout << std::stoi(age);",
+      "choices": [
+        "The stream cannot display an integer",
+        "The function automatically converts the word to 20",
+        "std::stoi accepts only floating-point strings",
+        "std::stoi throws an uncaught std::invalid_argument"
+      ],
+      "correctIndex": 3,
+      "hint": "Look for digits at the start of the input and a handler around the conversion.",
+      "explanation": "No integer can be parsed from twenty. std::stoi throws std::invalid_argument and there is no matching handler."
+    },
+    {
+      "id": 627,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Assume missing.txt does not exist. Why does this program still print Ready?",
+      "code": "std::ifstream in(\"missing.txt\");\nstd::string line;\nstd::getline(in, line);\nstd::cout << \"Ready\";",
+      "choices": [
+        "The input stream creates missing files automatically",
+        "It never checks the input stream state",
+        "The stream always throws when opening fails",
+        "The program reads a default file from memory"
+      ],
+      "correctIndex": 1,
+      "hint": "Inspect the stream before trusting the read.",
+      "explanation": "By default a failed open sets the stream failure state. The program continues because it never tests the stream."
+    },
+    {
+      "id": 628,
+      "region": 5,
+      "topic": "errors",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the vague message to report Insufficient funds.",
+      "code": "try {\n  throw std::runtime_error(\"Problem\");\n} catch (const std::exception& e) {\n  std::cout << e.what();\n}",
+      "choices": [
+        "\"Invalid name\"",
+        "\"Insufficient funds\"",
+        "\"File missing\"",
+        "\"Try again\""
+      ],
+      "correctIndex": 1,
+      "hint": "A helpful message identifies the specific cause.",
+      "explanation": "Insufficient funds tells the player that the balance cannot cover the payment."
+    },
+    {
+      "id": 630,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Which declaration opens a log for writing at the end without discarding earlier entries?",
+      "code": "",
+      "choices": [
+        "std::ofstream log(\"game.txt\", std::ios::app);",
+        "std::ofstream log(\"game.txt\", std::ios::trunc);",
+        "std::ifstream log(\"game.txt\", std::ios::in);",
+        "std::ofstream log(\"game.txt\");"
+      ],
+      "correctIndex": 0,
+      "hint": "Look for the mode that moves each write to the end of the file.",
+      "explanation": "std::ios::app preserves the existing contents and directs each write to the end."
+    },
+    {
+      "id": 631,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Open the existing file for input only and read its first word.",
+      "code": "std::fstream in(\"notes.txt\", std::ios::___);\nstd::string word;\nin >> word;\nstd::cout << word;",
+      "choices": [
+        "trunc",
+        "out",
+        "app",
+        "in"
+      ],
+      "correctIndex": 3,
+      "hint": "The operation uses the extraction operator.",
+      "explanation": "std::ios::in enables reading. The other modes alone do not supply input access for this stream."
+    },
+    {
+      "id": 632,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "FillBlank",
+      "text": "Use a comma delimiter to extract the name and then print the score.",
+      "code": "std::istringstream row(\"Rook,85\");\nstd::string name, score;\nstd::___(row, name, ',');\nstd::getline(row, score);\nstd::cout << score;",
+      "choices": [
+        "split",
+        "get",
+        "getline",
+        "read"
+      ],
+      "correctIndex": 2,
+      "hint": "Choose a function that reads text from a stream until a specified delimiter.",
+      "explanation": "std::getline consumes the comma after Rook. The second call reads the remaining field, 85."
+    },
+    {
+      "id": 635,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Which container associates a numeric ID with its player and supports average constant-time lookup?",
+      "code": "",
+      "choices": [
+        "std::unordered_map<int, Player>",
+        "std::vector<std::pair<int, Player>>",
+        "std::queue<Player>",
+        "std::set<int>"
+      ],
+      "correctIndex": 0,
+      "hint": "Both the key and the corresponding player must be stored.",
+      "explanation": "An unordered map uses a hash table to find a player by key. A set of IDs alone would omit the player records."
+    },
+    {
+      "id": 636,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Professional",
+      "type": "CorrectDataStructure",
+      "text": "Which container automatically keeps one copy of each distinct name in sorted order?",
+      "code": "",
+      "choices": [
+        "std::multiset<std::string>",
+        "std::set<std::string>",
+        "std::vector<std::string>",
+        "std::queue<std::string>"
+      ],
+      "correctIndex": 1,
+      "hint": "Look for ordered keys with uniqueness enforced.",
+      "explanation": "A set keeps unique keys in sorted order. A multiset allows repeated names."
+    },
+    {
+      "id": 637,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "std::map<std::string, int> counts;\nfor (std::string word : {\"red\", \"blue\", \"red\", \"red\"}) {\n  ++counts[word];\n}\nstd::cout << counts.at(\"red\") << \" \" << counts.size();",
+      "choices": [
+        "3 4",
+        "2 3",
+        "3 2",
+        "4 2"
+      ],
+      "correctIndex": 2,
+      "hint": "Distinguish the frequency of one word from the number of distinct words.",
+      "explanation": "Red occurs three times. The map has two keys because blue also occurs."
+    },
+    {
+      "id": 638,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "std::vector<int> even, odd;\nfor (int n : {1, 2, 3, 4, 5}) {\n  if (n % 2 == 0) even.push_back(n);\n  else odd.push_back(n);\n}\nstd::cout << even[0] << \",\" << even[1] << \" \";\nstd::cout << odd[0] << \",\" << odd[1] << \",\" << odd[2];",
+      "choices": [
+        "1,2,3 4,5",
+        "1,3,5 2,4",
+        "2,4,5 1,3",
+        "2,4 1,3,5"
+      ],
+      "correctIndex": 3,
+      "hint": "The remainder determines the destination for each value.",
+      "explanation": "Two and four have zero remainder. The remaining values enter the odd array in their original order."
+    },
+    {
+      "id": 639,
+      "region": 5,
+      "topic": "data_handling",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int sum = 0;\nfor (std::string row : {\"Mia,90\", \"Leo,80\", \"Ana,80\"}) {\n  auto comma = row.find(',');\n  sum += std::stoi(row.substr(comma + 1));\n}\nstd::cout << sum;",
+      "choices": [
+        "250",
+        "170",
+        "908080",
+        "3"
+      ],
+      "correctIndex": 0,
+      "hint": "Read the numeric field after each comma.",
+      "explanation": "Converting the second column to numbers gives 90, 80 and 80. Their sum is 250."
+    },
+    {
+      "id": 701,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "A C++ score calculation gives an unexpected total. What should you do first?",
+      "code": "",
+      "choices": [
+        "Change several operations at the same time",
+        "Reproduce the result with known inputs",
+        "Delete the test that exposed the discrepancy",
+        "Replace the entire scoring module immediately"
+      ],
+      "correctIndex": 1,
+      "hint": "A repeatable example lets you compare expected and actual results.",
+      "explanation": "Reproduce the issue and record the output or error message. That example can later confirm the correction."
+    },
+    {
+      "id": 702,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does a C++ stack trace help you locate?",
+      "code": "",
+      "choices": [
+        "The failure and the calls leading to it",
+        "Every variable written during the entire run",
+        "The time spent on each individual expression",
+        "The last successful version of the source file"
+      ],
+      "correctIndex": 0,
+      "hint": "Look for function names and source locations.",
+      "explanation": "A trace shows where an error surfaced and the chain of active calls. Following that chain can reveal the cause."
+    },
+    {
+      "id": 703,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Display the running totals 4 and 9 while debugging.",
+      "code": "int total = 0;\nfor (int n : {4, 5}) {\n  total += n;\n  ___ << total << \" \";\n}",
+      "choices": [
+        "std::endl",
+        "std::cin",
+        "std::cout",
+        "std::string"
+      ],
+      "correctIndex": 2,
+      "hint": "Choose the standard output stream.",
+      "explanation": "The stream receives the updated total on each iteration, first 4 and then 9."
+    },
+    {
+      "id": 704,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Raise an exception so that the handler reports a negative count.",
+      "code": "int count = -1;\ntry {\n  if (count < 0) ___ std::invalid_argument(\"Negative\");\n} catch (const std::exception& e) {\n  std::cout << e.what();\n}",
+      "choices": [
+        "catch",
+        "break",
+        "continue",
+        "throw"
+      ],
+      "correctIndex": 3,
+      "hint": "Choose the keyword that transfers control to a matching handler.",
+      "explanation": "throw raises the exception. The handler displays the message Negative."
+    },
+    {
+      "id": 705,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int sum = 0;\nfor (int i = 1; i < 5; ++i) {\n  sum += i;\n}\nstd::cout << sum;",
+      "choices": [
+        "15",
+        "10",
+        "5",
+        "6"
+      ],
+      "correctIndex": 1,
+      "hint": "Check whether the upper endpoint is included.",
+      "explanation": "The strict comparison excludes 5. Only 1, 2, 3 and 4 contribute to the sum."
+    },
+    {
+      "id": 706,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "void award(std::vector<int>& marks) {\n  marks.push_back(100);\n}\nstd::vector<int> a{70, 80};\naward(a);\nstd::cout << a.at(0) << \",\" << a.at(1) << \",\" << a.at(2);",
+      "choices": [
+        "100",
+        "70,80",
+        "70,80,100",
+        "170,180"
+      ],
+      "correctIndex": 2,
+      "hint": "The ampersand changes how the vector is passed.",
+      "explanation": "The reference parameter refers to the original vector. The caller sees the 100 appended by push_back."
+    },
+    {
+      "id": 707,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int x = 5;\n{\n  int x = 10;\n  std::cout << x << \" \";\n}\nstd::cout << x;",
+      "choices": [
+        "5 5",
+        "5 10",
+        "10 10",
+        "10 5"
+      ],
+      "correctIndex": 3,
+      "hint": "Find the block where each declaration is visible.",
+      "explanation": "The inner x hides the outer variable until the block ends. The outer x still holds 5."
+    },
+    {
+      "id": 709,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the return statement so that twice(4) produces 8.",
+      "code": "int twice(int n) {\n  int result = n * 2;\n  return n;\n}\nstd::cout << twice(4);",
+      "choices": [
+        "return result * 2;",
+        "return n + 2;",
+        "return result;",
+        "return n;"
+      ],
+      "correctIndex": 2,
+      "hint": "Find the local variable holding the product.",
+      "explanation": "The original return discards the calculation. Returning the stored product gives 8."
+    },
+    {
+      "id": 710,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why can this C++ loop never reach its exit condition?",
+      "code": "int n = 3;\nwhile (n > 0) {\n  int m = n - 1;\n  std::cout << m;\n}",
+      "choices": [
+        "The update is stored in a different variable",
+        "Subtraction automatically increases the counter",
+        "The condition initially evaluates to false",
+        "The loop must print the counter before subtraction"
+      ],
+      "correctIndex": 0,
+      "hint": "Compare the name in the condition with the assignment target.",
+      "explanation": "The loop writes to m while n remains 3. Store the result in n to make progress."
+    },
+    {
+      "id": 711,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the division expression to display the exact average 3.5.",
+      "code": "int total = 7, count = 2;\ndouble mean = total / count;\nstd::cout << mean;",
+      "choices": [
+        "double(total / count)",
+        "double(total) / count",
+        "total % count",
+        "count / total"
+      ],
+      "correctIndex": 1,
+      "hint": "Check when the first conversion to double happens.",
+      "explanation": "The integer quotient has already lost its fraction by the time it is assigned to mean. Convert an operand before dividing."
+    },
+    {
+      "id": 712,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why does 4 remain after this C++ loop tries to remove every even number?",
+      "code": "std::vector<int> a{2, 4, 6, 7};\nfor (std::size_t i = 0; i < a.size(); ++i) {\n  if (a[i] % 2 == 0) a.erase(a.begin() + i);\n}\nstd::cout << a.at(0) << \",\" << a.at(1);",
+      "choices": [
+        "Removal shifts an untested item to the previous index",
+        "The remainder operator treats four as an odd number",
+        "The loop processes only the last item in the array",
+        "The operation sorts all remaining items before continuing"
+      ],
+      "correctIndex": 0,
+      "hint": "Trace the index immediately after removing 2.",
+      "explanation": "After 2 is removed, 4 occupies index zero. The next iteration starts at index one, skipping 4."
+    },
+    {
+      "id": 713,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the debugging steps for an incorrect C++ total.",
+      "code": "",
+      "lines": [
+        "Trace that input to the first incorrect calculation",
+        "Reproduce the wrong total and record the input",
+        "Correct the calculation found in the trace",
+        "Run the recorded example again to verify the correction"
+      ],
+      "correctOrder": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "hint": "Keep the example constant while investigating the cause.",
+      "explanation": "A repeatable example identifies the failure. Tracing locates the cause, and rerunning the example checks the repair."
+    },
+    {
+      "id": 714,
+      "region": 6,
+      "topic": "debugging",
+      "difficulty": "Legend",
+      "type": "OrderLines",
+      "text": "Arrange the steps for a test-driven repair of a C++ scoring function.",
+      "code": "",
+      "lines": [
+        "Change the scoring function to meet the test",
+        "Run the new test and observe the failure",
+        "Write a test for the required score",
+        "Run the same test and confirm that it passes"
+      ],
+      "correctOrder": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "hint": "Confirm that the test exposes the defect before editing the function.",
+      "explanation": "A failing test demonstrates the problem. Running it after the change checks the expected behaviour."
+    },
+    {
+      "id": 715,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Why should a C++ account service avoid storing passwords as plain text?",
+      "code": "",
+      "choices": [
+        "A password stored as text cannot be compared",
+        "Text fields cannot hold punctuation or digits",
+        "Plain text requires more space than any password hash",
+        "A leaked record exposes the password immediately"
+      ],
+      "correctIndex": 3,
+      "hint": "Consider what someone with a copy of the records could read.",
+      "explanation": "A password hash designed for verification lets the service check a password without storing the original text."
+    },
+    {
+      "id": 716,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "How should a C++ application supply a player name as a value in an SQL query?",
+      "code": "",
+      "choices": [
+        "Remove the spaces before joining the text",
+        "Join it directly to the command text",
+        "Bind it to a parameter",
+        "Convert the entire name to uppercase first"
+      ],
+      "correctIndex": 2,
+      "hint": "Keep the statement structure separate from the supplied value.",
+      "explanation": "A parameterised query supplies the player name as data. Punctuation in the name cannot alter the statement structure."
+    },
+    {
+      "id": 717,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What causes an injection vulnerability when handling input?",
+      "code": "",
+      "choices": [
+        "Displaying a fixed message after a failed request",
+        "Storing an ordinary name as a parameter",
+        "Rejecting a value outside the permitted range",
+        "Treating part of the input as a command"
+      ],
+      "correctIndex": 3,
+      "hint": "Consider where data might acquire a second meaning.",
+      "explanation": "Injection occurs when input intended as data is interpreted as part of a command."
+    },
+    {
+      "id": 718,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Which SQLite placeholder explicitly refers to parameter number 1 in this C++ snippet?",
+      "code": "const char* sql = \"SELECT id FROM players WHERE name = ___\";\nsqlite3_prepare_v2(db, sql, -1, &stmt, nullptr);\nsqlite3_bind_text(stmt, 1, name.c_str(), -1, SQLITE_TRANSIENT);",
+      "choices": [
+        "%s",
+        "?1",
+        "{name}",
+        "#1"
+      ],
+      "correctIndex": 1,
+      "hint": "SQLite accepts a question mark followed by a parameter index.",
+      "explanation": "The marker ?1 identifies the first parameter. Binding the name separately keeps it out of the SQL statement text."
+    },
+    {
+      "id": 719,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "CorrectModule",
+      "text": "Which library function is designed to create a password hash for later verification in a C++ application?",
+      "code": "",
+      "choices": [
+        "std::to_string",
+        "std::hash<std::string>",
+        "libsodium crypto_pwhash_str",
+        "std::shuffle"
+      ],
+      "correctIndex": 2,
+      "hint": "Look for a dedicated password hashing API with a salt and configurable cost.",
+      "explanation": "The libsodium function crypto_pwhash_str encodes a password hash with its salt and parameters. std::hash serves containers and is unsuitable for passwords."
+    },
+    {
+      "id": 720,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "std::string player = \"O'Neil\";\nstd::cout << \"SELECT id FROM players WHERE nick = '\" << player << \"'\";",
+      "choices": [
+        "SELECT id FROM players WHERE nick = 'O'Neil'",
+        "SELECT id FROM players WHERE nick = 'O''Neil'",
+        "SELECT id FROM players WHERE nick = 'ONeil'",
+        "SELECT id FROM players WHERE nick = ?"
+      ],
+      "correctIndex": 0,
+      "hint": "Trace the apostrophe in the name separately from the surrounding quotes.",
+      "explanation": "The stream copies the apostrophe into the SQL text unchanged. Bind the player name as a parameter to keep it separate from the statement."
+    },
+    {
+      "id": 721,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "What information should this C++ diagnostic omit?",
+      "code": "std::string apiKey = \"example-only\";\nstd::cout << \"Starting \" << apiKey;",
+      "choices": [
+        "The word Starting",
+        "The API key value",
+        "The entire name of the calling function",
+        "The current line number"
+      ],
+      "correctIndex": 1,
+      "hint": "Consider who may have access to diagnostic output.",
+      "explanation": "Anyone with access to the log could read a real key. Record the event without the secret value."
+    },
+    {
+      "id": 722,
+      "region": 6,
+      "topic": "security",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Which condition rejects an out-of-range index and prints Invalid?",
+      "code": "std::vector<std::string> slots{\"key\", \"map\"};\nint i = 7;\nif (i >= 0) std::cout << slots.at(i);\nelse std::cout << \"Invalid\";",
+      "choices": [
+        "i != 0",
+        "i >= 0",
+        "i > 0",
+        "i >= 0 && i < int(slots.size())"
+      ],
+      "correctIndex": 3,
+      "hint": "The lower and upper bounds must both hold.",
+      "explanation": "The valid indices are 0 and 1. Checking both limits prevents an invalid call to at."
+    },
+    {
+      "id": 723,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What does the C++ expression [](int n) { return n * 2; } define?",
+      "code": "",
+      "choices": [
+        "A lambda that doubles its argument",
+        "An array of two integers",
+        "A loop with two iterations",
+        "A pointer to a global variable"
+      ],
+      "correctIndex": 0,
+      "hint": "Look at the brackets before the parameter list.",
+      "explanation": "The empty capture list starts a lambda expression. Calling the resulting function object returns twice the argument."
+    },
+    {
+      "id": 724,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "What allows a recursive C++ countdown to terminate?",
+      "code": "",
+      "choices": [
+        "A call that always repeats the same argument",
+        "A reachable base case that returns directly",
+        "A new variable declared before each recursive call",
+        "A message printed before each recursive call"
+      ],
+      "correctIndex": 1,
+      "hint": "One path must complete without making another call.",
+      "explanation": "The recursive step must approach a base case that returns without further recursion."
+    },
+    {
+      "id": 725,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Stop the recursion exactly at zero for a nonnegative starting value.",
+      "code": "int down(int n) {\n  if (n ___ 0) return 0;\n  return 1 + down(n - 1);\n}\nstd::cout << down(3);",
+      "choices": [
+        ">=",
+        ">",
+        "==",
+        "!="
+      ],
+      "correctIndex": 2,
+      "hint": "The input decreases by one at each call.",
+      "explanation": "At zero the function returns directly. The three earlier calls each add one."
+    },
+    {
+      "id": 726,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Transform the vector into a new vector of doubled values.",
+      "code": "std::vector<int> input{1, 2, 3};\nstd::vector<int> a(input.size());\nstd::transform(input.begin(), input.end(), a.begin(),\n  [](int n) { return ___; });\nstd::cout << a.at(0) << \",\" << a.at(1) << \",\" << a.at(2);",
+      "choices": [
+        "n / 2",
+        "n + 2",
+        "n * n",
+        "n * 2"
+      ],
+      "correctIndex": 3,
+      "hint": "The lambda supplies one result for each element.",
+      "explanation": "The product n * 2 maps the three values to 2, 4 and 6. std::transform writes them into the output vector."
+    },
+    {
+      "id": 727,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "CorrectModule",
+      "text": "Which C++ clock is guaranteed to be monotonic for measuring elapsed time?",
+      "code": "",
+      "choices": [
+        "std::time",
+        "std::chrono::system_clock",
+        "std::chrono::high_resolution_clock",
+        "std::chrono::steady_clock"
+      ],
+      "correctIndex": 3,
+      "hint": "Look for a clock that cannot move backwards when wall time changes.",
+      "explanation": "std::chrono::steady_clock provides monotonic readings. A high-resolution clock may be an alias for a clock that can be adjusted."
+    },
+    {
+      "id": 728,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "CorrectDataStructure",
+      "text": "Which standard container adaptor processes jobs in order of arrival?",
+      "code": "",
+      "choices": [
+        "std::stack<Job>",
+        "std::queue<Job>",
+        "std::priority_queue<Job>",
+        "std::set<Job>"
+      ],
+      "correctIndex": 1,
+      "hint": "The oldest pending job must be removed first.",
+      "explanation": "std::queue adds at the back and removes from the front. Its front member gives access to the oldest pending job."
+    },
+    {
+      "id": 729,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int factorial(int n) {\n  if (n <= 1) return 1;\n  return n * factorial(n - 1);\n}\nstd::cout << factorial(4);",
+      "choices": [
+        "16",
+        "10",
+        "24",
+        "6"
+      ],
+      "correctIndex": 2,
+      "hint": "Expand the recursive calls until the base case returns 1.",
+      "explanation": "The calls multiply 4 by 3, then by 2 and finally by 1. The product is 24."
+    },
+    {
+      "id": 730,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "int apply(int x, int (*f)(int)) {\n  return f(x) + 1;\n}\nint square(int x) { return x * x; }\nstd::cout << apply(4, square);",
+      "choices": [
+        "17",
+        "25",
+        "16",
+        "9"
+      ],
+      "correctIndex": 0,
+      "hint": "Identify the function supplied through the pointer f.",
+      "explanation": "The call to f computes the square of 4. The outer function adds one to 16."
+    },
+    {
+      "id": 731,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "auto next = [n = 0]() mutable {\n  return ++n;\n};\nnext();\nstd::cout << next();",
+      "choices": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "correctIndex": 0,
+      "hint": "The captured value belongs to the same callable on both calls.",
+      "explanation": "The mutable lambda retains its counter between calls. The first increments it to 1 and the second to 2."
+    },
+    {
+      "id": 732,
+      "region": 6,
+      "topic": "advanced",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Why does this C++ countdown fail to return normally?",
+      "code": "int down(int n) {\n  return 1 + down(n - 1);\n}\nstd::cout << down(3);",
+      "choices": [
+        "There is no base case",
+        "The argument never changes",
+        "The function is called only once",
+        "The first call returns zero immediately"
+      ],
+      "correctIndex": 0,
+      "hint": "Trace what happens when the argument reaches zero.",
+      "explanation": "The function keeps calling itself with smaller numbers. Add a stopping condition before the recursive call."
+    },
+    {
+      "id": 733,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Professional",
+      "type": "MultipleChoice",
+      "text": "Which replacement for the final call prints Hello, World?",
+      "code": "void greet() { std::cout << \"Hello, World\"; }\ngret();",
+      "choices": [
+        "greeting();",
+        "great();",
+        "Greet();",
+        "greet();"
+      ],
+      "correctIndex": 3,
+      "hint": "Compare each letter and its case with the function declaration.",
+      "explanation": "The matching identifier is greet. C++ distinguishes uppercase and lowercase letters."
+    },
+    {
+      "id": 734,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FillBlank",
+      "text": "Return the sum after the loop finishes.",
+      "code": "int total(const std::vector<int>& values) {\n  int result = 0;\n  for (int n : values) result += n;\n  ___\n}\nstd::cout << total({2, 3, 4});",
+      "choices": [
+        "return 0;",
+        "return result;",
+        "return result + 1;",
+        "return -1;"
+      ],
+      "correctIndex": 1,
+      "hint": "Identify the variable that accumulates the values.",
+      "explanation": "The loop stores the sum 9 in result. Returning that value makes it available to the caller."
+    },
+    {
+      "id": 735,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "CorrectDataStructure",
+      "text": "Which structure lets a program look up each unique player name directly and retrieve its score?",
+      "code": "",
+      "choices": [
+        "std::set<std::string>",
+        "std::vector<std::pair<int, int>>",
+        "std::map<std::string, int>",
+        "std::queue<int>"
+      ],
+      "correctIndex": 2,
+      "hint": "Choose a container that associates string keys with numeric values.",
+      "explanation": "A map stores each score under its player name. The at member retrieves a score for a known key."
+    },
+    {
+      "id": 736,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "PredictOutput",
+      "text": "What does this C++ code print?",
+      "code": "std::vector<int> a{80, 90, 100};\nint total = 0;\nfor (int n : a) total += n;\nstd::cout << total / a.size();  // corrected divisor",
+      "choices": [
+        "135",
+        "270",
+        "90",
+        "100"
+      ],
+      "correctIndex": 2,
+      "hint": "The repaired line divides by the number of scores.",
+      "explanation": "The three scores add to 270. Dividing by three gives 90."
+    },
+    {
+      "id": 737,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Which header replaces the misspelling so this complete program prints Eden?",
+      "code": "#include <iostrem>\nint main() {\n  std::cout << \"Eden\";\n}",
+      "choices": [
+        "<iostram>",
+        "<iostream>",
+        "<iostreams>",
+        "<iostrem>"
+      ],
+      "correctIndex": 1,
+      "hint": "Check the spelling of the header for standard input and output.",
+      "explanation": "The declaration of std::cout is supplied by <iostream>. A misspelled header stops preprocessing."
+    },
+    {
+      "id": 738,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the expression on the second line to print 15.",
+      "code": "std::string score = \"10\";\nint total = score + 5;\nstd::cout << total;",
+      "choices": [
+        "std::stoi(score) + 5",
+        "score.size() + 5",
+        "std::stoi(score + \"5\")",
+        "score + 5"
+      ],
+      "correctIndex": 0,
+      "hint": "Parse the digits before performing arithmetic.",
+      "explanation": "std::stoi converts the text to the integer 10. Adding 5 then produces the required score."
+    },
+    {
+      "id": 739,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Replace the range expression to print both scores in order.",
+      "code": "std::vector<int> scores{4, 8};\nfor (int n : scores.size()) std::cout << n << \" \";",
+      "choices": [
+        "scores",
+        "scores.front()",
+        "scores.back()",
+        "scores.size()"
+      ],
+      "correctIndex": 0,
+      "hint": "A range-based loop needs an iterable object.",
+      "explanation": "The vector supplies the values 4 and 8. Its size is a single number and cannot serve as the range."
+    },
+    {
+      "id": 740,
+      "region": 6,
+      "topic": "fixing_code",
+      "difficulty": "Legend",
+      "type": "FindError",
+      "text": "Which final line displays the returned sum?",
+      "code": "int add(int a, int b) { return a + b; }\nadd(2, 3);",
+      "choices": [
+        "add(2, 3);",
+        "std::cout << add(2, 2);",
+        "std::cout << \"add(2, 3)\";",
+        "std::cout << add(2, 3);"
+      ],
+      "correctIndex": 3,
+      "hint": "A return statement supplies the caller with a value. The caller decides how to use it.",
+      "explanation": "The original call discards 5. Inserting the return value into std::cout displays it."
     }
   ],
   "finalChallenge": {

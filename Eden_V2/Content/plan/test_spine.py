@@ -79,11 +79,11 @@ class SpineTests(unittest.TestCase):
         self.assertTrue(marked and all(r["type"] != "order_lines" for r in marked))
         self.assertTrue(any(r["rust"] for r in rows))
 
-    def test_wave_two_leaves_typo_moth_slots_for_authored_choices(self):
+    def test_typo_moth_slots_are_reserved_for_authored_choices(self):
         rows, _ = spine.read_spine("general")
         marked = {r["id"] for r in rows if "close_choices" in r["tags"]}
         self.assertGreaterEqual(len(marked), 10)
-        for lang in ("javascript", "typescript", "php"):
+        for lang in ("javascript", "typescript", "php", "cpp"):
             with self.subTest(lang=lang):
                 plan = assign_old.assign(lang, "general")
                 self.assertTrue(marked.issubset(plan["remaining"]))

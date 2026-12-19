@@ -1,0 +1,639 @@
+{
+  "language": "cpp",
+  "checks": {
+    "106": {
+      "mode": "template",
+      "template": "{choice}\nstd::cout << level;",
+      "expected": "7"
+    },
+    "107": {
+      "mode": "stdout"
+    },
+    "203": {
+      "mode": "template",
+      "template": "int {choice} = 8;\nstd::cout << {choice};",
+      "expected": "8"
+    },
+    "204": {
+      "mode": "stdout"
+    },
+    "206": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "10"
+    },
+    "207": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "13"
+    },
+    "208": {
+      "mode": "stdout"
+    },
+    "209": {
+      "mode": "stdout"
+    },
+    "210": {
+      "mode": "substitute",
+      "find": "Points",
+      "expected": "12"
+    },
+    "213": {
+      "mode": "template",
+      "template": "std::cout << std::is_same_v<decltype(3.5), {choice}>;",
+      "expected": "1"
+    },
+    "216": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "8"
+    },
+    "217": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "7"
+    },
+    "220": {
+      "mode": "substitute",
+      "find": "+ n;",
+      "expected": "Score 8"
+    },
+    "222": {
+      "mode": "stdout"
+    },
+    "223": {
+      "mode": "stdout"
+    },
+    "224": {
+      "mode": "template",
+      "template": "double total = 200;\nstd::cout << {choice};",
+      "expected": "30"
+    },
+    "225": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "2"
+    },
+    "226": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "20"
+    },
+    "227": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "5"
+    },
+    "230": {
+      "mode": "stdout"
+    },
+    "231": {
+      "mode": "stdout"
+    },
+    "232": {
+      "mode": "substitute",
+      "find": "a + b / 2",
+      "expected": "8"
+    },
+    "234": {
+      "mode": "template",
+      "template": "{choice}",
+      "expected": "Score: 40"
+    },
+    "235": {
+      "mode": "template",
+      "template": "{choice}",
+      "expected": "3 4"
+    },
+    "236": {
+      "mode": "template",
+      "template": "{choice}",
+      "expected": ""
+    },
+    "237": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Score: 12"
+    },
+    "240": {
+      "mode": "substitute",
+      "find": "std::cout << \"Eden;",
+      "expected": "Eden"
+    },
+    "304": {
+      "mode": "stdout"
+    },
+    "305": {
+      "mode": "stdout"
+    },
+    "307": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Enter"
+    },
+    "308": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Wait"
+    },
+    "309": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Low"
+    },
+    "310": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Wait"
+    },
+    "312": {
+      "mode": "stdout"
+    },
+    "313": {
+      "mode": "stdout"
+    },
+    "314": {
+      "mode": "stdout"
+    },
+    "315": {
+      "mode": "stdout"
+    },
+    "320": {
+      "mode": "stdout",
+      "expected": "Go Go Go Go"
+    },
+    "321": {
+      "mode": "stdout",
+      "expected": "1 2 3 4 5"
+    },
+    "322": {
+      "mode": "template",
+      "template": "{choice} {\n  std::cout << \"Go \";\n}",
+      "expected": "Go Go Go Go Go Go Go Go Go Go"
+    },
+    "325": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "1 2 3 4 5"
+    },
+    "326": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "0 1 2"
+    },
+    "327": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "3 2 1"
+    },
+    "328": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "8 6 4 2"
+    },
+    "333": {
+      "mode": "stdout"
+    },
+    "334": {
+      "mode": "stdout"
+    },
+    "335": {
+      "mode": "stdout"
+    },
+    "336": {
+      "mode": "stdout"
+    },
+    "337": {
+      "mode": "stdout"
+    },
+    "338": {
+      "mode": "review"
+    },
+    "339": {
+      "mode": "substitute",
+      "find": "i < 5",
+      "expected": "1 2 3 4 5"
+    },
+    "340": {
+      "mode": "substitute",
+      "find": "total = 0 + i;",
+      "expected": "6"
+    },
+    "404": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "8"
+    },
+    "405": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "8"
+    },
+    "410": {
+      "mode": "stdout"
+    },
+    "411": {
+      "mode": "compile_fails"
+    },
+    "412": {
+      "mode": "substitute",
+      "find": "area(4)",
+      "expected": "12"
+    },
+    "414": {
+      "mode": "stdout"
+    },
+    "415": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "E"
+    },
+    "416": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "[Mia]"
+    },
+    "417": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "I like dogs"
+    },
+    "420": {
+      "mode": "stdout"
+    },
+    "421": {
+      "mode": "substitute",
+      "find": "const std::string word = \"Cat\";",
+      "expected": "Bat"
+    },
+    "422": {
+      "mode": "substitute",
+      "find": "4",
+      "expected": "n"
+    },
+    "426": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "10 20 30"
+    },
+    "431": {
+      "mode": "stdout"
+    },
+    "432": {
+      "mode": "stdout"
+    },
+    "433": {
+      "mode": "order",
+      "expected": "Strong 7"
+    },
+    "434": {
+      "mode": "order",
+      "expected": "Hello"
+    },
+    "435": {
+      "mode": "order",
+      "expected": "0 1"
+    },
+    "436": {
+      "mode": "order",
+      "expected": "Hello, Eden"
+    },
+    "437": {
+      "mode": "order",
+      "expected": "7"
+    },
+    "438": {
+      "mode": "order",
+      "expected": "10"
+    },
+    "439": {
+      "mode": "order",
+      "expected": "2"
+    },
+    "440": {
+      "mode": "order",
+      "expected": "3"
+    },
+    "504": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "3"
+    },
+    "505": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia"
+    },
+    "506": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "7"
+    },
+    "509": {
+      "mode": "stdout"
+    },
+    "510": {
+      "mode": "stdout"
+    },
+    "511": {
+      "mode": "substitute",
+      "find": "return points;",
+      "expected": "8"
+    },
+    "512": {
+      "mode": "substitute",
+      "find": "std::cout << Cat::meow();",
+      "expected": "Mew"
+    },
+    "513": {
+      "mode": "order",
+      "expected": "Rook"
+    },
+    "514": {
+      "mode": "order",
+      "expected": "true"
+    },
+    "519": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Quiet"
+    },
+    "520": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Rex"
+    },
+    "521": {
+      "mode": "template",
+      "template": "struct Animal {\n  virtual std::string sound() const { return \"Quiet\"; }\n};\nstruct Dog : public Animal {\n  {choice}\n};\nDog d;\nAnimal& a = d;\nstd::cout << a.sound();",
+      "expected": "Woof"
+    },
+    "523": {
+      "mode": "stdout"
+    },
+    "524": {
+      "mode": "stdout"
+    },
+    "525": {
+      "mode": "substitute",
+      "find": "sounds",
+      "expected": "Woof"
+    },
+    "526": {
+      "mode": "substitute",
+      "find": "Dog(std::string s) {}",
+      "expected": "Rex"
+    },
+    "530": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "5"
+    },
+    "531": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "5"
+    },
+    "532": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "5"
+    },
+    "537": {
+      "mode": "stdout"
+    },
+    "538": {
+      "mode": "stdout"
+    },
+    "539": {
+      "mode": "stdout",
+      "expected": "-9"
+    },
+    "540": {
+      "mode": "substitute",
+      "find": "points = n;",
+      "expected": "5"
+    },
+    "602": {
+      "mode": "stdout"
+    },
+    "603": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "2,5,10"
+    },
+    "604": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "1,3,4"
+    },
+    "605": {
+      "mode": "template",
+      "template": "std::vector<int> a{4, 1, 3, 2};\n{choice} {\n  if (a[i] > a[i + 1]) std::swap(a[i], a[i + 1]);\n}\nstd::cout << a.at(0) << \",\" << a.at(1) << \",\" << a.at(2) << \",\" << a.at(3);",
+      "expected": "1,3,2,4"
+    },
+    "607": {
+      "mode": "stdout"
+    },
+    "608": {
+      "mode": "stdout"
+    },
+    "609": {
+      "mode": "substitute",
+      "find": "a[1] = a[0];",
+      "expected": "3,8"
+    },
+    "610": {
+      "mode": "order",
+      "expected": "1,3,2"
+    },
+    "613": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "3"
+    },
+    "614": {
+      "mode": "template",
+      "template": "std::vector<int> a{2, 7, 7, 9};\nint found = -1;\nfor (int i = 0; i < 4; ++i) {\n  if (a[i] == 7) {\n    found = i;\n    {choice}\n  }\n}\nstd::cout << found;",
+      "expected": "1"
+    },
+    "615": {
+      "mode": "stdout"
+    },
+    "616": {
+      "mode": "stdout"
+    },
+    "617": {
+      "mode": "substitute",
+      "find": "low + high",
+      "expected": "4"
+    },
+    "618": {
+      "mode": "order",
+      "expected": "3"
+    },
+    "621": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Invalid"
+    },
+    "622": {
+      "mode": "stdout"
+    },
+    "623": {
+      "mode": "stdout"
+    },
+    "624": {
+      "mode": "substitute",
+      "find": "std::out_of_range",
+      "expected": "Handled"
+    },
+    "625": {
+      "mode": "stdout",
+      "expected": "0"
+    },
+    "626": {
+      "mode": "runtime_fails"
+    },
+    "627": {
+      "mode": "stdout",
+      "expected": "Ready"
+    },
+    "628": {
+      "mode": "substitute",
+      "find": "\"Problem\"",
+      "expected": "Insufficient funds"
+    },
+    "631": {
+      "mode": "template",
+      "template": "std::ofstream(\"notes.txt\") << \"Eden\";\nstd::fstream in(\"notes.txt\", std::ios::{choice});\nstd::string word;\nin >> word;\nstd::cout << word;",
+      "expected": "Eden"
+    },
+    "632": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "85"
+    },
+    "637": {
+      "mode": "stdout"
+    },
+    "638": {
+      "mode": "stdout"
+    },
+    "639": {
+      "mode": "stdout"
+    },
+    "703": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "4 9"
+    },
+    "704": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Negative"
+    },
+    "705": {
+      "mode": "stdout"
+    },
+    "706": {
+      "mode": "stdout"
+    },
+    "707": {
+      "mode": "stdout"
+    },
+    "709": {
+      "mode": "substitute",
+      "find": "return n;",
+      "expected": "8"
+    },
+    "710": {
+      "mode": "review"
+    },
+    "711": {
+      "mode": "substitute",
+      "find": "total / count",
+      "expected": "3.5"
+    },
+    "712": {
+      "mode": "stdout",
+      "expected": "4,7"
+    },
+    "713": {
+      "mode": "review"
+    },
+    "714": {
+      "mode": "review"
+    },
+    "718": {
+      "mode": "review"
+    },
+    "720": {
+      "mode": "stdout"
+    },
+    "721": {
+      "mode": "stdout",
+      "expected": "Starting example-only"
+    },
+    "722": {
+      "mode": "substitute",
+      "find": "i >= 0",
+      "expected": "Invalid"
+    },
+    "725": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "3"
+    },
+    "726": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "2,4,6"
+    },
+    "729": {
+      "mode": "stdout"
+    },
+    "730": {
+      "mode": "stdout"
+    },
+    "731": {
+      "mode": "stdout"
+    },
+    "732": {
+      "mode": "review"
+    },
+    "733": {
+      "mode": "template",
+      "template": "void greet() { std::cout << \"Hello, World\"; }\n{choice}",
+      "expected": "Hello, World"
+    },
+    "734": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "9"
+    },
+    "736": {
+      "mode": "stdout"
+    },
+    "737": {
+      "mode": "substitute",
+      "find": "<iostrem>",
+      "expected": "Eden"
+    },
+    "738": {
+      "mode": "substitute",
+      "find": "score + 5",
+      "expected": "15"
+    },
+    "739": {
+      "mode": "substitute",
+      "find": "scores.size()",
+      "expected": "4 8"
+    },
+    "740": {
+      "mode": "substitute",
+      "find": "add(2, 3);",
+      "expected": "5"
+    }
+  }
+}
