@@ -4792,5 +4792,601 @@
       }
     ],
     "passcode": "HOPE-729"
-  }
+  },
+  "fixerPrograms": [
+    {
+      "title": "The Short Count",
+      "description": "This program should print the sum of the numbers from 1 to 5. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "$total = 0;",
+        "for ($i = 1; $i < 5; $i++) {",
+        "    $total += $i;",
+        "}",
+        "echo $total;"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "for ($i = 2; $i <= 5; $i++) {",
+            "for ($i = 0; $i < 5; $i++) {",
+            "for ($i = 1; $i <= 6; $i++) {",
+            "for ($i = 1; $i <= 5; $i++) {"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The condition $i < 5 stops the loop before the number 5 is added. The condition must allow the value 5, which is written $i <= 5.",
+          "hint": "Count the numbers that the loop visits. Is the number 5 one of them?"
+        }
+      ]
+    },
+    {
+      "title": "The Missing Semicolon",
+      "description": "This program should print the word Hot, because the temperature is above 30. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "$temperature = 31;",
+        "if ($temperature > 30) {",
+        "    echo \"Hot\"",
+        "} else {",
+        "    echo \"Mild\";",
+        "}"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "    echo \"Hot\",",
+            "    echo \"Hot\";",
+            "    echo (\"Hot\";",
+            "    echo \"Hot\":"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "Every statement in PHP ends with a semicolon. Without it, PHP cannot find the end of the statement and reports a parse error.",
+          "hint": "Look at the end of the line. What symbol finishes a statement in PHP?"
+        }
+      ]
+    },
+    {
+      "title": "The Missing Dollar",
+      "description": "This program should print the total price of three items that cost 12 each. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "$price = 12;",
+        "$quantity = 3;",
+        "$total = price * $quantity;",
+        "echo \"Total: \" . $total;"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "$total = $price . $quantity;",
+            "$total = $price + $quantity;",
+            "$total = $price * $quantity;",
+            "$total = $price * quantity;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "Every variable in PHP starts with a dollar sign. Without it, PHP reads price as the name of a constant, which does not exist.",
+          "hint": "Compare the way in which price is written on line 3 with the way in which it is written on line 1."
+        }
+      ]
+    },
+    {
+      "title": "The Joined Name",
+      "description": "This program should print the full name Ada Lovelace. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "$first = \"Ada\";",
+        "$last = \"Lovelace\";",
+        "$name = $first + \" \" + $last;",
+        "echo $name;"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "$name = $first . \" \" . $last;",
+            "$name = $first . $last;",
+            "$name = $first , \" \" , $last;",
+            "$name = $first - $last;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "In PHP, the operator + adds numbers and cannot join texts. The operator . joins texts.",
+          "hint": "Which operator joins two texts in PHP? It is not the plus sign."
+        }
+      ]
+    },
+    {
+      "title": "The Missing Return",
+      "description": "This program should print the double of 21. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "function doubled($number) {",
+        "    $number * 2;",
+        "}",
+        "",
+        "echo doubled(21);"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "    return;",
+            "    return $number * 2;",
+            "    return $number . 2;",
+            "    return $number + 2;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "Without the keyword return, the function calculates the value and throws it away. The function then gives back null, which prints as nothing.",
+          "hint": "The program prints nothing. How does a function give a value back to the line that called it?"
+        }
+      ]
+    },
+    {
+      "title": "The Even Numbers",
+      "description": "This program should print the even numbers of the array, separated by a comma and a space. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "$numbers = [1, 2, 3, 4, 5, 6, 8];",
+        "$evens = [];",
+        "foreach ($numbers in $n) {",
+        "    if ($n % 2 == 0) {",
+        "        $evens.push($n);",
+        "    }",
+        "}",
+        "echo implode(\", \", $evens);"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "foreach ($numbers) {",
+            "foreach ($n as $numbers) {",
+            "foreach ($numbers as $n) {",
+            "for ($numbers as $n) {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "A foreach loop names the array first, then the keyword as, and then the variable that holds each item.",
+          "hint": "Which keyword joins the array and the loop variable in a foreach loop, and which comes first?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "        $evens[] = $n;",
+            "        $evens->add($n);",
+            "        $evens = $n;",
+            "        array_push($n, $evens);"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "PHP has no method push() on an array, and the dot joins texts. The short form $evens[] = $n adds an item at the end of the array.",
+          "hint": "How does PHP add a new item at the end of an array?"
+        }
+      ]
+    },
+    {
+      "title": "The Fruit Prices",
+      "description": "This program should print the total of the prices of the array. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "$prices = [\"apple\" => 3, \"pear\" => 5];",
+        "$prices->plum = 4;",
+        "$total = 0;",
+        "foreach ($prices as $price => $fruit) {",
+        "    $total += $price;",
+        "}",
+        "echo $total;"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "$prices.plum = 4;",
+            "$prices[plum] = 4;",
+            "$prices(\"plum\") = 4;",
+            "$prices[\"plum\"] = 4;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The arrow -> belongs to objects. A new key of an array is written in square brackets, with the key as a text.",
+          "hint": "How does the first line write the keys apple and pear? Add the new key in a similar way."
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "foreach ($prices as $fruit => $price) {",
+            "foreach ($prices as $fruit) {",
+            "foreach ($prices => $fruit as $price) {",
+            "foreach ($prices as $fruit => $price => 1) {"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "In foreach, the first variable after as holds the key and the second one holds the value. Here the names are swapped, so $price holds a text.",
+          "hint": "Which variable holds the key, and which holds the value? Check the order after the word as."
+        }
+      ]
+    },
+    {
+      "title": "The Countdown",
+      "description": "This program should print the numbers 3, 2 and 1, each on its own line, and then the word Liftoff. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "$count = 3;",
+        "while ($count >= 0) {",
+        "    echo $count . \"\\n\";",
+        "    $count -= 2;",
+        "}",
+        "echo \"Liftoff\";"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "while ($count > 1) {",
+            "while ($count > 0) {",
+            "while ($count < 3) {",
+            "while ($count > 3) {"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The condition $count >= 0 is still true when the count is 0, so the program prints 0 as well. The loop must stop before 0.",
+          "hint": "The program prints one number too many. Which comparison is false when the count is 0?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "    $count -= 1.5;",
+            "    $count -= 3;",
+            "    $count = 0;",
+            "    $count--;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "Each round must reduce the count by exactly 1. A step of 2 skips the number 2.",
+          "hint": "The program skips a number. By how much must the count fall in each round?"
+        }
+      ]
+    },
+    {
+      "title": "The Robot Class",
+      "description": "This program should print the sentence I am Zed. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "class Robot {",
+        "    private string $name;",
+        "    public function __construct(string $name) {",
+        "        $name = $name;",
+        "    }",
+        "    public function speak(): string {",
+        "        return \"I am \" . $name;",
+        "    }",
+        "}",
+        "$bot = new Robot(\"Zed\");",
+        "echo $bot->speak();"
+      ],
+      "errors": [
+        {
+          "line": 4,
+          "fixChoices": [
+            "        name = $name;",
+            "        $this->name = $this->name;",
+            "        $this->name = $name;",
+            "        $this.name = $name;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The line copies the parameter to itself, so the property of the object never receives a value. The prefix $this-> selects the property of the object.",
+          "hint": "Which name on the left side of the line must belong to the object?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "        return \"I am \" . $this->name;",
+            "        return \"I am \" . this->name;",
+            "        return \"I am \" . $this->Name;",
+            "        return \"I am \" . $this;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The variable $name does not exist inside the method. The method must read the property that the object stored, which is $this->name.",
+          "hint": "Where did the constructor store the name? Read it from the same place."
+        }
+      ]
+    },
+    {
+      "title": "The Safe Division",
+      "description": "This program should print the results of two integer divisions, and print 0 when the divisor is 0. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "function divide(int $a, int $b): int {",
+        "    try {",
+        "        return $a % $b;",
+        "    } catch (TypeError $e) {",
+        "        return 0;",
+        "    }",
+        "}",
+        "echo divide(11, 4) . \"\\n\";",
+        "echo divide(5, 0);"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "        return $a * $b;",
+            "        return intdiv($a, $b);",
+            "        return $a - $b;",
+            "        return $b - $a;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The operator % gives the remainder of the division, which is 3 for 11 and 4. The function intdiv() gives the whole-number quotient, which is 2.",
+          "hint": "The first line prints 3, but 11 divided by 4 gives 2 with a remainder. Which function gives the quotient?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "    } catch (ErrorException $e) {",
+            "    } catch (ValueError $e) {",
+            "    } catch (InvalidArgumentException $e) {",
+            "    } catch (DivisionByZeroError $e) {"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "Dividing by 0 throws a DivisionByZeroError. A catch block handles only the kind of error that it names.",
+          "hint": "Which kind of error does PHP throw when a number is divided by 0?"
+        }
+      ]
+    },
+    {
+      "title": "The Word Counter",
+      "description": "This program should count how often each word appears and print the number for the word the. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "$sentence = \"the cat and the dog\";",
+        "$words = explode($sentence, \" \");",
+        "$counts = [];",
+        "foreach ($words as $word) {",
+        "    $counts[$word] = ($counts[$word] ?? 1) + 1;",
+        "}",
+        "echo $counts[the];"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "$words = str_split($sentence);",
+            "$words = split(\" \", $sentence);",
+            "$words = explode(\" \", $sentence);",
+            "$words = explode(\",\", $sentence);"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The function explode() takes the separator first and the text second. With the arguments swapped, the text is not cut into words.",
+          "hint": "Which argument of explode() is the separator, and which is the text that is cut?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "    $counts[$word] = 1;",
+            "    $counts[$word] = $counts[$word] ?? 1;",
+            "    $counts[$word] = ($counts[$word] ?? 0) + 1;",
+            "    $counts[$word] = ($counts[$word] ?? 0) + 2;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "When a word has not been counted yet, the operator ?? gives a start value. The start value must be 0, so that the first word becomes 1 after adding 1.",
+          "hint": "What is the count of a word that has not appeared yet?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "echo $counts[\"the\"];",
+            "echo $counts[\"The\"];",
+            "echo count($counts);",
+            "echo $counts->the;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "Without quotation marks, the is read as the name of a constant, which does not exist. The key is the text \"the\".",
+          "hint": "Is the key a constant or a text? Check how the words were stored."
+        }
+      ]
+    },
+    {
+      "title": "The Sorted Scores",
+      "description": "This program should print the best score and the average score of the array. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "$scores = [9, 100, 82, 64];",
+        "$scores = sort($scores);",
+        "$best = $scores[count($scores)];",
+        "$average = array_sum($scores) / count($scores);",
+        "echo $best . \" \" . $average;"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "sort($scores, SORT_STRING);",
+            "sort($scores);",
+            "rsort($scores);",
+            "sorted($scores);"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The function sort() changes the array itself and returns only true. Assigning its result to $scores replaces the array with true.",
+          "hint": "Does sort() give back the sorted array, or does it change the array that it receives?"
+        },
+        {
+          "line": 3,
+          "fixChoices": [
+            "$best = $scores[count($scores) - 2];",
+            "$best = $scores[0];",
+            "$best = $scores[1];",
+            "$best = $scores[count($scores) - 1];"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The valid indexes of an array run from 0 to count - 1, so $scores[count($scores)] does not exist. After the sort, the best score is the last item.",
+          "hint": "The array has four items. What is the number of the last index?"
+        }
+      ]
+    },
+    {
+      "title": "The Fibonacci Fix",
+      "description": "This program should print the first seven numbers of the Fibonacci sequence. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "function fibonacci(int $n): array {",
+        "    [$a, $b] = [1, 1];",
+        "    $result = [];",
+        "    for ($i = 0; $i < $n - 1; $i++) {",
+        "        $result[] = $a;",
+        "        [$a, $b] = [$a, $a + $b];",
+        "    }",
+        "    return $result;",
+        "}",
+        "echo implode(\", \", fibonacci(7));"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "    [$a, $b] = [0, 1];",
+            "    [$a, $b] = [0, 0];",
+            "    [$a, $b] = [1, 0];",
+            "    [$a, $b] = [0, 2];"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The sequence starts with 0 and 1. Starting with 1 and 1 gives a list that has no 0 at the beginning.",
+          "hint": "Which two numbers begin the Fibonacci sequence?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "    for ($i = 1; $i < $n; $i++) {",
+            "    for ($i = 0; $i <= $n; $i++) {",
+            "    for ($i = 0; $i < $n; $i++) {",
+            "    for ($i = 0; $i > $n; $i++) {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The loop must run n times to add n numbers. The condition $i < $n - 1 runs one time too few.",
+          "hint": "The list has six items, but seven are needed. How many rounds does the loop give?"
+        },
+        {
+          "line": 6,
+          "fixChoices": [
+            "        [$a, $b] = [$a + $b, $b];",
+            "        [$a, $b] = [$b, $a + $b];",
+            "        [$b, $a] = [$b, $a + $b];",
+            "        $a = $b;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The first number of the next pair must become the old b. If a keeps its value, the numbers do not move forward in the sequence.",
+          "hint": "After each round, which old variable must become the new a?"
+        }
+      ]
+    },
+    {
+      "title": "The Stack of Plates",
+      "description": "This program should push two plates on a stack, take the top plate and print it with the number of plates left. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "class Stack {",
+        "    public array $items = {};",
+        "    public function push(string $item): void {",
+        "        $this->items.push($item);",
+        "    }",
+        "    public function pop(): string {",
+        "        return array_shift($this->items);",
+        "    }",
+        "}",
+        "$stack = new Stack();",
+        "$stack->push(\"A\");",
+        "$stack->push(\"B\");",
+        "echo $stack->pop() . \" \" . count($stack->items);"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "    public array $items = [\"\"];",
+            "    public array $items = \"\";",
+            "    public array $items = null;",
+            "    public array $items = [];"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "An empty array is written with square brackets. Curly brackets do not create an array in PHP.",
+          "hint": "The stack must grow and shrink. Which data structure can do both, and how is it written?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "        $this->items[] = $item;",
+            "        $this->items->add($item);",
+            "        array_unshift($this->items, $item);",
+            "        $this->items = $item;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "PHP has no method push() on an array. The short form $this->items[] = $item puts the new item at the end, where the top of the stack is.",
+          "hint": "How does PHP put a new item at the end of an array?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "        return array_pop($this->items[]);",
+            "        return end($this->items);",
+            "        return array_pop($this->items);",
+            "        return $this->items[count($this->items)];"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "A stack gives back the item that was added last. The function array_shift() takes the first item, so array_pop() is needed.",
+          "hint": "Which plate lies on the top of the stack, and must it leave the array?"
+        }
+      ]
+    },
+    {
+      "title": "The Factorial List",
+      "description": "This program should print the factorials of the numbers 1 to 5, separated by a space. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "function factorial(int $n): int {",
+        "    if ($n <= 1) {",
+        "        return 0;",
+        "    }",
+        "    return $n + factorial($n - 1);",
+        "}",
+        "$values = [];",
+        "for ($i = 0; $i <= 5; $i++) {",
+        "    $values[] = factorial($i);",
+        "}",
+        "echo implode(\" \", $values);"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "        return 10;",
+            "        return 2;",
+            "        return -1;",
+            "        return 1;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The factorial of 1 is 1. The recursion ends with this value, and every other result is built from it by multiplication. A base of 0 makes every result 0.",
+          "hint": "Which value must the smallest case give back so that the multiplications do not become 0?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "    return factorial($n - 1);",
+            "    return $n * factorial($n - 1);",
+            "    return $n * factorial($n - 2);",
+            "    return $n * $n;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "A factorial multiplies the number by the factorial of the next smaller number. Adding the numbers gives a different sequence.",
+          "hint": "The factorial of 4 is 4 times the factorial of 3. Which operator does the line need?"
+        },
+        {
+          "line": 8,
+          "fixChoices": [
+            "for ($i = 1; $i <= 5; $i++) {",
+            "for ($i = 1; $i < 5; $i++) {",
+            "for ($i = 1; $i <= 6; $i++) {",
+            "for ($i = 2; $i <= 5; $i++) {"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The loop starts at 0, so it prints the factorial of 0 as well. The numbers 1 to 5 need a loop that starts at 1.",
+          "hint": "Write down the numbers that the loop visits. Which of them is wrong?"
+        }
+      ]
+    }
+  ]
 }
