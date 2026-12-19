@@ -4733,5 +4733,604 @@
       }
     ],
     "passcode": "HOPE-1024"
-  }
+  },
+  "fixerPrograms": [
+    {
+      "title": "The Short Count",
+      "description": "This program should print the sum of the numbers from 1 to 5. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "int total = 0;",
+        "for (int i = 1; i < 5; i++) {",
+        "    total += i;",
+        "}",
+        "System.out.println(total);"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "for (int i = 0; i < 5; i++) {",
+            "for (int i = 1; i <= 5; i++) {",
+            "for (int i = 1; i <= 6; i++) {",
+            "for (int i = 2; i <= 5; i++) {"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The condition i < 5 stops the loop before the number 5 is added. The condition must allow the value 5, which is written i <= 5.",
+          "hint": "Count the numbers that the loop visits. Is the number 5 one of them?"
+        }
+      ]
+    },
+    {
+      "title": "The Missing Semicolon",
+      "description": "This program should print the word Hot, because the temperature is above 30. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "int temperature = 31;",
+        "if (temperature > 30) {",
+        "    System.out.println(\"Hot\")",
+        "} else {",
+        "    System.out.println(\"Mild\");",
+        "}"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "    System.out.println(\"Hot\");",
+            "    System.out.println(\"Hot\";",
+            "    System.out.println(\"Hot\"):",
+            "    System.out.println('Hot');"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "Every statement in Java ends with a semicolon. Without it, the compiler cannot find the end of the statement.",
+          "hint": "Look at the end of the line. What symbol finishes a statement in Java?"
+        }
+      ]
+    },
+    {
+      "title": "The Wrong Type",
+      "description": "This program should print the total price of three items that cost 12 each. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "int price = 12;",
+        "int quantity = 3;",
+        "String total = price * quantity;",
+        "System.out.println(\"Total: \" + total);"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "int total = price * Quantity;",
+            "int total = price + quantity;",
+            "double total = price * quantity;",
+            "int total = price * quantity;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The product of two int values is an int. A String variable cannot hold a number, so the compiler refuses the line.",
+          "hint": "What type does the expression price * quantity have? The variable on the left must be able to hold it."
+        }
+      ]
+    },
+    {
+      "title": "The Text Compare",
+      "description": "This program should print the word Accepted, because the text of the answer is yes. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "String answer = new String(\"yes\");",
+        "if (answer == \"yes\") {",
+        "    System.out.println(\"Accepted\");",
+        "} else {",
+        "    System.out.println(\"Refused\");",
+        "}"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "if (answer.equals(\"Yes\")) {",
+            "if (answer.equal(\"yes\")) {",
+            "if (answer.equals(\"yes\")) {",
+            "if (answer = \"yes\") {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The operator == compares two references, not the letters of the texts. A new String object is a different object, so the comparison is false. The method equals() compares the letters.",
+          "hint": "Two texts can look the same and still be two different objects. Which method compares the contents of texts?"
+        }
+      ]
+    },
+    {
+      "title": "The Missing Return",
+      "description": "This program should print the double of 21. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "static int doubled(int number) {",
+        "    number * 2;",
+        "}",
+        "",
+        "System.out.println(doubled(21));"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "    return number + 2;",
+            "    return number * 2;",
+            "    return;",
+            "    return number * 2"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "A method with the result type int must give a value back with the keyword return. The expression alone is not a statement, so the compiler refuses it.",
+          "hint": "How does a method hand its result to the line that called it?"
+        }
+      ]
+    },
+    {
+      "title": "The Even Numbers",
+      "description": "This program should print how many even numbers the array holds. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "int[] numbers = {1, 2, 3, 4, 5, 6, 8};",
+        "int count = 0;",
+        "for (int n in numbers) {",
+        "    if (n % 2 = 0) {",
+        "        count++;",
+        "    }",
+        "}",
+        "System.out.println(count);"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "for (n : numbers) {",
+            "for (int n = numbers) {",
+            "for (int n : numbers) {",
+            "for (int n; numbers) {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "Java has no keyword in. The enhanced for loop separates the variable and the array with a colon.",
+          "hint": "Which symbol joins the variable and the array in an enhanced for loop?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "    if (n % 2 != 0) {",
+            "    if (n % 2 == 1) {",
+            "    if (n / 2 == 0) {",
+            "    if (n % 2 == 0) {"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "A single equals sign assigns a value, and the result is not a boolean. A condition must compare two values with a double equals sign.",
+          "hint": "Which operator compares two values, and which operator stores a value?"
+        }
+      ]
+    },
+    {
+      "title": "The Fruit Prices",
+      "description": "This program should print the total of the prices of the map. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "Map<String, Integer> prices = new HashMap<>();",
+        "prices.add(\"apple\", 3);",
+        "prices.put(\"pear\", 5);",
+        "int total = 0;",
+        "for (String fruit : prices.keySet()) {",
+        "    total += fruit;",
+        "}",
+        "System.out.println(total);"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "prices.put(\"apple\", 3);",
+            "prices.put(\"apple\");",
+            "prices.set(\"apple\", 3);",
+            "prices.put(3, \"apple\");"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "A Map has no method add(). The method put() stores a value under a key, in the order key and then value.",
+          "hint": "Which method of a Map stores a key together with its value?"
+        },
+        {
+          "line": 6,
+          "fixChoices": [
+            "    total += fruit.length();",
+            "    total += prices;",
+            "    total += prices.get(fruit);",
+            "    total = prices.get(fruit);"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The loop variable fruit is the key, which is a String. The price is read with prices.get(fruit).",
+          "hint": "Is fruit the key or the value? Which call reads the value that belongs to a key?"
+        }
+      ]
+    },
+    {
+      "title": "The Countdown",
+      "description": "This program should print the numbers 3, 2 and 1, and then the word Liftoff. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "int count = 3;",
+        "while (count >= 0) {",
+        "    System.out.println(count);",
+        "    count -= 2;",
+        "}",
+        "System.out.println(\"Liftoff\");"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "while (count > 3) {",
+            "while (count > 1) {",
+            "while (count < 3) {",
+            "while (count > 0) {"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The condition count >= 0 is still true when the count is 0, so the program prints 0 as well. The loop must stop before 0.",
+          "hint": "The program prints one number too many. Which comparison is false when the count is 0?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "    count--;",
+            "    count -= 3;",
+            "    count /= 2;",
+            "    count -= 1.5;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "Each round must reduce the count by exactly 1. A step of 2 skips the number 2.",
+          "hint": "The program skips a number. By how much must the count fall in each round?"
+        }
+      ]
+    },
+    {
+      "title": "The Robot Class",
+      "description": "This program should print the sentence I am Zed. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "class Robot {",
+        "    private String name;",
+        "    Robot(String name) {",
+        "        name = name;",
+        "    }",
+        "    String speak() {",
+        "        return \"I am \" + Name;",
+        "    }",
+        "}",
+        "Robot bot = new Robot(\"Zed\");",
+        "System.out.println(bot.speak());"
+      ],
+      "errors": [
+        {
+          "line": 4,
+          "fixChoices": [
+            "        this.name = this.name;",
+            "        this.name = name;",
+            "        name = this.name;",
+            "        this.name == name;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "Inside the constructor, the parameter name hides the field name. The line copies the parameter to itself, so the field stays null. The prefix this. selects the field.",
+          "hint": "The program prints null. Which name on the left side of the line must be the field of the object?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "        return \"I am \" + name;",
+            "        return \"I am \" + name();",
+            "        return \"I am \" + this;",
+            "        return \"I am \" + name.length();"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "Java is case sensitive. The field is called name, with a small letter, so Name is an unknown variable.",
+          "hint": "Compare the spelling of the name on this line with the field in line 2, letter by letter."
+        }
+      ]
+    },
+    {
+      "title": "The Safe Division",
+      "description": "This program should print the results of two integer divisions, and print 0 when the divisor is 0. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "static int divide(int a, int b) {",
+        "    try {",
+        "        return a % b;",
+        "    } catch (NullPointerException e) {",
+        "        return 0;",
+        "    }",
+        "}",
+        "System.out.println(divide(11, 4));",
+        "System.out.println(divide(5, 0));"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "        return a - b;",
+            "        return a * b;",
+            "        return b / a;",
+            "        return a / b;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The operator % gives the remainder of the division, which is 3 for 11 and 4. The operator / gives the quotient, which is 2.",
+          "hint": "The first line prints 3, but 11 divided by 4 gives 2 with a remainder. Which operator gives the quotient?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "    } catch (NumberFormatException e) {",
+            "    } catch (IOException e) {",
+            "    } catch (ArithmeticException e) {",
+            "    } catch (IndexOutOfBoundsException e) {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "Dividing an int by 0 throws an ArithmeticException. A catch block handles only the exception that it names.",
+          "hint": "Which exception does Java throw when an integer is divided by 0?"
+        }
+      ]
+    },
+    {
+      "title": "The Word Counter",
+      "description": "This program should count how often each word appears and print the number for the word the. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "String sentence = \"the cat and the dog\";",
+        "String[] words = sentence.split();",
+        "Map<String, Integer> counts = new HashMap<>();",
+        "for (String word : words) {",
+        "    counts.put(word, counts.get(word) + 1);",
+        "}",
+        "System.out.println(counts.get(the));"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "String[] words = sentence.trim();",
+            "String[] words = sentence.split(\" \");",
+            "String[] words = sentence.split(\"\");",
+            "String[] words = sentence.split(\",\");"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The method split() needs the text at which the sentence is cut. Here the words are separated by a space.",
+          "hint": "At which character must the sentence be cut to give single words?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "    counts.put(word, counts.getOrDefault(word, 1) + 1);",
+            "    counts.put(word, counts.getOrDefault(word, 0) + 1);",
+            "    counts.put(word, 1);",
+            "    counts.put(word, counts.getOrDefault(word) + 1);"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The first time a word appears, counts.get(word) gives null, and adding 1 to null throws a NullPointerException. The method getOrDefault() can give 0 instead.",
+          "hint": "What should the map answer when a word has not been counted yet?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "System.out.println(counts.size());",
+            "System.out.println(counts.get(\"The\"));",
+            "System.out.println(counts.get(\"the\"));",
+            "System.out.println(counts.get('the'));"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "Without quotation marks, the is read as the name of a variable, which does not exist. The key is the String \"the\".",
+          "hint": "Is the key a variable or a text? Check how the words were stored."
+        }
+      ]
+    },
+    {
+      "title": "The Sorted Scores",
+      "description": "This program should print the best score and the average score of the array. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "int[] scores = {70, 95, 82, 64};",
+        "Arrays.sort(scores);",
+        "int best = scores[scores.length];",
+        "double average = Arrays.stream(scores).sum() / 4;",
+        "System.out.println(best + \" \" + average);"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "int best = scores[scores.length - 2];",
+            "int best = scores[0];",
+            "int best = scores[1];",
+            "int best = scores[scores.length - 1];"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The valid indexes of an array run from 0 to length - 1, so scores[scores.length] is outside of the array. After the sort, the best score is the last item.",
+          "hint": "The array has four items. What is the number of the last index?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "double average = Arrays.stream(scores).sum() / 4.0;",
+            "double average = Arrays.stream(scores).sum() / 3.0;",
+            "double average = Arrays.stream(scores).sum() / 5.0;",
+            "double average = Arrays.stream(scores).max().getAsInt() / 4.0;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "Dividing an int by an int gives an int, so 311 / 4 is 77 and the decimal part is lost. A divisor of 4.0 makes the division exact.",
+          "hint": "The average should have a decimal part. What type must one of the two numbers of the division have?"
+        }
+      ]
+    },
+    {
+      "title": "The Fibonacci Fix",
+      "description": "This program should print the first seven numbers of the Fibonacci sequence. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "static List<Integer> fibonacci(int n) {",
+        "    int a = 1, b = 1;",
+        "    List<Integer> result = new ArrayList<>();",
+        "    for (int i = 0; i < n - 1; i++) {",
+        "        result.add(a);",
+        "        int next = a + b;",
+        "        a = next;",
+        "        b = next;",
+        "    }",
+        "    return result;",
+        "}",
+        "System.out.println(fibonacci(7));"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "    int a = 0, b = 1;",
+            "    int a = 0, b = 0;",
+            "    int a = 1, b = 0;",
+            "    int a = 0, b = 2;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The sequence starts with 0 and 1. Starting with 1 and 1 gives a list that has no 0 at the beginning.",
+          "hint": "Which two numbers begin the Fibonacci sequence?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "    for (int i = 1; i < n; i++) {",
+            "    for (int i = 0; i <= n; i++) {",
+            "    for (int i = 0; i < n; i++) {",
+            "    for (int i = 0; i > n; i++) {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The loop must run n times to add n numbers. The condition i < n - 1 runs one time too few.",
+          "hint": "The list has six items, but seven are needed. How many rounds does the loop give?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "        a = a + b;",
+            "        a = b;",
+            "        a = 0;",
+            "        a = next + b;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The first number of the next pair must become the old b. If a receives next, both variables hold the same number and the sequence grows too fast.",
+          "hint": "After each round, which old variable must become the new a?"
+        }
+      ]
+    },
+    {
+      "title": "The Stack of Plates",
+      "description": "This program should push two plates on a stack, take the top plate and print it with the number of plates left. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "class Stack {",
+        "    List<String> items = new List<>();",
+        "    void push(String item) {",
+        "        items.push(item);",
+        "    }",
+        "    String pop() {",
+        "        return items.remove(0);",
+        "    }",
+        "}",
+        "Stack stack = new Stack();",
+        "stack.push(\"A\");",
+        "stack.push(\"B\");",
+        "System.out.println(stack.pop() + \" \" + stack.items.size());"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "    List<String> items = new ArrayList<>;",
+            "    List<String> items = new List<String>();",
+            "    List<String> items = null;",
+            "    List<String> items = new ArrayList<>();"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "List is an interface, so it cannot be created with new. A class that implements it, such as ArrayList, must be created.",
+          "hint": "Which class can be created and still be used as a List?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "        items.add(0, item);",
+            "        items.append(item);",
+            "        items.add(item);",
+            "        items = item;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "A List has no method push(). The method add() puts the new item at the end, where the top of the stack is.",
+          "hint": "Which List method puts an item at the end of the list?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "        return items.remove(items.size() - 1);",
+            "        return items.get(items.size() - 1);",
+            "        return items.pop();",
+            "        return items.remove(items.size());"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "A stack gives back the item that was added last. The call remove(0) takes the first item, so the last index, size() - 1, is needed. The method get() would leave the item in the list.",
+          "hint": "Which plate lies on the top of the stack, and must it leave the list?"
+        }
+      ]
+    },
+    {
+      "title": "The Factorial List",
+      "description": "This program should print the factorials of the numbers 1 to 5. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "static long factorial(int n) {",
+        "    if (n <= 1) {",
+        "        return 0;",
+        "    }",
+        "    return n + factorial(n - 1);",
+        "}",
+        "for (int i = 0; i <= 5; i++) {",
+        "    System.out.print(factorial(i) + \" \");",
+        "}"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "        return 10;",
+            "        return 2;",
+            "        return -1;",
+            "        return 1;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The factorial of 1 is 1. The recursion ends with this value, and every other result is built from it by multiplication. A base of 0 makes every result 0.",
+          "hint": "Which value must the smallest case give back so that the multiplications do not become 0?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "    return n * factorial(n);",
+            "    return n * factorial(n - 1);",
+            "    return factorial(n - 1);",
+            "    return n * factorial(n - 2);"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "A factorial multiplies the number by the factorial of the next smaller number. Adding the numbers gives a different sequence.",
+          "hint": "The factorial of 4 is 4 times the factorial of 3. Which operator does the line need?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "for (int i = 1; i <= 5; i++) {",
+            "for (int i = 1; i < 5; i++) {",
+            "for (int i = 1; i <= 6; i++) {",
+            "for (int i = 2; i <= 5; i++) {"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The loop starts at 0, so it prints the factorial of 0 as well. The numbers 1 to 5 need a loop that starts at 1.",
+          "hint": "Write down the numbers that the loop visits. Which of them is wrong?"
+        }
+      ]
+    }
+  ]
 }

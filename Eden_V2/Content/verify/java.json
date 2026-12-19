@@ -549,5 +549,52 @@
       "mode": "stdout",
       "expected": ""
     }
+  },
+  "fixers": {
+    "The Short Count": {
+      "expected": "15"
+    },
+    "The Missing Semicolon": {
+      "expected": "Hot"
+    },
+    "The Wrong Type": {
+      "expected": "Total: 36"
+    },
+    "The Text Compare": {
+      "expected": "Accepted"
+    },
+    "The Missing Return": {
+      "expected": "42"
+    },
+    "The Even Numbers": {
+      "expected": "4"
+    },
+    "The Fruit Prices": {
+      "expected": "8"
+    },
+    "The Countdown": {
+      "expected": "3\n2\n1\nLiftoff"
+    },
+    "The Robot Class": {
+      "expected": "I am Zed"
+    },
+    "The Safe Division": {
+      "expected": "2\n0"
+    },
+    "The Word Counter": {
+      "expected": "2"
+    },
+    "The Sorted Scores": {
+      "expected": "95 77.75"
+    },
+    "The Fibonacci Fix": {
+      "expected": "[0, 1, 1, 2, 3, 5, 8]"
+    },
+    "The Stack of Plates": {
+      "expected": "B 1"
+    },
+    "The Factorial List": {
+      "expected": "1 2 6 24 120"
+    }
   }
 }
