@@ -14,7 +14,7 @@ namespace Eden.Game
     /// </summary>
     public sealed class AutoPlay : MonoBehaviour
     {
-        private static string? Argument(string name)
+        internal static string? Argument(string name)
         {
             var args = Environment.GetCommandLineArgs();
             var i = Array.IndexOf(args, name);
@@ -23,6 +23,7 @@ namespace Eden.Game
 
         private IEnumerator Start()
         {
+            if (Argument("-eden-autoplay-fixer") != null) { gameObject.AddComponent<FixerAutoPlay>(); yield break; }   // the mode Code Fixer plays itself
             if (Argument("-eden-autoplay") == null) yield break;
             var resultFile = Argument("-eden-result") is { Length: > 0 } f ? f : "autoplay_result.json";
             var flow = GetComponent<GameFlow>();

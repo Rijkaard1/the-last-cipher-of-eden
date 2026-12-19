@@ -8,7 +8,8 @@ using UnityEngine.InputSystem;
 
 namespace Eden.Game
 {
-    public enum FlowState { Exploring, Asking, Feedback, StageDone }
+    /// <summary>Fixer: the mode Code Fixer has the screen and the keys (see <see cref="FixerFlow"/>).</summary>
+    public enum FlowState { Exploring, Asking, Feedback, StageDone, Fixer }
 
     /// <summary>
     /// The game of the slice: walk, open a gate, answer its three questions, open the next gate, finish the stage. The rules are in <see cref="StageSession"/> (and so in Eden.Core);
@@ -38,6 +39,8 @@ namespace Eden.Game
         public bool ServerTried { get; private set; }
         public float QuestionShownAt { get; private set; }
         public QuestionGate? OpenGate { get; private set; }
+        /// <summary>The mode Code Fixer (the key C in the village).</summary>
+        public FixerFlow? Fixer { get; private set; }
 
         public event Action? Changed;
 
@@ -49,6 +52,7 @@ namespace Eden.Game
             NewStage();
             if (Online == null) Online = new OnlineService(Environment.GetEnvironmentVariable("EDEN_DB") is { Length: > 0 } db ? db : Path.Combine(Application.persistentDataPath, "eden.db"), ServerAddress());
             GameUI.Create(this);
+            Fixer = FixerFlow.Create(this);
             if (ConnectAtStart) _ = ConnectAsync();
         }
 
@@ -84,6 +88,14 @@ namespace Eden.Game
             if (Player != null) Player.Frozen = state != FlowState.Exploring;
             Changed?.Invoke();
         }
+
+        /// <summary>Code Fixer takes the screen and the keys: the player cannot walk and no gate opens until <see cref="ExitFixer"/>.</summary>
+        public void EnterFixer() { if (State == FlowState.Exploring) SetState(FlowState.Fixer); }
+
+        /// <summary>Back to the village, where the stage was left.</summary>
+        public void ExitFixer() { if (State == FlowState.Fixer) SetState(FlowState.Exploring); }
+
+        public void NotifyChanged() => Changed?.Invoke();
 
         /// <summary>The gate that the player can open now: the next shut gate, and near enough.</summary>
         public QuestionGate? OpenableGate()

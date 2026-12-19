@@ -41,7 +41,7 @@ The diagrams also received feedback (the comments are to be pasted and added in 
 | Core | 179 | Includes 46 shared replay fixtures |
 | Server | 273 of 277 | PGlite. Four backup tests require standalone PostgreSQL |
 | Client | 39 | Includes 27 tests against the server in the same process |
-| Unity | 47 EditMode and 2 PlayMode | Earlier vertical slice only. The updated question files and 46 fixtures still need a Unity run |
+| Unity | 61 EditMode and 6 PlayMode | After the Code Fixer screen (19 Dec 2026), with the current Python bank and 46 fixtures |
 
 The [question plan](Design/Eden_V2_Question_Plan.md) covers the bank and review backlog. The [handoff](HANDOFF.md#11-what-to-do-next-suggested-order) lists the remaining work. No languages have been released and no Render deployment has been made.
 
@@ -54,7 +54,7 @@ The [question plan](Design/Eden_V2_Question_Plan.md) covers the bank and review 
 | 4 | 3D vertical slice (one room, one gate, one question) | Done: built, tested, and played by hand (grey boxes, placeholder shapes); see `Game/README.md` |
 | 5 | Low-poly art (characters, environments) | All 17 character designs settled (the Coder and the Girl are faithful 3D copies; the user still to confirm they match) |
 | 6 | Story and questions (6 chapters, about 2,250 questions) | Question tools and all three waves complete (nine languages with 250 slots each, 2,284 questions). Code Fixer (135) and Scorpion (27) content and server replay complete. Unity chapters, dialogue and fights remain open. |
-| 7 | The 9 modes | Server validation covers eight modes, including Code Fixer. Boss Rush validation and Unity screens remain open. |
+| 7 | The 9 modes | Server validation covers eight modes, including Code Fixer. The Code Fixer gameplay screen is built in Unity. Boss Rush validation, the Code Fixer board screen and the other Unity mode screens remain open. |
 | 8 | Progression features (coins, XP, shop, power-ups, achievements, statistics) | Server support in place. Unity screens and two achievement rules remain open. |
 | 9 | Polish (music, effects, settings) | To do |
 | 10 | Testing and the Windows build | Automated checks and slice build complete. Final regression tests, student playtests and tests on other computers remain open. |
@@ -115,7 +115,7 @@ The steps follow section 19 of `Design/Eden_V2_Server_Design.pdf`. S1 through S7
 - [x] Third-person controller (WASD, new Input System), follow camera (right mouse turns it), interaction (E at a gate)
 - [x] One room (Eden Village in grey boxes) with the Coder and a Byte Spider as PLACEHOLDER shapes (the approved designs are not in the game: they go in only when the team says so), and two gates that open the quiz (3 questions each = one stage of the Story). Built from code by `Editor/SceneBuilder.cs`
 - [x] The original Unity slice used `Eden.Core` and `Eden.Client` as local packages. All 41 fixtures available then passed in Unity. The slice passed 47 EditMode tests and 2 PlayMode tests.
-- [ ] Run **Eden > Sync shared files** before retesting Unity with the current Python bank and all 46 shared fixtures.
+- [x] Ran **Eden > Sync shared files** and retested Unity with the current Python bank and the shared fixtures (19 Dec 2026): 61 EditMode and 6 PlayMode tests pass.
 - [x] Windows build (`Game/Build/Windows/EdenSlice.exe`, 102 MB). The build plays itself with `-eden-autoplay` against a real server: 6 answers sent, verified, score 755 on the screen and 755 from the server. [x] Played by hand by the user on 19 Dec 2026 (walk, E, 1-4, Space, R): it looked and worked well
 
 ### Phase 5: Low-poly art
@@ -142,7 +142,7 @@ The steps follow section 19 of `Design/Eden_V2_Server_Design.pdf`. S1 through S7
 
 - [x] Code Fixer scoring, `POST /runs` validation, offline sync, points leaderboard and Code Fixer 50 achievement.
 - [ ] Add Boss Rush server validation, the last of the nine modes.
-- [ ] Build the Code Fixer gameplay and leaderboard screens in Unity.
+- [x] Code Fixer gameplay screen in Unity (key C, ten programs, mistakes, explanations, result from the server; see the log of 19 Dec 2026). [ ] The Code Fixer leaderboard screen.
 - [ ] Complete the Unity screens for Story, Practice, Time Attack, Survival, Boss Rush, Daily Challenge, Duel and Class Mode.
 
 ### Phase 8: Progression features
@@ -367,3 +367,4 @@ section 6); keeping the question quality while the number grows.
   - Pending playtesting, each correct repair earns Chapter 6 rewards once using the time remaining on a shared 45-second clock. Freeze extends a clock once. A timeout counts as a Story mistake and keeps the repaired lines when the clock restarts.
   - Passed 179 Core tests including 46 shared fixtures, 273 server tests and 39 client tests. Offline sync verified the 27 programs across all nine languages. Four backup tests needed standalone PostgreSQL and were skipped. PGlite was stopped. The Unity fight and timing playtest remain open. No deployment.
 - **19 Dec 2026 — Pushed all three Q9 changes to `v2`.** `876cc90` added Scorpion content and migration 006, `f3786d9` added Code Fixer scoring and validation, and `064478f` added Chapter 6 Scorpion validation. Verified `v2` and `origin/v2` at `064478f`. Updated the phase checklist, handoff and question plan. The spine check and static scan of all nine banks passed with zero problems or warnings. The bank remains unreleased. Unity screens, playtesting and human review are pending.
+- **19 Dec 2026 — Unity Code Fixer gameplay screen.** The key C in the village opens the mode, a run of ten programs from the easiest to the hardest. The player selects a line (a click, or the Up and Down keys and Enter) and chooses one of four replacements (a click, or the keys 1 to 4). A wrong replacement or a line without an error is a mistake; the third mistake ends the run; a repaired line shows its new text and its explanation; Esc leaves, and a run that has begun is kept as an abandoned run. New plain C# `FixerSession` (on `LiveRun.Repair`, so the score on the screen is the score of the server's replay), `FixerFlow` (keys, clock, online service), `FixerUI` and `UiKit`, with `QuestionBank` now reading `fixerPrograms`. Tests: 9 new EditMode tests (the 135 programs of the nine languages fit the screen and the rules, a perfect run replays on the server rules to the same score, mistakes, the 0.3-second limit, the wire format) and 3 new PlayMode tests (the scene played through the methods, and through real key events and button clicks). After **Eden > Sync shared files**: 61 EditMode and 6 PlayMode pass. One older test was stale (it expected chapter 0 to have too few questions; the bank has 10): it now uses a small file. The built game plays the mode by itself (`-eden-autoplay-fixer`) against a real local server on PGlite with `Game__UnlockAll`: two runs of 10 programs, score 3580 on the screen and 3580 from the server, then 2910 and 2910, both verified, one place on the board each time; screenshots were looked at (the first layout left the code box too tall and the buttons showed an odd tint; both were fixed). Not done: the Code Fixer leaderboard screen, Thai or other languages (the screen plays the language of the bank, Python), a student playtest of the scoring, art. Against a server without `Game__UnlockAll` the mode opens only after Chapter 3, and the slice has no chapter progress, so the result screen then shows the formal message that the mode is not open yet. No deployment, not committed.

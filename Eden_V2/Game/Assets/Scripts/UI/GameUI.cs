@@ -18,7 +18,7 @@ namespace Eden.Game
         private Font _font = null!;
         private Font _mono = null!;
         private Text _hud = null!, _online = null!, _prompt = null!;
-        private GameObject _promptBack = null!;
+        private GameObject _promptBack = null!, _hudBack = null!;
         private GameObject _quiz = null!, _stage = null!;
         private Text _quizHeader = null!, _question = null!, _code = null!, _feedback = null!, _stageText = null!, _footer = null!;
         private Image _timerBar = null!;
@@ -64,13 +64,14 @@ namespace Eden.Game
             // a dark strip behind the text at the top, so that it can be read over the sky
             var hudBack = Rect(root, "HudBack", new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -14), new Vector2(790, 124));
             hudBack.gameObject.AddComponent<Image>().color = new Color(0.03f, 0.05f, 0.1f, 0.72f);
+            _hudBack = hudBack.gameObject;
             _hud = Label(hudBack, "Hud", new Vector2(0, 0), new Vector2(1, 1), Vector2.zero, Vector2.zero, 34, TextAnchor.MiddleLeft, Color.white);
             _hud.rectTransform.offsetMin = new Vector2(16, 0);
             var onlineBack = Rect(root, "OnlineBack", new Vector2(1, 1), new Vector2(1, 1), new Vector2(-16, -14), new Vector2(960, 54));
             onlineBack.gameObject.AddComponent<Image>().color = new Color(0.03f, 0.05f, 0.1f, 0.72f);
             _online = Label(onlineBack, "Online", new Vector2(0, 0), new Vector2(1, 1), Vector2.zero, Vector2.zero, 26, TextAnchor.MiddleRight, new Color(0.85f, 0.93f, 1f));
             _online.rectTransform.offsetMax = new Vector2(-16, 0);
-            var promptBack = Rect(root, "PromptBack", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 120), new Vector2(760, 70));
+            var promptBack = Rect(root, "PromptBack", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 120), new Vector2(900, 110));
             promptBack.gameObject.AddComponent<Image>().color = new Color(0.03f, 0.05f, 0.1f, 0.72f);
             _prompt = Label(promptBack, "Prompt", new Vector2(0, 0), new Vector2(1, 1), Vector2.zero, Vector2.zero, 40, TextAnchor.MiddleCenter, Gold);
             _promptBack = promptBack.gameObject;
@@ -153,7 +154,10 @@ namespace Eden.Game
                         $"Bugs {snapshot.Bugs} of 5      Score {snapshot.Score}      Streak {snapshot.Streak}";
             _online.text = _flow.Online?.StatusText ?? "";
             _prompt.text = _flow.OpenableGate() != null ? "Press E to open the gate" : _flow.State == FlowState.Exploring && session.AtGateBoundary && !session.Complete ? "Walk to the gate." : "";
+            // the mode Code Fixer is opened from the village with the key C
+            if (_flow.State == FlowState.Exploring) _prompt.text += (_prompt.text.Length > 0 ? "\n" : "") + "<size=28><color=#ffffff>Press C to play Code Fixer.</color></size>";
             _promptBack.SetActive(_prompt.text.Length > 0);
+            _hudBack.SetActive(_flow.State != FlowState.Fixer);   // Code Fixer has its own header
 
             _quiz.SetActive(_flow.State == FlowState.Asking || _flow.State == FlowState.Feedback);
             _stage.SetActive(_flow.State == FlowState.StageDone);

@@ -1,7 +1,7 @@
 {
   "name": "Eden.Game.PlayModeTests",
   "rootNamespace": "Eden.Game.Tests",
-  "references": [ "Eden.Game", "Eden.Core", "Eden.Client", "UnityEngine.TestRunner", "UnityEditor.TestRunner" ],
+  "references": [ "Eden.Game", "Eden.Core", "Eden.Client", "Unity.InputSystem", "UnityEngine.UI", "UnityEngine.TestRunner", "UnityEditor.TestRunner" ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

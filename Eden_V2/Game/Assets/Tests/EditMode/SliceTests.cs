@@ -82,7 +82,11 @@ namespace Eden.Game.Tests
             var feedback = session.Answer(-1, session.TimeLimitMs);
             Assert.IsTrue(feedback.TimedOut);
             Assert.AreEqual(1, session.Snapshot.Bugs);
-            Assert.Throws<InvalidOperationException>(() => new StageSession(QuestionBank.Load(PythonFile), 0, new System.Random(1)));   // chapter 0 has too few
+            // a chapter with fewer than six questions that have choices cannot make a stage (the real files have 10 or more in every chapter, so a small file is used)
+            var small = Path.Combine(Path.GetTempPath(), "eden_small_" + Guid.NewGuid().ToString("N") + ".json");
+            File.WriteAllText(small, "{\"language\":\"python\",\"questions\":[{\"id\":1,\"region\":1,\"type\":\"MultipleChoice\",\"text\":\"x\",\"choices\":[\"a\",\"b\"],\"correctIndex\":0}]}");
+            try { Assert.Throws<InvalidOperationException>(() => new StageSession(QuestionBank.Load(small), 1, new System.Random(1))); }
+            finally { File.Delete(small); }
         }
 
         [Test]

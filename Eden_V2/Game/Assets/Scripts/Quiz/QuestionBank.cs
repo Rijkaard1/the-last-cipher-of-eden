@@ -23,10 +23,13 @@ namespace Eden.Game
         {
             public string Language { get; set; } = "";
             public List<QuestionFile> Questions { get; set; } = new List<QuestionFile>();
+            public List<FixerProgramFile> FixerPrograms { get; set; } = new List<FixerProgramFile>();
         }
 
         public string Language { get; private set; } = "";
         public IReadOnlyList<Entry> All { get; private set; } = new List<Entry>();
+        /// <summary>The Code Fixer programs of the language (15 in the first release), in the order of the file.</summary>
+        public IReadOnlyList<FixerEntry> FixerPrograms { get; private set; } = new List<FixerEntry>();
 
         public static QuestionBank Load(string path)
         {
@@ -36,8 +39,23 @@ namespace Eden.Game
             {
                 Language = document.Language,
                 All = document.Questions.Select(q => new Entry { File = q, Facts = ToFacts(q) }).ToList(),
+                // the id of a program is its place in the file: it only has to be different for each program of one run (the server finds a program by its title)
+                FixerPrograms = document.FixerPrograms.Select((p, i) => new FixerEntry { File = p, Facts = ToFacts(p, i + 1) }).ToList(),
             };
         }
+
+        /// <summary>The number of a difficulty name of the content files: Beginner 1, Amateur 2, Professional 3, Legend 4.</summary>
+        public static int DifficultyNumber(string name) => name switch
+        {
+            "Beginner" => 1, "Amateur" => 2, "Professional" => 3, "Legend" => 4,
+            _ => throw new InvalidDataException("Unknown difficulty: " + name),
+        };
+
+        public static ProgramFacts ToFacts(FixerProgramFile p, int id) => new ProgramFacts
+        {
+            Id = id, Kind = "fixer", Difficulty = DifficultyNumber(p.Difficulty), LineCount = p.Lines.Count,
+            Errors = p.Errors.Select(e => new ProgramErrorFacts { Line = e.Line, FixCount = e.FixChoices.Count, CorrectFix = e.CorrectFixIndex }).ToList(),
+        };
 
         public static QuestionFacts ToFacts(QuestionFile q)
         {

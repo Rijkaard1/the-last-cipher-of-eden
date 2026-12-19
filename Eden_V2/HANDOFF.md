@@ -182,7 +182,7 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 | Server | 273 passed, 4 skipped out of 277 | PGlite. The four backup tests require standalone PostgreSQL |
 | Client | 39 passed | 12 standalone and 27 in-process server tests. Offline sync covered all 135 Code Fixer and 27 Scorpion programs |
 | Content and database | 45 checker tests, 10 spine tests and 141 database checks passed | Recorded during Q9 content verification. All 3,375 Scorpion repair combinations were checked |
-| Unity | 47 EditMode and 2 PlayMode passed | Earlier slice with 41 fixtures. See section 9 for the pending retest |
+| Unity | 61 EditMode and 6 PlayMode passed | 19 Dec 2026, after **Eden > Sync shared files**, with the Code Fixer screen (see section 9) |
 
 ### Replay and content milestones
 
@@ -198,7 +198,8 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 ## 9. The game (`Game/`) and the art
 
 - **Phase 4 vertical slice is done and played by hand (19 Dec 2026):** Eden Village in grey boxes, a placeholder Coder (capsule) and Byte Spider, two gates, six chapter-1 questions in Python, Bug cage, timer, explanations, result from the server (score 755 on screen = 755 from the server), Windows build `Game/Build/Windows/EdenSlice.exe`. The Unity project uses `Core` and `Client` as local packages (`file:` in `Packages/manifest.json`), so there is one copy of the rules.
-- **Unity tests were NOT run after the question files changed** (steps Q3 through Q9). `Assets/StreamingAssets` holds a copy of `python.json` that is *not in git*; run the editor menu **Eden > Sync shared files** (or rebuild the scene) first. The slice only asks questions that have choices; `FillBlank` and `PredictOutput` have choices and will show as multiple choice; `OrderLines` questions are skipped by the slice. Expected to work, unverified. Commands are in `Game/README.md`.
+- **Unity tests were rerun on 19 Dec 2026** (61 EditMode, 6 PlayMode, all pass) after **Eden > Sync shared files**. `Assets/StreamingAssets` holds a copy of `python.json` that is *not in git*: run that menu (or `-executeMethod Eden.GameEditor.SharedFiles.Sync`) after any change of the question files, or the PlayMode tests fail because the copy has no Code Fixer programs. The slice only asks questions that have choices; `FillBlank` and `PredictOutput` have choices and show as multiple choice; `OrderLines` questions are skipped by the slice. Commands are in `Game/README.md`.
+- **Code Fixer in Unity (19 Dec 2026).** The key C in the village opens it (`FixerFlow`; the rules are in `Quiz/FixerSession`, built on `LiveRun.Repair`; the screen is `UI/FixerUI`). Ten programs from the easiest to the hardest; select a line (click, or Up/Down and Enter), then one of four replacements (click, or 1 to 4); a wrong replacement or a line without an error is a mistake; the third ends the run; Esc leaves and keeps a begun run as abandoned. It plays the language of the loaded bank (Python in the slice). The server opens the mode after Chapter 3, so a test server needs `Game__UnlockAll=true`. The built game plays it with `EdenSlice.exe -eden-autoplay-fixer -eden-result r.json [-eden-screenshots dir]`; two runs against a real local server gave the same score on the screen and from the server. Not done: the board screen, other languages in the UI, a student playtest of the scoring.
 - **Art:** all 17 characters are designed as low-poly sheets (`Characters3D/<name>_options/`), chosen designs listed in `V2_Track.md` section 4. The Coder and the Girl are 3D copies of the 2D designs (the user should confirm they match). **No model, rig or animation exists yet**, and none of the art may go into Unity until the user says so.
 
 ## 10. Status by phase (details in `V2_Track.md`)
@@ -212,7 +213,7 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 | 4 3D vertical slice | Done (placeholder art) |
 | 5 Low-poly art | Designs done; models, rigs, animations, environments (village, 6 regions, tower), subtitle screen **to do** |
 | 6 Story and questions | Question plan, checker, spine, all three waves done (2,250 slots, 9 languages). Code Fixer (135) and Scorpion (27) content and server replay done. Dialogue, cutscenes, 6 chapters with generals and new question screens in Unity **to do** |
-| 7 The 9 modes | Server checks Story, Practice, Time Attack, Survival, Code Fixer, Daily, Duel and Class. Boss Rush validation and the Unity mode screens remain open. |
+| 7 The 9 modes | Server checks Story, Practice, Time Attack, Survival, Code Fixer, Daily, Duel and Class. The Code Fixer gameplay screen exists in Unity. Boss Rush validation, the Code Fixer board screen and the other Unity mode screens remain open. |
 | 8 Progression (coins, XP, shop, power-ups, achievements, statistics, settings) | Server supports 28 of 30 achievement rules. `eden_reborn`, `boss_rusher` and Unity screens remain open. |
 | 9 Polish (music, effects, loading) | To do |
 | 10 Testing and Windows build | Automated checks and slice build complete. Final regression tests, a playtest with at least 10 students and tests on other computers remain open. |
@@ -220,7 +221,7 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 
 ## 11. What to do next (suggested order)
 
-1. **Proposed next feature, awaiting direction.** Build the Unity Code Fixer gameplay screen using `LiveRun.Repair` and the existing `code_fixer` API. Follow with the language leaderboard. See the [Core scoring rules](Core/README.md#code-fixer) and [server request format](Server/README.md#code-fixer-runs).
+1. **Code Fixer gameplay screen: built** (see section 9). **Next, awaiting direction:** the language leaderboard screen for Code Fixer, then the next mode screen. See the [Core scoring rules](Core/README.md#code-fixer) and [server request format](Server/README.md#code-fixer-runs).
 2. **Unity verification and Story.** When requested, sync shared files and retest the Python slice and 46 fixtures. The Chapter 6 fight needs a Unity screen and a student playtest of its 45-second program timer. The remaining game work includes question types, hints, language choice, chapter areas, generals and account screens.
 3. **Server.** Boss Rush is the last mode without run validation. The Typo Moth draw still needs to use `close_choices`.
 4. **Content quality.** Review the 716 questions marked for review, the answer choices behind 245 behaviour-only checks, legacy difficulty labels and AI-written feedback across questions and programs. Q10 student playtesting remains open. Expanding Code Fixer to 30 programs per language is deferred.

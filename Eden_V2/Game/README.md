@@ -14,6 +14,14 @@ One walk through the whole loop of the game, in grey boxes and placeholder shape
 
 Walking: **WASD** or the arrow keys. Hold the right mouse button and move the mouse to turn the camera.
 
+## Code Fixer (the second mode in the game)
+
+In the village press **C**. A run is ten programs, from the easiest to the hardest. Select the line that has an error (click it, or move with the **Up** and **Down** keys and press **Enter**), then choose one of its four replacements (click it, or press **1** to **4**). A repaired line shows its new text and the explanation. A wrong replacement, or a line that has no error, is a mistake; the third mistake ends the run. **Esc** goes back to the lines, and from the lines it leaves the mode (a run that has begun is kept as an abandoned run). **R** plays again after a run. There are no hints, power-ups or Bugs in this mode.
+
+The rules are `Quiz/FixerSession` (plain C#, on `LiveRun.Repair`, so the score on the screen is the score of the server's replay). `Play/FixerFlow` joins it to the keys, the clock and the online service, and `UI/FixerUI` builds the screen. The run is sent as `code_fixer` with the title of each program, the line (from 1) and the fix (from 0). The server opens the mode after Chapter 3; a test server needs `Game__UnlockAll=true`, and without it the result screen says that the mode is not open yet.
+
+The built game plays the mode by itself against a server: `EdenSlice.exe -eden-autoplay-fixer -eden-result result.json` (add `-eden-screenshots <folder>`, and no `-nographics`, for pictures). Result of 19 December 2026 against a real local server on PGlite: 10 programs, 2 mistakes, **score 2910 on the screen and 2910 from the server**, verified (an earlier run: 3580 and 3580).
+
 ## The rules are not in this project
 
 | What | Where |
@@ -32,8 +40,8 @@ The Editor needs Unity Hub to be signed in with an active license (Personal is e
 $unity = "C:\Program Files\Unity\Hub\Editor\6000.6.9f1\Editor\Unity.exe"
 $game  = "$PWD\Game"
 & $unity -batchmode -nographics -quit -projectPath $game -executeMethod Eden.GameEditor.SceneBuilder.BuildMainScene   # (re)make the scene
-& $unity -batchmode -nographics -projectPath $game -runTests -testPlatform EditMode -testResults edit.xml             # 47 tests
-& $unity -batchmode -nographics -projectPath $game -runTests -testPlatform PlayMode -testResults play.xml             # 2 tests
+& $unity -batchmode -nographics -projectPath $game -runTests -testPlatform EditMode -testResults edit.xml             # 61 tests
+& $unity -batchmode -nographics -projectPath $game -runTests -testPlatform PlayMode -testResults play.xml             # 6 tests (run Eden, Sync shared files first)
 & $unity -batchmode -nographics -quit -projectPath $game -executeMethod Eden.GameEditor.BuildTool.BuildWindows        # Game\Build\Windows\EdenSlice.exe
 ```
 
@@ -45,7 +53,7 @@ $game  = "$PWD\Game"
 ## Known limits of the slice
 
 - The art is placeholder (boxes and primitive shapes); the Coder and the Byte Spider are **not** the approved designs. Finished art goes in only when the team says so (phase 5).
-- Only multiple-choice questions are asked (lines to put in order, hints, power-ups, the general's fight and the finale come with phases 6 to 8). The language is Python only.
+- Only multiple-choice questions are asked (lines to put in order, hints, power-ups, the general's fight and the finale come with phases 6 to 8). The language is Python only. Code Fixer has its gameplay screen but no board screen yet.
 - No name box, Settings or profile screen yet (the client library has the logic; the screens come next). The player gets a made-up name (`Coder_48213`) and the friend code shows in the corner.
 - The server address comes from `EDEN_SERVER` or the player setting `eden_server`; the default is the server on this computer. Nothing is deployed to Render yet.
 - No sound. Tested only on Windows, only in the Editor and in the Mono player.
