@@ -83,7 +83,7 @@ class SpineTests(unittest.TestCase):
         rows, _ = spine.read_spine("general")
         marked = {r["id"] for r in rows if "close_choices" in r["tags"]}
         self.assertGreaterEqual(len(marked), 10)
-        for lang in ("javascript", "typescript", "php", "cpp"):
+        for lang in ("javascript", "typescript", "php", "cpp", "rust"):
             with self.subTest(lang=lang):
                 plan = assign_old.assign(lang, "general")
                 self.assertTrue(marked.issubset(plan["remaining"]))

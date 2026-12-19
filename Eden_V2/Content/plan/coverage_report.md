@@ -13,9 +13,9 @@ Made by `Content/plan/coverage.py` from `blueprint.json` and `Content/questions/
 | typescript | 2 | 251 | 250 | 250 | 250 | 0 |
 | php | 2 | 255 | 250 | 250 | 250 | 0 |
 | cpp | 3 | 256 | 250 | 250 | 250 | 0 |
-| rust | 3 | 55 | 250 | 52 | 52 | 198 |
+| rust | 3 | 252 | 250 | 250 | 250 | 0 |
 | sql | 3 | 55 | 250 | 55 | 55 | 195 |
-| **All 9** |  | **1885** | **2250** | **1857** | **1857** | **393** |
+| **All 9** |  | **2082** | **2250** | **2055** | **2055** | **195** |
 
 Both usable numbers are upper bounds: each question still has to be reread against the quality rules, and a question moved to another region may need a harder or easier wording.
 
@@ -30,25 +30,25 @@ Both usable numbers are upper bounds: each question still has to be reread again
 | typescript | 11 / 10 / 10 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 |
 | php | 12 / 10 / 10 | 43 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 |
 | cpp | 11 / 10 / 10 | 44 / 40 / 40 | 40 / 40 / 40 | 41 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 |
-| rust | 9 / 9 / 10 | 11 / 11 / 40 | 9 / 9 / 40 | 24 / 21 / 40 | 1 / 1 / 40 | 1 / 1 / 40 | 0 / 0 / 40 |
+| rust | 11 / 10 / 10 | 41 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 |
 | sql | 10 / 10 / 10 | 4 / 4 / 40 | 1 / 1 / 40 | 2 / 2 / 40 | 2 / 2 / 40 | 21 / 21 / 40 | 15 / 15 / 40 |
 
 ## Question types (all languages together)
 
 | Type | Have | Target | Missing |
 |---|---|---|---|
-| multiple_choice | 477 | 540 | 63 |
-| quick | 95 | 108 | 13 |
-| fill_blank | 294 | 378 | 84 |
-| predict_output | 378 | 486 | 108 |
-| find_error | 310 | 360 | 50 |
-| order_lines | 98 | 126 | 28 |
-| correct_module | 68 | 72 | 4 |
-| correct_loop | 46 | 54 | 8 |
-| correct_data_structure | 119 | 126 | 7 |
+| multiple_choice | 516 | 540 | 24 |
+| quick | 103 | 108 | 5 |
+| fill_blank | 336 | 378 | 42 |
+| predict_output | 432 | 486 | 54 |
+| find_error | 340 | 360 | 20 |
+| order_lines | 112 | 126 | 14 |
+| correct_module | 71 | 72 | 1 |
+| correct_loop | 48 | 54 | 6 |
+| correct_data_structure | 124 | 126 | 2 |
 
 ## Quality of the questions that exist
 
 - Position of the correct answer (A to D): A: 25%, B: 24%, C: 24%, D: 24% (even would be 25% each)
-- Correct answer is strictly the longest choice: 24% (more than 35% is a warning; chance alone is about 25%)
+- Correct answer is strictly the longest choice: 25% (more than 35% is a warning; chance alone is about 25%)
 - Questions with a hint: 100%

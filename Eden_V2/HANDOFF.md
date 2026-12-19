@@ -1,7 +1,7 @@
 # Eden_V2 Handoff
 
 **Read this first.** It tells a new agent (or person) what version 2 of *The Last Cipher of Eden* is, what is done, what is left,
-where everything is, how to run it, and what to avoid. Updated on 19 December 2026 for the C++ part of Q8 on branch `v2`.
+where everything is, how to run it, and what to avoid. Updated on 19 December 2026 for the Rust part of Q8 on branch `v2`.
 The detailed tracker (decisions, check boxes, a dated log of every step) is `V2_Track.md`; this file is the short map to it.
 
 ---
@@ -31,10 +31,10 @@ The detailed tracker (decisions, check boxes, a dated log of every step) is `V2_
 |------|-------|
 | Remote | `https://github.com/Rijkaard1/the-last-cipher-of-eden.git` |
 | `main` | frozen version 1 at `8ad41ca` (also tag `v1.0-2d-presented`) |
-| `v2` | all version 2 work; tracks `origin/v2`. Q7 was pushed as `27bd2de` before work on C++ began |
+| `v2` | all version 2 work; tracks `origin/v2`. Q7 is commit `27bd2de`, C++ is `c2f795e`; the Rust work was done after `c2f795e` and may be uncommitted |
 | Repository root | `D:\2027\Kasem Bundit\DTI413 Project` (the folder above `Eden_V2`) |
 | Line endings | Windows: git prints "LF will be replaced by CRLF" warnings; they are harmless |
-| This handoff | Run `git status` and `git log --oneline -5` to check whether the C++ changes have been committed |
+| This handoff | Run `git status` and `git log --oneline -5` to check whether the Rust changes have been committed |
 
 Commits before Q7 on `v2` include `523d4c5` add Eden_V2; `a091504` question plan, importer types and tags; `4406153` checker and re-sorted bank with hints; `d154180` spine and Python; `0107e4a` Java and C# and `de981bd` handoff.
 
@@ -77,8 +77,8 @@ Builds go to `.build/` (ignored by git); `node_modules`, `bin`, `obj` are ignore
 ### 6.1 What exists
 
 - Target: **250 questions for each of 9 languages = 2,250** (`Content/plan/blueprint.json`): prologue 10 + regions 1 to 6 with 40 each. A run draws 24 of the 40 of a region.
-- Languages: `python java csharp javascript typescript php cpp rust sql` (files `Content/questions/<language>.json`). Waves (accepted): **wave 1** Python, Java, C# **done**; **wave 2** JavaScript, TypeScript, PHP **done**; **wave 3** C++ **done**, Rust and SQL remaining.
-- Counts after the C++ part of Q8
+- Languages: `python java csharp javascript typescript php cpp rust sql` (files `Content/questions/<language>.json`). Waves (accepted): **wave 1** Python, Java, C# **done**; **wave 2** JavaScript, TypeScript, PHP **done**; **wave 3** C++ **done**, Rust **done**, SQL remaining.
+- Counts after the Rust part of Q8
 
 | Language | Questions | Checked by running code | Of those, behaviour only | For review | Status |
 |----------|-----------|-------------------------|--------------------------|-------------------------|--------|
@@ -89,11 +89,12 @@ Builds go to `.build/` (ignored by git); `node_modules`, `bin`, `obj` are ignore
 | typescript | 251 | 171 | 17 | 80 | **all 250 slots filled** |
 | php | 255 | 170 | 12 | 85 | **all 250 slots filled** |
 | cpp | 256 | 177 | 18 | 79 | **all 250 slots filled** |
-| rust, sql | 55 each | 24 to 31 | 0 to 10 | 24 to 31 | version 1 questions, re-sorted, with hints; **about 195 to write for each** |
+| rust | 252 | 177 | 41 | 75 | **all 250 slots filled** |
+| sql | 55 | 24 | 0 | 31 | version 1 questions, re-sorted, with hints; **about 195 to write** (own spine, `plan/spine_sql.txt`) |
 
-There are **1,885 questions** across nine languages. The coverage report estimates **393 more** for Rust and SQL before allowing for extra questions and slot constraints. Code Fixer and Scorpion programs are separate (see 6.5).
+There are **2,082 questions** across nine languages. **Only SQL (about 195 questions) is left** of the 2,250. Code Fixer and Scorpion programs are separate (see 6.5).
 
-**Q8 is in progress.** C++ added 201 questions across seven region files. The allocator placed 49 of the 55 older questions, retained six extras and reserved all 15 Typo Moth slots. As in Q7, the original difficulty stays on legacy questions, including 33 whose assigned slots have different levels. All new questions match their slot difficulty. Review those legacy levels and the AI-written hints, explanations and distractors before release.
+**Q8 is in progress (Rust done, SQL left).** Rust added 197 questions in `authoring/rust/r0.py .. r6.py`: 53 of the 55 older questions were placed (ids 39 and 45 stay as extras), the allocator reserves all 15 Typo Moth slots for authored questions (`rust` was added to `plan/assign_old.py` and to the test in `plan/test_spine.py`), and 31 of the placed old questions keep a difficulty label that differs from their slot. The Rust questions use the Rust forms of the spine: structs and `impl` blocks, traits for inheritance (supertraits, default methods, trait objects), `mod` and `pub` for privacy, `Result`, `match` and `unwrap` for errors, `Drop` for cleanup (like finally), closures, and `OpenOptions`/`File` for files. The Rust checker passed 177 of 252 questions (136 check the answer or the line order, 41 behaviour only), 75 need review, with zero errors and warnings. Reproduce with `python tools/verify_questions.py --lang rust`. C++ added 201 questions across seven region files. The allocator placed 49 of the 55 older questions, retained six extras and reserved all 15 Typo Moth slots. As in Q7, the original difficulty stays on legacy questions, including 33 whose assigned slots have different levels. All new questions match their slot difficulty. Review those legacy levels and the AI-written hints, explanations and distractors before release.
 
 The C++20 checker passed 177 questions with zero errors and warnings. Of these, 159 check answers or line order and 18 check behaviour alone. Another 79 need review. Run `python tools/verify_questions.py --lang cpp --strict` in `Content` to reproduce the latest report. C++ uses a guard before integer division by zero. A local object's destructor demonstrates cleanup during exception handling.
 
@@ -101,7 +102,7 @@ Q7 added **595 questions** (199 JavaScript, 196 TypeScript and 200 PHP). All 55 
 
 The wave 2 report covers 508 execution checks. Of those, 43 check behaviour alone. The other 252 questions in the bank for these languages need review, including concepts, intentionally nonterminating examples and snippets that assume external resources. A person still needs to review the AI-written hints, explanations and distractors.
 
-To reproduce the wave 2 report, run `python tools/verify_questions.py --lang javascript typescript php --strict` from `Content`. Use `--no-report` for a static scan if you want to keep the execution results. The full static scan still warns about the longest choices in Rust and SQL and identical text and code in Java and C# question 605.
+To reproduce the wave 2 report, run `python tools/verify_questions.py --lang javascript typescript php --strict` from `Content`. Use `--no-report` for a static scan if you want to keep the execution results. The full static scan now warns only about the longest choices in SQL (the 55 old SQL questions); the identical text and code in Java and C# question 605 was fixed during the Rust step (the C# code box now uses a tuple swap).
 
 - Every question has a hint and an explanation. Answer positions are balanced (A to D about 25% each). `manifest.json`: `contentVersion` 1, `releasedLanguages` empty (release goes with the first deployment).
 - Ids: version 1 questions keep ids **1 to 55**; questions written in steps Q6+ have ids `100 + 100 x region + slot number` (101 to 740). **Ids from 1000 belong to the synthetic questions of the server tests; never use them.**
@@ -137,26 +138,26 @@ python tools/test_verify.py                  # tests of the checker (needs all l
 
 `authoring/build.py` can be run again at any time (it replaces the questions it wrote). **Do not edit `questions/<language>.json` by hand for a question that came from `authoring/`**: change the `.py` file and rebuild. Old version 1 questions (ids 1 to 55) live only in the JSON.
 
-### 6.4 How to write the next language (wave 3, Rust then SQL)
+### 6.4 How to write the next language (the last one: SQL)
 
-1. `python plan/assign_old.py <language>` and read `plan/spine_general.txt` for Rust or `plan/spine_sql.txt` for SQL. The header gives language notes.
-2. Create `authoring/<language>/r0.py .. r6.py`. **Use the C++ and earlier language slots as models for Rust, and the SQL spine for SQL** (same slot = same concept, topic, type and difficulty) and rewrite code, answers, hints and explanations in the syntax of the new language. For slots where the old question of the language is already placed, `build.py` refuses a second question (it tells you).
+1. `python plan/assign_old.py sql` and read `plan/spine_sql.txt` (its header gives the standard tables `players` and `teams` and the meaning of the types in SQL). **First add `sql` to the languages in `plan/assign_old.py` that reserve the Typo Moth slots** (`if language in (...)`) **and add the profile `sql` to the test `test_typo_moth_slots_are_reserved_for_authored_choices` in `plan/test_spine.py`** (that test uses the profile `general` for the other languages, so it needs a small change for SQL).
+2. Create `authoring/<language>/r0.py .. r6.py`. **Use the SQL spine as the source** (the general languages have other topics for the same region; SQL slots such as `R4-08` have their own concept) and the questions of the other languages only as models for wording and structure and rewrite code, answers, hints and explanations in the syntax of the new language. For slots where the old question of the language is already placed, `build.py` refuses a second question (it tells you).
 3. Run `build.py`, then the checker; fix every error. Use `verify={"mode": "template", "template": "...{choice}...", "expected": "..."}` for questions whose choices are pieces of code, `out=` for fill-in-the-blank, `find=` for "which line fixes it".
 4. Slots tagged `[close_choices]` in the spine (region 1) are tagged automatically; their four choices must be within 3 characters of each other (the checker enforces it).
 5. Keep the code box at 12 lines or fewer; keep the correct answer strictly longest in at most 35% of the file; formal English; never use ids from 1000.
 
-Language notes found so far: **Python 3.14+** does not evaluate annotations (a wrong type in an annotation does not fail). **Java**: `assert` is off by default; a String compared with a number is a compile error; snippets use the marker line `// in main:` to separate method/class declarations from statements. **C#**: bool prints `True`; `90.0` prints `90`; division by a constant zero is a compile error; the default string sort depends on culture (use `StringComparer.Ordinal`). **JavaScript** array `.sort()` sorts as text by default; **TypeScript** is compiled with `tsc --strict --target es2020 --lib es2020,dom` (a compile error is a failure); **PHP** snippets are prefixed with `<?php` by the checker.
+Language notes found so far: **Python 3.14+** does not evaluate annotations (a wrong type in an annotation does not fail). **Java**: `assert` is off by default; a String compared with a number is a compile error; snippets use the marker line `// in main:` to separate method/class declarations from statements. **C#**: bool prints `True`; `90.0` prints `90`; division by a constant zero is a compile error; the default string sort depends on culture (use `StringComparer.Ordinal`). **JavaScript** array `.sort()` sorts as text by default; **TypeScript** is compiled with `tsc --strict --target es2020 --lib es2020,dom` (a compile error is a failure); **PHP** snippets are prefixed with `<?php` by the checker. **Rust**: snippets are wrapped in `fn main` (items such as `fn`, `struct`, `impl`, `trait`, `mod`, `use` go outside it); a bare integer such as `[-5, 2]` needs a type for methods like `.abs()`; a division by a constant zero is a compile error (the question about it uses `std::env::args()`); the last expression of a function has no semicolon; `println!` of `90.0_f64` prints `90`. **SQL** snippets use the comment header (`-- players`, `-- id | name | score`) as the table; run through `sqlite3`.
 
 ### 6.5 What is not written yet
 
-- Wave 3 questions for Rust and SQL. Check the tagged slots when assigning the old questions. The reservation in `plan/assign_old.py` currently covers wave 2 and C++ only.
+- **SQL questions** (the last language of wave 3). The reservation of the Typo Moth slots in `plan/assign_old.py` currently covers JavaScript, TypeScript, PHP, C++ and Rust; add SQL before assigning (see 6.4).
 - **Code Fixer programs**: 15 for each language first (135), later 30 (270); **Scorpion programs** (chapter 6 general fixes a whole program): 3 for each language (27). The importer and API currently handle only the 9 `final` programs (`programs` table kind `final`); `fixer` programs need importer, content call and design work first.
 - The 9 languages' `releasedLanguages` and the **human review** of the hints and explanations of the fact questions (about one third of each language is "review": no program can check it). All hints and explanations of the new questions were written by the AI agent, not by a person.
 - The Typo Moth fight must **use the `close_choices` tag when it draws questions**; only the data exists (file, database column `questions.tags`, content call, client model). Core and game do not use it yet.
 
 ## 7. Known limits of the checker (be honest in reports)
 
-- "Pass" means the program behaved as the question says. For questions that ask *why* code fails, or that have an explicit expected output (for example "how many times does this print Go?"), only the **behaviour** is checked, **not the answer choice** (the verify report counts them: 35 of 165 Python, 39 of 176 Java, 39 of 177 C#, 14 of 167 JavaScript, 17 of 171 TypeScript, 12 of 170 PHP, 18 of 177 C++). Flipping the answer on such a question still passes.
+- "Pass" means the program behaved as the question says. For questions that ask *why* code fails, or that have an explicit expected output (for example "how many times does this print Go?"), only the **behaviour** is checked, **not the answer choice** (the verify report counts them: 35 of 165 Python, 39 of 176 Java, 39 of 177 C#, 14 of 167 JavaScript, 17 of 171 TypeScript, 12 of 170 PHP, 18 of 177 C++, 41 of 177 Rust). Flipping the answer on such a question still passes.
 - Questions about concepts, designs and security (no runnable code) are `review`.
 - An infinite loop is not run (mark it `{"mode": "review"}`); a timeout counts as a failure (20 s run, 90 s compile).
 
@@ -168,12 +169,12 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 - **Client** (`Client/`): 36 tests (24 run the client against the real server in-process). The screens that use it do not exist yet.
 - **Test counts at `0107e4a`:** Core 147 pass; Client 36 pass; Server 251 tests: 247 pass with PGlite, 4 skipped (backup, need real PostgreSQL); Database `npm test`: 72+14+11+5+13+7+14 checks; Content: 32 + 9 Python tests; Unity: 47 EditMode + 2 PlayMode (see 9).
 - **Q7 checks on 19 Dec 2026.** After each language, 32 checker tests, 10 spine tests, 147 Core tests and 247 server tests passed. The four backup tests still need real PostgreSQL. PGlite was stopped after each run. Client, standalone database and Unity tests were not rerun for Q7.
-- **Q8 C++ checks on 19 Dec 2026.** All 32 checker, 10 spine, 147 Core and 247 server tests passed. PGlite was stopped. Four backup tests need real PostgreSQL and were skipped. Client, standalone database and Unity tests were not rerun.
+- **Q8 Rust checks on 19 Dec 2026.** All 32 checker, 10 spine, 147 Core and 247 server tests passed (also after C++). PGlite was stopped. Four backup tests need real PostgreSQL and were skipped. Client, standalone database and Unity tests were not rerun.
 
 ## 9. The game (`Game/`) and the art
 
 - **Phase 4 vertical slice is done and played by hand (19 Dec 2026):** Eden Village in grey boxes, a placeholder Coder (capsule) and Byte Spider, two gates, six chapter-1 questions in Python, Bug cage, timer, explanations, result from the server (score 755 on screen = 755 from the server), Windows build `Game/Build/Windows/EdenSlice.exe`. The Unity project uses `Core` and `Client` as local packages (`file:` in `Packages/manifest.json`), so there is one copy of the rules.
-- **Unity tests were NOT run after the question files changed** (steps Q3 through the C++ part of Q8). `Assets/StreamingAssets` holds a copy of `python.json` that is *not in git*; run the editor menu **Eden > Sync shared files** (or rebuild the scene) first. The slice only asks questions that have choices; `FillBlank` and `PredictOutput` have choices and will show as multiple choice; `OrderLines` questions are skipped by the slice. Expected to work, unverified. Commands are in `Game/README.md`.
+- **Unity tests were NOT run after the question files changed** (steps Q3 through the Rust part of Q8). `Assets/StreamingAssets` holds a copy of `python.json` that is *not in git*; run the editor menu **Eden > Sync shared files** (or rebuild the scene) first. The slice only asks questions that have choices; `FillBlank` and `PredictOutput` have choices and will show as multiple choice; `OrderLines` questions are skipped by the slice. Expected to work, unverified. Commands are in `Game/README.md`.
 - **Art:** all 17 characters are designed as low-poly sheets (`Characters3D/<name>_options/`), chosen designs listed in `V2_Track.md` section 4. The Coder and the Girl are 3D copies of the 2D designs (the user should confirm they match). **No model, rig or animation exists yet**, and none of the art may go into Unity until the user says so.
 
 ## 10. Status by phase (details in `V2_Track.md`)
@@ -186,7 +187,7 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 | 3 Online library | Done; screens belong to phase 4+ |
 | 4 3D vertical slice | Done (placeholder art) |
 | 5 Low-poly art | Designs done; models, rigs, animations, environments (village, 6 regions, tower), subtitle screen **to do** |
-| 6 Story and questions | Question plan, checker, spine, waves 1 and 2 and C++ done. Rust, SQL, Code Fixer and Scorpion programs, dialogue system and cutscenes, 6 chapters with generals, new question screens **to do** |
+| 6 Story and questions | Question plan, checker, spine, waves 1 and 2, C++ and Rust done. SQL, Code Fixer and Scorpion programs, dialogue system and cutscenes, 6 chapters with generals, new question screens **to do** |
 | 7 The 9 modes | Server checks Story, Practice, Time Attack, Survival, Daily, Duel, Class; Boss Rush and Code Fixer not checked yet; **no mode exists in the game yet** |
 | 8 Progression (coins, XP, shop, power-ups, achievements, statistics, settings) | Server side done; **game screens to do** |
 | 9 Polish (music, effects, loading) | To do |
@@ -195,7 +196,7 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 
 ## 11. What to do next (suggested order)
 
-1. **Continue wave 3** with Rust, then SQL (section 6.4). SQL has its own spine and the tables `players` and `teams`.
+1. **Finish wave 3 with SQL** (section 6.4). SQL has its own spine and the tables `players` and `teams`. After that the 2,250 questions are complete, and a human review of the fact questions, the legacy difficulty labels and the AI-written hints and explanations is the next quality step.
 2. **Code Fixer and Scorpion programs** (design the format, extend importer and API, write 135 + 27 programs).
 3. **Re-run the Unity tests** against the new `python.json`, then extend the game: question screens for all types (fill, predict, order lines, tags), hints, language choice, regions 2 to 6, general fights, the name box, settings, profile and boards screens.
 4. **Deployment** when the user agrees: Docker build, Render resources, load test against Render, release the reviewed languages (`releasedLanguages` in `Content/manifest.json`, raise `contentVersion`).

@@ -369,7 +369,7 @@
     },
     "605": {
       "mode": "template",
-      "template": "int[] nums = {3, 1, 2};\n{choice} {\n    if (nums[j] > nums[j + 1]) {\n        int t = nums[j]; nums[j] = nums[j + 1]; nums[j + 1] = t;\n    }\n}\nConsole.WriteLine(string.Join(\", \", nums));",
+      "template": "int[] nums = {3, 1, 2};\n{choice} {\n    if (nums[j] > nums[j + 1]) {\n        (nums[j], nums[j + 1]) = (nums[j + 1], nums[j]);\n    }\n}\nConsole.WriteLine(string.Join(\", \", nums));",
       "expected": "1, 2, 3"
     },
     "606": {

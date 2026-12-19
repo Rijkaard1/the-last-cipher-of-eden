@@ -23,11 +23,11 @@ Q("R5-04", "Fill in the blank with the comparison that makes the bubble sort swa
   hint="Two neighbours must be swapped when the left one is bigger.",
   why="With > the bigger number moves to the right, so the array ends in ascending order. With < the array would end in descending order.")
 Q("R5-05", "Which loop makes one pass of a bubble sort through the array nums?",
-  code="int[] nums = {3, 1, 2};\n...\n    if (nums[j] > nums[j + 1]) {\n        " + SWAP + "\n    }\n}",
+  code="int[] nums = {3, 1, 2};\n...\n    if (nums[j] > nums[j + 1]) {\n        " + "(nums[j], nums[j + 1]) = (nums[j + 1], nums[j]);" + "\n    }\n}",
   right="for (int j = 0; j < nums.Length - 1; j++)", wrong=["for (int j = 0; j <= nums.Length; j++)", "for (int j = 1; j < nums.Length - 1; j++)", "for (int j = 0; j < nums.Length; j++)"],
   hint="Each round compares an item with the next one. The last item has no next one.",
   why="The loop must stop one place before the end because the code reads nums[j + 1]. Other loops miss a pair or read beyond the array.",
-  verify={"mode": "template", "template": "int[] nums = {3, 1, 2};\n{choice} {\n    if (nums[j] > nums[j + 1]) {\n        " + SWAP + "\n    }\n}\n" + SHOW, "expected": "1, 2, 3"})
+  verify={"mode": "template", "template": "int[] nums = {3, 1, 2};\n{choice} {\n    if (nums[j] > nums[j + 1]) {\n        " + "(nums[j], nums[j + 1]) = (nums[j + 1], nums[j]);" + "\n    }\n}\n" + SHOW, "expected": "1, 2, 3"})
 Q("R5-06", "What does this code print?", code="int[] nums = {4, 1, 3};\nArray.Sort(nums);\n" + SHOW,
   right="1, 3, 4", wrong=["4, 1, 3", "4, 3, 1", "1, 4, 3"],
   hint="Array.Sort() puts the items in order, from the smallest to the largest.",
