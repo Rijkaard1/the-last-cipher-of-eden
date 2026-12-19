@@ -582,6 +582,8 @@ components:
         questions: { type: array, items: { $ref: '#/components/schemas/ContentQuestion' } }
         removed: { type: array, items: { type: integer }, description: The numbers of questions that were switched off since. }
         finalChallenge: { type: object, nullable: true, description: 'The final program, only if it is newer (title, description, lines, errors, passcode).' }
+        fixerPrograms: { type: array, items: { type: object }, description: 'The Code Fixer programs that are newer than since (title, description, difficulty, lines, errors; no passcode). One to three wrong lines each.' }
+        removedFixerPrograms: { type: array, items: { type: string }, description: The titles of Code Fixer programs that were switched off since. }
     ContentQuestion:
       type: object
       properties:

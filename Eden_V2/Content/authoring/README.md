@@ -23,4 +23,6 @@ python ../plan/spine.py fill python                     # which slots of the spi
 python ../plan/coverage.py                              # the report for all languages
 ```
 
+**Code Fixer programs** (Q9) are written in `<language>/fixers.py` with `FX(...)` and `E(...)` (see `python/fixers.py`): give the lines of the CORRECT program and, for each wrong line, the broken line, three wrong fixes, the explanation and the hint. `build.py` writes `fixerPrograms` into the question file and `fixers` into the verify file; the checker runs the repaired program, the broken program and every wrong fix.
+
 `build.py` can be run again at any time: the questions it wrote (ids 100 to 740, one for each slot: `100 + 100 x region + slot number`) are replaced, and the questions of version 1 (ids 1 to 55) are kept. Questions of version 1 take the free slot of their region, topic and type (`../plan/assign_old.py`); questions that find no slot stay in the file as extras.

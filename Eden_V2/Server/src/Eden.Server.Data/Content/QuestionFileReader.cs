@@ -9,6 +9,9 @@ namespace Eden.Server.Data.Content;
 /// </summary>
 public static partial class QuestionFileReader
 {
+    /// <summary>The longest Code Fixer program that fits the screen of the game.</summary>
+    public const int MaxFixerLines = 14;
+
     [GeneratedRegex(@"\b(?:don't|doesn't|didn't|can't|won't|isn't|aren't|wasn't|weren't|haven't|hasn't|shouldn't|couldn't|wouldn't|you're|we're|they're|you've|we've|they've|you'll|we'll|it's|let's|that's)\b", RegexOptions.IgnoreCase)]
     private static partial Regex Contraction();
 
@@ -70,7 +73,18 @@ public static partial class QuestionFileReader
                 file.Questions.Add(q);
             }
             if (root.TryGetProperty("finalChallenge", out var fc) && fc.ValueKind == JsonValueKind.Object)
-                file.FinalChallenge = ReadProgram(fc, code, fileName, package);
+                file.FinalChallenge = ReadProgram(fc, code, fileName, package, fixer: false);
+            if (root.TryGetProperty("fixerPrograms", out var fixers) && fixers.ValueKind == JsonValueKind.Array)
+            {
+                var titles = new HashSet<string>();
+                foreach (var element in fixers.EnumerateArray())
+                {
+                    var program = ReadProgram(element, code, fileName, package, fixer: true);
+                    if (program is null) continue;
+                    if (!titles.Add(program.Title)) { package.Issues.Add(new(true, $"{fileName} fixer program '{program.Title}'", "This title is used twice.")); continue; }
+                    file.FixerPrograms.Add(program);
+                }
+            }
             package.Languages.Add(file);
         }
     }
@@ -170,19 +184,29 @@ public static partial class QuestionFileReader
         return errors > 0 ? null : q;
     }
 
-    private static ProgramDef? ReadProgram(JsonElement e, string language, string fileName, ContentPackage package)
+    /// <summary>Reads the final program (at least 3 wrong lines, a passcode) or a Code Fixer program (1 to 3 wrong lines, no passcode, a difficulty).</summary>
+    private static ProgramDef? ReadProgram(JsonElement e, string language, string fileName, ContentPackage package, bool fixer)
     {
-        var where = fileName + " finalChallenge";
+        var where = fixer ? $"{fileName} fixer program '{Str(e, "title")}'" : fileName + " finalChallenge";
         var p = new ProgramDef
         {
             Language = language, Title = Str(e, "title")?.Trim() ?? "", Description = Str(e, "description")?.Trim() ?? "",
             Lines = Strings(e, "lines"), Passcode = Str(e, "passcode")?.Trim() ?? "",
         };
+        if (fixer)
+        {
+            var name = Str(e, "difficulty") ?? "";
+            p.Difficulty = ContentCatalog.DifficultyNumbers.TryGetValue(name, out var level) ? level : 0;
+        }
         var before = package.Issues.Count(i => i.IsError);
         void Error(string m) => package.Issues.Add(new(true, where, m));
         if (p.Title.Length == 0) Error("The title is empty.");
-        if (p.Passcode.Length == 0) Error("The passcode is empty.");
+        if (!fixer && p.Passcode.Length == 0) Error("The passcode is empty.");
+        if (fixer && p.Passcode.Length > 0) Error("A Code Fixer program has no passcode.");
+        if (fixer && p.Difficulty == 0) Error("The difficulty must be Beginner, Amateur, Professional or Legend.");
+        if (fixer && p.Description.Length == 0) Error("The description is empty.");
         if (p.Lines.Count < 3) Error("The program needs at least 3 lines.");
+        if (fixer && p.Lines.Count > MaxFixerLines) Error($"A Code Fixer program has at most {MaxFixerLines} lines.");
         if (e.TryGetProperty("errors", out var errs) && errs.ValueKind == JsonValueKind.Array)
         {
             var lines = new HashSet<int>();
@@ -198,7 +222,18 @@ public static partial class QuestionFileReader
                 p.Errors.Add(new ProgramError(line, fixes, correct, Str(x, "explanation") ?? "", Str(x, "hint") ?? ""));
             }
         }
-        if (p.Errors.Count < 3) Error("The program needs at least 3 wrong lines.");
+        if (!fixer && p.Errors.Count < 3) Error("The program needs at least 3 wrong lines.");
+        if (fixer && p.Errors.Count is < 1 or > 3) Error("A Code Fixer program needs 1 to 3 wrong lines.");
+        if (fixer)
+            foreach (var x in p.Errors)
+            {
+                if (x.FixChoices.Count != 4) Error($"Line {x.Line} needs exactly 4 fix choices.");
+                if (x.FixChoices.Distinct().Count() != x.FixChoices.Count) Error($"Line {x.Line} has two fix choices that are the same.");
+                if (x.Line >= 1 && x.Line <= p.Lines.Count && x.FixChoices.Contains(p.Lines[x.Line - 1])) Error($"Line {x.Line}: a fix choice is the wrong line itself.");
+                if (string.IsNullOrWhiteSpace(x.Hint) || string.IsNullOrWhiteSpace(x.Explanation)) Error($"Line {x.Line} needs a hint and an explanation.");
+                foreach (var field in new[] { x.Explanation, x.Hint, p.Description })
+                    if (Contraction().Match(field) is { Success: true } m) { package.Issues.Add(new(false, where, $"The text has a contraction ('{m.Value}'); the game text must be formal English.")); break; }
+            }
         return package.Issues.Count(i => i.IsError) > before ? null : p;
     }
 

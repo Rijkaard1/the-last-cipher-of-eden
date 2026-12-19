@@ -4,10 +4,10 @@ using Npgsql;
 
 namespace Eden.Server.Data.Content;
 
-public sealed record LanguageImport(string Language, int Inserted, int Updated, int Unchanged, int Deactivated, int Programs);
+public sealed record LanguageImport(string Language, int Inserted, int Updated, int Unchanged, int Deactivated, int Programs, int FixerPrograms = 0);
 public sealed record ImportReport(int ContentVersion, IReadOnlyList<LanguageImport> Languages)
 {
-    public int Changed => Languages.Sum(l => l.Inserted + l.Updated + l.Deactivated + l.Programs);
+    public int Changed => Languages.Sum(l => l.Inserted + l.Updated + l.Deactivated + l.Programs + l.FixerPrograms);
 }
 
 /// <summary>
@@ -38,12 +38,12 @@ public sealed class ContentImporter(NpgsqlDataSource dataSource)
 
     private const string UpsertProgram = """
         INSERT INTO programs (language_id, kind, title, description, program_lines, errors, passcode, difficulty, content_version, active)
-        SELECT l.id, 'final', @title::text, @description::text, @lines::jsonb, @errors::jsonb, @passcode::text, 3, @version::int, true
+        SELECT l.id, @kind::program_kind, @title::text, @description::text, @lines::jsonb, @errors::jsonb, @passcode::text, @difficulty::smallint, @version::int, true
         FROM languages l WHERE l.code = @language
         ON CONFLICT (language_id, kind, title) DO UPDATE SET
-            description = EXCLUDED.description, program_lines = EXCLUDED.program_lines, errors = EXCLUDED.errors, passcode = EXCLUDED.passcode,
+            description = EXCLUDED.description, program_lines = EXCLUDED.program_lines, errors = EXCLUDED.errors, passcode = EXCLUDED.passcode, difficulty = EXCLUDED.difficulty,
             content_version = EXCLUDED.content_version, active = true
-        WHERE (programs.description, programs.program_lines, programs.errors, programs.passcode, programs.active) IS DISTINCT FROM (EXCLUDED.description, EXCLUDED.program_lines, EXCLUDED.errors, EXCLUDED.passcode, true)
+        WHERE (programs.description, programs.program_lines, programs.errors, programs.passcode, programs.difficulty, programs.active) IS DISTINCT FROM (EXCLUDED.description, EXCLUDED.program_lines, EXCLUDED.errors, EXCLUDED.passcode, EXCLUDED.difficulty, true)
         RETURNING (xmax = 0) AS inserted
         """;
 
@@ -86,15 +86,18 @@ public sealed class ContentImporter(NpgsqlDataSource dataSource)
             var programs = 0;
             if (file.FinalChallenge is { } p)
             {
-                var errors = p.Errors.Select(e => new { line = e.Line, fixes = e.FixChoices, correct_fix = e.CorrectFixIndex, explanation = e.Explanation, clue = e.Hint });
-                var row = await conn.QuerySingleOrDefaultAsync<bool?>(UpsertProgram, new
-                {
-                    language = p.Language, title = p.Title, description = p.Description, lines = JsonSerializer.Serialize(p.Lines, JsonOptions),
-                    errors = JsonSerializer.Serialize(errors, JsonOptions), passcode = p.Passcode, version = manifest.ContentVersion,
-                }, tx);
-                if (row is not null) programs = 1;
+                if (await UpsertProgramAsync(conn, tx, p, "final", manifest.ContentVersion)) programs = 1;
             }
-            report.Add(new LanguageImport(file.Language, inserted, updated, file.Questions.Count - inserted - updated, deactivated, programs));
+
+            var fixers = 0;
+            foreach (var f in file.FixerPrograms)
+                if (await UpsertProgramAsync(conn, tx, f, "fixer", manifest.ContentVersion)) fixers++;
+            if (deactivateMissing)
+                deactivated += await conn.ExecuteAsync("""
+                    UPDATE programs SET active = false, content_version = @version
+                    WHERE active AND kind = 'fixer' AND language_id = (SELECT id FROM languages WHERE code = @language) AND NOT (title = ANY(@titles))
+                    """, new { version = manifest.ContentVersion, language = file.Language, titles = file.FixerPrograms.Select(x => x.Title).ToArray() }, tx);
+            report.Add(new LanguageImport(file.Language, inserted, updated, file.Questions.Count - inserted - updated, deactivated, programs, fixers));
         }
 
         // the languages that are released are open to players (the others stay as they are)
@@ -103,6 +106,18 @@ public sealed class ContentImporter(NpgsqlDataSource dataSource)
 
         await tx.CommitAsync(ct);
         return new ImportReport(manifest.ContentVersion, report);
+    }
+
+    /// <summary>Writes one program (kind final or fixer). True when it was new or changed.</summary>
+    private static async Task<bool> UpsertProgramAsync(NpgsqlConnection conn, NpgsqlTransaction tx, ProgramDef p, string kind, int version)
+    {
+        var errors = p.Errors.Select(e => new { line = e.Line, fixes = e.FixChoices, correct_fix = e.CorrectFixIndex, explanation = e.Explanation, clue = e.Hint });
+        var row = await conn.QuerySingleOrDefaultAsync<bool?>(UpsertProgram, new
+        {
+            kind, language = p.Language, title = p.Title, description = p.Description, lines = JsonSerializer.Serialize(p.Lines, JsonOptions),
+            errors = JsonSerializer.Serialize(errors, JsonOptions), passcode = kind == "final" ? p.Passcode : null, difficulty = (short)p.Difficulty, version,
+        }, tx);
+        return row is not null;
     }
 
     private static readonly JsonSerializerOptions JsonOptions = new() { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };

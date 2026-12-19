@@ -178,6 +178,52 @@ public class QuestionFileReaderTests
         Assert.True(Read(json).HasErrors);
     }
 
+    private const string Fixer = """
+        { "title": "The Missing Colon", "description": "This program should print Hot. Find the wrong line and choose the right fix.", "difficulty": "Beginner",
+          "lines": ["t = 31", "if t > 30", "    print(\"Hot\")"],
+          "errors": [ { "line": 2, "fixChoices": ["if t = 30:", "if t > 30:", "if t > 30;", "if (t > 30)"], "correctFixIndex": 1, "explanation": "A colon opens the block.", "hint": "Look at the end of the line." } ] }
+        """;
+
+    private static ContentPackage ReadFixers(string fixers) => Read("{ \"language\": \"Python\", \"questions\": [" + Q() + "], \"fixerPrograms\": [" + fixers + "] }");
+
+    [Fact]
+    public void A_code_fixer_program_is_read_and_checked()
+    {
+        var package = ReadFixers(Fixer);
+        Assert.False(package.HasErrors, string.Join("\n", package.Issues));
+        var f = package.Languages.Single().FixerPrograms.Single();
+        Assert.Equal("The Missing Colon", f.Title);
+        Assert.Equal(1, f.Difficulty);
+        Assert.Equal("", f.Passcode);
+        Assert.Equal(1, f.Errors.Single().CorrectFixIndex);
+        Assert.Null(package.Languages.Single().FinalChallenge);
+    }
+
+    [Theory]
+    [InlineData("\"difficulty\": \"Beginner\"", "\"difficulty\": \"Easy\"")]                              // an unknown difficulty
+    [InlineData("\"Beginner\",", "\"Beginner\", \"passcode\": \"X\",")]                                    // a Code Fixer program has no passcode
+    [InlineData("\"if t > 30;\", ", "")]                                                                // three fix choices only
+    [InlineData("\"if t = 30:\"", "\"if t > 30\"")]                                                       // a fix choice is the wrong line itself
+    [InlineData("\"if t > 30:\", \"if t > 30;\"", "\"if t > 30:\", \"if t > 30:\"")]                     // two fix choices that are the same
+    [InlineData("\"hint\": \"Look at the end of the line.\"", "\"hint\": \"\"")]                            // no hint
+    [InlineData("\"errors\": [ { \"line\": 2,", "\"errors\": [ { \"line\": 7,")]                         // a line that is not in the program
+    public void A_bad_code_fixer_program_is_refused(string from, string to)
+    {
+        Assert.Contains(from, Fixer);
+        Assert.True(ReadFixers(Fixer.Replace(from, to)).HasErrors);
+    }
+
+    [Fact]
+    public void A_code_fixer_program_needs_one_to_three_wrong_lines_and_a_unique_title()
+    {
+        var none = Fixer[..Fixer.IndexOf("\"errors\"", StringComparison.Ordinal)] + "\"errors\": [] }";
+        Assert.True(ReadFixers(none).HasErrors);
+        Assert.True(ReadFixers(Fixer + "," + Fixer).HasErrors);   // the same title twice
+        var many = string.Join(", ", Enumerable.Range(1, 15).Select(i => "\"x" + i + "\""));
+        var tooLong = Fixer.Replace("[\"t = 31\", \"if t > 30\", \"    print(\\\"Hot\\\")\"]", "[" + many + "]");
+        Assert.True(ReadFixers(tooLong).HasErrors);
+    }
+
     [Fact]
     public void Two_files_of_one_language_are_an_error()
     {
@@ -263,6 +309,8 @@ public class ShippedContentTests
             Assert.Equal(file.Questions.Select(q => (q.Id, q.Region, q.Topic, q.Type, q.Text, q.Code, q.CorrectJson, q.Explanation, string.Join("|", q.Choices))),
                          back.Questions.Select(q => (q.Id, q.Region, q.Topic, q.Type, q.Text, q.Code, q.CorrectJson, q.Explanation, string.Join("|", q.Choices))));
             Assert.Equal(file.FinalChallenge!.Passcode, back.FinalChallenge!.Passcode);
+            Assert.Equal(file.FixerPrograms.Select(f => (f.Title, f.Difficulty, string.Join("|", f.Lines), string.Join("|", f.Errors.Select(e => e.Line + ":" + e.CorrectFixIndex + ":" + string.Join("/", e.FixChoices))))),
+                         back.FixerPrograms.Select(f => (f.Title, f.Difficulty, string.Join("|", f.Lines), string.Join("|", f.Errors.Select(e => e.Line + ":" + e.CorrectFixIndex + ":" + string.Join("/", e.FixChoices))))));
         }
     }
 

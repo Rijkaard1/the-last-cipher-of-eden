@@ -92,8 +92,9 @@ public sealed class ContentApiTests(ContentFixture fx) : IClassFixture<ContentFi
         Assert.Equal(ShippedCount("python"), await Scalar<int>("SELECT count(*)::int FROM questions q JOIN languages l ON l.id = q.language_id WHERE l.code = 'python'"));
         Assert.Equal(9, await Scalar<int>("SELECT count(*)::int FROM programs WHERE kind = 'final'"));
         Assert.Equal(0, await Scalar<int>("SELECT count(*)::int FROM questions WHERE content_version <> 1 OR NOT active"));
-        Assert.Equal("HOPE-5040", await Scalar<string>("SELECT p.passcode FROM programs p JOIN languages l ON l.id = p.language_id WHERE l.code = 'python'"));
-        Assert.StartsWith("The Boss Bug", await Scalar<string>("SELECT p.description FROM programs p JOIN languages l ON l.id = p.language_id WHERE l.code = 'python'"));
+        Assert.Equal("HOPE-5040", await Scalar<string>("SELECT p.passcode FROM programs p JOIN languages l ON l.id = p.language_id WHERE l.code = 'python' AND p.kind = 'final'"));
+        Assert.StartsWith("The Boss Bug", await Scalar<string>("SELECT p.description FROM programs p JOIN languages l ON l.id = p.language_id WHERE l.code = 'python' AND p.kind = 'final'"));
+        Assert.Equal(Shipped.Value.Languages.Sum(l => l.FixerPrograms.Count), await Scalar<int>("SELECT count(*)::int FROM programs WHERE kind = 'fixer'"));
         Assert.Equal(0, await Scalar<int>("SELECT count(*)::int FROM languages WHERE is_released"));   // the manifest releases nothing yet
     }
 
@@ -216,6 +217,37 @@ public sealed class ContentApiTests(ContentFixture fx) : IClassFixture<ContentFi
         var first = program.GetProperty("errors")[0];
         Assert.Equal(1, first.GetProperty("line").GetInt32());
         Assert.Equal("import math", first.GetProperty("fixChoices")[first.GetProperty("correctFixIndex").GetInt32()].GetString());
+    }
+
+    [FactIfDb]
+    public async Task The_code_fixer_programs_are_imported_and_given_to_the_game()
+    {
+        await fx.ResetAsync();
+        await Release("python");
+        var expected = Shipped.Value.Languages.Single(l => l.Language == "python").FixerPrograms;
+        Assert.NotEmpty(expected);
+        Assert.Equal(expected.Count, await Scalar<int>("SELECT count(*)::int FROM programs p JOIN languages l ON l.id = p.language_id WHERE l.code = 'python' AND p.kind = 'fixer'"));
+        Assert.Equal(0, await Scalar<int>("SELECT count(*)::int FROM programs WHERE kind = 'fixer' AND passcode IS NOT NULL"));
+
+        var body = await Get("/content/questions/python");
+        var fixers = body.GetProperty("fixerPrograms").EnumerateArray().ToList();
+        Assert.Equal(expected.Count, fixers.Count);
+        var first = fixers.Single(f => f.GetProperty("title").GetString() == expected[0].Title);
+        Assert.Equal(expected[0].Lines, first.GetProperty("lines").EnumerateArray().Select(x => x.GetString()!).ToList());
+        Assert.Equal("Beginner", first.GetProperty("difficulty").GetString());
+        var error = first.GetProperty("errors")[0];
+        Assert.Equal(expected[0].Errors[0].FixChoices[expected[0].Errors[0].CorrectFixIndex], error.GetProperty("fixChoices")[error.GetProperty("correctFixIndex").GetInt32()].GetString());
+        Assert.Equal("HOPE-5040", body.GetProperty("finalChallenge").GetProperty("passcode").GetString());   // the final program is not mixed up with them
+
+        // a program that is left out is switched off and the game is told its title
+        var package = QuestionFileReader.ReadFolder(Folder);
+        var file = package.Languages.Single(l => l.Language == "python");
+        var removed = file.FixerPrograms[^1].Title;
+        file.FixerPrograms.RemoveAt(file.FixerPrograms.Count - 1);
+        await new ContentImporter(fx.Data!).ImportAsync(package, new ContentManifest { ContentVersion = 2, Note = "A fixer program was removed" }, deactivateMissing: true);
+        var since1 = await Get("/content/questions/python?since=1");
+        Assert.Empty(since1.GetProperty("fixerPrograms").EnumerateArray());
+        Assert.Equal(removed, Assert.Single(since1.GetProperty("removedFixerPrograms").EnumerateArray().ToList()).GetString());
     }
 
     [FactIfDb]

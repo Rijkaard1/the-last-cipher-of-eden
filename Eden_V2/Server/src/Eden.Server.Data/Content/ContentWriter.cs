@@ -18,7 +18,13 @@ public static class ContentWriter
             w.WriteStartArray("questions");
             foreach (var q in file.Questions.OrderBy(x => x.Id)) WriteQuestion(w, q);
             w.WriteEndArray();
-            if (file.FinalChallenge is { } p) WriteProgram(w, p);
+            if (file.FinalChallenge is { } p) { w.WritePropertyName("finalChallenge"); WriteProgram(w, p, fixer: false); }
+            if (file.FixerPrograms.Count > 0)
+            {
+                w.WriteStartArray("fixerPrograms");
+                foreach (var f in file.FixerPrograms) WriteProgram(w, f, fixer: true);
+                w.WriteEndArray();
+            }
             w.WriteEndObject();
         }
         return System.Text.Encoding.UTF8.GetString(stream.ToArray()) + "\n";
@@ -50,11 +56,12 @@ public static class ContentWriter
         w.WriteEndObject();
     }
 
-    private static void WriteProgram(Utf8JsonWriter w, ProgramDef p)
+    private static void WriteProgram(Utf8JsonWriter w, ProgramDef p, bool fixer)
     {
-        w.WriteStartObject("finalChallenge");
+        w.WriteStartObject();
         w.WriteString("title", p.Title);
         w.WriteString("description", p.Description);
+        if (fixer) w.WriteString("difficulty", ContentCatalog.DifficultyNames.GetValueOrDefault(p.Difficulty, "Professional"));
         w.WriteStartArray("lines"); foreach (var l in p.Lines) w.WriteStringValue(l); w.WriteEndArray();
         w.WriteStartArray("errors");
         foreach (var e in p.Errors)
@@ -68,7 +75,7 @@ public static class ContentWriter
             w.WriteEndObject();
         }
         w.WriteEndArray();
-        w.WriteString("passcode", p.Passcode);
+        if (!fixer) w.WriteString("passcode", p.Passcode);
         w.WriteEndObject();
     }
 

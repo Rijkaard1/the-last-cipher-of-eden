@@ -33,6 +33,10 @@ Entries of Content/verify/<language>.json  ("checks": { "<question id>": { ... }
     {"mode": "order", "expected": "5"}          put the lines in the correct order and run them
     {"mode": "review", "by": "name"}            no program can check it; a person has read it
 
+Code Fixer programs ("fixerPrograms" in the question file; "fixers": { "<title>": {"expected": "...", "setup": "..."} } in the verify file):
+  the program with every right fix must print `expected`; the broken program, each wrong line left alone and each wrong fix must fail or print
+  something else (so every wrong line is really wrong and every wrong fix is really wrong).
+
 Exit code: 0 when there is no error, 1 when there is at least one error (with --strict also a warning), 2 when a tool is missing.
 """
 import argparse
@@ -670,6 +674,134 @@ def check_program(lang, q, entry, cache):
 # ---------------------------------------------------------------------------------------------------------------------
 # Files
 # ---------------------------------------------------------------------------------------------------------------------
+# ---------------------------------------------------------------------------------------------------------------------
+# Code Fixer programs (questions/<language>.json "fixerPrograms", expected output in verify/<language>.json "fixers")
+# ---------------------------------------------------------------------------------------------------------------------
+MAX_FIXER_LINES = 14
+
+
+def fixer_lines(p, wrong=None):
+    """The lines of the program with every wrong line fixed. wrong = (line, text) puts that text at the line instead of the right fix."""
+    lines = list(p["lines"])
+    for e in p["errors"]:
+        lines[e["line"] - 1] = e["fixChoices"][e["correctFixIndex"]]
+    if wrong:
+        lines[wrong[0] - 1] = wrong[1]
+    return lines
+
+
+def check_fixer_rules(lang, p):
+    """The rules of one Code Fixer program (no program is run)."""
+    issues = []
+    title = p.get("title", "?")
+
+    def err(rule, message, level="error"):
+        issues.append(Issue(level, lang, "fixer " + title, rule, message))
+
+    lines, errors = p.get("lines") or [], p.get("errors") or []
+    if not 3 <= len(lines) <= MAX_FIXER_LINES:
+        err("fixer-size", f"the program has {len(lines)} lines; it needs 3 to {MAX_FIXER_LINES}")
+    if not 1 <= len(errors) <= 3:
+        err("fixer-errors", f"the program has {len(errors)} wrong lines; it needs 1 to 3")
+    if p.get("difficulty") not in ("Beginner", "Amateur", "Professional", "Legend"):
+        err("fixer-difficulty", "the difficulty must be Beginner, Amateur, Professional or Legend")
+    if not (p.get("description") or "").strip():
+        err("fixer-text", "the description is empty")
+    if any(len(l) > 70 for l in lines):
+        err("fixer-width", "a line is longer than 70 characters and may not fit the screen", "warning")
+    seen = set()
+    for e in errors:
+        n = e.get("line", 0)
+        choices = e.get("fixChoices") or []
+        if not 1 <= n <= len(lines):
+            err("fixer-line", f"an error points to line {n}, which is not in the program")
+            continue
+        if n in seen:
+            err("fixer-line", f"line {n} has two errors")
+        seen.add(n)
+        if len(choices) != 4 or len(set(choices)) != 4:
+            err("fixer-choices", f"line {n} needs four different fix choices")
+        if not isinstance(e.get("correctFixIndex"), int) or not 0 <= e["correctFixIndex"] < len(choices):
+            err("fixer-choices", f"line {n}: correctFixIndex does not point to a fix")
+            continue
+        if lines[n - 1] in choices:
+            err("fixer-choices", f"line {n}: a fix choice is the wrong line itself")
+        if any("\n" in c for c in choices):
+            err("fixer-choices", f"line {n}: a fix must be one line")
+        if not (e.get("hint") or "").strip() or not (e.get("explanation") or "").strip():
+            err("fixer-text", f"line {n} needs a hint and an explanation")
+        for field in (e.get("explanation") or "", e.get("hint") or "", p.get("description") or ""):
+            m = CONTRACTION.search(field)
+            if m:
+                err("formal-english", f"line {n}: the text has a contraction ('{m.group(0)}')", "warning")
+                break
+        if any(BANNED_CHOICE.search(c) for c in choices):
+            err("fixer-choices", f"line {n}: a fix choice says 'all/none of the above'")
+    return issues
+
+
+def check_fixer(lang, p, entry, cache):
+    """Runs one Code Fixer program: the repaired program must print the expected output; the broken program, and every program with one
+    wrong line left or one wrong fix, must fail or print something else. Returns (status, issues)."""
+    issues = []
+    title = p["title"]
+
+    def fail(rule, message):
+        issues.append(Issue("error", lang, "fixer " + title, rule, message))
+
+    def run(lines):
+        c = "\n".join(lines)
+        if lang == "sql" and entry.get("setup"):
+            c = entry["setup"].rstrip() + "\n" + c
+        key = (lang, c)
+        if key not in cache:
+            cache[key] = execute(lang, sql_program(c) if lang == "sql" else c)
+        return cache[key]
+
+    expected = entry.get("expected")
+    if expected is None:
+        fail("fixer-program", "the verify file has no expected output for this program")
+        return "fail", issues
+    want = "" if NOTHING.match(expected.strip()) else norm(expected)
+
+    def differs(res):
+        return res.failed or norm(res.stdout) != want
+
+    good = run(fixer_lines(p))
+    if good.failed:
+        fail("fixer-program", f"the repaired program fails at {good.stage}: {good.short()}")
+        return "fail", issues
+    if norm(good.stdout) != want:
+        fail("fixer-program", f"the repaired program prints '{norm(good.stdout)[:60]}', not '{expected}'")
+        return "fail", issues
+    if not differs(run(p["lines"])):
+        fail("fixer-program", "the broken program already prints the expected output")
+    for e in p["errors"]:
+        n = e["line"]
+        if not differs(run(fixer_lines(p, (n, p["lines"][n - 1])))):
+            fail("fixer-program", f"line {n} is not really wrong: the program is right with that line as it is")
+        for i, c in enumerate(e["fixChoices"]):
+            if i != e["correctFixIndex"] and not differs(run(fixer_lines(p, (n, c)))):
+                fail("ambiguous", f"line {n}: the wrong fix '{c}' also gives the right output")
+    return ("fail" if issues else "pass"), issues
+
+
+def load_fixers(lang):
+    """(the Code Fixer programs of the question file, their entries in the verify file)"""
+    path = os.path.join(CONTENT, "questions", lang + ".json")
+    programs = []
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            programs = json.load(f).get("fixerPrograms", [])
+    vpath = os.path.join(CONTENT, "verify", lang + ".json")
+    entries = {}
+    if os.path.exists(vpath):
+        with open(vpath, encoding="utf-8") as f:
+            entries = json.load(f).get("fixers", {})
+    return programs, entries
+
+
+
 def load_questions(lang):
     path = os.path.join(CONTENT, "questions", lang + ".json")
     if not os.path.exists(path):
@@ -694,12 +826,19 @@ def load_blueprint():
         return json.load(f)
 
 
-def verify_language(lang, questions, entries, run_programs, jobs, blueprint):
+def verify_language(lang, questions, entries, run_programs, jobs, blueprint, fixers=(), fixer_entries=None):
     issues, stats = [], Counter()
+    fixer_entries = fixer_entries or {}
     for q in questions:
         issues += check_rules(lang, q, blueprint)
     issues += check_file_rules(lang, questions)
+    for p in fixers:
+        issues += check_fixer_rules(lang, p)
+    titles = [p["title"] for p in fixers]
+    for t in sorted({t for t in titles if titles.count(t) > 1}):
+        issues.append(Issue("error", lang, "fixer " + t, "fixer-title", "this title is used twice"))
     stats["questions"] = len(questions)
+    stats["fixers"] = len(fixers)
     if not run_programs:
         return issues, stats
     cache = {}
@@ -711,6 +850,15 @@ def verify_language(lang, questions, entries, run_programs, jobs, blueprint):
             continue
         todo.append((q, entry))
     with cf.ThreadPoolExecutor(max_workers=jobs) as pool:
+        fixer_futures = {pool.submit(check_fixer, lang, p, fixer_entries.get(p["title"], {}), cache): p for p in fixers}
+        for fut in cf.as_completed(fixer_futures):
+            p = fixer_futures[fut]
+            try:
+                status, found = fut.result()
+            except Exception as e:  # a fault of the checker must not hide the other results
+                status, found = "fail", [Issue("error", lang, "fixer " + p["title"], "checker", f"the checker failed: {e!r}")]
+            stats["fixers-" + status] += 1
+            issues += found
         futures = {pool.submit(check_program, lang, q, entry, cache): (q, entry) for q, entry in todo}
         for fut in cf.as_completed(futures):
             q, entry = futures[fut]
@@ -722,6 +870,9 @@ def verify_language(lang, questions, entries, run_programs, jobs, blueprint):
             if status == "pass" and (entry["mode"] in ("compile_fails", "runtime_fails") or (entry["mode"] in ("stdout", "sql") and "expected" in entry)):
                 stats["behaviour"] += 1   # the code behaves as the question says, but the answer choice itself is not compared with a result
             issues += found
+    for t in fixer_entries:
+        if t not in titles:
+            issues.append(Issue("warning", lang, "fixer " + t, "verify-entry", "the verify file has an entry for a Code Fixer program that does not exist"))
     unknown = [k for k in entries if not any(str(q["id"]) == k for q in questions)]
     for k in unknown:
         issues.append(Issue("warning", lang, int(k) if k.isdigit() else None, "verify-entry", "the verify file has an entry for a question that does not exist"))
@@ -731,13 +882,13 @@ def verify_language(lang, questions, entries, run_programs, jobs, blueprint):
 def write_report(path, results, cross, started_static):
     lines = ["# Question check report", "",
              "Made by `Content/tools/verify_questions.py`. Do not edit by hand." + (" Rules only: no program was run." if started_static else ""), "",
-             "| Language | Questions | Programs run and passed | Programs that failed | Marked review (a person reads them) | Errors | Warnings |",
-             "|---|---|---|---|---|---|---|"]
+             "| Language | Questions | Programs run and passed | Programs that failed | Marked review (a person reads them) | Code Fixer programs (run and passed) | Errors | Warnings |",
+             "|---|---|---|---|---|---|---|---|"]
     for lang, (issues, stats) in results.items():
         passed = stats["pass"] + stats["pass-auto"]
         failed = stats["fail"] + stats["fail-auto"]
         review = stats["review"] + stats["reviewed"]
-        lines.append(f"| {lang} | {stats['questions']} | {passed} | {failed} | {review} | {sum(i.level == 'error' for i in issues)} | {sum(i.level == 'warning' for i in issues)} |")
+        lines.append(f"| {lang} | {stats['questions']} | {passed} | {failed} | {review} | {stats['fixers-pass']} of {stats['fixers']} | {sum(i.level == 'error' for i in issues)} | {sum(i.level == 'warning' for i in issues)} |")
     lines.append("")
     lines.append("Programs that passed are of two kinds. For most of them the answer choice itself is compared with the result of the program. "
                  "For a question that asks why a program fails, or that gives an explicit expected output (for example 'how many times does this print Go?'), "
@@ -747,7 +898,7 @@ def write_report(path, results, cross, started_static):
     for lang, (issues, _) in results.items():
         errs = [i for i in issues if i.level == "error"]
         if errs:
-            lines += [f"## Errors in {lang}", ""] + [f"- #{i.qid} `{i.rule}`: {i.message}" for i in sorted(errs, key=lambda x: (x.qid or 0, x.rule))] + [""]
+            lines += [f"## Errors in {lang}", ""] + [f"- #{i.qid} `{i.rule}`: {i.message}" for i in sorted(errs, key=lambda x: (str(x.qid), x.rule))] + [""]
     warn_by_rule = defaultdict(list)
     for lang, (issues, _) in results.items():
         for i in issues:
@@ -788,16 +939,18 @@ def main(argv=None):
             print(f"{lang}: no question file", file=sys.stderr)
             continue
         files[lang] = questions
-        results[lang] = verify_language(lang, questions, load_entries(lang), not args.static, args.jobs, blueprint)
+        fixers, fixer_entries = load_fixers(lang)
+        results[lang] = verify_language(lang, questions, load_entries(lang), not args.static, args.jobs, blueprint, fixers, fixer_entries)
         issues, stats = results[lang]
         e = sum(i.level == "error" for i in issues)
         w = sum(i.level == "warning" for i in issues)
         print(f"{lang:11} {stats['questions']:4} questions  pass {stats['pass'] + stats['pass-auto']:3} (behaviour only {stats['behaviour']:3})  fail {stats['fail'] + stats['fail-auto']:3}  "
-              f"review {stats['review'] + stats['reviewed']:3}  errors {e:3}  warnings {w:3}")
+              f"review {stats['review'] + stats['reviewed']:3}  errors {e:3}  warnings {w:3}" +
+              (f"  fixers {stats['fixers-pass']}/{stats['fixers']}" if stats["fixers"] else ""))
     cross = check_cross_language(files) if len(files) > 1 else []
     if not args.quiet:
         for lang, (issues, _) in results.items():
-            for i in sorted(issues, key=lambda x: (x.level != "error", x.qid or 0)):
+            for i in sorted(issues, key=lambda x: (x.level != "error", str(x.qid))):
                 if i.level == "error":
                     print(i)
     if not args.no_report:

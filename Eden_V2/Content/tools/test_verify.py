@@ -263,5 +263,61 @@ class FilesTests(unittest.TestCase):
                 self.assertIn(entry["mode"], {"stdout", "sql", "compile_fails", "runtime_fails", "substitute", "template", "order", "review"})
 
 
+def fixer(**extra):
+    """A Code Fixer program: the lines are the BROKEN program; the right fix of line 2 is `total = a + b`."""
+    p = {"title": "T", "description": "This program should print 5.", "difficulty": "Beginner",
+         "lines": ["a, b = 2, 3", "total = a - b", "print(total)"],
+         "errors": [{"line": 2, "fixChoices": ["total = a * b", "total = a + b", "total = b - a", "total = a / b"], "correctFixIndex": 1,
+                     "explanation": "The numbers must be added.", "hint": "Which operator adds?"}]}
+    p.update(extra)
+    return p
+
+
+class FixerTests(unittest.TestCase):
+    def fixer_rules(self, p):
+        return {(i.level, i.rule) for i in vq.check_fixer_rules("python", p)}
+
+    def fixer_run(self, p, expected="5"):
+        status, issues = vq.check_fixer("python", p, {"expected": expected}, {})
+        return status, [i.rule for i in issues]
+
+    def test_a_good_program_passes(self):
+        self.assertEqual(self.fixer_rules(fixer()), set())
+        self.assertEqual(self.fixer_run(fixer()), ("pass", []))
+
+    def test_the_repaired_program_must_print_the_expected_output(self):
+        self.assertEqual(self.fixer_run(fixer(), "6")[0], "fail")
+
+    def test_a_wrong_fix_that_also_works_is_ambiguous(self):
+        p = fixer()
+        p["errors"][0]["fixChoices"][0] = "total = b + a"
+        self.assertEqual(self.fixer_run(p), ("fail", ["ambiguous"]))
+
+    def test_a_line_that_is_not_really_wrong_is_found(self):
+        p = fixer(lines=["a, b = 2, 3", "total = a + b", "print(total)"])
+        self.assertIn("fixer-program", self.fixer_run(p)[1])
+
+    def test_the_rules(self):
+        self.assertIn(("error", "fixer-errors"), self.fixer_rules(fixer(errors=[])))
+        p = fixer()
+        p["errors"][0]["fixChoices"][0] = "total = a - b"      # the broken line itself is a choice
+        self.assertIn(("error", "fixer-choices"), self.fixer_rules(p))
+        p = fixer()
+        p["errors"][0]["fixChoices"][0] = "total = a + b"      # two choices that are the same
+        self.assertIn(("error", "fixer-choices"), self.fixer_rules(p))
+        self.assertIn(("error", "fixer-size"), self.fixer_rules(fixer(lines=["a = 1"] * 15)))
+        self.assertIn(("error", "fixer-difficulty"), self.fixer_rules(fixer(difficulty="Easy")))
+        p = fixer()
+        p["errors"][0]["hint"] = ""
+        self.assertIn(("error", "fixer-text"), self.fixer_rules(p))
+
+    def test_the_fixer_programs_of_the_files_pass_the_rules_and_have_an_expected_output(self):
+        for lang in vq.LANGUAGES:
+            programs, entries = vq.load_fixers(lang)
+            for p in programs:
+                self.assertEqual([i for i in vq.check_fixer_rules(lang, p) if i.level == "error"], [], f"{lang} {p['title']}")
+                self.assertIn(p["title"], entries, f"{lang} {p['title']}")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

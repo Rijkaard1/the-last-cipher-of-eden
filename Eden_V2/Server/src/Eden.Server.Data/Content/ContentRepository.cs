@@ -9,9 +9,11 @@ public sealed record QuestionOut(int Id, int Region, string Topic, string Diffic
     string[]? Choices, int? CorrectIndex, string[]? Lines, int[]? CorrectOrder, string Hint, string Explanation, string[] Tags);
 
 public sealed record ProgramErrorOut(int Line, string[] FixChoices, int CorrectFixIndex, string Explanation, string Hint);
-public sealed record ProgramOut(string Title, string Description, string[] Lines, ProgramErrorOut[] Errors, string Passcode);
+/// <summary>A program as the game reads it. A final program has a passcode and no difficulty; a Code Fixer program has a difficulty and no passcode.</summary>
+public sealed record ProgramOut(string Title, string Description, string[] Lines, ProgramErrorOut[] Errors, string? Passcode, string? Difficulty = null);
 
-public sealed record ContentSlice(string Language, int ContentVersion, int Since, List<QuestionOut> Questions, List<int> Removed, ProgramOut? FinalChallenge);
+public sealed record ContentSlice(string Language, int ContentVersion, int Since, List<QuestionOut> Questions, List<int> Removed, ProgramOut? FinalChallenge,
+    List<ProgramOut> FixerPrograms, List<string> RemovedFixerPrograms);
 
 public sealed record LanguageInfo(string Code, bool IsReleased);
 
@@ -43,7 +45,9 @@ public sealed class ContentRepository(NpgsqlDataSource dataSource)
         public string Description { get; set; } = "";
         public string LinesJson { get; set; } = "[]";
         public string ErrorsJson { get; set; } = "[]";
-        public string Passcode { get; set; } = "";
+        public string? Passcode { get; set; }
+        public int Difficulty { get; set; }
+        public bool Active { get; set; }
     }
 
     public async Task<LanguageInfo?> FindLanguageAsync(string code)
@@ -83,7 +87,16 @@ public sealed class ContentRepository(NpgsqlDataSource dataSource)
             ORDER BY p.id LIMIT 1
             """, new { language, since });
 
-        return new ContentSlice(language, version, since, questions, removed, program is null ? null : ToOut(program));
+        var fixerRows = (await conn.QueryAsync<ProgramRow>("""
+            SELECT p.title, p.description, p.program_lines::text AS lines_json, p.errors::text AS errors_json, p.passcode, p.difficulty, p.active
+            FROM programs p JOIN languages l ON l.id = p.language_id
+            WHERE l.code = @language AND p.kind = 'fixer' AND p.content_version > @since
+            ORDER BY p.id
+            """, new { language, since })).ToList();
+        var fixers = fixerRows.Where(r => r.Active).Select(r => ToOut(r, ContentCatalog.DifficultyNames.GetValueOrDefault(r.Difficulty, r.Difficulty.ToString()))).ToList();
+        var removedFixers = fixerRows.Where(r => !r.Active).Select(r => r.Title).ToList();
+
+        return new ContentSlice(language, version, since, questions, removed, program is null ? null : ToOut(program), fixers, removedFixers);
     }
 
     private static QuestionOut ToOut(QuestionRow r)
@@ -96,13 +109,13 @@ public sealed class ContentRepository(NpgsqlDataSource dataSource)
             : new QuestionOut(r.SourceId, r.Region, r.Topic, difficulty, type, r.Body, r.Code ?? "", strings, int.Parse(r.CorrectJson), null, null, r.Hint ?? "", r.Explanation, r.Tags);
     }
 
-    private static ProgramOut ToOut(ProgramRow r)
+    private static ProgramOut ToOut(ProgramRow r, string? difficulty = null)
     {
         using var doc = JsonDocument.Parse(r.ErrorsJson);
         var errors = doc.RootElement.EnumerateArray().Select(e => new ProgramErrorOut(
             e.GetProperty("line").GetInt32(), e.GetProperty("fixes").EnumerateArray().Select(x => x.GetString()!).ToArray(),
             e.GetProperty("correct_fix").GetInt32(), e.TryGetProperty("explanation", out var ex) ? ex.GetString() ?? "" : "",
             e.TryGetProperty("clue", out var cl) ? cl.GetString() ?? "" : "")).ToArray();
-        return new ProgramOut(r.Title, r.Description, JsonSerializer.Deserialize<string[]>(r.LinesJson)!, errors, r.Passcode);
+        return new ProgramOut(r.Title, r.Description, JsonSerializer.Deserialize<string[]>(r.LinesJson)!, errors, r.Passcode, difficulty);
     }
 }

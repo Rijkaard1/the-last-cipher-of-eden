@@ -14,7 +14,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(CONTENT, "plan"))
 sys.path.insert(0, os.path.join(CONTENT, "tools"))
 import authoring  # noqa: E402
-from authoring import ITEMS, DIFFICULTY_NAME, type_name  # noqa: E402
+from authoring import ITEMS, FIXERS, DIFFICULTY_NAME, type_name  # noqa: E402
 import assign_old  # noqa: E402
 from resort_questions import read, write, ORDER_DEPENDENT  # noqa: E402
 
@@ -29,6 +29,31 @@ def load_items(language):
 
 def new_id(slot):
     return 100 + int(slot[1]) * 100 + int(slot[3:])
+
+
+def build_fixers(language):
+    """The Code Fixer programs of authoring/<language>/fixers.py: the question file gets the broken program and the four fixes of each
+    wrong line (the right fix at a place that keeps A to D equally used); the verify file gets what the correct program prints."""
+    programs, checks = [], {}
+    counts = [0, 0, 0, 0]
+    for k, f in enumerate(FIXERS):
+        lines = list(f["correct"])
+        errors = []
+        for e in sorted(f["errors"], key=lambda e: e["line"]):
+            right = f["correct"][e["line"] - 1]
+            lines[e["line"] - 1] = e["broken"]
+            choices = [right] + e["wrong"]
+            least = min(counts)
+            target = random.Random(f"{language}:{f['title']}:{e['line']}").choice([i for i in range(4) if counts[i] == least])
+            choices[0], choices[target] = choices[target], choices[0]
+            counts[target] += 1
+            errors.append({"line": e["line"], "fixChoices": choices, "correctFixIndex": target, "explanation": e["why"], "hint": e["hint"]})
+        many = len(errors) > 1
+        about = f["about"].strip()
+        programs.append({"title": f["title"], "description": f"{about} Find the wrong line{'s' if many else ''} and choose the right fix{'es' if many else ''}.",
+                         "difficulty": DIFFICULTY_NAME[f["d"]], "lines": lines, "errors": errors})
+        checks[f["title"]] = {"expected": f["out"], **({"setup": f["setup"]} if f["setup"] else {})}
+    return programs, checks
 
 
 def main(language):
@@ -110,6 +135,11 @@ def main(language):
         new_questions.append(q)
 
     data["questions"] = sorted(old + new_questions, key=lambda q: q["id"])
+    fixer_programs, fixer_checks = build_fixers(language)
+    if fixer_programs:
+        data["fixerPrograms"] = fixer_programs
+    else:
+        data.pop("fixerPrograms", None)
     write(path, data)
     vpath = os.path.join(CONTENT, "verify", language + ".json")
     previous = json.load(open(vpath, encoding="utf-8"))["checks"] if os.path.exists(vpath) else {}
@@ -117,8 +147,13 @@ def main(language):
     previous.update(verify)
     os.makedirs(os.path.dirname(vpath), exist_ok=True)
     with open(vpath, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"language": language, "checks": dict(sorted(previous.items(), key=lambda kv: int(kv[0])))}, f, indent=2, ensure_ascii=False)
+        out = {"language": language, "checks": dict(sorted(previous.items(), key=lambda kv: int(kv[0])))}
+        if fixer_checks:
+            out["fixers"] = fixer_checks
+        json.dump(out, f, indent=2, ensure_ascii=False)
         f.write("\n")
+    if fixer_programs:
+        print(f"{language}: {len(fixer_programs)} Code Fixer programs written")
     print(f"{language}: {len(old)} old questions placed in {len(plan['taken'])} slots ({len(plan['extra'])} extra), {len(new_questions)} new questions written, "
           f"{len(missing)} slots still to write")
     if missing:

@@ -18,6 +18,7 @@ FILE_TYPE = {"quick": "QuickQuestion", "multiple_choice": "MultipleChoice", "fil
              "correct_data_structure": "CorrectDataStructure", "order_lines": "OrderLines"}
 DIFFICULTY_NAME = {1: "Beginner", 2: "Amateur", 3: "Professional", 4: "Legend"}
 ITEMS = {}
+FIXERS = []
 
 
 def _add(item):
@@ -44,6 +45,24 @@ def OL(slot, text, lines, hint, why, out=None, verify=None, d=None):
     out is the output of the program when the lines are in the correct order; for steps that are not a program give
     verify={"mode": "review", "by": "name"}."""
     _add({"slot": slot, "kind": "order", "text": text, "lines": list(lines), "hint": hint, "why": why, "out": out, "verify": verify, "d": d})
+
+
+def FX(title, about, d, correct, errors, out, setup=None):
+    """A Code Fixer program (a short program with one to three wrong lines; the player finds each wrong line and chooses its fix).
+    title     the name of the program (unique in the language)
+    about     one sentence that says what the program should do, in formal English
+    d         the difficulty, 1 to 4
+    correct   the lines of the CORRECT program (at most 14)
+    errors    one E(...) for each wrong line, 1 to 3
+    out       what the correct program prints (the checker runs it)
+    setup     SQL that is run first (SQL only)"""
+    FIXERS.append({"title": title, "about": about, "d": d, "correct": list(correct), "errors": list(errors), "out": out, "setup": setup})
+
+
+def E(line, broken, wrong, why, hint):
+    """One wrong line of a Code Fixer program. line is the number of the line (1 = first), broken is the wrong line as the player
+    sees it, wrong are the three wrong fixes (the right fix is the line of the correct program)."""
+    return {"line": line, "broken": broken, "wrong": list(wrong), "why": why, "hint": hint}
 
 
 def type_name(slot_type):

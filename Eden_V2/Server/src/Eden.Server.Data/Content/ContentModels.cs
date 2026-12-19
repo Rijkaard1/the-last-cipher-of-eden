@@ -32,6 +32,8 @@ public sealed class ProgramDef
     public List<string> Lines { get; set; } = [];
     public List<ProgramError> Errors { get; set; } = [];
     public string Passcode { get; set; } = "";
+    /// <summary>1 (Beginner) to 4 (Legend). Code Fixer programs only; the final program is always 3.</summary>
+    public int Difficulty { get; set; } = 3;
 }
 
 public sealed class LanguageContent
@@ -40,6 +42,8 @@ public sealed class LanguageContent
     public string FileName { get; set; } = "";
     public List<QuestionDef> Questions { get; set; } = [];
     public ProgramDef? FinalChallenge { get; set; }
+    /// <summary>The Code Fixer programs ("fixerPrograms"): shorter programs with one to three wrong lines and no passcode.</summary>
+    public List<ProgramDef> FixerPrograms { get; set; } = [];
 }
 
 public sealed record ContentIssue(bool IsError, string Where, string Message)

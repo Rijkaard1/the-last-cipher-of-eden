@@ -341,6 +341,9 @@ namespace Eden.Client
         public List<QuestionFile> Questions { get; set; } = new List<QuestionFile>();
         public List<int> Removed { get; set; } = new List<int>();
         public JsonElement FinalChallenge { get; set; }
+        /// <summary>The Code Fixer programs that are newer than the version the game sent (an array), and the titles of those that were switched off.</summary>
+        public JsonElement FixerPrograms { get; set; }
+        public List<string> RemovedFixerPrograms { get; set; } = new List<string>();
     }
 
     // ---- sync
