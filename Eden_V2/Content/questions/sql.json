@@ -4821,5 +4821,540 @@
       }
     ],
     "passcode": "HOPE-512"
-  }
+  },
+  "fixerPrograms": [
+    {
+      "title": "The Unquoted Team",
+      "description": "The table players has the columns id, name, score and team, and the rows 1 Mia 90 Red, 2 Leo 75 Blue, 3 Ana 90 Red and 4 Tom (no score) Blue. This query should show the name and the score of the players of the Red team. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "SELECT name, score",
+        "FROM players",
+        "WHERE team = Red;"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "WHERE team = 'red';",
+            "WHERE team = 'Red';",
+            "WHERE team = 'Blue';",
+            "WHERE team IS Red;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "A text value must be written in single quotation marks. Without them, the database reads Red as the name of a column, which does not exist.",
+          "hint": "Is Red a column or a text value? Look at how text values are written in SQL."
+        }
+      ]
+    },
+    {
+      "title": "The Missing BY",
+      "description": "The table players has the columns id, name, score and team, and the rows 1 Mia 90 Red, 2 Leo 75 Blue, 3 Ana 90 Red and 4 Tom (no score) Blue. This query should show the names of all players, from the highest score to the lowest, and in the order of the names when two scores are equal. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "SELECT name",
+        "FROM players",
+        "ORDER score DESC, name;"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "SORT BY score DESC, name;",
+            "ORDER BY score DESC name;",
+            "ORDER BY score, name DESC;",
+            "ORDER BY score DESC, name;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The clause that sorts the rows is written ORDER BY. The word BY is part of the keyword.",
+          "hint": "Compare the first words of the last line with the keyword that sorts a result."
+        }
+      ]
+    },
+    {
+      "title": "The Wrong Comparison",
+      "description": "The table players has the columns id, name, score and team, and the rows 1 Mia 90 Red, 2 Leo 75 Blue, 3 Ana 90 Red and 4 Tom (no score) Blue. This query should show the names of the players with a score above 80, in the order of the names. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "SELECT name",
+        "FROM players",
+        "WHERE score < 80",
+        "ORDER BY name;"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "WHERE score <> 80",
+            "WHERE score > 90",
+            "WHERE score > 80",
+            "WHERE score = 80"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The operator < keeps the scores below 80, which is the opposite of what is needed. The operator > keeps the scores above 80.",
+          "hint": "The query shows the wrong player. Which way must the comparison sign point to keep the high scores?"
+        }
+      ]
+    },
+    {
+      "title": "The NULL Test",
+      "description": "The table players has the columns id, name, score and team, and the rows 1 Mia 90 Red, 2 Leo 75 Blue, 3 Ana 90 Red and 4 Tom (no score) Blue. This query should show the name of the player who has no score. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "SELECT name",
+        "FROM players",
+        "WHERE score = NULL;"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "WHERE score IS NULL;",
+            "WHERE score == NULL;",
+            "WHERE score = 'NULL';",
+            "WHERE score IS NOT NULL;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "A missing value is not equal to anything, not even to NULL. The test for a missing value is written IS NULL.",
+          "hint": "The query shows no row at all. Which keyword tests whether a value is missing?"
+        }
+      ]
+    },
+    {
+      "title": "The Wrong Function",
+      "description": "The table players has the columns id, name, score and team, and the rows 1 Mia 90 Red, 2 Leo 75 Blue, 3 Ana 90 Red and 4 Tom (no score) Blue. This query should show how many players the Blue team has. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "SELECT SUM(*)",
+        "FROM players",
+        "WHERE team = 'Blue';"
+      ],
+      "errors": [
+        {
+          "line": 1,
+          "fixChoices": [
+            "SELECT COUNT(DISTINCT score)",
+            "SELECT COUNT(score)",
+            "SELECT SUM(score)",
+            "SELECT COUNT(*)"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The function SUM adds the values of a column, and it cannot be used with a star. The function COUNT(*) counts the rows, including the rows with missing values.",
+          "hint": "Which function counts rows, and which function adds values?"
+        }
+      ]
+    },
+    {
+      "title": "The Team Average",
+      "description": "The table players has the columns id, name, score and team, and the rows 1 Mia 90 Red, 2 Leo 75 Blue, 3 Ana 90 Red and 4 Tom (no score) Blue. This query should show each team with the average score of its players, in the order of the team names. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "SELECT team, SUM(score)",
+        "FROM players",
+        "GROUP team",
+        "ORDER BY team;"
+      ],
+      "errors": [
+        {
+          "line": 1,
+          "fixChoices": [
+            "SELECT team, MAX(score)",
+            "SELECT team, COUNT(score)",
+            "SELECT team, AVG(score)",
+            "SELECT team, AVG(name)"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The function SUM adds the scores of a team, and the result is not an average. The function AVG gives the average.",
+          "hint": "The numbers are too large. Which function calculates the average of a group?"
+        },
+        {
+          "line": 3,
+          "fixChoices": [
+            "GROUP BY name",
+            "GROUP BY team",
+            "GROUP BY score",
+            "GROUP BY team, name"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The clause that forms groups is written GROUP BY, and it needs the column that makes the groups, here team.",
+          "hint": "Compare the keyword with ORDER BY on the last line. What is missing?"
+        }
+      ]
+    },
+    {
+      "title": "The Filtered Groups",
+      "description": "The table players has the columns id, name, score and team, and the rows 1 Mia 90 Red, 2 Leo 75 Blue, 3 Ana 90 Red and 4 Tom (no score) Blue. This query should show each team whose average score is above 80, with its number of players. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "SELECT team, COUNT(*)",
+        "FROM players",
+        "GROUP BY name",
+        "WHERE AVG(score) > 80;"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "GROUP BY team",
+            "GROUP BY id",
+            "GROUP BY team, name",
+            "GROUP BY name, score"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The groups must be the teams. Grouping by name makes one group for each player, so every count is 1.",
+          "hint": "Each team should be one group. Which column holds the team?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "HAVING COUNT(*) > 80;",
+            "HAVING AVG(score) < 80;",
+            "HAVING AVG(score) > 80;",
+            "HAVING AVG(score) > 90;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The clause WHERE works on single rows before the groups are formed, so it cannot use an aggregate function. The clause HAVING filters the groups.",
+          "hint": "Which keyword filters groups, not single rows?"
+        }
+      ]
+    },
+    {
+      "title": "The Join Condition",
+      "description": "The table players has the columns id, name, score and team, and the rows 1 Mia 90 Red, 2 Leo 75 Blue, 3 Ana 90 Red and 4 Tom (no score) Blue. The table teams has the columns name and base, and the rows Red with the base Mars and Blue with the base Moon. This query should show the name of each player with a score of at least 90, together with the base of the team. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "SELECT players.name, teams.base",
+        "FROM players",
+        "JOIN teams ON players.team = teams.base",
+        "WHERE players.score > 90;"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "JOIN teams ON players.name = teams.name",
+            "JOIN teams ON players.team = teams.name",
+            "JOIN teams ON players.team <> teams.name",
+            "JOIN teams ON players.id = teams.base"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The join must pair a player with the team that has the same name. The column base holds a place, not the name of a team, so no row matches.",
+          "hint": "Which column of teams holds the same kind of value as the column team of players?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "WHERE teams.base = 'Moon';",
+            "WHERE players.score >= 100;",
+            "WHERE players.score <= 90;",
+            "WHERE players.score >= 90;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The score 90 is not above 90, so the condition removes Mia and Ana. The condition must include the score 90, which is written >= 90.",
+          "hint": "The query shows no row. Does the comparison include the number 90 itself?"
+        }
+      ]
+    },
+    {
+      "title": "The Update Statement",
+      "description": "The table players has the columns id, name, score and team, and the rows 1 Mia 90 Red, 2 Leo 75 Blue, 3 Ana 90 Red and 4 Tom (no score) Blue. This script should add the player 5, Zed, with a score of 60 in the team Green, raise the scores of the Green team by 10 and show Zed. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "INSERT players VALUES (5, 'Zed', 60, 'Green');",
+        "UPDATE players score = score + 10 WHERE team = 'Green';",
+        "SELECT name, score FROM players WHERE id = 5;"
+      ],
+      "errors": [
+        {
+          "line": 1,
+          "fixChoices": [
+            "INSERT INTO players VALUES (5, 'Zed', 60, 'Green');",
+            "INSERT INTO players (5, 'Zed', 60, 'Green');",
+            "INSERT INTO players VALUES (5, 'Zed', 60);",
+            "INSERT INTO players VALUES (5, 'Zed', 'Green', 60);"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "A new row is added with INSERT INTO, followed by the table and the keyword VALUES. The word INTO is missing.",
+          "hint": "Which word follows INSERT and comes before the name of the table?"
+        },
+        {
+          "line": 2,
+          "fixChoices": [
+            "UPDATE players SET score = score + 10 WHERE team = Green;",
+            "UPDATE players SET score = 10 WHERE team = 'Green';",
+            "UPDATE players SET score = score + 10 WHERE team = 'Green';",
+            "UPDATE players SET score + 10 WHERE team = 'Green';"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "An UPDATE statement lists the new values after the keyword SET. Without SET, the database cannot read the statement.",
+          "hint": "Which keyword introduces the new values of an UPDATE statement?"
+        }
+      ]
+    },
+    {
+      "title": "The Delete Condition",
+      "description": "The table players has the columns id, name, score and team, and the rows 1 Mia 90 Red, 2 Leo 75 Blue, 3 Ana 90 Red and 4 Tom (no score) Blue. This script should add the player 5, Zed, with a score of 60, delete the players with a score below 80 and show the names of the remaining players in the order of the numbers. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "INSERT INTO players VALUES (5, 'Zed', 60, 'Green');",
+        "DELETE FROM players;",
+        "SELECT name FROM players ORDER BY id DESC;"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "DELETE FROM players WHERE score < 80;",
+            "DELETE FROM players WHERE score > 80;",
+            "DELETE FROM players WHERE score = NULL;",
+            "DELETE players WHERE score < 80;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "A DELETE statement without WHERE removes every row of the table. The condition WHERE score < 80 limits the deletion to the low scores.",
+          "hint": "The table is empty at the end. Which clause limits the rows that a DELETE statement removes?"
+        },
+        {
+          "line": 3,
+          "fixChoices": [
+            "SELECT name FROM players ORDER BY team, id DESC;",
+            "SELECT name FROM players ORDER BY name;",
+            "SELECT name FROM players ORDER BY score;",
+            "SELECT name FROM players ORDER BY id;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The keyword DESC reverses the order, so the last player is shown first. The names must be shown in the order of the numbers, which is the normal ascending order.",
+          "hint": "The names appear in the wrong order. Which keyword reverses the order, and is it wanted here?"
+        }
+      ]
+    },
+    {
+      "title": "The Subquery",
+      "description": "The table players has the columns id, name, score and team, and the rows 1 Mia 90 Red, 2 Leo 75 Blue, 3 Ana 90 Red and 4 Tom (no score) Blue. This query should show the names of the players with a score above the average score, in the order of the names. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "SELECT name",
+        "FROM players",
+        "WHERE score > SELECT AVG(score) FROM players",
+        "ORDER BY name DESC;"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "WHERE score > (SELECT MAX(score) FROM players)",
+            "WHERE score > (SELECT AVG(score) FROM players)",
+            "WHERE score > (SELECT COUNT(score) FROM players)",
+            "WHERE score IN (SELECT AVG(score) FROM players)"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "A subquery must be written in round brackets. Without them, the database cannot see where the inner query begins and ends.",
+          "hint": "Look at the second SELECT. What must surround a query that is used inside another query?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "ORDER BY name DESC, id;",
+            "ORDER BY score;",
+            "ORDER BY id;",
+            "ORDER BY name;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The keyword DESC puts the names in the reverse order, so Mia comes before Ana. The names must be in the normal ascending order.",
+          "hint": "The two names are in the wrong order. Which word changes the direction of the sort?"
+        }
+      ]
+    },
+    {
+      "title": "The Left Join",
+      "description": "The table players has the columns id, name, score and team, and the rows 1 Mia 90 Red, 2 Leo 75 Blue, 3 Ana 90 Red and 4 Tom (no score) Blue. The table teams has the columns name and base, and the rows Red with the base Mars and Blue with the base Moon. The player 5, Zed, belongs to the team Green, which is not in the table teams. This query should show the players 4 and 5 with the base of their team, and NULL when the team has no base. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "SELECT players.name, teams.base",
+        "FROM players",
+        "JOIN teams ON players.team = teams.name",
+        "WHERE teams.base IS NOT NULL",
+        "ORDER BY players.id;"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "LEFT JOIN teams ON players.team = teams.name",
+            "LEFT JOIN teams ON players.team = teams.base",
+            "CROSS JOIN teams ON players.team = teams.name",
+            "LEFT JOIN teams ON players.name = teams.name"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "A normal JOIN keeps only the players that have a matching team, so Zed disappears. A LEFT JOIN keeps every player and shows NULL when no team matches.",
+          "hint": "Zed is missing from the result. Which kind of join keeps the rows of the left table that have no match?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "WHERE players.id > 4",
+            "WHERE players.id >= 4",
+            "WHERE players.id >= 5",
+            "WHERE teams.base IS NULL"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The condition removes every row in which the base is NULL, which cancels the effect of the LEFT JOIN. The players 4 and 5 are chosen by their number.",
+          "hint": "Which rows does the condition remove? Is that what the LEFT JOIN was meant to keep?"
+        }
+      ]
+    },
+    {
+      "title": "The Transaction",
+      "description": "The table players has the columns id, name, score and team, and the rows 1 Mia 90 Red, 2 Leo 75 Blue, 3 Ana 90 Red and 4 Tom (no score) Blue. This script should move 10 points from Mia to Leo in one transaction, save the change and show the two players in the order of the numbers. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "BEGIN;",
+        "UPDATE players SET score = 10 WHERE id = 1;",
+        "UPDATE players SET score = score + 10 WHERE id = 3;",
+        "ROLLBACK;",
+        "SELECT name, score FROM players WHERE id <= 2 ORDER BY id;"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "UPDATE players SET score = score - 1 WHERE id = 1;",
+            "UPDATE players SET score = score + 10 WHERE id = 1;",
+            "UPDATE players SET score = score - 10 WHERE id = 1;",
+            "UPDATE players SET score - 10 WHERE id = 1;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The new score of Mia must be calculated from the old one: the old score minus 10. Assigning the number 10 replaces the score instead of lowering it.",
+          "hint": "Mia has the score 10 instead of 80. Which expression gives the old score minus 10?"
+        },
+        {
+          "line": 3,
+          "fixChoices": [
+            "UPDATE players SET score = score + 10 WHERE id = 1;",
+            "UPDATE players SET score = score + 10 WHERE id = 2;",
+            "UPDATE players SET score = score + 10 WHERE id = 4;",
+            "UPDATE players SET score = score + 10 WHERE id = 22;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The points must go to Leo, whose number is 2. The number 3 is Ana, so Leo keeps his old score and Ana receives the points.",
+          "hint": "Which player receives the points? Check the table for his number."
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "FINISH;",
+            "CLOSE;",
+            "SAVE;",
+            "COMMIT;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The statement ROLLBACK undoes all the changes of the transaction. The statement COMMIT saves them.",
+          "hint": "The scores are back to their old values. Which statement saves the changes of a transaction?"
+        }
+      ]
+    },
+    {
+      "title": "The Constraint",
+      "description": "This script should create a table of items with rules for the columns, add two items and show the sum of their prices. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "CREATE TABLE items (",
+        "  id INTEGER PRIMARY KEY,",
+        "  name TEXT NOT NULL,",
+        "  price INTEGER CHECK price >= 0",
+        ");",
+        "INSERT INTO items VALUES (1, NULL, 5);",
+        "INSERT INTO items VALUES (1, 'Map', 8);",
+        "SELECT SUM(price) FROM items;"
+      ],
+      "errors": [
+        {
+          "line": 4,
+          "fixChoices": [
+            "  price INTEGER CHECK (price >= 0)",
+            "  price INTEGER CHECK (price > 100)",
+            "  price INTEGER CHECK (price <= 0)",
+            "  price INTEGER CHECK (price = 0)"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The condition of a CHECK rule must be written in round brackets. Without them, the database cannot read the column definition.",
+          "hint": "What must surround the condition of a CHECK rule?"
+        },
+        {
+          "line": 6,
+          "fixChoices": [
+            "INSERT INTO items VALUES (1, 'Key');",
+            "INSERT INTO items VALUES (1, 'Key', -5);",
+            "INSERT INTO items VALUES (1, 'Key', 5);",
+            "INSERT INTO items VALUES (1, 'Key', 50);"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The column name has the rule NOT NULL, so a row without a name is refused. The row must give the name Key.",
+          "hint": "Which column has a rule that forbids a missing value? Is that value given?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "INSERT INTO items VALUES ('Map', 8);",
+            "INSERT INTO items VALUES (2, 'Map', 80);",
+            "INSERT INTO items VALUES (2, 'Map', 8);",
+            "INSERT INTO items VALUES (2, 'Map', -8);"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The number 1 is already used by the first item, and a PRIMARY KEY must be unique. The second item needs the number 2.",
+          "hint": "Each item needs its own number. Which number is already used?"
+        }
+      ]
+    },
+    {
+      "title": "The Report Query",
+      "description": "The table players has the columns id, name, score and team, and the rows 1 Mia 90 Red, 2 Leo 75 Blue, 3 Ana 90 Red and 4 Tom (no score) Blue. This query should show each team that has players with a score, with the number of those players and the best score, from the best score to the lowest. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "SELECT team, COUNT(*) AS members, MAX(score) AS best",
+        "FROM players",
+        "WHERE score = NOT NULL",
+        "GROUP BY team",
+        "HAVING COUNT(*) >= 2",
+        "ORDER BY best;"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "WHERE score IS NOT 90",
+            "WHERE score IS NULL",
+            "WHERE score <> NULL",
+            "WHERE score IS NOT NULL"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "No comparison with the equals sign is true for a missing value. The test that keeps the players with a score is written IS NOT NULL.",
+          "hint": "The query shows no row. Which keyword tests whether a value is present?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "HAVING COUNT(*) >= 1",
+            "HAVING COUNT(*) > 1",
+            "HAVING MAX(score) > 80",
+            "HAVING COUNT(*) >= 3"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "A team with one player with a score must also be shown. The condition must keep every team that has at least one player.",
+          "hint": "The Blue team is missing. How many players does a team need to be kept?"
+        },
+        {
+          "line": 6,
+          "fixChoices": [
+            "ORDER BY team;",
+            "ORDER BY best DESC;",
+            "ORDER BY best ASC;",
+            "ORDER BY 3;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "Without the keyword DESC, the rows are sorted from the lowest value to the highest, so the Blue team comes first. The best score must come first.",
+          "hint": "The teams are in the wrong order. Which keyword puts the largest value first?"
+        }
+      ]
+    }
+  ]
 }

@@ -743,5 +743,66 @@
     "740": {
       "mode": "compile_fails"
     }
+  },
+  "fixers": {
+    "The Unquoted Team": {
+      "expected": "Mia 90\nAna 90",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "The Missing BY": {
+      "expected": "Ana\nMia\nLeo\nTom",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "The Wrong Comparison": {
+      "expected": "Ana\nMia",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "The NULL Test": {
+      "expected": "Tom",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "The Wrong Function": {
+      "expected": "2",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "The Team Average": {
+      "expected": "Blue 75.0\nRed 90.0",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "The Filtered Groups": {
+      "expected": "Red 2",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "The Join Condition": {
+      "expected": "Mia Mars\nAna Mars",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue'); CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "The Update Statement": {
+      "expected": "Zed 70",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "The Delete Condition": {
+      "expected": "Mia\nAna\nTom",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "The Subquery": {
+      "expected": "Ana\nMia",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "The Left Join": {
+      "expected": "Tom Moon\nZed NULL",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue'); CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon'); INSERT INTO players VALUES (5, 'Zed', 60, 'Green');"
+    },
+    "The Transaction": {
+      "expected": "Mia 80\nLeo 85",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "The Constraint": {
+      "expected": "13"
+    },
+    "The Report Query": {
+      "expected": "Red 2 90\nBlue 1 75",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    }
   }
 }
