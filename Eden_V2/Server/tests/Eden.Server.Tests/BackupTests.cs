@@ -80,7 +80,7 @@ public sealed class BackupTests(RunFixture fx) : IClassFixture<RunFixture>
         using var file = new MemoryStream();
         var manifest = await DatabaseBackup.BackupAsync(fx.Data!, file);
         Assert.Equal(before.Count, manifest.Tables.Count);
-        Assert.Contains("004_social_support", manifest.Migrations);
+        Assert.Contains("005_question_tags", manifest.Migrations);
         Assert.Equal(manifest.Tables.Where(t => t.Name == "players").Single().Rows, long.Parse(before["players"].Split(':')[0]));
 
         // the file holds hashes only: no key of a player is in it

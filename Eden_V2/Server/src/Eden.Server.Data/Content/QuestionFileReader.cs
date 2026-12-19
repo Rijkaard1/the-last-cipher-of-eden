@@ -148,6 +148,21 @@ public static partial class QuestionFileReader
             q.CorrectJson = index.ToString();
         }
 
+        // marks on the question (the plan: close_choices for the Typo Moth)
+        if (e.TryGetProperty("tags", out var tags))
+        {
+            if (tags.ValueKind != JsonValueKind.Array) Error("tags must be a list of text.");
+            else
+                foreach (var tag in tags.EnumerateArray())
+                {
+                    var name = tag.ValueKind == JsonValueKind.String ? tag.GetString()! : "";
+                    if (!ContentCatalog.KnownTags.Contains(name)) Error($"The tag '{name}' is not known.");
+                    else if (q.Tags.Contains(name)) Error($"The tag '{name}' is written twice.");
+                    else q.Tags.Add(name);
+                }
+            if (q.Tags.Contains("close_choices") && q.Type == "OrderLines") Error("close_choices does not fit OrderLines (it has no choices).");
+        }
+
         // formal English (a warning, because a quoted word of a program may be allowed)
         foreach (var field in new[] { q.Text, q.Explanation, q.Hint ?? "" }.Concat(q.Choices))
             if (Contraction().Match(field) is { Success: true } m) { Warn($"The text has a contraction ('{m.Value}'); the game text must be formal English."); break; }

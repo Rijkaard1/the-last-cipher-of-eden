@@ -81,14 +81,14 @@ public sealed class DatabaseIntegrationTests : IAsyncLifetime
     {
         var runner = new MigrationRunner(_data!, NullLogger<MigrationRunner>.Instance);
         var first = await runner.RunAsync(MigrationFolder);
-        Assert.Equal(["001_schema_postgres", "001_seed_postgres", "002_server_support", "003_content_support", "004_social_support"], first);
+        Assert.Equal(["001_schema_postgres", "001_seed_postgres", "002_server_support", "003_content_support", "004_social_support", "005_question_tags"], first);
 
         await using (var cmd = _data!.CreateCommand("SELECT version FROM schema_migrations ORDER BY version"))
         await using (var reader = await cmd.ExecuteReaderAsync())
         {
             var versions = new List<string>();
             while (await reader.ReadAsync()) versions.Add(reader.GetString(0));
-            Assert.Equal(["001_schema_postgres", "001_seed_postgres", "002_server_support", "003_content_support", "004_social_support"], versions);
+            Assert.Equal(["001_schema_postgres", "001_seed_postgres", "002_server_support", "003_content_support", "004_social_support", "005_question_tags"], versions);
         }
 
         Assert.Empty(await runner.RunAsync(MigrationFolder));

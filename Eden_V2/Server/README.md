@@ -23,21 +23,21 @@ The online server for version 2 (ASP.NET Core Web API, PostgreSQL, hosted on Ren
 | `tools/Eden.Tools.Backup` | The command line tool: `backup`, `inspect`, `restore` (see `DEPLOYMENT.md`) |
 | `loadtest/load.mjs` | The load test (Node.js): 100 players sending runs, 200 readers of one board |
 | `ops/` | `demo_setup.mjs` (prepares the demonstration), `keepalive.ps1` (keeps the free service awake), `purge_old_runs.sql` (runs are kept two years) |
-| `tests/Eden.Server.Tests` | 241 tests: 117 always run, 124 need a database (the player calls, the content call, the importer, the run calls, the shop, the boards, the Daily Challenge, the achievements, friends, Duels, classes, administration, **the security tests** and the contract test against `openapi.yaml`); 4 of them (the backup) need a real PostgreSQL |
+| `tests/Eden.Server.Tests` | 250 tests: 125 always run, 125 need a database (the player calls, the content call, the importer, the run calls, the shop, the boards, the Daily Challenge, the achievements, friends, Duels, classes, administration, **the security tests** and the contract test against `openapi.yaml`); 4 of them (the backup) need a real PostgreSQL |
 | `tests/pgtest` | Starts PGlite (PostgreSQL inside Node.js) as a server for those 2 tests |
 | `Dockerfile`, `render.yaml` | For Render. Written, **not yet built with Docker or deployed** (Docker is not installed on the development computer) |
 
 ## Run it
 
 ```
-dotnet test EdenServer.sln                               # 117 tests run, 124 are skipped without a database
+dotnet test EdenServer.sln                               # 125 tests run, 125 are skipped without a database
 dotnet run --project src/Eden.Server.Api                 # http://localhost:8080/api/v1/health
 ```
 
 Settings are environment variables: `ConnectionStrings__Default` (a Npgsql text or a `postgresql://` URL; without it the server still starts and `/health` answers),
 `PORT` (set by Render), `Game__MinClientVersion`, `Game__UnlockAll`, `Database__MigrateOnStart`.
 
-To run the 124 database tests (and the server against a real database) without installing PostgreSQL:
+To run the 125 database tests (and the server against a real database) without installing PostgreSQL:
 
 ```
 cd tests/pgtest

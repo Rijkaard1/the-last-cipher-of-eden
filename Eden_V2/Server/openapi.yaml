@@ -589,7 +589,7 @@ components:
         region: { type: integer, minimum: 0, maximum: 6 }
         topic: { type: string, example: loops }
         difficulty: { type: string, enum: [Beginner, Amateur, Professional, Legend] }
-        type: { type: string, enum: [MultipleChoice, FindError, CorrectModule, CorrectLoop, CorrectDataStructure, QuickQuestion, OrderLines] }
+        type: { type: string, enum: [MultipleChoice, FindError, CorrectModule, CorrectLoop, CorrectDataStructure, QuickQuestion, OrderLines, FillBlank, PredictOutput] }
         text: { type: string }
         code: { type: string }
         choices: { type: array, items: { type: string }, nullable: true }
@@ -598,6 +598,7 @@ components:
         correctOrder: { type: array, items: { type: integer }, nullable: true, description: For OrderLines. }
         hint: { type: string }
         explanation: { type: string }
+        tags: { type: array, items: { type: string, enum: [close_choices] }, description: 'Marks on the question. close_choices: the answers differ by one letter or symbol (the Typo Moth fight).' }
     ProfileStart:
       type: object
       required: [name]

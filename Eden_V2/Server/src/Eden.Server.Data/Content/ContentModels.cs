@@ -8,7 +8,7 @@ public sealed class QuestionDef
     public int? Region { get; set; }                // 0 to 6; empty in a file of version 1
     public string? Topic { get; set; }              // a topic code; empty in a file of version 1
     public int Difficulty { get; set; } = 1;        // 1 to 4 (version 1: Beginner, Amateur, Professional, Legend)
-    public string Type { get; set; } = "";          // MultipleChoice, FindError, CorrectModule, CorrectLoop, CorrectDataStructure, QuickQuestion, OrderLines
+    public string Type { get; set; } = "";          // MultipleChoice, FindError, CorrectModule, CorrectLoop, CorrectDataStructure, QuickQuestion, OrderLines, FillBlank, PredictOutput
     public string Text { get; set; } = "";
     public string? Code { get; set; }
     /// <summary>The answers; for OrderLines the lines in the order that they are shown.</summary>
@@ -17,6 +17,8 @@ public sealed class QuestionDef
     public string CorrectJson { get; set; } = "0";
     public string? Hint { get; set; }
     public string Explanation { get; set; } = "";
+    /// <summary>Marks from <see cref="ContentCatalog.KnownTags"/>, for example close_choices. Empty for most questions.</summary>
+    public List<string> Tags { get; set; } = [];
 }
 
 public sealed record ProgramError(int Line, List<string> FixChoices, int CorrectFixIndex, string Explanation, string Hint);

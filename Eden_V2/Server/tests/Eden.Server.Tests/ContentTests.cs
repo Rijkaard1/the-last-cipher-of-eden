@@ -74,6 +74,50 @@ public class QuestionFileReaderTests
         Assert.Equal(0, q.Region);   // a Beginner question about printing opens the prologue
     }
 
+    [Theory]
+    [InlineData("FillBlank", "fill_blank")]
+    [InlineData("PredictOutput", "predict_output")]
+    public void The_types_fill_blank_and_predict_output_are_accepted(string type, string database)
+    {
+        var package = Read(File(Q().Replace("MultipleChoice", type)));
+        Assert.False(package.HasErrors);
+        Assert.Equal(type, package.Languages.Single().Questions.Single().Type);
+        Assert.Equal(database, ContentCatalog.TypeToDatabase[type]);
+        Assert.Equal(type, ContentCatalog.DatabaseToType[database]);
+    }
+
+    [Fact]
+    public void A_tag_is_read_written_and_read_again()
+    {
+        var package = Read(File(Q(", \"tags\": [\"close_choices\"]")));
+        Assert.False(package.HasErrors);
+        var q = package.Languages.Single().Questions.Single();
+        Assert.Equal(["close_choices"], q.Tags);
+        var written = ContentWriter.ToJson(package.Languages.Single());
+        Assert.Contains("\"tags\": [", written);
+        Assert.Equal(["close_choices"], Read(written).Languages.Single().Questions.Single().Tags);
+        Assert.Empty(Read(File(Q())).Languages.Single().Questions.Single().Tags);
+        Assert.DoesNotContain("tags", ContentWriter.ToJson(Read(File(Q())).Languages.Single()));   // a question without tags writes none
+    }
+
+    [Theory]
+    [InlineData(", \"tags\": [\"funny\"]", "The tag 'funny' is not known.")]
+    [InlineData(", \"tags\": [\"close_choices\", \"close_choices\"]", "The tag 'close_choices' is written twice.")]
+    [InlineData(", \"tags\": \"close_choices\"", "tags must be a list of text.")]
+    [InlineData(", \"tags\": [3]", "The tag '' is not known.")]
+    public void A_wrong_tag_is_an_error(string body, string message)
+    {
+        var package = Read(File(Q(body)));
+        Assert.Contains(package.Issues, i => i.IsError && i.Message == message);
+    }
+
+    [Fact]
+    public void Close_choices_does_not_fit_lines_to_put_in_order()
+    {
+        const string order = """{ "id": 9, "region": 3, "topic": "order_lines", "type": "OrderLines", "text": "Put the lines in the right order.", "lines": ["print(total)", "total = a + 3", "a = 2"], "correctOrder": [2, 1, 0], "tags": ["close_choices"], "explanation": "A value must exist before it is used." }""";
+        Assert.Contains(Read(File(order)).Issues, i => i.IsError && i.Message.StartsWith("close_choices does not fit"));
+    }
+
     [Fact]
     public void A_contraction_is_a_warning_not_an_error()
     {

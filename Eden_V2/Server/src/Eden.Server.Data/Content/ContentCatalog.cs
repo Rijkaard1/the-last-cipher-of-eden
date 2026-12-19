@@ -29,7 +29,11 @@ public static class ContentCatalog
     {
         ["MultipleChoice"] = "multiple_choice", ["FindError"] = "find_error", ["CorrectModule"] = "correct_module", ["CorrectLoop"] = "correct_loop",
         ["CorrectDataStructure"] = "correct_data_structure", ["QuickQuestion"] = "quick", ["OrderLines"] = "order_lines",
+        ["FillBlank"] = "fill_blank", ["PredictOutput"] = "predict_output",
     };
+
+    /// <summary>The marks a question may carry in its "tags" list. close_choices: the answers differ by one letter or symbol (the Typo Moth).</summary>
+    public static readonly IReadOnlySet<string> KnownTags = new HashSet<string>(StringComparer.Ordinal) { "close_choices" };
 
     public static readonly IReadOnlyDictionary<string, string> DatabaseToType = TypeToDatabase.ToDictionary(p => p.Value, p => p.Key);
 

@@ -13,5 +13,6 @@ Design documents for version 2.
 | `build_server_pdf.py` | Builds the server design PDF. The contract it explains is `../Server/openapi.yaml` |
 | `build_story_pdf.py` | Builds the story PDF. Run `python build_story_pdf.py`. Needs Microsoft Edge and the Pillow package |
 | `Story_Art/` | Pictures of the 13 chosen low-poly characters used in the PDF. Remade from the character sheets by opening a sheet with `#portrait` at the end of its address |
+| `Eden_V2_Question_Plan.md` | The question plan: 250 questions for each language, topics, types and difficulty for each region, quality rules, how answers are checked, the three waves, decisions D1 to D6 (first draft; the numbers are in `../Content/plan/blueprint.json`) |
 
-Still to come: question plan, 3D art direction, updated diagrams.
+Still to come: 3D art direction, updated diagrams.

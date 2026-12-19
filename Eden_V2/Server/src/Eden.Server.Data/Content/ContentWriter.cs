@@ -46,6 +46,7 @@ public static class ContentWriter
         }
         w.WriteString("hint", q.Hint ?? "");
         w.WriteString("explanation", q.Explanation);
+        if (q.Tags.Count > 0) { w.WriteStartArray("tags"); foreach (var tag in q.Tags) w.WriteStringValue(tag); w.WriteEndArray(); }
         w.WriteEndObject();
     }
 

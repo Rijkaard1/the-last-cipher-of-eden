@@ -6,7 +6,7 @@ namespace Eden.Server.Data.Content;
 
 /// <summary>A question as the game reads it (the question-file format of Appendix A).</summary>
 public sealed record QuestionOut(int Id, int Region, string Topic, string Difficulty, string Type, string Text, string Code,
-    string[]? Choices, int? CorrectIndex, string[]? Lines, int[]? CorrectOrder, string Hint, string Explanation);
+    string[]? Choices, int? CorrectIndex, string[]? Lines, int[]? CorrectOrder, string Hint, string Explanation, string[] Tags);
 
 public sealed record ProgramErrorOut(int Line, string[] FixChoices, int CorrectFixIndex, string Explanation, string Hint);
 public sealed record ProgramOut(string Title, string Description, string[] Lines, ProgramErrorOut[] Errors, string Passcode);
@@ -33,6 +33,7 @@ public sealed class ContentRepository(NpgsqlDataSource dataSource)
         public string CorrectJson { get; set; } = "0";
         public string? Hint { get; set; }
         public string Explanation { get; set; } = "";
+        public string[] Tags { get; set; } = [];
         public bool Active { get; set; }
     }
 
@@ -59,7 +60,7 @@ public sealed class ContentRepository(NpgsqlDataSource dataSource)
 
         var rows = (await conn.QueryAsync<QuestionRow>("""
             SELECT q.source_id, q.region_id AS region, t.code AS topic, q.difficulty, q.type::text AS type, q.body, q.code,
-                   q.choices::text AS choices_json, q.correct::text AS correct_json, q.hint, q.explanation, q.active
+                   q.choices::text AS choices_json, q.correct::text AS correct_json, q.hint, q.explanation, q.tags, q.active
             FROM questions q
             JOIN languages l ON l.id = q.language_id
             JOIN topics t ON t.id = q.topic_id
@@ -91,8 +92,8 @@ public sealed class ContentRepository(NpgsqlDataSource dataSource)
         var strings = r.ChoicesJson is null ? [] : JsonSerializer.Deserialize<string[]>(r.ChoicesJson)!;
         var difficulty = ContentCatalog.DifficultyNames.GetValueOrDefault(r.Difficulty, r.Difficulty.ToString());
         return type == "OrderLines"
-            ? new QuestionOut(r.SourceId, r.Region, r.Topic, difficulty, type, r.Body, r.Code ?? "", null, null, strings, JsonSerializer.Deserialize<int[]>(r.CorrectJson), r.Hint ?? "", r.Explanation)
-            : new QuestionOut(r.SourceId, r.Region, r.Topic, difficulty, type, r.Body, r.Code ?? "", strings, int.Parse(r.CorrectJson), null, null, r.Hint ?? "", r.Explanation);
+            ? new QuestionOut(r.SourceId, r.Region, r.Topic, difficulty, type, r.Body, r.Code ?? "", null, null, strings, JsonSerializer.Deserialize<int[]>(r.CorrectJson), r.Hint ?? "", r.Explanation, r.Tags)
+            : new QuestionOut(r.SourceId, r.Region, r.Topic, difficulty, type, r.Body, r.Code ?? "", strings, int.Parse(r.CorrectJson), null, null, r.Hint ?? "", r.Explanation, r.Tags);
     }
 
     private static ProgramOut ToOut(ProgramRow r)

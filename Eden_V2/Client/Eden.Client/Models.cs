@@ -330,6 +330,7 @@ namespace Eden.Client
         public List<int>? CorrectOrder { get; set; }
         public string Hint { get; set; } = "";
         public string Explanation { get; set; } = "";
+        public List<string> Tags { get; set; } = new List<string>();
     }
 
     public sealed class ContentSlice

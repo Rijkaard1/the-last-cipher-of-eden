@@ -257,6 +257,42 @@ public sealed class ContentApiTests(ContentFixture fx) : IClassFixture<ContentFi
         Assert.Equal([2, 1, 0], q.GetProperty("correctOrder").EnumerateArray().Select(x => x.GetInt32()).ToArray());
         Assert.Equal(JsonValueKind.Null, q.GetProperty("correctIndex").ValueKind);
     }
+
+    [FactIfDb]
+    public async Task The_new_types_and_the_tags_are_stored_and_given_and_a_changed_tag_is_a_new_version()
+    {
+        await fx.ResetAsync();
+        QuestionDef Make(List<string> tags) => new()
+        {
+            Id = 950, Language = "python", Region = 1, Topic = "variables", Difficulty = 1, Type = "FillBlank", Text = "Which word completes the line?",
+            Code = "x = ___ + 1", Choices = ["x", "y", "z"], CorrectJson = "0", Hint = "Look at the name.", Explanation = "The name x is used.", Tags = tags,
+        };
+        var predict = new QuestionDef
+        {
+            Id = 951, Language = "python", Region = 1, Topic = "printing", Difficulty = 1, Type = "PredictOutput", Text = "What does the program print?",
+            Code = "print(1 + 1)", Choices = ["1", "2", "11"], CorrectJson = "1", Hint = "Add the numbers.", Explanation = "The sum is two.",
+        };
+        LanguageContent File(List<string> tags) => new() { Language = "python", Questions = [Make(tags), predict] };
+        var importer = new ContentImporter(fx.Data!);
+        var first = new ContentPackage(); first.Languages.Add(File([]));
+        await importer.ImportAsync(first, new ContentManifest { ContentVersion = 40 });
+        await Release("python");
+        var questions = (await Get("/content/questions/python?since=39")).GetProperty("questions");
+        Assert.Equal("FillBlank", questions[0].GetProperty("type").GetString());
+        Assert.Equal("PredictOutput", questions[1].GetProperty("type").GetString());
+        Assert.Equal(0, questions[0].GetProperty("tags").GetArrayLength());
+
+        var again = new ContentPackage(); again.Languages.Add(File([]));
+        var unchanged = await importer.ImportAsync(again, new ContentManifest { ContentVersion = 41 });
+        Assert.Equal(0, unchanged.Changed);   // nothing changed, so nothing gets the new version
+
+        var tagged = new ContentPackage(); tagged.Languages.Add(File(["close_choices"]));
+        var report = await importer.ImportAsync(tagged, new ContentManifest { ContentVersion = 42 });
+        Assert.Equal(1, report.Languages.Single().Updated);   // only the tag changed, and that is enough
+        var changed = (await Get("/content/questions/python?since=41")).GetProperty("questions");
+        Assert.Equal(1, changed.GetArrayLength());
+        Assert.Equal("close_choices", changed[0].GetProperty("tags")[0].GetString());
+    }
 }
 
 [Collection("database")]

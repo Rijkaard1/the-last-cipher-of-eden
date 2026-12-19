@@ -20,19 +20,19 @@ public sealed class ContentImporter(NpgsqlDataSource dataSource)
     static ContentImporter() => DapperSetup.Init();
 
     private const string UpsertQuestion = """
-        INSERT INTO questions (language_id, source_id, region_id, topic_id, type, body, code, choices, correct, hint, explanation, difficulty, content_version, active)
+        INSERT INTO questions (language_id, source_id, region_id, topic_id, type, body, code, choices, correct, hint, explanation, difficulty, tags, content_version, active)
         SELECT l.id, @id::int, @region::smallint, t.id, @type::question_type, @body::text, @code::text, @choices::jsonb, @correct::jsonb,
-               @hint::text, @explanation::text, @difficulty::smallint, @version::int, true
+               @hint::text, @explanation::text, @difficulty::smallint, @tags::text[], @version::int, true
         FROM languages l, topics t WHERE l.code = @language AND t.code = @topic
         ON CONFLICT (language_id, source_id) DO UPDATE SET
             region_id = EXCLUDED.region_id, topic_id = EXCLUDED.topic_id, type = EXCLUDED.type, body = EXCLUDED.body, code = EXCLUDED.code,
             choices = EXCLUDED.choices, correct = EXCLUDED.correct, hint = EXCLUDED.hint, explanation = EXCLUDED.explanation,
-            difficulty = EXCLUDED.difficulty, content_version = EXCLUDED.content_version, active = NOT questions.admin_off
+            difficulty = EXCLUDED.difficulty, tags = EXCLUDED.tags, content_version = EXCLUDED.content_version, active = NOT questions.admin_off
         WHERE (questions.region_id, questions.topic_id, questions.type, questions.body, questions.code, questions.choices, questions.correct,
-               questions.hint, questions.explanation, questions.difficulty, questions.active)
+               questions.hint, questions.explanation, questions.difficulty, questions.tags, questions.active)
               IS DISTINCT FROM
               (EXCLUDED.region_id, EXCLUDED.topic_id, EXCLUDED.type, EXCLUDED.body, EXCLUDED.code, EXCLUDED.choices, EXCLUDED.correct,
-               EXCLUDED.hint, EXCLUDED.explanation, EXCLUDED.difficulty, NOT questions.admin_off)
+               EXCLUDED.hint, EXCLUDED.explanation, EXCLUDED.difficulty, EXCLUDED.tags, NOT questions.admin_off)
         RETURNING (xmax = 0) AS inserted
         """;
 
@@ -71,7 +71,7 @@ public sealed class ContentImporter(NpgsqlDataSource dataSource)
                 {
                     id = q.Id, language = q.Language, region = q.Region, topic = q.Topic, type = ContentCatalog.TypeToDatabase[q.Type], body = q.Text, code = q.Code,
                     choices = JsonSerializer.Serialize(q.Choices, JsonOptions), correct = q.CorrectJson, hint = q.Hint, explanation = q.Explanation,
-                    difficulty = q.Difficulty, version = manifest.ContentVersion,
+                    difficulty = q.Difficulty, tags = q.Tags.ToArray(), version = manifest.ContentVersion,
                 }, tx);
                 if (row is true) inserted++; else if (row is false) updated++;
             }
