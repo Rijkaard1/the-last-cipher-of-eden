@@ -17,15 +17,19 @@ The online server for version 2 (ASP.NET Core Web API, PostgreSQL, hosted on Ren
 | `src/Eden.Server.Data/Runs` | The question bank in memory, the writing of a checked run (one transaction, the player's row locked), history, statistics, inventory and saves |
 | `src/Eden.Server.Data/Content` | The question importer: reads and checks the files, the provisional placement of the questions of version 1, the writer, the importer (one transaction) and the content queries |
 | `tools/Eden.Tools.ImportQuestions` | The command line tool: `check`, `convert-v1`, `import` (see below) |
-| `../Content` | The question files of version 2 (`questions/<language>.json`, 495 questions and 9 final programs) and `manifest.json`. Copied into the server's image and imported when the server starts |
+| `../Content` | The question files of version 2 (`questions/<language>.json`, 2,284 questions, 135 Code Fixer programs, 27 Scorpion programs and 9 final programs) and `manifest.json`. Copied into the server's image and imported when the server starts |
 | `src/Eden.Server.Data/Social` | Friends, Duels, classes and the administrator queries (`FriendStore`, `DuelStore`, `ClassStore`, `AdminStore`); the end of a Duel (the winner, the Elo step, the coins) is `Runs/DuelResolver`, which runs inside the transaction of the run |
 | `src/Eden.Server.Data/DatabaseBackup.cs` | The backup without `pg_dump`: every table as a CSV file inside one zip, in one snapshot; the restore, all or nothing |
 | `tools/Eden.Tools.Backup` | The command line tool: `backup`, `inspect`, `restore` (see `DEPLOYMENT.md`) |
 | `loadtest/load.mjs` | The load test (Node.js): 100 players sending runs, 200 readers of one board |
 | `ops/` | `demo_setup.mjs` (prepares the demonstration), `keepalive.ps1` (keeps the free service awake), `purge_old_runs.sql` (runs are kept two years) |
-| `tests/Eden.Server.Tests` | 251 tests: 126 always run, 125 need a database (the player calls, the content call, the importer, the run calls, the shop, the boards, the Daily Challenge, the achievements, friends, Duels, classes, administration, **the security tests** and the contract test against `openapi.yaml`); 4 of them (the backup) need a real PostgreSQL |
-| `tests/pgtest` | Starts PGlite (PostgreSQL inside Node.js) as a server for those 2 tests |
+| `tests/Eden.Server.Tests` | 271 tests covering the player calls, the content call, the importer, the run calls, the shop, the boards, the Daily Challenge, the achievements, friends, Duels, classes, administration, **the security tests** and the contract test against `openapi.yaml`. Four backup tests need standalone PostgreSQL |
+| `tests/pgtest` | Starts PGlite (PostgreSQL inside Node.js) as a server for the database integration tests |
 | `Dockerfile`, `render.yaml` | For Render. Written, **not yet built with Docker or deployed** (Docker is not installed on the development computer) |
+
+## Chapter 6 content
+
+Migration 006 adds the separate `scorpion` kind. `GET /content/questions/{language}?since=N` returns new and changed Chapter 6 programs in `scorpionPrograms` and removed titles in `removedScorpionPrograms`. Apply changes by language, kind and title. Each program has a passcode and at least three wrong lines. The finale remains a single `finalChallenge`. Chapter 6 run replay still uses the existing question rules.
 
 ## Run it
 

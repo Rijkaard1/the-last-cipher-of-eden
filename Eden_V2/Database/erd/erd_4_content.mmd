@@ -45,8 +45,8 @@ erDiagram
     programs {
         int id PK
         smallint language_id FK
-        program_kind kind "final or fixer"
+        program_kind kind "final, fixer or scorpion"
         jsonb program_lines
         jsonb errors
-        text passcode "final only"
+        text passcode "final and scorpion"
     }

@@ -2,6 +2,6 @@
   "name": "eden-v2-database",
   "private": true,
   "description": "Tests the version 2 database scripts with PGlite (PostgreSQL in WebAssembly)",
-  "scripts": { "test": "node test_schema.js && node test_queries.js && node test_migration_002.js && node test_migration_003.js && node test_migration_004.js && node test_migration_005.js && python test_sqlite.py" },
+  "scripts": { "test": "node test_schema.js && node test_queries.js && node test_migration_002.js && node test_migration_003.js && node test_migration_004.js && node test_migration_005.js && node test_migration_006.js && python test_sqlite.py" },
   "devDependencies": { "@electric-sql/pglite": "^0.2.17" }
 }

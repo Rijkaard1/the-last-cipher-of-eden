@@ -33,6 +33,7 @@ Entries of Content/verify/<language>.json  ("checks": { "<question id>": { ... }
     {"mode": "order", "expected": "5"}          put the lines in the correct order and run them
     {"mode": "review", "by": "name"}            no program can check it; a person has read it
 
+Scorpion programs ("scorpionPrograms", verify key "scorpions") use the same checks with a required passcode and at least three errors.
 Code Fixer programs ("fixerPrograms" in the question file; "fixers": { "<title>": {"expected": "...", "setup": "..."} } in the verify file):
   the program with every right fix must print `expected`; the broken program, each wrong line left alone and each wrong fix must fail or print
   something else (so every wrong line is really wrong and every wrong fix is really wrong).
@@ -694,64 +695,74 @@ def fixer_lines(p, wrong=None):
     return lines
 
 
-def check_fixer_rules(lang, p):
-    """The rules of one Code Fixer program (no program is run)."""
+def check_fixer_rules(lang, p, kind="fixer"):
+    """The rules of one repair program (no program is run)."""
     issues = []
-    title = p.get("title", "?")
+    title = p.get("title") or ""
 
     def err(rule, message, level="error"):
-        issues.append(Issue(level, lang, "fixer " + title, rule, message))
+        issues.append(Issue(level, lang, kind + " " + title, rule, message))
 
     lines, errors = p.get("lines") or [], p.get("errors") or []
-    if not 3 <= len(lines) <= MAX_FIXER_LINES:
-        err("fixer-size", f"the program has {len(lines)} lines; it needs 3 to {MAX_FIXER_LINES}")
-    if not 1 <= len(errors) <= 3:
-        err("fixer-errors", f"the program has {len(errors)} wrong lines; it needs 1 to 3")
-    if p.get("difficulty") not in ("Beginner", "Amateur", "Professional", "Legend"):
-        err("fixer-difficulty", "the difficulty must be Beginner, Amateur, Professional or Legend")
+    if not title.strip():
+        err(kind + "-title", "the title is empty")
+    if kind == "scorpion":
+        if len(lines) < 3 or len(errors) < 3:
+            err("scorpion-errors", "the program needs at least three wrong lines")
+        if not isinstance(p.get("passcode"), str) or not p["passcode"].strip():
+            err("scorpion-passcode", "the passcode must be nonempty text")
+        if "difficulty" in p:
+            err("scorpion-difficulty", "a Scorpion program has no difficulty")
+    else:
+        if not 3 <= len(lines) <= MAX_FIXER_LINES:
+            err(kind + "-size", f"the program has {len(lines)} lines; it needs 3 to {MAX_FIXER_LINES}")
+        if not 1 <= len(errors) <= 3:
+            err(kind + "-errors", f"the program has {len(errors)} wrong lines; it needs 1 to 3")
+        if p.get("difficulty") not in ("Beginner", "Amateur", "Professional", "Legend"):
+            err(kind + "-difficulty", "the difficulty must be Beginner, Amateur, Professional or Legend")
     if not (p.get("description") or "").strip():
-        err("fixer-text", "the description is empty")
+        err(kind + "-text", "the description is empty")
     if any(len(l) > 70 for l in lines):
-        err("fixer-width", "a line is longer than 70 characters and may not fit the screen", "warning")
+        err(kind + "-width", "a line is longer than 70 characters and may not fit the screen", "warning")
     seen = set()
     for e in errors:
         n = e.get("line", 0)
         choices = e.get("fixChoices") or []
         if not 1 <= n <= len(lines):
-            err("fixer-line", f"an error points to line {n}, which is not in the program")
+            err(kind + "-line", f"an error points to line {n}, which is not in the program")
             continue
         if n in seen:
-            err("fixer-line", f"line {n} has two errors")
+            err(kind + "-line", f"line {n} has two errors")
         seen.add(n)
         if len(choices) != 4 or len(set(choices)) != 4:
-            err("fixer-choices", f"line {n} needs four different fix choices")
+            err(kind + "-choices", f"line {n} needs four different fix choices")
         if not isinstance(e.get("correctFixIndex"), int) or not 0 <= e["correctFixIndex"] < len(choices):
-            err("fixer-choices", f"line {n}: correctFixIndex does not point to a fix")
+            err(kind + "-choices", f"line {n}: correctFixIndex does not point to a fix")
             continue
         if lines[n - 1] in choices:
-            err("fixer-choices", f"line {n}: a fix choice is the wrong line itself")
-        if any("\n" in c for c in choices):
-            err("fixer-choices", f"line {n}: a fix must be one line")
+            err(kind + "-choices", f"line {n}: a fix choice is the wrong line itself")
+        if any("\n" in c or "\r" in c or not c.strip() for c in choices):
+            err(kind + "-choices", f"line {n}: a fix must be one line")
         if not (e.get("hint") or "").strip() or not (e.get("explanation") or "").strip():
-            err("fixer-text", f"line {n} needs a hint and an explanation")
+            err(kind + "-text", f"line {n} needs a hint and an explanation")
         for field in (e.get("explanation") or "", e.get("hint") or "", p.get("description") or ""):
             m = CONTRACTION.search(field)
             if m:
                 err("formal-english", f"line {n}: the text has a contraction ('{m.group(0)}')", "warning")
                 break
         if any(BANNED_CHOICE.search(c) for c in choices):
-            err("fixer-choices", f"line {n}: a fix choice says 'all/none of the above'")
+            err(kind + "-choices", f"line {n}: a fix choice says 'all/none of the above'")
     return issues
 
 
-def check_fixer(lang, p, entry, cache):
-    """Runs one Code Fixer program: the repaired program must print the expected output; the broken program, and every program with one
+def check_fixer(lang, p, entry, cache, kind="fixer"):
+    """Runs one repair program: the repaired program must print the expected output; the broken program, and every program with one
     wrong line left or one wrong fix, must fail or print something else. Returns (status, issues)."""
     issues = []
     title = p["title"]
 
     def fail(rule, message):
-        issues.append(Issue("error", lang, "fixer " + title, rule, message))
+        issues.append(Issue("error", lang, kind + " " + title, rule, message))
 
     def run(lines):
         c = "\n".join(lines)
@@ -764,46 +775,48 @@ def check_fixer(lang, p, entry, cache):
 
     expected = entry.get("expected")
     if expected is None:
-        fail("fixer-program", "the verify file has no expected output for this program")
+        fail(kind + "-program", "the verify file has no expected output for this program")
         return "fail", issues
-    want = "" if NOTHING.match(expected.strip()) else norm(expected)
+    if kind == "scorpion" and (not expected or p.get("passcode") != expected):
+        fail("scorpion-passcode", "the passcode does not match the expected output")
+        return "fail", issues
+    want = norm(expected) if kind == "scorpion" or not NOTHING.match(expected.strip()) else ""
 
     def differs(res):
         return res.failed or norm(res.stdout) != want
 
     good = run(fixer_lines(p))
     if good.failed:
-        fail("fixer-program", f"the repaired program fails at {good.stage}: {good.short()}")
+        fail(kind + "-program", f"the repaired program fails at {good.stage}: {good.short()}")
         return "fail", issues
     if norm(good.stdout) != want:
-        fail("fixer-program", f"the repaired program prints '{norm(good.stdout)[:60]}', not '{expected}'")
+        fail(kind + "-program", f"the repaired program prints '{norm(good.stdout)[:60]}', not '{expected}'")
         return "fail", issues
     if not differs(run(p["lines"])):
-        fail("fixer-program", "the broken program already prints the expected output")
+        fail(kind + "-program", "the broken program already prints the expected output")
     for e in p["errors"]:
         n = e["line"]
         if not differs(run(fixer_lines(p, (n, p["lines"][n - 1])))):
-            fail("fixer-program", f"line {n} is not really wrong: the program is right with that line as it is")
+            fail(kind + "-program", f"line {n} is not really wrong: the program is right with that line as it is")
         for i, c in enumerate(e["fixChoices"]):
             if i != e["correctFixIndex"] and not differs(run(fixer_lines(p, (n, c)))):
                 fail("ambiguous", f"line {n}: the wrong fix '{c}' also gives the right output")
     return ("fail" if issues else "pass"), issues
 
 
-def load_fixers(lang):
+def load_fixers(lang, kind="fixer"):
     """(the Code Fixer programs of the question file, their entries in the verify file)"""
     path = os.path.join(CONTENT, "questions", lang + ".json")
     programs = []
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
-            programs = json.load(f).get("fixerPrograms", [])
+            programs = json.load(f).get(kind + "Programs", [])
     vpath = os.path.join(CONTENT, "verify", lang + ".json")
     entries = {}
     if os.path.exists(vpath):
         with open(vpath, encoding="utf-8") as f:
-            entries = json.load(f).get("fixers", {})
+            entries = json.load(f).get(kind + "s", {})
     return programs, entries
-
 
 
 def load_questions(lang):
@@ -830,19 +843,26 @@ def load_blueprint():
         return json.load(f)
 
 
-def verify_language(lang, questions, entries, run_programs, jobs, blueprint, fixers=(), fixer_entries=None):
+def verify_language(lang, questions, entries, run_programs, jobs, blueprint, fixers=(), fixer_entries=None, scorpions=(), scorpion_entries=None):
     issues, stats = [], Counter()
-    fixer_entries = fixer_entries or {}
+    groups = [("fixer", fixers, fixer_entries or {}), ("scorpion", scorpions, scorpion_entries or {})]
     for q in questions:
         issues += check_rules(lang, q, blueprint)
     issues += check_file_rules(lang, questions)
-    for p in fixers:
-        issues += check_fixer_rules(lang, p)
-    titles = [p["title"] for p in fixers]
-    for t in sorted({t for t in titles if titles.count(t) > 1}):
-        issues.append(Issue("error", lang, "fixer " + t, "fixer-title", "this title is used twice"))
     stats["questions"] = len(questions)
-    stats["fixers"] = len(fixers)
+    for kind, programs, checks in groups:
+        stats[kind + "s"] = len(programs)
+        titles = Counter(p.get("title", "") for p in programs)
+        for p in programs:
+            issues += check_fixer_rules(lang, p, kind)
+            if kind == "scorpion" and p.get("passcode") != checks.get(p.get("title"), {}).get("expected"):
+                issues.append(Issue("error", lang, kind + " " + p.get("title", "?"), "scorpion-passcode",
+                                    "the passcode must match the expected output in the verify file"))
+        for t, count in titles.items():
+            if count > 1:
+                issues.append(Issue("error", lang, kind + " " + t, kind + "-title", "this title is used twice"))
+        for t in checks.keys() - titles.keys():
+            issues.append(Issue("warning", lang, kind + " " + t, "verify-entry", "there is no program for this entry"))
     if not run_programs:
         return issues, stats
     cache = {}
@@ -854,14 +874,15 @@ def verify_language(lang, questions, entries, run_programs, jobs, blueprint, fix
             continue
         todo.append((q, entry))
     with cf.ThreadPoolExecutor(max_workers=jobs) as pool:
-        fixer_futures = {pool.submit(check_fixer, lang, p, fixer_entries.get(p["title"], {}), cache): p for p in fixers}
-        for fut in cf.as_completed(fixer_futures):
-            p = fixer_futures[fut]
+        repairs = {pool.submit(check_fixer, lang, p, checks.get(p.get("title"), {}), cache, kind): (kind, p)
+                   for kind, programs, checks in groups for p in programs}
+        for fut in cf.as_completed(repairs):
+            kind, p = repairs[fut]
             try:
                 status, found = fut.result()
-            except Exception as e:  # a fault of the checker must not hide the other results
-                status, found = "fail", [Issue("error", lang, "fixer " + p["title"], "checker", f"the checker failed: {e!r}")]
-            stats["fixers-" + status] += 1
+            except Exception as e:
+                status, found = "fail", [Issue("error", lang, kind + " " + p.get("title", "?"), "checker", f"the checker failed: {e!r}")]
+            stats[kind + "s-" + status] += 1
             issues += found
         futures = {pool.submit(check_program, lang, q, entry, cache): (q, entry) for q, entry in todo}
         for fut in cf.as_completed(futures):
@@ -874,9 +895,6 @@ def verify_language(lang, questions, entries, run_programs, jobs, blueprint, fix
             if status == "pass" and (entry["mode"] in ("compile_fails", "runtime_fails") or (entry["mode"] in ("stdout", "sql") and "expected" in entry)):
                 stats["behaviour"] += 1   # the code behaves as the question says, but the answer choice itself is not compared with a result
             issues += found
-    for t in fixer_entries:
-        if t not in titles:
-            issues.append(Issue("warning", lang, "fixer " + t, "verify-entry", "the verify file has an entry for a Code Fixer program that does not exist"))
     unknown = [k for k in entries if not any(str(q["id"]) == k for q in questions)]
     for k in unknown:
         issues.append(Issue("warning", lang, int(k) if k.isdigit() else None, "verify-entry", "the verify file has an entry for a question that does not exist"))
@@ -886,13 +904,13 @@ def verify_language(lang, questions, entries, run_programs, jobs, blueprint, fix
 def write_report(path, results, cross, started_static):
     lines = ["# Question check report", "",
              "Made by `Content/tools/verify_questions.py`. Do not edit by hand." + (" Rules only: no program was run." if started_static else ""), "",
-             "| Language | Questions | Programs run and passed | Programs that failed | Marked review (a person reads them) | Code Fixer programs (run and passed) | Errors | Warnings |",
-             "|---|---|---|---|---|---|---|---|"]
+             "| Language | Questions | Programs run and passed | Programs that failed | Marked review (a person reads them) | Code Fixer programs (run and passed) | Scorpion programs (run and passed) | Errors | Warnings |",
+             "|---|---|---|---|---|---|---|---|---|"]
     for lang, (issues, stats) in results.items():
         passed = stats["pass"] + stats["pass-auto"]
         failed = stats["fail"] + stats["fail-auto"]
         review = stats["review"] + stats["reviewed"]
-        lines.append(f"| {lang} | {stats['questions']} | {passed} | {failed} | {review} | {stats['fixers-pass']} of {stats['fixers']} | {sum(i.level == 'error' for i in issues)} | {sum(i.level == 'warning' for i in issues)} |")
+        lines.append(f"| {lang} | {stats['questions']} | {passed} | {failed} | {review} | {stats['fixers-pass']} of {stats['fixers']} | {stats['scorpions-pass']} of {stats['scorpions']} | {sum(i.level == 'error' for i in issues)} | {sum(i.level == 'warning' for i in issues)} |")
     lines.append("")
     lines.append("Programs that passed are of two kinds. For most of them the answer choice itself is compared with the result of the program. "
                  "For a question that asks why a program fails, or that gives an explicit expected output (for example 'how many times does this print Go?'), "
@@ -943,14 +961,14 @@ def main(argv=None):
             print(f"{lang}: no question file", file=sys.stderr)
             continue
         files[lang] = questions
-        fixers, fixer_entries = load_fixers(lang)
-        results[lang] = verify_language(lang, questions, load_entries(lang), not args.static, args.jobs, blueprint, fixers, fixer_entries)
+        results[lang] = verify_language(lang, questions, load_entries(lang), not args.static, args.jobs, blueprint, *load_fixers(lang), *load_fixers(lang, 'scorpion'))
         issues, stats = results[lang]
         e = sum(i.level == "error" for i in issues)
         w = sum(i.level == "warning" for i in issues)
         print(f"{lang:11} {stats['questions']:4} questions  pass {stats['pass'] + stats['pass-auto']:3} (behaviour only {stats['behaviour']:3})  fail {stats['fail'] + stats['fail-auto']:3}  "
               f"review {stats['review'] + stats['reviewed']:3}  errors {e:3}  warnings {w:3}" +
-              (f"  fixers {stats['fixers-pass']}/{stats['fixers']}" if stats["fixers"] else ""))
+              (f"  fixers {stats['fixers-pass']}/{stats['fixers']}" if stats["fixers"] else "") +
+              (f"  scorpions {stats['scorpions-pass']}/{stats['scorpions']}" if stats["scorpions"] else ""))
     cross = check_cross_language(files) if len(files) > 1 else []
     if not args.quiet:
         for lang, (issues, _) in results.items():

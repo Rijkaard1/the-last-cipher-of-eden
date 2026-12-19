@@ -9,7 +9,8 @@ python verify_questions.py                       # every language: rules and pro
 python verify_questions.py --lang python java    # some languages
 python verify_questions.py --static              # rules only, runs no program (a second or two)
 python verify_questions.py --strict              # a warning also gives a failing exit code
-python test_verify.py                            # the tests of the checker itself (31 tests)
+python test_verify.py                            # the tests of the checker itself (45 tests)
+python test_scorpion_combinations.py             # all 3,375 combinations for the current Chapter 6 programs
 ```
 
 What it does:
@@ -27,6 +28,10 @@ What it does:
   (it must fail when it runs), "What does this query return?" (SQL on the table in the comment header). Every other question
   is marked *review*: a person reads it. The modes `stdout`, `sql`, `compile_fails`, `runtime_fails`, `substitute` (fill in the
   blank, or replace a line), `order` (put the lines in order) and `review` are described at the top of the script.
+
+The checker also tests Code Fixer and Scorpion programs. Each repaired program must print its expected output. The original program, each broken line left in place alone and every individual incorrect choice must fail or print a different result. Scorpion programs must have a matching passcode and at least three errors. The normal checker tests one incorrect choice at a time.
+
+Run `python test_scorpion_combinations.py` for the current Chapter 6 set. Each line has five states, the original line or one of four choices. The test checks all 125 combinations per program and requires exactly one solution. It batches the variants into one execution per program. This extra test assumes the current three-error puzzles have runnable alternatives and single numeric outputs. A future puzzle with syntax errors among its choices would need isolated execution.
 
 Writing new questions (step Q6) is described in `../authoring/README.md`.
 

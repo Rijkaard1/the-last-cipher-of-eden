@@ -584,6 +584,30 @@ components:
         finalChallenge: { type: object, nullable: true, description: 'The final program, only if it is newer (title, description, lines, errors, passcode).' }
         fixerPrograms: { type: array, items: { type: object }, description: 'The Code Fixer programs that are newer than since (title, description, difficulty, lines, errors; no passcode). One to three wrong lines each.' }
         removedFixerPrograms: { type: array, items: { type: string }, description: The titles of Code Fixer programs that were switched off since. }
+        scorpionPrograms:
+          type: array
+          description: Chapter 6 programs added or changed since the requested version.
+          items:
+            type: object
+            required: [title, description, lines, errors, passcode]
+            properties:
+              title: { type: string, minLength: 1 }
+              description: { type: string, minLength: 1 }
+              lines: { type: array, minItems: 3, items: { type: string } }
+              passcode: { type: string, minLength: 1, description: Output of the repaired program. }
+              errors:
+                type: array
+                minItems: 3
+                items:
+                  type: object
+                  required: [line, fixChoices, correctFixIndex, hint, explanation]
+                  properties:
+                    line: { type: integer, minimum: 1 }
+                    fixChoices: { type: array, minItems: 4, maxItems: 4, uniqueItems: true, items: { type: string } }
+                    correctFixIndex: { type: integer, minimum: 0, maximum: 3 }
+                    hint: { type: string }
+                    explanation: { type: string }
+        removedScorpionPrograms: { type: array, items: { type: string }, description: Chapter 6 program titles removed since the requested version. }
     ContentQuestion:
       type: object
       properties:

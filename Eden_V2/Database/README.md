@@ -12,10 +12,11 @@ The database of version 2. The design is explained in `../Design/Eden_V2_Databas
 | `003_content_support.sql` | Migration 003, made while building the question importer (server step S3): `programs.description` and an index for the content call. Run it fourth. (From 003 on, the server's migration runner records the script itself) |
 | `004_social_support.sql` | Migration 004, made while building friends, Duels, classes and administration (server step S6): `duels.finished_at`, `reward_given`, `ghost_score` and `ghost_time_ms`, `questions.admin_off`, and five indexes. Run it fifth |
 | `005_question_tags.sql` | Migration 005, made for the question plan (decision D3): `questions.tags`, a list of marks such as `close_choices` (the Typo Moth fight). Run it sixth |
+| `006_scorpion_programs.sql` | Run after 005. The new `scorpion` kind requires a passcode like the finale. Code Fixer still requires a null passcode. |
 | `queries.sql` | The 11 main queries of the server |
 | `erd/` | The ERD: seven Mermaid files (`.mmd`) and their pictures (`.png`) |
 | `render_erd.js` | Draws the ERD pictures: `node render_erd.js` (needs `Diagrams/node_modules` of version 1 and Microsoft Edge) |
-| `test_schema.js`, `test_queries.js`, `test_migration_002.js`, `test_migration_003.js`, `test_migration_004.js`, `test_migration_005.js`, `test_sqlite.py` | The tests: 72 + 14 + 11 + 5 + 13 + 7 + 14 checks |
+| `test_schema.js`, `test_queries.js`, `test_migration_002.js`, `test_migration_003.js`, `test_migration_004.js`, `test_migration_005.js`, `test_migration_006.js`, `test_sqlite.py` | The tests: 72 + 14 + 11 + 5 + 13 + 7 + 5 + 14 checks |
 
 ## Run the tests
 
@@ -25,7 +26,7 @@ npm test
 ```
 
 The PostgreSQL tests use PGlite, a PostgreSQL that runs inside Node.js, so no database has to be installed.
-All 116 checks pass (18 December 2026, with the optional account and Bangkok time).
+All 141 checks passed on 19 December 2026, including the upgrade from migration 005 to 006.
 
 ## Change the database
 

@@ -804,5 +804,16 @@
       "expected": "Red 2 90\nBlue 1 75",
       "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
     }
+  },
+  "scorpions": {
+    "The Gate Relay": {
+      "expected": "4826"
+    },
+    "The Watchtower": {
+      "expected": "325"
+    },
+    "The Twin Locks": {
+      "expected": "474"
+    }
   }
 }

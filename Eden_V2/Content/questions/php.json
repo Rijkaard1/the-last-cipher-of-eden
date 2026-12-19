@@ -5388,5 +5388,180 @@
         }
       ]
     }
+  ],
+  "scorpionPrograms": [
+    {
+      "title": "The Gate Relay",
+      "description": "Read the relay digits from left to right. Skip odd digits and zeros. Print the remaining digits as one decimal number. Find the wrong lines and choose the right fixes.",
+      "passcode": "4826",
+      "lines": [
+        "$digits = [9, 4, 3, 8, 0, 2, 6];",
+        "$code = 0;",
+        "foreach ($digits as $digit) {",
+        "    if ($digit % 2 == 0) { continue; }",
+        "    if ($digit != 0) { continue; }",
+        "    $code = $code + $digit;",
+        "}",
+        "echo $code;"
+      ],
+      "errors": [
+        {
+          "line": 4,
+          "fixChoices": [
+            "    if ($digit > 4) { continue; }",
+            "    if ($digit % 3 == 0) { continue; }",
+            "    if ($digit % 2 != 0) { continue; }",
+            "    if ($digit < 4) { continue; }"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "An odd digit leaves a remainder of one when divided by two. The loop must skip that digit.",
+          "hint": "Trace the first two digits. Which one should reach the gate?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "    if ($digit == 0) { continue; }",
+            "    if ($digit == 4) { continue; }",
+            "    if ($digit == 2) { continue; }",
+            "    if ($digit <= 4) { continue; }"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "Zero is even, so the parity test lets it through. A separate test must skip it.",
+          "hint": "Which even digit represents a silent relay?"
+        },
+        {
+          "line": 6,
+          "fixChoices": [
+            "    $code = $digit;",
+            "    $code = $code * 2 + $digit;",
+            "    $code = $code + 10 * $digit;",
+            "    $code = $code * 10 + $digit;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "Multiplication by ten shifts the previous digits one place to the left. Addition fills the empty units place.",
+          "hint": "How would the number 24 change if the next digit were 8?"
+        }
+      ]
+    },
+    {
+      "title": "The Watchtower",
+      "description": "Find the longest unbroken run of readings of at least 5. Print its length times 100 plus its final position, counting from 1. Find the wrong lines and choose the right fixes.",
+      "passcode": "405",
+      "lines": [
+        "$readings = [1, 6, 7, 5, 8, 2, 5, 6, 3, 9];",
+        "$position = 0;",
+        "$streak = 0;",
+        "$best = 0;",
+        "$finish = 0;",
+        "foreach ($readings as $reading) {",
+        "    $position += 1;",
+        "    if ($reading > 5) {",
+        "        $streak += 1;",
+        "    } else {",
+        "        $streak = 1;",
+        "    }",
+        "    if ($streak > $best) {",
+        "        $best = $streak;",
+        "        $finish = $position - 1;",
+        "    }",
+        "}",
+        "echo $best * 100 + $finish;"
+      ],
+      "errors": [
+        {
+          "line": 8,
+          "fixChoices": [
+            "    if ($reading <= 5) {",
+            "    if ($reading >= 5) {",
+            "    if ($reading == 5) {",
+            "    if ($reading != 5) {"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "A reading of exactly 5 starts or extends a run. A strict greater-than test loses that reading.",
+          "hint": "Does a reading equal to the threshold count?"
+        },
+        {
+          "line": 11,
+          "fixChoices": [
+            "        $streak = $reading;",
+            "        $streak += 1;",
+            "        $streak = $best;",
+            "        $streak = 0;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "A low reading breaks the run. Reset the current length to zero so the next high reading starts at one.",
+          "hint": "What is the length of the current run immediately after a low reading?"
+        },
+        {
+          "line": 15,
+          "fixChoices": [
+            "        $finish = $position;",
+            "        $finish = $position + 1;",
+            "        $finish = $streak;",
+            "        $finish = $reading;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The position counter advances before the test. It already holds the one-based position of the latest reading.",
+          "hint": "Trace the position counter when the first reading arrives."
+        }
+      ]
+    },
+    {
+      "title": "The Twin Locks",
+      "description": "Pair every two different key positions whose values sum to 10. Count each pair once. Print 100 times the pair count plus the sum of the pair products. Find the wrong lines and choose the right fixes.",
+      "passcode": "474",
+      "lines": [
+        "$keys = [8, 2, 5, 4, 6, 5, 1, 9];",
+        "$pairs = 0;",
+        "$total = 0;",
+        "for ($i = 0; $i < count($keys); $i++) {",
+        "    for ($j = $i; $j < count($keys); $j++) {",
+        "        if ($keys[$i] + $keys[$j] > 10) {",
+        "            $pairs += 1;",
+        "            $total += $keys[$i] + $keys[$j];",
+        "        }",
+        "    }",
+        "}",
+        "echo $pairs * 100 + $total;"
+      ],
+      "errors": [
+        {
+          "line": 5,
+          "fixChoices": [
+            "    for ($j = 0; $j < count($keys); $j++) {",
+            "    for ($j = $i + 1; $j < count($keys); $j++) {",
+            "    for ($j = $i + 2; $j < count($keys); $j++) {",
+            "    for ($j = 1; $j < count($keys); $j++) {"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "Starting just after the first key prevents a key from pairing with itself and avoids counting a pair in both orders.",
+          "hint": "Which position is the earliest valid partner for the key at index i?"
+        },
+        {
+          "line": 6,
+          "fixChoices": [
+            "        if ($keys[$i] + $keys[$j] != 10) {",
+            "        if ($keys[$i] + $keys[$j] < 10) {",
+            "        if ($keys[$i] + $keys[$j] == 10) {",
+            "        if ($keys[$i] + $keys[$j] >= 10) {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The lock opens only when the two values add up to exactly 10. The two separate keys marked 5 also form a pair.",
+          "hint": "Test the rule on the keys marked 8 and 2, then on 8 and 4."
+        },
+        {
+          "line": 8,
+          "fixChoices": [
+            "            $total += $keys[$i] * $keys[$j];",
+            "            $total = $keys[$i] * $keys[$j];",
+            "            $total += $keys[$i];",
+            "            $total += $keys[$j];"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "Each accepted pair contributes the product of its two values. Adding that product preserves the earlier contributions.",
+          "hint": "How much should a pair marked 4 and 6 add to the total?"
+        }
+      ]
+    }
   ]
 }

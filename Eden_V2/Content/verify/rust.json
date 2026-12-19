@@ -592,5 +592,16 @@
     "The Factorial List": {
       "expected": "1 2 6 24 120"
     }
+  },
+  "scorpions": {
+    "The Gate Relay": {
+      "expected": "4826"
+    },
+    "The Watchtower": {
+      "expected": "405"
+    },
+    "The Twin Locks": {
+      "expected": "474"
+    }
   }
 }

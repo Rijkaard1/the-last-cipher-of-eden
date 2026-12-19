@@ -251,6 +251,36 @@ public sealed class ContentApiTests(ContentFixture fx) : IClassFixture<ContentFi
     }
 
     [FactIfDb]
+    public async Task Scorpion_changes_are_isolated_and_removals_can_be_reversed()
+    {
+        await fx.ResetAsync();
+        await Release("python");
+        var package = QuestionFileReader.ReadFolder(Folder);
+        var file = package.Languages.Single(l => l.Language == "python");
+        var importer = new ContentImporter(fx.Data!);
+        var removed = file.ScorpionPrograms[^1];
+        file.ScorpionPrograms.RemoveAt(file.ScorpionPrograms.Count - 1);
+        file.ScorpionPrograms[0].Description += " Check the result.";
+        var report = await importer.ImportAsync(package, new ContentManifest { ContentVersion = 2 }, deactivateMissing: true);
+        Assert.Equal(2, report.Changed);
+        Assert.Equal(1, report.Languages.Single(l => l.Language == "python").ScorpionPrograms);
+        var delta = await Get("/content/questions/python?since=1");
+        var updated = Assert.Single(delta.GetProperty("scorpionPrograms").EnumerateArray());
+        Assert.Equal(file.ScorpionPrograms[0].Description, updated.GetProperty("description").GetString());
+        Assert.Equal(removed.Title, Assert.Single(delta.GetProperty("removedScorpionPrograms").EnumerateArray()).GetString());
+        Assert.Empty(delta.GetProperty("fixerPrograms").EnumerateArray());
+        Assert.Empty(delta.GetProperty("removedFixerPrograms").EnumerateArray());
+        Assert.False(delta.TryGetProperty("finalChallenge", out var finale) && finale.ValueKind == JsonValueKind.Object);
+
+        file.ScorpionPrograms.Add(removed);
+        report = await importer.ImportAsync(package, new ContentManifest { ContentVersion = 3 });
+        Assert.Equal(1, report.Changed);
+        var restored = await Get("/content/questions/python?since=2");
+        Assert.Equal(removed.Title, Assert.Single(restored.GetProperty("scorpionPrograms").EnumerateArray()).GetProperty("title").GetString());
+        Assert.Empty(restored.GetProperty("removedScorpionPrograms").EnumerateArray());
+    }
+
+    [FactIfDb]
     public async Task Everything_the_game_needs_to_check_an_answer_is_in_the_content_of_every_language()
     {
         await fx.ResetAsync();
@@ -271,6 +301,24 @@ public sealed class ContentApiTests(ContentFixture fx) : IClassFixture<ContentFi
                 Assert.False(string.IsNullOrWhiteSpace(q.GetProperty("explanation").GetString()));
             });
             Assert.True(body.GetProperty("finalChallenge").GetProperty("errors").GetArrayLength() >= 3);
+            var expected = Shipped.Value.Languages.Single(l => l.Language == code).ScorpionPrograms;
+            var scorpions = body.GetProperty("scorpionPrograms").EnumerateArray().ToList();
+            Assert.Equal(3, scorpions.Count);
+            foreach (var p in expected)
+            {
+                var actual = scorpions.Single(row => row.GetProperty("title").GetString() == p.Title);
+                Assert.Equal(p.Passcode, actual.GetProperty("passcode").GetString());
+                Assert.Equal(p.Lines, actual.GetProperty("lines").EnumerateArray().Select(x => x.GetString()!));
+                Assert.Equal(p.Errors.Count, actual.GetProperty("errors").GetArrayLength());
+                foreach (var error in actual.GetProperty("errors").EnumerateArray())
+                {
+                    var e = p.Errors.Single(x => x.Line == error.GetProperty("line").GetInt32());
+                    Assert.Equal(e.CorrectFixIndex, error.GetProperty("correctFixIndex").GetInt32());
+                    Assert.Equal(e.FixChoices, error.GetProperty("fixChoices").EnumerateArray().Select(x => x.GetString()!));
+                    Assert.Equal(e.Hint, error.GetProperty("hint").GetString());
+                    Assert.Equal(e.Explanation, error.GetProperty("explanation").GetString());
+                }
+            }
         }
     }
 

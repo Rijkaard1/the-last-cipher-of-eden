@@ -5356,5 +5356,167 @@
         }
       ]
     }
+  ],
+  "scorpionPrograms": [
+    {
+      "title": "The Gate Relay",
+      "description": "Read the relay digits in ascending position order. Skip odd digits and zeros. Print the remaining digits as one decimal number. Find the wrong lines and choose the right fixes.",
+      "passcode": "4826",
+      "lines": [
+        "WITH relay(pos, digit) AS (",
+        "    VALUES (3,3), (1,9), (5,0), (4,8), (2,4), (7,6), (6,2)",
+        ")",
+        "SELECT group_concat(digit, '' ORDER BY digit)",
+        "FROM relay",
+        "WHERE digit % 2 = 1",
+        "  OR digit <> 0;"
+      ],
+      "errors": [
+        {
+          "line": 4,
+          "fixChoices": [
+            "SELECT group_concat(digit, ',' ORDER BY pos)",
+            "SELECT group_concat(digit, '' ORDER BY pos DESC)",
+            "SELECT group_concat(digit, '' ORDER BY digit DESC)",
+            "SELECT group_concat(digit, '' ORDER BY pos)"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "Ordering the aggregate by position restores the transmission sequence. The empty separator joins the digits without punctuation.",
+          "hint": "Which column records the order of transmission?"
+        },
+        {
+          "line": 6,
+          "fixChoices": [
+            "WHERE digit % 3 = 0",
+            "WHERE digit % 2 = 0",
+            "WHERE digit > 4",
+            "WHERE digit < 4"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "Even digits leave a remainder of zero when divided by two.",
+          "hint": "What remainder do 4 and 8 share when divided by two?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "  AND digit >= 0;",
+            "  AND digit = 0;",
+            "  AND digit <> 0;",
+            "  AND digit > 2;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "Both tests must hold. The second test removes zero, which passes the first test because it is even.",
+          "hint": "Consider whether zero would pass the first test alone."
+        }
+      ]
+    },
+    {
+      "title": "The Watchtower",
+      "description": "Discard readings below 5. Among towers with at least three remaining readings, select the one with the greatest sum. Print its number times 100 plus that sum. Find the wrong lines and choose the right fixes.",
+      "passcode": "325",
+      "lines": [
+        "WITH log(tower, level) AS (",
+        "    VALUES (1,20), (1,20), (2,5), (2,6), (2,7),",
+        "           (3,5), (3,9), (3,11), (3,1)",
+        ")",
+        "SELECT tower * 100 + SUM(level)",
+        "FROM log",
+        "WHERE level > 5",
+        "GROUP BY tower",
+        "HAVING COUNT(*) >= 2",
+        "ORDER BY SUM(level) ASC",
+        "LIMIT 1;"
+      ],
+      "errors": [
+        {
+          "line": 7,
+          "fixChoices": [
+            "WHERE level >= 5",
+            "WHERE level >= 1",
+            "WHERE level < 5",
+            "WHERE level <> 5"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The threshold includes 5. Filtering rows before grouping removes the low reading from the total for tower 3.",
+          "hint": "Should a reading equal to the threshold remain in the group?"
+        },
+        {
+          "line": 9,
+          "fixChoices": [
+            "HAVING COUNT(*) = 2",
+            "HAVING COUNT(*) > 3",
+            "HAVING COUNT(*) >= 3",
+            "HAVING SUM(level) >= 3"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "COUNT(*) counts the remaining rows per tower. Requiring at least three excludes tower 1 despite its high total.",
+          "hint": "Which aggregate measures how many readings survived the filter?"
+        },
+        {
+          "line": 10,
+          "fixChoices": [
+            "ORDER BY tower ASC",
+            "ORDER BY SUM(level) DESC",
+            "ORDER BY MAX(level) ASC",
+            "ORDER BY AVG(level) ASC"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "Descending order places the greatest sum first. LIMIT 1 then selects that tower.",
+          "hint": "Which tower should appear first when only one row is returned?"
+        }
+      ]
+    },
+    {
+      "title": "The Twin Locks",
+      "description": "Pair every two different key positions whose values sum to 10. Count each pair once. Print 100 times the pair count plus the sum of the pair products. Find the wrong lines and choose the right fixes.",
+      "passcode": "474",
+      "lines": [
+        "WITH keys(pos, val) AS (",
+        "    VALUES (1,8), (2,2), (3,5), (4,4), (5,6), (6,5), (7,1), (8,9)",
+        ")",
+        "SELECT COUNT(*) * 100 + SUM(a.val + b.val)",
+        "FROM keys AS a JOIN keys AS b",
+        "  ON a.pos <> b.pos",
+        "WHERE a.val + b.val > 10;"
+      ],
+      "errors": [
+        {
+          "line": 4,
+          "fixChoices": [
+            "SELECT COUNT(*) * 100 + SUM(a.val)",
+            "SELECT COUNT(*) * 100 + MAX(a.val * b.val)",
+            "SELECT COUNT(*) + SUM(a.val * b.val)",
+            "SELECT COUNT(*) * 100 + SUM(a.val * b.val)"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "Each row represents a pair. Multiply the two values before summing, then add 100 for each row.",
+          "hint": "What does a pair marked 4 and 6 contribute beyond the count?"
+        },
+        {
+          "line": 6,
+          "fixChoices": [
+            "  ON a.pos < b.pos",
+            "  ON a.pos <= b.pos",
+            "  ON a.val < b.val",
+            "  ON a.pos = b.pos"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "A strict order on positions counts each pair once. An order on values would exclude the two different keys marked 5.",
+          "hint": "How can the join keep only one orientation of a pair without discarding equal values?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "WHERE a.val + b.val < 10;",
+            "WHERE a.val + b.val = 10;",
+            "WHERE a.val + b.val >= 10;",
+            "WHERE a.val * b.val = 10;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The lock tests the sum for equality with 10. The product is used only to calculate the passcode.",
+          "hint": "Which test admits the keys marked 8 and 2 but excludes 8 and 4?"
+        }
+      ]
+    }
   ]
 }

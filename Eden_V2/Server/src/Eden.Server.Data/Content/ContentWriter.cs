@@ -19,6 +19,12 @@ public static class ContentWriter
             foreach (var q in file.Questions.OrderBy(x => x.Id)) WriteQuestion(w, q);
             w.WriteEndArray();
             if (file.FinalChallenge is { } p) { w.WritePropertyName("finalChallenge"); WriteProgram(w, p, fixer: false); }
+            if (file.ScorpionPrograms.Count > 0)
+            {
+                w.WriteStartArray("scorpionPrograms");
+                foreach (var program in file.ScorpionPrograms) WriteProgram(w, program, fixer: false);
+                w.WriteEndArray();
+            }
             if (file.FixerPrograms.Count > 0)
             {
                 w.WriteStartArray("fixerPrograms");

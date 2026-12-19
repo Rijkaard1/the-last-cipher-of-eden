@@ -14,7 +14,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(CONTENT, "plan"))
 sys.path.insert(0, os.path.join(CONTENT, "tools"))
 import authoring  # noqa: E402
-from authoring import ITEMS, FIXERS, DIFFICULTY_NAME, type_name  # noqa: E402
+from authoring import ITEMS, FIXERS, SCORPIONS, DIFFICULTY_NAME, type_name  # noqa: E402
 import assign_old  # noqa: E402
 from resort_questions import read, write, ORDER_DEPENDENT  # noqa: E402
 
@@ -31,12 +31,13 @@ def new_id(slot):
     return 100 + int(slot[1]) * 100 + int(slot[3:])
 
 
-def build_fixers(language):
-    """The Code Fixer programs of authoring/<language>/fixers.py: the question file gets the broken program and the four fixes of each
-    wrong line (the right fix at a place that keeps A to D equally used); the verify file gets what the correct program prints."""
+def build_programs(language, source, *, scorpion=False):
+    """Distribute correct fixes across A to D independently for each program kind."""
     programs, checks = [], {}
     counts = [0, 0, 0, 0]
-    for k, f in enumerate(FIXERS):
+    for f in source:
+        if f["title"] in checks:
+            raise ValueError(f"Duplicate program title: {f['title']}")
         lines = list(f["correct"])
         errors = []
         for e in sorted(f["errors"], key=lambda e: e["line"]):
@@ -50,8 +51,9 @@ def build_fixers(language):
             errors.append({"line": e["line"], "fixChoices": choices, "correctFixIndex": target, "explanation": e["why"], "hint": e["hint"]})
         many = len(errors) > 1
         about = f["about"].strip()
-        programs.append({"title": f["title"], "description": f"{about} Find the wrong line{'s' if many else ''} and choose the right fix{'es' if many else ''}.",
-                         "difficulty": DIFFICULTY_NAME[f["d"]], "lines": lines, "errors": errors})
+        description = f"{about} Find the wrong line{'s' if many else ''} and choose the right fix{'es' if many else ''}."
+        extra = {"passcode": f["out"]} if scorpion else {"difficulty": DIFFICULTY_NAME[f["d"]]}
+        programs.append({"title": f["title"], "description": description, **extra, "lines": lines, "errors": errors})
         checks[f["title"]] = {"expected": f["out"], **({"setup": f["setup"]} if f["setup"] else {})}
     return programs, checks
 
@@ -135,7 +137,12 @@ def main(language):
         new_questions.append(q)
 
     data["questions"] = sorted(old + new_questions, key=lambda q: q["id"])
-    fixer_programs, fixer_checks = build_fixers(language)
+    fixer_programs, fixer_checks = build_programs(language, FIXERS)
+    scorpions, scorpion_checks = build_programs(language, SCORPIONS, scorpion=True)
+    if scorpions:
+        data["scorpionPrograms"] = scorpions
+    else:
+        data.pop("scorpionPrograms", None)
     if fixer_programs:
         data["fixerPrograms"] = fixer_programs
     else:
@@ -150,10 +157,14 @@ def main(language):
         out = {"language": language, "checks": dict(sorted(previous.items(), key=lambda kv: int(kv[0])))}
         if fixer_checks:
             out["fixers"] = fixer_checks
+        if scorpion_checks:
+            out["scorpions"] = scorpion_checks
         json.dump(out, f, indent=2, ensure_ascii=False)
         f.write("\n")
     if fixer_programs:
         print(f"{language}: {len(fixer_programs)} Code Fixer programs written")
+    if scorpions:
+        print(f"{language}: {len(scorpions)} Scorpion programs written")
     print(f"{language}: {len(old)} old questions placed in {len(plan['taken'])} slots ({len(plan['extra'])} extra), {len(new_questions)} new questions written, "
           f"{len(missing)} slots still to write")
     if missing:

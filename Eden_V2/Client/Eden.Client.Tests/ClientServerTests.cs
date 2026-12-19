@@ -15,6 +15,23 @@ public sealed class ClientServerTests(ServerFixture fx)
 
     private async Task<ContentSlice> Content() => _content ??= await fx.NewGame().DownloadQuestionsAsync("python");
 
+    [FactIfServer]
+    public async Task Chapter_six_programs_download_separately_from_the_finale()
+    {
+        using var game = fx.NewGame();
+        var all = await game.DownloadQuestionsAsync("python");
+        Assert.Equal(3, all.ScorpionPrograms.GetArrayLength());
+        Assert.Equal("HOPE-5040", all.FinalChallenge.GetProperty("passcode").GetString());
+        Assert.All(all.ScorpionPrograms.EnumerateArray(), p =>
+        {
+            Assert.False(string.IsNullOrEmpty(p.GetProperty("passcode").GetString()));
+            Assert.True(p.GetProperty("errors").GetArrayLength() >= 3);
+        });
+        var delta = await game.DownloadQuestionsAsync("python", all.ContentVersion);
+        Assert.Empty(delta.ScorpionPrograms.EnumerateArray());
+        Assert.Empty(delta.RemovedScorpionPrograms);
+    }
+
     private static object Right(QuestionFile q) => q.CorrectOrder is { } order ? order : q.CorrectIndex!.Value;
     private static object Wrong(QuestionFile q) => q.CorrectOrder is { } order ? order.AsEnumerable().Reverse().ToArray() : (q.CorrectIndex!.Value + 1) % q.Choices!.Count;
 

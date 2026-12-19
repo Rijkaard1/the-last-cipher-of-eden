@@ -73,16 +73,30 @@ public static partial class QuestionFileReader
                 file.Questions.Add(q);
             }
             if (root.TryGetProperty("finalChallenge", out var fc) && fc.ValueKind == JsonValueKind.Object)
-                file.FinalChallenge = ReadProgram(fc, code, fileName, package, fixer: false);
-            if (root.TryGetProperty("fixerPrograms", out var fixers) && fixers.ValueKind == JsonValueKind.Array)
+                file.FinalChallenge = ReadProgram(fc, code, fileName, package, "final");
+            ReadPrograms("fixer", file.FixerPrograms);
+            ReadPrograms("scorpion", file.ScorpionPrograms);
+
+            void ReadPrograms(string kind, List<ProgramDef> destination)
             {
-                var titles = new HashSet<string>();
-                foreach (var element in fixers.EnumerateArray())
+                if (!root.TryGetProperty(kind + "Programs", out var programs)) return;
+                if (programs.ValueKind != JsonValueKind.Array)
                 {
-                    var program = ReadProgram(element, code, fileName, package, fixer: true);
+                    package.Issues.Add(new(true, fileName, $"{kind}Programs must be an array."));
+                    return;
+                }
+                var titles = new HashSet<string>();
+                foreach (var element in programs.EnumerateArray())
+                {
+                    if (element.ValueKind != JsonValueKind.Object)
+                    {
+                        package.Issues.Add(new(true, fileName, $"Each {kind} program must be an object."));
+                        continue;
+                    }
+                    var program = ReadProgram(element, code, fileName, package, kind);
                     if (program is null) continue;
-                    if (!titles.Add(program.Title)) { package.Issues.Add(new(true, $"{fileName} fixer program '{program.Title}'", "This title is used twice.")); continue; }
-                    file.FixerPrograms.Add(program);
+                    if (!titles.Add(program.Title)) { package.Issues.Add(new(true, $"{fileName} {kind} program '{program.Title}'", "This title is used twice.")); continue; }
+                    destination.Add(program);
                 }
             }
             package.Languages.Add(file);
@@ -184,10 +198,11 @@ public static partial class QuestionFileReader
         return errors > 0 ? null : q;
     }
 
-    /// <summary>Reads the final program (at least 3 wrong lines, a passcode) or a Code Fixer program (1 to 3 wrong lines, no passcode, a difficulty).</summary>
-    private static ProgramDef? ReadProgram(JsonElement e, string language, string fileName, ContentPackage package, bool fixer)
+    /// <summary>Scorpion shares the final passcode rule and the Code Fixer choice and feedback rules.</summary>
+    private static ProgramDef? ReadProgram(JsonElement e, string language, string fileName, ContentPackage package, string kind)
     {
-        var where = fixer ? $"{fileName} fixer program '{Str(e, "title")}'" : fileName + " finalChallenge";
+        var fixer = kind == "fixer";
+        var where = kind == "final" ? fileName + " finalChallenge" : $"{fileName} {kind} program '{Str(e, "title")}'";
         var p = new ProgramDef
         {
             Language = language, Title = Str(e, "title")?.Trim() ?? "", Description = Str(e, "description")?.Trim() ?? "",
@@ -204,7 +219,8 @@ public static partial class QuestionFileReader
         if (!fixer && p.Passcode.Length == 0) Error("The passcode is empty.");
         if (fixer && p.Passcode.Length > 0) Error("A Code Fixer program has no passcode.");
         if (fixer && p.Difficulty == 0) Error("The difficulty must be Beginner, Amateur, Professional or Legend.");
-        if (fixer && p.Description.Length == 0) Error("The description is empty.");
+        if (kind == "scorpion" && e.TryGetProperty("difficulty", out _)) Error("A Scorpion program has no difficulty.");
+        if (kind != "final" && p.Description.Length == 0) Error("The description is empty.");
         if (p.Lines.Count < 3) Error("The program needs at least 3 lines.");
         if (fixer && p.Lines.Count > MaxFixerLines) Error($"A Code Fixer program has at most {MaxFixerLines} lines.");
         if (e.TryGetProperty("errors", out var errs) && errs.ValueKind == JsonValueKind.Array)
@@ -212,9 +228,10 @@ public static partial class QuestionFileReader
             var lines = new HashSet<int>();
             foreach (var x in errs.EnumerateArray())
             {
-                var line = x.TryGetProperty("line", out var l) && l.TryGetInt32(out var lv) ? lv : 0;
+                if (x.ValueKind != JsonValueKind.Object) { Error("A line repair must be an object."); continue; }
+                var line = x.TryGetProperty("line", out var l) && l.ValueKind == JsonValueKind.Number && l.TryGetInt32(out var lv) ? lv : 0;
                 var fixes = Strings(x, "fixChoices");
-                var correct = x.TryGetProperty("correctFixIndex", out var c) && c.TryGetInt32(out var cv) ? cv : -1;
+                var correct = x.TryGetProperty("correctFixIndex", out var c) && c.ValueKind == JsonValueKind.Number && c.TryGetInt32(out var cv) ? cv : -1;
                 if (line < 1 || line > p.Lines.Count) Error($"An error points to line {line}, which is not in the program.");
                 else if (!lines.Add(line)) Error($"Line {line} has two errors.");
                 if (fixes.Count < 2) Error($"Line {line} needs at least 2 fix choices.");
@@ -224,9 +241,11 @@ public static partial class QuestionFileReader
         }
         if (!fixer && p.Errors.Count < 3) Error("The program needs at least 3 wrong lines.");
         if (fixer && p.Errors.Count is < 1 or > 3) Error("A Code Fixer program needs 1 to 3 wrong lines.");
-        if (fixer)
+        if (kind != "final")
             foreach (var x in p.Errors)
             {
+                if (kind == "scorpion" && x.FixChoices.Any(choice => string.IsNullOrWhiteSpace(choice) || choice.Contains('\n') || choice.Contains('\r')))
+                    Error($"Line {x.Line} needs single-line fixes.");
                 if (x.FixChoices.Count != 4) Error($"Line {x.Line} needs exactly 4 fix choices.");
                 if (x.FixChoices.Distinct().Count() != x.FixChoices.Count) Error($"Line {x.Line} has two fix choices that are the same.");
                 if (x.Line >= 1 && x.Line <= p.Lines.Count && x.FixChoices.Contains(p.Lines[x.Line - 1])) Error($"Line {x.Line}: a fix choice is the wrong line itself.");

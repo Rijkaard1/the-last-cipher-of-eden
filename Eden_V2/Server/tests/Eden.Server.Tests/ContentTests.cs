@@ -178,6 +178,44 @@ public class QuestionFileReaderTests
         Assert.True(Read(json).HasErrors);
     }
 
+    private static readonly string Scorpion = Program.Replace("\"finalChallenge\": ", "")
+        .Replace("[\"x\", \"y\", \"z\"]", "[\"x\", \"y\"]")
+        .Replace("[\"x\", \"y\"]", "[\"x\", \"y\", \"z\", \"w\"]");
+
+    private static ContentPackage ReadScorpions(string programs) =>
+        Read($$"""{ "language": "Python", "questions": [{{Q()}}], "scorpionPrograms": {{programs}} }""");
+
+    [Fact]
+    public void Scorpion_programs_have_their_own_titles_and_need_three_repairs()
+    {
+        var package = ReadScorpions($"[{Scorpion}]");
+        Assert.False(package.HasErrors);
+        var file = Assert.Single(package.Languages);
+        Assert.Null(file.FinalChallenge);
+        Assert.Empty(file.FixerPrograms);
+        Assert.Equal("HOPE-5040", Assert.Single(file.ScorpionPrograms).Passcode);
+        Assert.True(ReadScorpions($"[{Scorpion}, {Scorpion}]").HasErrors);
+        Assert.True(ReadScorpions("null").HasErrors);
+        Assert.True(ReadScorpions("[null]").HasErrors);
+        var two = Scorpion[..Scorpion.LastIndexOf('{')].TrimEnd().TrimEnd(',') + "] }";
+        Assert.Contains(ReadScorpions($"[{two}]").Issues, i => i.Message.Contains("at least 3 wrong lines"));
+    }
+
+    [Theory]
+    [InlineData("\"HOPE-5040\"", "\" \"")]
+    [InlineData("\"passcode\"", "\"difficulty\": \"Legend\", \"passcode\"")]
+    [InlineData("\"hint\": \"h\"", "\"hint\": \"\"")]
+    [InlineData("\"z\", \"w\"", "\"z\"")]
+    [InlineData("\"w\"", "\"x\"")]
+    [InlineData("\"w\"", "\"a\"")]
+    [InlineData("\"line\": 2", "\"line\": 1")]
+    [InlineData("\"correctFixIndex\": 2", "\"correctFixIndex\": 4")]
+    public void A_bad_scorpion_program_is_refused(string from, string to)
+    {
+        Assert.Contains(from, Scorpion);
+        Assert.True(ReadScorpions("[" + Scorpion.Replace(from, to) + "]").HasErrors);
+    }
+
     private const string Fixer = """
         { "title": "The Missing Colon", "description": "This program should print Hot. Find the wrong line and choose the right fix.", "difficulty": "Beginner",
           "lines": ["t = 31", "if t > 30", "    print(\"Hot\")"],
@@ -309,6 +347,9 @@ public class ShippedContentTests
             Assert.Equal(file.Questions.Select(q => (q.Id, q.Region, q.Topic, q.Type, q.Text, q.Code, q.CorrectJson, q.Explanation, string.Join("|", q.Choices))),
                          back.Questions.Select(q => (q.Id, q.Region, q.Topic, q.Type, q.Text, q.Code, q.CorrectJson, q.Explanation, string.Join("|", q.Choices))));
             Assert.Equal(file.FinalChallenge!.Passcode, back.FinalChallenge!.Passcode);
+            Assert.Equal(3, file.ScorpionPrograms.Count);
+            Assert.Equal(System.Text.Json.JsonSerializer.Serialize(file.ScorpionPrograms),
+                         System.Text.Json.JsonSerializer.Serialize(back.ScorpionPrograms));
             Assert.Equal(file.FixerPrograms.Select(f => (f.Title, f.Difficulty, string.Join("|", f.Lines), string.Join("|", f.Errors.Select(e => e.Line + ":" + e.CorrectFixIndex + ":" + string.Join("/", e.FixChoices))))),
                          back.FixerPrograms.Select(f => (f.Title, f.Difficulty, string.Join("|", f.Lines), string.Join("|", f.Errors.Select(e => e.Line + ":" + e.CorrectFixIndex + ":" + string.Join("/", e.FixChoices))))));
         }

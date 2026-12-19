@@ -58,7 +58,7 @@ static async Task<int> Run(string[] args)
             var report = await new ContentImporter(data).ImportAsync(package, manifest, args.Contains("--deactivate-missing"));
             Console.WriteLine($"Imported into content version {report.ContentVersion}:");
             foreach (var l in report.Languages)
-                Console.WriteLine($"  {l.Language,-11} new {l.Inserted,3}   changed {l.Updated,3}   unchanged {l.Unchanged,3}   switched off {l.Deactivated,3}   final program {(l.Programs > 0 ? "written" : "unchanged")}");
+                Console.WriteLine($"  {l.Language,-11} new {l.Inserted,3}   changed {l.Updated,3}   unchanged {l.Unchanged,3}   switched off {l.Deactivated,3}   final program {(l.Programs > 0 ? "written" : "unchanged")}   fixers written {l.FixerPrograms}   Scorpions written {l.ScorpionPrograms}");
             return 0;
         }
         default:
@@ -77,7 +77,7 @@ static int Report(ContentPackage package, bool summary)
 // how many questions each region has in each language (the design wants 24 in each of the regions 1 to 6)
 static void Coverage(ContentPackage package)
 {
-    Console.WriteLine($"{package.Languages.Count} languages, {package.QuestionCount} questions, {package.Languages.Count(l => l.FinalChallenge is not null)} final programs. Questions in each region:");
+    Console.WriteLine($"{package.Languages.Count} languages, {package.QuestionCount} questions, {package.Languages.Count(l => l.FinalChallenge is not null)} final programs, {package.Languages.Sum(l => l.FixerPrograms.Count)} Code Fixer programs, {package.Languages.Sum(l => l.ScorpionPrograms.Count)} Scorpion programs. Questions in each region:");
     Console.WriteLine("  language       0    1    2    3    4    5    6");
     foreach (var l in package.Languages.OrderBy(l => l.Language))
         Console.WriteLine($"  {l.Language,-11}" + string.Concat(Enumerable.Range(0, 7).Select(r => $"{l.Questions.Count(q => q.Region == r),5}")));

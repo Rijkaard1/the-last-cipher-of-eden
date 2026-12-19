@@ -319,6 +319,51 @@ class FixerTests(unittest.TestCase):
                 self.assertIn(p["title"], entries, f"{lang} {p['title']}")
 
 
+class ScorpionTests(unittest.TestCase):
+    def setUp(self):
+        programs, entries = vq.load_fixers("python", "scorpion")
+        self.program = programs[0]
+        self.entry = entries[self.program["title"]]
+
+    def test_each_language_has_three_distinct_scorpion_programs_with_passcodes(self):
+        for lang in vq.LANGUAGES:
+            programs, entries = vq.load_fixers(lang, "scorpion")
+            self.assertEqual(len(programs), 3, lang)
+            self.assertEqual(len(entries), 3, lang)
+            self.assertEqual({p["title"] for p in programs}, set(entries), lang)
+            for p in programs:
+                self.assertEqual(vq.check_fixer_rules(lang, p, "scorpion"), [], lang)
+                self.assertEqual(p["passcode"], entries[p["title"]]["expected"])
+
+    def test_requires_passcode_and_at_least_three_repairs_without_difficulty(self):
+        for change, rule in [({"passcode": " "}, "scorpion-passcode"),
+                             ({"errors": self.program["errors"][:2]}, "scorpion-errors"),
+                             ({"difficulty": "Legend"}, "scorpion-difficulty")]:
+            issues = vq.check_fixer_rules("python", {**self.program, **change}, "scorpion")
+            self.assertIn(rule, [i.rule for i in issues])
+
+    def test_passcode_and_expected_output_must_agree(self):
+        self.program["passcode"] = "wrong"
+        status, issues = vq.check_fixer("python", self.program, self.entry, {}, "scorpion")
+        self.assertEqual(status, "fail")
+        self.assertEqual(issues[0].rule, "scorpion-passcode")
+
+    def test_checker_runs_code_even_when_passcode_matches_expected_output(self):
+        self.program["passcode"] = self.entry["expected"] = "wrong"
+        status, issues = vq.check_fixer("python", self.program, self.entry, {}, "scorpion")
+        self.assertEqual(status, "fail")
+        self.assertEqual(issues[0].rule, "scorpion-program")
+
+    def test_an_alternate_working_fix_is_refused(self):
+        error = self.program["errors"][0]
+        choices = error["fixChoices"]
+        right = error["correctFixIndex"]
+        choices[(right + 1) % 4] = choices[right] + "  # equivalent"
+        status, issues = vq.check_fixer("python", self.program, self.entry, {}, "scorpion")
+        self.assertEqual(status, "fail")
+        self.assertEqual([i.rule for i in issues], ["ambiguous"])
+
+
 class CppFunctionTests(unittest.TestCase):
     def test_functions_with_a_scope_or_two_words_in_the_type_are_put_before_main(self):
         code = "long long twice(int n) {\n  return n * 2;\n}\nstd::vector<int> pair(int n) {\n  return {n, n};\n}\nstd::cout << twice(4) << pair(1)[0];"

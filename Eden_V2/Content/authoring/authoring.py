@@ -19,6 +19,7 @@ FILE_TYPE = {"quick": "QuickQuestion", "multiple_choice": "MultipleChoice", "fil
 DIFFICULTY_NAME = {1: "Beginner", 2: "Amateur", 3: "Professional", 4: "Legend"}
 ITEMS = {}
 FIXERS = []
+SCORPIONS = []
 
 
 def _add(item):
@@ -59,8 +60,14 @@ def FX(title, about, d, correct, errors, out, setup=None):
     FIXERS.append({"title": title, "about": about, "d": d, "correct": list(correct), "errors": list(errors), "out": out, "setup": setup})
 
 
+def SC(title, about, correct, errors, passcode, setup=None):
+    """Chapter 6 program. Supply the repaired lines, at least three E entries and the printed passcode."""
+    SCORPIONS.append({"title": title, "about": about, "correct": list(correct), "errors": list(errors),
+                      "out": passcode, "setup": setup})
+
+
 def E(line, broken, wrong, why, hint):
-    """One wrong line of a Code Fixer program. line is the number of the line (1 = first), broken is the wrong line as the player
+    """One wrong line of a repair program. line is the number of the line (1 = first), broken is the wrong line as the player
     sees it, wrong are the three wrong fixes (the right fix is the line of the correct program)."""
     return {"line": line, "broken": broken, "wrong": list(wrong), "why": why, "hint": hint}
 

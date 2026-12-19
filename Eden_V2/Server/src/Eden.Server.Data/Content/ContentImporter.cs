@@ -4,10 +4,10 @@ using Npgsql;
 
 namespace Eden.Server.Data.Content;
 
-public sealed record LanguageImport(string Language, int Inserted, int Updated, int Unchanged, int Deactivated, int Programs, int FixerPrograms = 0);
+public sealed record LanguageImport(string Language, int Inserted, int Updated, int Unchanged, int Deactivated, int Programs, int FixerPrograms = 0, int ScorpionPrograms = 0);
 public sealed record ImportReport(int ContentVersion, IReadOnlyList<LanguageImport> Languages)
 {
-    public int Changed => Languages.Sum(l => l.Inserted + l.Updated + l.Deactivated + l.Programs + l.FixerPrograms);
+    public int Changed => Languages.Sum(l => l.Inserted + l.Updated + l.Deactivated + l.Programs + l.FixerPrograms + l.ScorpionPrograms);
 }
 
 /// <summary>
@@ -89,15 +89,23 @@ public sealed class ContentImporter(NpgsqlDataSource dataSource)
                 if (await UpsertProgramAsync(conn, tx, p, "final", manifest.ContentVersion)) programs = 1;
             }
 
-            var fixers = 0;
-            foreach (var f in file.FixerPrograms)
-                if (await UpsertProgramAsync(conn, tx, f, "fixer", manifest.ContentVersion)) fixers++;
-            if (deactivateMissing)
-                deactivated += await conn.ExecuteAsync("""
-                    UPDATE programs SET active = false, content_version = @version
-                    WHERE active AND kind = 'fixer' AND language_id = (SELECT id FROM languages WHERE code = @language) AND NOT (title = ANY(@titles))
-                    """, new { version = manifest.ContentVersion, language = file.Language, titles = file.FixerPrograms.Select(x => x.Title).ToArray() }, tx);
-            report.Add(new LanguageImport(file.Language, inserted, updated, file.Questions.Count - inserted - updated, deactivated, programs, fixers));
+            var fixers = await ImportProgramsAsync("fixer", file.FixerPrograms);
+            var scorpions = await ImportProgramsAsync("scorpion", file.ScorpionPrograms);
+            report.Add(new LanguageImport(file.Language, inserted, updated, file.Questions.Count - inserted - updated, deactivated, programs, fixers, scorpions));
+
+            async Task<int> ImportProgramsAsync(string kind, List<ProgramDef> items)
+            {
+                var changed = 0;
+                foreach (var item in items)
+                    if (await UpsertProgramAsync(conn, tx, item, kind, manifest.ContentVersion)) changed++;
+                if (deactivateMissing)
+                    deactivated += await conn.ExecuteAsync("""
+                        UPDATE programs SET active = false, content_version = @version
+                        WHERE active AND kind = @kind::program_kind AND language_id = (SELECT id FROM languages WHERE code = @language)
+                        AND NOT (title = ANY(@titles))
+                        """, new { kind, version = manifest.ContentVersion, language = file.Language, titles = items.Select(x => x.Title).ToArray() }, tx);
+                return changed;
+            }
         }
 
         // the languages that are released are open to players (the others stay as they are)
@@ -108,14 +116,14 @@ public sealed class ContentImporter(NpgsqlDataSource dataSource)
         return new ImportReport(manifest.ContentVersion, report);
     }
 
-    /// <summary>Writes one program (kind final or fixer). True when it was new or changed.</summary>
+    /// <summary>Writes one program (kind final, fixer or scorpion). True when it was new or changed.</summary>
     private static async Task<bool> UpsertProgramAsync(NpgsqlConnection conn, NpgsqlTransaction tx, ProgramDef p, string kind, int version)
     {
         var errors = p.Errors.Select(e => new { line = e.Line, fixes = e.FixChoices, correct_fix = e.CorrectFixIndex, explanation = e.Explanation, clue = e.Hint });
         var row = await conn.QuerySingleOrDefaultAsync<bool?>(UpsertProgram, new
         {
             kind, language = p.Language, title = p.Title, description = p.Description, lines = JsonSerializer.Serialize(p.Lines, JsonOptions),
-            errors = JsonSerializer.Serialize(errors, JsonOptions), passcode = kind == "final" ? p.Passcode : null, difficulty = (short)p.Difficulty, version,
+            errors = JsonSerializer.Serialize(errors, JsonOptions), passcode = kind == "fixer" ? null : p.Passcode, difficulty = (short)p.Difficulty, version,
         }, tx);
         return row is not null;
     }

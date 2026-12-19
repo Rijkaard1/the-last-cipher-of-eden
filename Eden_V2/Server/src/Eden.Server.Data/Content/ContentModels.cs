@@ -23,7 +23,7 @@ public sealed class QuestionDef
 
 public sealed record ProgramError(int Line, List<string> FixChoices, int CorrectFixIndex, string Explanation, string Hint);
 
-/// <summary>The final program of a language (the last task of the Story): the lines, the wrong lines with their fixes, and the passcode.</summary>
+/// <summary>A repair program for the finale, Chapter 6 or Code Fixer.</summary>
 public sealed class ProgramDef
 {
     public string Language { get; set; } = "";
@@ -32,7 +32,7 @@ public sealed class ProgramDef
     public List<string> Lines { get; set; } = [];
     public List<ProgramError> Errors { get; set; } = [];
     public string Passcode { get; set; } = "";
-    /// <summary>1 (Beginner) to 4 (Legend). Code Fixer programs only; the final program is always 3.</summary>
+    /// <summary>1 (Beginner) to 4 (Legend). Code Fixer programs only; final and Scorpion programs use 3 internally.</summary>
     public int Difficulty { get; set; } = 3;
 }
 
@@ -42,6 +42,7 @@ public sealed class LanguageContent
     public string FileName { get; set; } = "";
     public List<QuestionDef> Questions { get; set; } = [];
     public ProgramDef? FinalChallenge { get; set; }
+    public List<ProgramDef> ScorpionPrograms { get; set; } = [];
     /// <summary>The Code Fixer programs ("fixerPrograms"): shorter programs with one to three wrong lines and no passcode.</summary>
     public List<ProgramDef> FixerPrograms { get; set; } = [];
 }
