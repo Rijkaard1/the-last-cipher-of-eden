@@ -6,16 +6,16 @@ Made by `Content/plan/coverage.py` from `blueprint.json` and `Content/questions/
 
 | Language | Wave | Questions now | Target | Usable as filed (region and topic match) | Usable if re-sorted (topic match only) | Still to write (after re-sorting) |
 |---|---|---|---|---|---|---|
-| python | 1 | 55 | 250 | 21 | 53 | 197 |
-| java | 1 | 55 | 250 | 14 | 55 | 195 |
-| csharp | 1 | 55 | 250 | 14 | 53 | 197 |
-| javascript | 2 | 55 | 250 | 18 | 55 | 195 |
-| typescript | 2 | 55 | 250 | 12 | 55 | 195 |
-| php | 2 | 55 | 250 | 19 | 51 | 199 |
-| cpp | 3 | 55 | 250 | 11 | 54 | 196 |
-| rust | 3 | 55 | 250 | 14 | 52 | 198 |
-| sql | 3 | 55 | 250 | 26 | 55 | 195 |
-| **All 9** |  | **495** | **2250** | **149** | **483** | **1767** |
+| python | 1 | 55 | 250 | 53 | 53 | 197 |
+| java | 1 | 55 | 250 | 55 | 55 | 195 |
+| csharp | 1 | 55 | 250 | 53 | 53 | 197 |
+| javascript | 2 | 55 | 250 | 55 | 55 | 195 |
+| typescript | 2 | 55 | 250 | 55 | 55 | 195 |
+| php | 2 | 55 | 250 | 51 | 51 | 199 |
+| cpp | 3 | 55 | 250 | 54 | 54 | 196 |
+| rust | 3 | 55 | 250 | 52 | 52 | 198 |
+| sql | 3 | 55 | 250 | 55 | 55 | 195 |
+| **All 9** |  | **495** | **2250** | **483** | **483** | **1767** |
 
 Both usable numbers are upper bounds: each question still has to be reread against the quality rules, and a question moved to another region may need a harder or easier wording.
 
@@ -23,15 +23,15 @@ Both usable numbers are upper bounds: each question still has to be reread again
 
 | Language | R0 | R1 | R2 | R3 | R4 | R5 | R6 |
 |---|---|---|---|---|---|---|---|
-| python | 3 / 3 / 10 | 7 / 7 / 40 | 7 / 3 / 40 | 8 / 5 / 40 | 14 / 0 / 40 | 11 / 0 / 40 | 5 / 3 / 40 |
-| java | 2 / 2 / 10 | 8 / 6 / 40 | 7 / 4 / 40 | 8 / 2 / 40 | 14 / 0 / 40 | 11 / 0 / 40 | 5 / 0 / 40 |
-| csharp | 2 / 2 / 10 | 8 / 6 / 40 | 7 / 4 / 40 | 8 / 2 / 40 | 14 / 0 / 40 | 11 / 0 / 40 | 5 / 0 / 40 |
-| javascript | 2 / 2 / 10 | 8 / 8 / 40 | 7 / 4 / 40 | 8 / 1 / 40 | 14 / 0 / 40 | 11 / 1 / 40 | 5 / 2 / 40 |
-| typescript | 0 / 0 / 10 | 9 / 5 / 40 | 8 / 3 / 40 | 8 / 3 / 40 | 14 / 0 / 40 | 11 / 1 / 40 | 5 / 0 / 40 |
-| php | 3 / 3 / 10 | 7 / 7 / 40 | 7 / 3 / 40 | 8 / 3 / 40 | 14 / 0 / 40 | 11 / 0 / 40 | 5 / 3 / 40 |
-| cpp | 2 / 2 / 10 | 8 / 5 / 40 | 7 / 3 / 40 | 8 / 1 / 40 | 14 / 0 / 40 | 11 / 0 / 40 | 5 / 0 / 40 |
-| rust | 2 / 2 / 10 | 8 / 7 / 40 | 7 / 4 / 40 | 8 / 0 / 40 | 14 / 0 / 40 | 11 / 1 / 40 | 5 / 0 / 40 |
-| sql | 0 / 0 / 10 | 9 / 9 / 40 | 8 / 2 / 40 | 8 / 5 / 40 | 14 / 2 / 40 | 11 / 5 / 40 | 5 / 3 / 40 |
+| python | 5 / 5 / 10 | 9 / 9 / 40 | 7 / 7 / 40 | 28 / 26 / 40 | 0 / 0 / 40 | 2 / 2 / 40 | 4 / 4 / 40 |
+| java | 6 / 6 / 10 | 14 / 14 / 40 | 9 / 9 / 40 | 24 / 24 / 40 | 1 / 1 / 40 | 0 / 0 / 40 | 1 / 1 / 40 |
+| csharp | 7 / 7 / 10 | 11 / 11 / 40 | 8 / 8 / 40 | 27 / 25 / 40 | 1 / 1 / 40 | 0 / 0 / 40 | 1 / 1 / 40 |
+| javascript | 9 / 9 / 10 | 15 / 15 / 40 | 6 / 6 / 40 | 20 / 20 / 40 | 2 / 2 / 40 | 1 / 1 / 40 | 2 / 2 / 40 |
+| typescript | 7 / 7 / 10 | 4 / 4 / 40 | 12 / 12 / 40 | 24 / 24 / 40 | 4 / 4 / 40 | 4 / 4 / 40 | 0 / 0 / 40 |
+| php | 10 / 10 / 10 | 9 / 9 / 40 | 6 / 6 / 40 | 24 / 20 / 40 | 1 / 1 / 40 | 2 / 2 / 40 | 3 / 3 / 40 |
+| cpp | 7 / 7 / 10 | 11 / 11 / 40 | 11 / 11 / 40 | 21 / 20 / 40 | 2 / 2 / 40 | 2 / 2 / 40 | 1 / 1 / 40 |
+| rust | 9 / 9 / 10 | 11 / 11 / 40 | 9 / 9 / 40 | 24 / 21 / 40 | 1 / 1 / 40 | 1 / 1 / 40 | 0 / 0 / 40 |
+| sql | 10 / 10 / 10 | 4 / 4 / 40 | 1 / 1 / 40 | 2 / 2 / 40 | 2 / 2 / 40 | 21 / 21 / 40 | 15 / 15 / 40 |
 
 ## Question types (all languages together)
 
@@ -49,6 +49,6 @@ Both usable numbers are upper bounds: each question still has to be reread again
 
 ## Quality of the questions that exist
 
-- Position of the correct answer (A to D): A: 30%, B: 32%, C: 22%, D: 14% (even would be 25% each)
+- Position of the correct answer (A to D): A: 25%, B: 25%, C: 25%, D: 24% (even would be 25% each)
 - Correct answer is also the longest choice: 51% (chance alone is about 25%)
-- Questions with a hint: 41%
+- Questions with a hint: 100%

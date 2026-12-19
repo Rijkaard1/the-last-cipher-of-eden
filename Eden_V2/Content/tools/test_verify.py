@@ -1,0 +1,250 @@
+"""Tests of verify_questions.py.  Run:  python test_verify.py   (the tests that need a compiler skip themselves when it is missing)."""
+import copy
+import json
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import verify_questions as vq  # noqa: E402
+
+
+def mc(id=1, text="What does this code print?", code="print(1 + 1)", choices=("1", "2", "3", "4"), correct=1, **extra):
+    q = {"id": id, "region": 1, "topic": "arithmetic", "difficulty": "Beginner", "type": "MultipleChoice", "text": text, "code": code,
+         "choices": list(choices), "correctIndex": correct, "hint": "Add the numbers.", "explanation": "One plus one is two."}
+    q.update(extra)
+    return q
+
+
+def rules(q, lang="python"):
+    return {(i.level, i.rule) for i in vq.check_rules(lang, q)}
+
+
+def program(q, entry, lang="python"):
+    status, issues = vq.check_program(lang, q, entry, {})
+    return status, [i.rule for i in issues]
+
+
+class RuleTests(unittest.TestCase):
+    def test_a_good_question_has_no_issue(self):
+        self.assertEqual(rules(mc()), set())
+
+    def test_hint_and_explanation(self):
+        self.assertIn(("warning", "hint-missing"), rules(mc(hint="")))
+        self.assertIn(("error", "explanation-missing"), rules(mc(explanation=" ")))
+
+    def test_formal_english(self):
+        self.assertIn(("warning", "formal-english"), rules(mc(explanation="It doesn't work.")))
+
+    def test_choices(self):
+        self.assertIn(("error", "choices"), rules(mc(choices=("1", "1", "2", "3"))))
+        self.assertIn(("error", "choices"), rules(mc(choices=("1", "2", "3", "All of the above"))))
+        self.assertIn(("warning", "choices"), rules(mc(choices=("1", "2", "3"))))
+        self.assertIn(("error", "choices"), rules(mc(correct=7)))
+
+    def test_code_box(self):
+        self.assertIn(("warning", "code-length"), rules(mc(code="\n".join("x = %d" % i for i in range(13)))))
+        self.assertIn(("warning", "code-style"), rules(mc(code="if True:\n\tpass")))
+
+    def test_new_types(self):
+        self.assertIn(("error", "fill-blank"), rules(mc(type="FillBlank", code="x = 1")))
+        self.assertNotIn(("error", "fill-blank"), rules(mc(type="FillBlank", code="x = ___")))
+        self.assertIn(("error", "predict-output"), rules(mc(type="PredictOutput", code="")))
+
+    def test_order_lines(self):
+        q = {"id": 5, "type": "OrderLines", "text": "Put the lines in order.", "lines": ["b", "a", "c"], "correctOrder": [1, 0, 2], "hint": "h", "explanation": "e"}
+        self.assertEqual(rules(q), set())
+        self.assertIn(("error", "order-lines"), rules({**q, "correctOrder": [0, 1, 2]}))
+        self.assertIn(("error", "order-lines"), rules({**q, "correctOrder": [0, 1, 1]}))
+
+    def test_close_choices_tag(self):
+        near = mc(choices=("count", "counts", "Count", "cont"), correct=0, tags=["close_choices"])
+        self.assertNotIn(("error", "close-choices"), rules(near))
+        far = mc(choices=("count", "something else entirely", "x", "y"), correct=0, tags=["close_choices"])
+        self.assertIn(("error", "close-choices"), rules(far))
+
+    def test_levenshtein(self):
+        self.assertEqual(vq.levenshtein("kitten", "sitting"), 3)
+        self.assertEqual(vq.levenshtein("", "abc"), 3)
+        self.assertEqual(vq.levenshtein("same", "same"), 0)
+
+    def test_position_and_longest_choice_over_a_file(self):
+        qs = [mc(id=i, choices=("a", "bb", "c", "d"), correct=1) for i in range(1, 41)]   # always B and always the longest
+        rules_found = {i.rule for i in vq.check_file_rules("python", qs)}
+        self.assertIn("position", rules_found)
+        self.assertIn("longest-choice", rules_found)
+        self.assertIn("duplicate", {i.rule for i in vq.check_file_rules("python", [mc(id=1), mc(id=2)])})
+
+    def test_cross_language_duplicate(self):
+        found = vq.check_cross_language({"python": [mc(id=1)], "php": [mc(id=9)]})
+        self.assertEqual(len(found), 1)
+        self.assertEqual(vq.check_cross_language({"python": [mc(id=1)], "php": [mc(id=9, code="echo 1 + 1;")]}), [])
+
+
+class InferenceTests(unittest.TestCase):
+    def mode(self, text, code="x", lang="python", **kw):
+        return vq.infer_mode(lang, mc(text=text, code=code, **kw))["mode"]
+
+    def test_modes_from_the_text(self):
+        self.assertEqual(self.mode("What does this code print?"), "stdout")
+        self.assertEqual(self.mode("Why does this code not compile?"), "compile_fails")
+        self.assertEqual(self.mode("This code compiles, but what goes wrong when it runs?"), "runtime_fails")
+        self.assertEqual(self.mode("What goes wrong when this code runs?"), "review")   # PHP only warns, so it is not a crash
+        self.assertEqual(self.mode("What does this query return?", lang="sql"), "sql")
+        self.assertEqual(self.mode("Which loop is best?"), "review")
+        self.assertEqual(self.mode("What does this code print?", code=""), "review")
+        self.assertEqual(vq.infer_mode("python", mc(type="OrderLines"))["mode"], "review")
+
+
+class WrapperTests(unittest.TestCase):
+    def test_units_are_split_at_depth_zero(self):
+        units = vq.top_level_units('static int f() { return 1; }\nint x = 2;\nif (x > 1) { x++; } else { x--; }\nvar s = "a;b}";')
+        self.assertEqual(len(units), 4)
+
+    def test_java_types_go_outside_and_methods_inside(self):
+        files, name = vq.wrap_java('class A { int v() { return 1; } }\nstatic int twice(int x) { return x * 2; }\nSystem.out.println(twice(new A().v()));')
+        src = files["Main.java"]
+        self.assertEqual(name, "Main")
+        self.assertLess(src.index("class A"), src.index("public class Main"))
+        self.assertGreater(src.index("static int twice"), src.index("public class Main"))
+        self.assertLess(src.index("static int twice"), src.index("public static void main"))
+        self.assertGreater(src.index("System.out.println"), src.index("public static void main"))
+
+    def test_marker_splits_declarations_from_the_main_body(self):
+        files, _ = vq.wrap_java('static String kind(int x) { return "int"; }\n\n// in main:\nSystem.out.println(kind(5));')
+        src = files["Main.java"]
+        self.assertLess(src.index("static String kind"), src.index("public static void main"))
+        self.assertGreater(src.index("System.out.println"), src.index("public static void main"))
+
+    def test_a_whole_program_is_kept(self):
+        files, name = vq.wrap_java("public class Hello { public static void main(String[] a) { System.out.println(1); } }")
+        self.assertEqual((list(files), name), (["Hello.java"], "Hello"))
+        self.assertIn("int main()", vq.wrap_cpp("int main() { return 0; }")["main.cpp"])
+        self.assertEqual(vq.wrap_rust('fn main() { println!("x"); }')["main.rs"].count("fn main"), 1)
+
+    def test_csharp_cpp_and_rust(self):
+        cs = vq.wrap_csharp('record P(int X);\nstatic int Sq(int n) => n * n;\nConsole.WriteLine(Sq(3));')["Program.cs"]
+        self.assertLess(cs.index("record P"), cs.index("class Program"))
+        self.assertGreater(cs.index("static int Sq"), cs.index("class Program"))
+        cpp = vq.wrap_cpp('struct A { int v = 1; };\nint twice(int x) { return 2 * x; }\nstd::cout << twice(A{}.v);')["main.cpp"]
+        self.assertLess(cpp.index("struct A"), cpp.index("int main"))
+        self.assertLess(cpp.index("int twice"), cpp.index("int main"))
+        self.assertGreater(cpp.index("std::cout"), cpp.index("int main"))
+        rs = vq.wrap_rust('struct S;\nfn f() -> i32 { 3 }\nlet x = f();\nprintln!("{}", x);')["main.rs"]
+        self.assertLess(rs.index("fn f()"), rs.index("fn main"))
+        self.assertGreater(rs.index("let x"), rs.index("fn main"))
+
+    def test_sql_header_becomes_a_table(self):
+        prog = vq.sql_program("-- players\n-- id | name | score\n-- 1 | Mia | 90\n-- 2 | Tom | NULL\n\nSELECT name FROM players;")
+        self.assertIn("CREATE TABLE players (id, name, score);", prog)
+        self.assertIn("INSERT INTO players VALUES (1, 'Mia', 90);", prog)
+        self.assertIn("INSERT INTO players VALUES (2, 'Tom', NULL);", prog)
+        self.assertIn("SELECT name FROM players;", prog)
+
+
+class ProgramTests(unittest.TestCase):
+    """These run real programs; Python is always there because it runs the tests."""
+
+    def test_the_correct_answer_passes(self):
+        self.assertEqual(program(mc(), {"mode": "stdout"}), ("pass", []))
+
+    def test_a_wrong_correct_answer_fails(self):
+        status, found = program(mc(correct=2), {"mode": "stdout"})
+        self.assertEqual((status, found), ("fail", ["program"]))
+
+    def test_an_ambiguous_question_fails(self):
+        q2 = mc(code="print(2)", choices=("2", "two", "3", "4"), correct=0)
+        self.assertEqual(program(q2, {"mode": "stdout"})[0], "pass")
+        q3 = mc(code="print(2)", choices=("2", " 2", "3", "4"), correct=0)
+        self.assertEqual(program(q3, {"mode": "stdout"}), ("fail", ["ambiguous"]))
+
+    def test_an_error_choice_means_the_program_must_fail(self):
+        broken = mc(code='print(1 +)', choices=("1", "An error", "2", "None"), correct=1)
+        self.assertEqual(program(broken, {"mode": "stdout"})[0], "pass")
+        working = mc(code="print(1)", choices=("1", "An error", "2", "None"), correct=1)
+        self.assertEqual(program(working, {"mode": "stdout"})[0], "fail")
+
+    def test_nothing_is_printed(self):
+        q = mc(code="x = 1", choices=("1", "Nothing", "x", "None"), correct=1)
+        self.assertEqual(program(q, {"mode": "stdout"})[0], "pass")
+
+    def test_compile_fails_and_runtime_fails(self):
+        self.assertEqual(program(mc(code="print(1 +)"), {"mode": "compile_fails"})[0], "pass")
+        self.assertEqual(program(mc(code="print(1)"), {"mode": "compile_fails"})[0], "fail")
+        self.assertEqual(program(mc(code="print(1 / 0)"), {"mode": "runtime_fails"})[0], "pass")
+        self.assertEqual(program(mc(code="print(1)"), {"mode": "runtime_fails"})[0], "fail")
+
+    def test_fill_the_blank(self):
+        q = mc(type="FillBlank", code="x = ___\nprint(x * 2)", choices=("4", "'ab'", "None", "[]"), correct=0)
+        self.assertEqual(program(q, {"mode": "substitute", "find": "___", "expected": "8"})[0], "pass")
+        wrong = {**q, "correctIndex": 2}
+        self.assertEqual(program(wrong, {"mode": "substitute", "find": "___"})[0], "fail")
+        twin = {**q, "choices": ["4", "2 + 2", "None", "[]"]}   # two choices give the same output
+        self.assertEqual(program(twin, {"mode": "substitute", "find": "___"}), ("fail", ["ambiguous"]))
+        self.assertEqual(program(q, {"mode": "substitute", "find": "###"})[0], "fail")
+
+    def test_put_the_lines_in_order(self):
+        q = {"id": 3, "type": "OrderLines", "text": "Put the lines in order.", "lines": ["print(a + 1)", "a = 2"], "correctOrder": [1, 0], "hint": "h", "explanation": "e"}
+        self.assertEqual(program(q, {"mode": "order", "expected": "3"})[0], "pass")
+        self.assertEqual(program({**q, "correctOrder": [0, 1]}, {"mode": "order"})[0], "fail")
+
+    def test_review_is_not_a_check(self):
+        self.assertEqual(program(mc(code=""), {"mode": "review"})[0], "review")
+
+
+@unittest.skipUnless(all(__import__("shutil").which(t) for t in vq.TOOLS["javascript"]), "node is missing")
+class SelfTestOfTheRunners(unittest.TestCase):
+    """A checker that never fails is worth nothing: for every language, a right answer passes and a wrong one fails."""
+
+    SAMPLES = {
+        "javascript": ("console.log(1 + 2);", "3", "4"),
+        "php": ("echo 1 + 2;", "3", "4"),
+        "typescript": ("const n: number = 1 + 2;\nconsole.log(n);", "3", "4"),
+        "java": ("System.out.println(1 + 2);", "3", "4"),
+        "csharp": ("Console.WriteLine(1 + 2);", "3", "4"),
+        "cpp": ("std::cout << 1 + 2;", "3", "4"),
+        "rust": ('println!("{}", 1 + 2);', "3", "4"),
+        "sql": ("SELECT 1 + 2;", "3", "4"),
+        "python": ("print(1 + 2)", "3", "4"),
+    }
+
+    def test_each_language(self):
+        for lang, (code, right, wrong) in self.SAMPLES.items():
+            if any(__import__("shutil").which(t) is None for t in vq.TOOLS[lang] if t != "python"):
+                continue
+            with self.subTest(lang=lang):
+                good = mc(code=code, choices=(wrong, right, "7", "8"), correct=1)
+                bad = mc(code=code, choices=(wrong, right, "7", "8"), correct=0)
+                self.assertEqual(vq.check_program(lang, good, {"mode": "sql" if lang == "sql" else "stdout"}, {})[0], "pass")
+                self.assertEqual(vq.check_program(lang, bad, {"mode": "sql" if lang == "sql" else "stdout"}, {})[0], "fail")
+
+    def test_a_snippet_that_does_not_compile_is_found_in_the_compiled_languages(self):
+        bad = {"java": "int x = ;", "csharp": "int x = ;", "cpp": "int x = ;", "rust": "let x: i32 = ;", "typescript": "const x: number = 'a';"}
+        for lang, code in bad.items():
+            if any(__import__("shutil").which(t) is None for t in vq.TOOLS[lang]):
+                continue
+            with self.subTest(lang=lang):
+                self.assertEqual(vq.check_program(lang, mc(code=code), {"mode": "compile_fails"}, {})[0], "pass")
+
+
+class FilesTests(unittest.TestCase):
+    def test_the_question_files_have_rules_only_warnings_or_known_errors(self):
+        """The 495 questions of version 1 must not have a rule error (a wrong file would be a real fault)."""
+        for lang in vq.LANGUAGES:
+            questions = vq.load_questions(lang)
+            if questions is None:
+                continue
+            for q in questions:
+                errors = [i for i in vq.check_rules(lang, q) if i.level == "error"]
+                self.assertEqual(errors, [], f"{lang} #{q['id']}")
+
+    def test_the_verify_entries_point_to_existing_questions(self):
+        for lang in vq.LANGUAGES:
+            ids = {str(q["id"]) for q in (vq.load_questions(lang) or [])}
+            for key, entry in vq.load_entries(lang).items():
+                self.assertIn(key, ids, f"{lang}: entry {key}")
+                self.assertIn(entry["mode"], {"stdout", "sql", "compile_fails", "runtime_fails", "substitute", "order", "review"})
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

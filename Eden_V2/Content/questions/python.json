@@ -10,13 +10,13 @@
       "text": "Which function shows text on the screen?",
       "code": "",
       "choices": [
-        "echo()",
         "print()",
+        "echo()",
         "show()",
         "write()"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "Think of the function that you use in almost every first program to display a message.",
       "explanation": "print() displays text on the screen."
     },
     {
@@ -29,12 +29,12 @@
       "code": "print(2 + 3 * 4)",
       "choices": [
         "20",
-        "24",
         "14",
+        "24",
         "9"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "Python follows the usual order of operations. Decide which operator is worked out first.",
       "explanation": "Multiplication comes before addition: 3 * 4 = 12, then 2 + 12 = 14."
     },
     {
@@ -52,7 +52,7 @@
         "#"
       ],
       "correctIndex": 3,
-      "hint": "",
+      "hint": "This symbol is sometimes called a hash. It is not a quotation mark or a slash.",
       "explanation": "Everything after # on a line is a comment."
     },
     {
@@ -64,13 +64,13 @@
       "text": "What is the data type of the value 3.14?",
       "code": "",
       "choices": [
-        "float",
-        "int",
         "str",
+        "int",
+        "float",
         "bool"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "The value has digits after a point. Which type stores numbers like that?",
       "explanation": "A number with a decimal point is a float."
     },
     {
@@ -83,30 +83,30 @@
       "code": "",
       "choices": [
         "for i in range(1, 5):",
-        "for i in range(5):",
         "for i in range(0, 4):",
+        "for i in range(5):",
         "for i in 5:"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "range(n) starts at 0 and stops before n. Count how many values you need.",
       "explanation": "range(5) gives 0, 1, 2, 3, 4. It starts at 0 and stops before 5."
     },
     {
       "id": 6,
-      "region": 2,
+      "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
       "type": "FindError",
       "text": "This code does not run. What is the error?",
       "code": "x = 10\nif x > 5\n    print(\"big\")",
       "choices": [
-        "x should be a string",
-        "print needs square brackets",
         "The colon (:) is missing after the if condition",
+        "print needs square brackets",
+        "x should be a string",
         "if must be written as IF"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "Look at the end of the if line. Python needs one small symbol there.",
       "explanation": "An if line must end with a colon: if x > 5:"
     },
     {
@@ -118,18 +118,18 @@
       "text": "What does this code print?",
       "code": "print(\"Hi\" * 2)",
       "choices": [
-        "HiHi",
+        "An error",
         "Hi2",
         "Hi Hi",
-        "An error"
+        "HiHi"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Multiplying a text by a number does not give an error in Python. What does it do to the text?",
       "explanation": "Multiplying a string by 2 repeats it twice."
     },
     {
       "id": 8,
-      "region": 2,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Beginner",
       "type": "QuickQuestion",
@@ -137,17 +137,17 @@
       "code": "",
       "choices": [
         "func",
-        "function",
+        "def",
         "define",
-        "def"
+        "function"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "The word is short and comes before the name of the function and its brackets.",
       "explanation": "Functions start with def, for example: def greet():"
     },
     {
       "id": 9,
-      "region": 2,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Beginner",
       "type": "CorrectDataStructure",
@@ -155,30 +155,30 @@
       "code": "",
       "choices": [
         "A string",
-        "A list",
+        "A boolean",
         "An integer",
-        "A boolean"
+        "A list"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "You need to keep the order of the scores and also change them. Which structure allows both?",
       "explanation": "A list keeps items in order and its items can be changed."
     },
     {
       "id": 10,
-      "region": 2,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "print(len(\"Eden\"))",
       "choices": [
-        "3",
-        "5",
         "4",
+        "5",
+        "3",
         "Eden"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "len() counts something in the text. Count the letters of the word.",
       "explanation": "len() counts the characters: E, d, e, n = 4."
     },
     {
@@ -190,13 +190,13 @@
       "text": "Why does this code give an error?",
       "code": "print(\"Age: \" + 20)",
       "choices": [
-        "A string and a number cannot be joined with +",
         "print cannot show numbers",
+        "A string and a number cannot be joined with +",
         "The quotes should be single quotes",
         "20 is too large"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "Look at the two parts joined by +. Are they of the same type?",
       "explanation": "Convert the number first: print(\"Age: \" + str(20))."
     },
     {
@@ -210,11 +210,11 @@
       "choices": [
         "3.5",
         "4",
-        "1",
-        "3"
+        "3",
+        "1"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "Two slashes do not give a decimal result. Think about what is kept and what is dropped.",
       "explanation": "// is whole-number division: 7 // 2 = 3."
     },
     {
@@ -228,11 +228,11 @@
       "choices": [
         "import dice",
         "import math",
-        "import random",
-        "import number"
+        "import number",
+        "import random"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "The tool for random values is kept in a module that has a very obvious name.",
       "explanation": "random.randint(1, 6) comes from the random module."
     },
     {
@@ -244,13 +244,13 @@
       "text": "Which module gives you the square root function sqrt()?",
       "code": "",
       "choices": [
-        "math",
-        "random",
         "os",
+        "random",
+        "math",
         "time"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "Mathematical functions are collected in one module. Its name says what it contains.",
       "explanation": "math.sqrt(16) returns 4.0."
     },
     {
@@ -262,13 +262,13 @@
       "text": "What goes wrong when this code runs?",
       "code": "nums = [1, 2, 3]\nprint(nums[3])",
       "choices": [
-        "Nothing, it prints 3",
         "IndexError: index 3 does not exist",
+        "Nothing, it prints 3",
         "It prints None",
         "SyntaxError"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "The first index of a list is 0. How many items does this list have, and what is the last index?",
       "explanation": "A list of 3 items has the indexes 0, 1 and 2. Index 3 is out of range."
     },
     {
@@ -281,12 +281,12 @@
       "code": "",
       "choices": [
         "list",
-        "tuple",
+        "set",
         "string",
-        "set"
+        "tuple"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "You do not want the same name to appear twice. Which structure removes duplicates by itself?",
       "explanation": "A set keeps only one copy of each value."
     },
     {
@@ -299,53 +299,53 @@
       "code": "",
       "choices": [
         "list",
-        "dict",
         "set",
+        "dict",
         "tuple"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "You look up a value by a name, not by a position. Which structure stores pairs?",
       "explanation": "A dict stores key and value pairs, such as name and phone number."
     },
     {
       "id": 18,
-      "region": 3,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Amateur",
       "type": "CorrectLoop",
       "text": "You must keep asking for input until the user types 'quit'. You do not know how many times. Which loop fits best?",
       "code": "",
       "choices": [
-        "for i in range(10):",
-        "for letter in 'quit':",
         "while answer != 'quit':",
+        "for letter in 'quit':",
+        "for i in range(10):",
         "No loop is needed"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "You do not know the number of repetitions, so a loop that counts does not fit. Which loop depends on a condition?",
       "explanation": "A while loop repeats as long as its condition is true, however many times that takes."
     },
     {
       "id": 19,
-      "region": 4,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(len(a))",
       "choices": [
-        "4",
         "3",
+        "4",
         "7",
         "An error"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "Does the line b = a make a second list, or a second name for the same list?",
       "explanation": "b = a does not copy the list. Both names point to the same list, so it has 4 items."
     },
     {
       "id": 20,
-      "region": 3,
+      "region": 1,
       "topic": "data_types",
       "difficulty": "Amateur",
       "type": "FindError",
@@ -358,30 +358,30 @@
         "The function does not return the result"
       ],
       "correctIndex": 3,
-      "hint": "",
+      "hint": "Look at the function. What does it give back to the line that calls it?",
       "explanation": "Without return, a function gives back None. Add: return result"
     },
     {
       "id": 21,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "print(\"python\"[1:4])",
       "choices": [
-        "pyt",
         "yth",
+        "pyt",
         "ytho",
         "tho"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "A slice starts at the first index and stops before the second. Remember that counting starts at 0.",
       "explanation": "The slice [1:4] takes the indexes 1, 2 and 3: y, t, h."
     },
     {
       "id": 22,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
       "type": "CorrectModule",
@@ -390,16 +390,16 @@
       "choices": [
         "import calendar_now",
         "import clock",
-        "import datetime",
-        "import today"
+        "import today",
+        "import datetime"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "The standard library has a module whose name describes dates and times.",
       "explanation": "datetime.date.today() returns today's date."
     },
     {
       "id": 23,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -417,25 +417,25 @@
     },
     {
       "id": 24,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
       "text": "You need a queue where items are added at the back and removed from the front very often. Which is the most efficient choice?",
       "code": "",
       "choices": [
-        "collections.deque",
-        "list with pop(0)",
         "tuple",
+        "list with pop(0)",
+        "collections.deque",
         "str"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "Removing the first item of a list moves all the other items.",
       "explanation": "deque adds and removes at both ends in constant time. list.pop(0) has to shift every item."
     },
     {
       "id": 25,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
       "type": "CorrectModule",
@@ -453,7 +453,7 @@
     },
     {
       "id": 26,
-      "region": 4,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Professional",
       "type": "CorrectLoop",
@@ -471,7 +471,7 @@
     },
     {
       "id": 27,
-      "region": 4,
+      "region": 1,
       "topic": "arithmetic",
       "difficulty": "Professional",
       "type": "FindError",
@@ -489,43 +489,43 @@
     },
     {
       "id": 28,
-      "region": 4,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Professional",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "print([x * x for x in range(4) if x % 2 == 0])",
       "choices": [
-        "[0, 1, 4, 9]",
+        "[0, 4]",
         "[0, 2]",
         "[1, 9]",
-        "[0, 4]"
+        "[0, 1, 4, 9]"
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "hint": "First filter with the if, then square.",
       "explanation": "Only the even numbers 0 and 2 pass the condition, and their squares are 0 and 4."
     },
     {
       "id": 29,
-      "region": 5,
+      "region": 6,
       "topic": "debugging",
       "difficulty": "Professional",
       "type": "FindError",
       "text": "This code still crashes. What is wrong?",
       "code": "try:\n    value = int(\"abc\")\nexcept KeyError:\n    value = 0",
       "choices": [
-        "It catches the wrong exception: int('abc') raises ValueError",
         "try needs a semicolon",
+        "It catches the wrong exception: int('abc') raises ValueError",
         "value must be created before try",
         "except cannot set a variable"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "hint": "Think about which error int() raises for text that is not a number.",
       "explanation": "int('abc') raises ValueError, so except KeyError never catches it."
     },
     {
       "id": 30,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
@@ -543,7 +543,7 @@
     },
     {
       "id": 31,
-      "region": 5,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -551,11 +551,11 @@
       "code": "def f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)\n\nprint(f(5))",
       "choices": [
         "15",
-        "120",
+        "It never stops",
         "24",
-        "It never stops"
+        "120"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "Follow the calls: f(5) = 5 * f(4), and so on down to f(1).",
       "explanation": "f(5) = 5 * 4 * 3 * 2 * 1 = 120. This is the factorial."
     },
@@ -568,36 +568,36 @@
       "text": "What does this code print?",
       "code": "funcs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])",
       "choices": [
-        "[0, 1, 2]",
+        "[2, 2, 2]",
         "[0, 0, 0]",
         "An error",
-        "[2, 2, 2]"
+        "[0, 1, 2]"
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "hint": "The lambdas do not store the value of i. They read it later.",
       "explanation": "Each lambda looks up i when it is called. By then the loop has ended and i is 2."
     },
     {
       "id": 33,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "CorrectDataStructure",
       "text": "Tasks are added all the time, and you must always take out the task with the smallest number first. Which tool is the most efficient?",
       "code": "",
       "choices": [
-        "heapq (a heap)",
-        "A list sorted again after every add",
         "A set",
+        "A list sorted again after every add",
+        "heapq (a heap)",
         "A string"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "Sorting the whole collection every time is slow. One module keeps the smallest item on top.",
       "explanation": "A heap adds an item and removes the smallest one in logarithmic time."
     },
     {
       "id": 34,
-      "region": 6,
+      "region": 5,
       "topic": "searching",
       "difficulty": "Legend",
       "type": "FindError",
@@ -606,10 +606,10 @@
       "choices": [
         "mid = (lo + hi) / 2",
         "hi = len(nums)",
-        "while lo <= hi:",
-        "lo = mid"
+        "lo = mid",
+        "while lo <= hi:"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "Think about a list with one item: is the loop body ever run?",
       "explanation": "With lo < hi the loop stops before checking the last remaining position."
     },
@@ -622,12 +622,12 @@
       "text": "What does this code print?",
       "code": "def gen():\n    yield 1\n    yield 2\n\ng = gen()\nnext(g)\nprint(list(g))",
       "choices": [
-        "[1, 2]",
         "[2]",
+        "[1, 2]",
         "[]",
         "[1]"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hint": "A generator remembers where it stopped.",
       "explanation": "next(g) already took the 1, so only the 2 is left in the generator."
     },
@@ -646,7 +646,7 @@
         "3.33"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "The symbol % does not give a percentage. Think about what is left after a division.",
       "explanation": "% gives the remainder of a division: 10 divided by 3 is 3, with 1 left over."
     },
     {
@@ -658,31 +658,31 @@
       "text": "Which function reads a line of text typed by the user?",
       "code": "",
       "choices": [
-        "read()",
-        "scan()",
         "input()",
+        "scan()",
+        "read()",
         "get()"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "You need a function that waits for the user instead of only displaying text.",
       "explanation": "input() waits for the user to type a line and returns it as a string."
     },
     {
       "id": 38,
-      "region": 2,
+      "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
       "type": "FindError",
       "text": "This code crashes. What is the error?",
       "code": "name = \"Eden\"\nprint(Name)",
       "choices": [
-        "NameError: Python is case-sensitive, so Name is not the same as name",
         "The text must be in single quotes",
+        "NameError: Python is case-sensitive, so Name is not the same as name",
         "print cannot show a variable",
         "A variable cannot be called name"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "Compare the two names in the code letter by letter, including capital letters.",
       "explanation": "name and Name are two different names. Name was never created, so Python raises NameError."
     },
     {
@@ -696,16 +696,16 @@
       "choices": [
         "5",
         "2",
-        "52",
-        "7"
+        "7",
+        "52"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "The operator += changes the variable itself. Work out the new value step by step.",
       "explanation": "x += 2 adds 2 to the value of x: 5 + 2 = 7."
     },
     {
       "id": 40,
-      "region": 2,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Beginner",
       "type": "CorrectDataStructure",
@@ -713,17 +713,17 @@
       "code": "",
       "choices": [
         "items = ()",
-        "items = []",
+        "items = \"\"",
         "items = {}",
-        "items = \"\""
+        "items = []"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Each kind of brackets creates a different structure. Which ones belong to a list?",
       "explanation": "Square brackets make a list. () is an empty tuple and {} is an empty dictionary."
     },
     {
       "id": 41,
-      "region": 4,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -736,30 +736,30 @@
         "sun moon star"
       ],
       "correctIndex": 2,
-      "hint": "",
+      "hint": "The text before join() is placed between the items. Write out the result with the separator.",
       "explanation": "join() puts the text before it (a comma and a space) between the items of the list."
     },
     {
       "id": 42,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
       "type": "CorrectModule",
       "text": "Which import lets the program pause for two seconds with sleep(2)?",
       "code": "",
       "choices": [
-        "import time",
+        "import clock",
         "import os",
         "import sleep",
-        "import clock"
+        "import time"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "A pause is a matter of time. Which module deals with it?",
       "explanation": "The time module has sleep(), which stops the program for the given number of seconds."
     },
     {
       "id": 43,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Amateur",
       "type": "FindError",
@@ -772,12 +772,12 @@
         "TypeError: a dictionary cannot be printed"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "Compare the key that is used with the keys that the dictionary really contains.",
       "explanation": "The dictionary only has the key 'Ann'. Asking for a key that does not exist raises KeyError."
     },
     {
       "id": 44,
-      "region": 3,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Amateur",
       "type": "CorrectLoop",
@@ -790,12 +790,12 @@
         "for i in range(10, 0, 2):"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "The third number of range() is the step. In which direction does this loop count?",
       "explanation": "range(10, 0, -2) starts at 10, steps down by 2, and stops before it reaches 0."
     },
     {
       "id": 45,
-      "region": 4,
+      "region": 5,
       "topic": "sorting",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -808,30 +808,30 @@
         "None"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "The method changes the list itself. Think about how the items are arranged afterwards.",
       "explanation": "sort() puts the items of the list in order, from the smallest to the largest."
     },
     {
       "id": 46,
-      "region": 4,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Professional",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "squares = {n: n * n for n in range(1, 4)}\nprint(squares)",
       "choices": [
-        "{1: 1, 2: 4, 3: 9}",
-        "[1, 4, 9]",
         "{1, 4, 9}",
+        "[1, 4, 9]",
+        "{1: 1, 2: 4, 3: 9}",
         "{1: 1, 2: 2, 3: 3}"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "The part before the colon is the key; the part after it is the value.",
       "explanation": "A dictionary comprehension makes one key: value pair for each n: the number and its square."
     },
     {
       "id": 47,
-      "region": 5,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
       "type": "CorrectModule",
@@ -840,34 +840,34 @@
       "choices": [
         "import csv",
         "import pickle",
-        "import json",
-        "import data"
+        "import data",
+        "import json"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "The module has the same name as the format.",
       "explanation": "The json module has dump() and load(), which write and read data in JSON format."
     },
     {
       "id": 48,
-      "region": 5,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
       "type": "FindError",
       "text": "What goes wrong when this code runs?",
       "code": "def average(nums):\n    return sum(nums) / len(nums)\n\nprint(average([]))",
       "choices": [
-        "sum() cannot add a list",
         "ZeroDivisionError: the empty list has a length of 0",
+        "sum() cannot add a list",
         "IndexError: the list has no first item",
         "It prints 0"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hint": "How many items does the list in the last line have?",
       "explanation": "len([]) is 0, so the function divides by zero and Python raises ZeroDivisionError."
     },
     {
       "id": 49,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
@@ -876,16 +876,16 @@
       "choices": [
         "list",
         "tuple",
-        "set",
-        "str"
+        "str",
+        "set"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "Choose the structure that does not look through every item, one by one.",
       "explanation": "A set finds an item at once, without looking through every item as a list or a tuple does."
     },
     {
       "id": 50,
-      "region": 5,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -910,54 +910,54 @@
       "text": "What does this code print?",
       "code": "def counter():\n    count = 0\n    def step():\n        nonlocal count\n        count += 1\n        return count\n    return step\n\nc = counter()\nc()\nc()\nprint(c())",
       "choices": [
-        "1",
+        "3",
         "0",
         "An error",
-        "3"
+        "1"
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "hint": "The same count is kept between the calls.",
       "explanation": "nonlocal lets step() change the count of counter(). Each call adds 1, and the third call returns 3."
     },
     {
       "id": 52,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "print(list(zip([1, 2, 3], \"ab\")))",
       "choices": [
-        "[(1, 'a'), (2, 'b')]",
-        "[(1, 'a'), (2, 'b'), (3, None)]",
         "An error",
+        "[(1, 'a'), (2, 'b'), (3, None)]",
+        "[(1, 'a'), (2, 'b')]",
         "[1, 'a', 2, 'b']"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "What does zip() do when one side runs out of items?",
       "explanation": "zip() pairs the items together and stops at the end of the shorter one, so 3 has no partner."
     },
     {
       "id": 53,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "FindError",
       "text": "This code should set only one cell to 1, but it prints [[1, 0, 0], [1, 0, 0], [1, 0, 0]]. Which line fixes it?",
       "code": "grid = [[0] * 3] * 3\ngrid[0][0] = 1\nprint(grid)",
       "choices": [
-        "grid = [[0] * 3 for _ in range(3)]",
         "grid = [[0, 0, 0]] * 3",
+        "grid = [[0] * 3 for _ in range(3)]",
         "grid = [0] * 9",
         "grid = [[0] * 3] * 3 + []"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "hint": "How many different inner lists does the first line make?",
       "explanation": "* 3 repeats the same inner list three times, so all three rows are one list. The comprehension makes three separate lists."
     },
     {
       "id": 54,
-      "region": 5,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -965,29 +965,29 @@
       "code": "print(sum(x for x in range(10) if x % 3 == 0))",
       "choices": [
         "45",
-        "18",
+        "12",
         "9",
-        "12"
+        "18"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "Which numbers from 0 to 9 leave no remainder when divided by 3?",
       "explanation": "Only 0, 3, 6 and 9 can be divided by 3 with no remainder: 0 + 3 + 6 + 9 = 18."
     },
     {
       "id": 55,
-      "region": 6,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Legend",
       "type": "CorrectModule",
       "text": "A recursive fib(n) is far too slow for n = 80. Which decorator makes it fast without changing its code?",
       "code": "",
       "choices": [
-        "@staticmethod",
-        "@property",
         "@lru_cache (from functools)",
+        "@property",
+        "@staticmethod",
         "@dataclass"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "hint": "The answer remembers results that were already worked out.",
       "explanation": "lru_cache stores the result of each call, so fib() never works out the same value twice."
     }

@@ -3,43 +3,43 @@
   "questions": [
     {
       "id": 1,
-      "region": 1,
+      "region": 0,
       "topic": "sql_select",
       "difficulty": "Beginner",
       "type": "QuickQuestion",
       "text": "Which SQL keyword reads rows from a table?",
       "code": "",
       "choices": [
-        "GET",
-        "READ",
         "SELECT",
+        "READ",
+        "GET",
         "FETCH"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "The keyword is the first word of nearly every query. Its name means to choose.",
       "explanation": "SELECT chooses which columns to show, and FROM says which table they come from."
     },
     {
       "id": 2,
-      "region": 1,
+      "region": 0,
       "topic": "sql_select",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
       "text": "Which names does this query return?",
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT name FROM players\nWHERE score > 80\nORDER BY id;",
       "choices": [
-        "Mia Ana",
+        "Leo Tom",
         "Mia",
         "Mia Leo Ana",
-        "Leo Tom"
+        "Mia Ana"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "First keep only the players whose score is above 80, then list their names in the order of their id.",
       "explanation": "Only Mia (90) and Ana (90) have a score above 80."
     },
     {
       "id": 3,
-      "region": 1,
+      "region": 0,
       "topic": "sql_select",
       "difficulty": "Beginner",
       "type": "QuickQuestion",
@@ -47,17 +47,17 @@
       "code": "",
       "choices": [
         "#",
-        "//",
         "--",
+        "//",
         "**"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "SQL uses two identical characters for a comment that lasts until the end of the line. They are not slashes.",
       "explanation": "Everything after -- on a line is a comment."
     },
     {
       "id": 4,
-      "region": 2,
+      "region": 5,
       "topic": "sql_aggregates",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
@@ -65,17 +65,17 @@
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT COUNT(*) FROM players;",
       "choices": [
         "3",
-        "4",
         "1",
+        "4",
         "255"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "COUNT(*) counts rows. How many rows does the table have?",
       "explanation": "COUNT(*) counts every row of the table, and players has 4 rows."
     },
     {
       "id": 5,
-      "region": 2,
+      "region": 5,
       "topic": "sql_aggregates",
       "difficulty": "Beginner",
       "type": "QuickQuestion",
@@ -88,30 +88,30 @@
         "ORDER BY"
       ],
       "correctIndex": 3,
-      "hint": "",
+      "hint": "Two words are needed to sort a result. The second word is not WITH or ON.",
       "explanation": "ORDER BY score sorts from small to big. ORDER BY score DESC sorts from big to small."
     },
     {
       "id": 6,
-      "region": 1,
+      "region": 0,
       "topic": "sql_select",
       "difficulty": "Beginner",
       "type": "FindError",
       "text": "This query does not run. What is the error?",
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT * FORM players;",
       "choices": [
-        "* cannot be used here",
         "FROM is spelled wrong: it says FORM",
+        "* cannot be used here",
         "players must be in quotes",
         "A query must end with a dot"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "Read the keywords one by one. Is one of them spelled in a way that SQL does not know?",
       "explanation": "The keyword is FROM. SQL does not know FORM, so it reports a syntax error."
     },
     {
       "id": 7,
-      "region": 1,
+      "region": 0,
       "topic": "sql_select",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
@@ -120,16 +120,16 @@
       "choices": [
         "Mia",
         "Leo",
-        "Tom",
-        "Ana"
+        "Ana",
+        "Tom"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "Sort by score from the highest, use the name to break a tie, and then keep only the first row.",
       "explanation": "Mia and Ana both have 90. The second sort, by name, puts Ana first. LIMIT 1 keeps only the first row."
     },
     {
       "id": 8,
-      "region": 1,
+      "region": 0,
       "topic": "sql_select",
       "difficulty": "Beginner",
       "type": "QuickQuestion",
@@ -142,7 +142,7 @@
         "All tables"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "The symbol stands for a whole group of columns, not for a single value.",
       "explanation": "SELECT * returns every column of the table."
     },
     {
@@ -155,35 +155,35 @@
       "code": "",
       "choices": [
         "INTEGER",
-        "VARCHAR(5)",
+        "DECIMAL(5, 2)",
         "BOOLEAN",
-        "DECIMAL(5, 2)"
+        "VARCHAR(5)"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "The price has two digits after the decimal point. Which type keeps an exact decimal value?",
       "explanation": "DECIMAL(5, 2) stores numbers with up to 5 digits, 2 of them after the decimal point, exactly."
     },
     {
       "id": 10,
-      "region": 2,
+      "region": 5,
       "topic": "sql_aggregates",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
       "text": "What does this query return?",
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT SUM(score) FROM players;",
       "choices": [
-        "255",
+        "An error",
         "NULL",
         "4",
-        "An error"
+        "255"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "SUM adds the values of a column. What does it do with a missing value (NULL)?",
       "explanation": "SUM adds the scores and skips NULL: 90 + 75 + 90 = 255."
     },
     {
       "id": 11,
-      "region": 1,
+      "region": 0,
       "topic": "sql_select",
       "difficulty": "Beginner",
       "type": "FindError",
@@ -196,12 +196,12 @@
         "name must be in capital letters"
       ],
       "correctIndex": 2,
-      "hint": "",
+      "hint": "Compare how the name is written in the query with how SQL expects a text value to be written.",
       "explanation": "Without quotes, SQL thinks Mia is the name of a column, and there is no such column."
     },
     {
       "id": 12,
-      "region": 1,
+      "region": 0,
       "topic": "sql_select",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
@@ -214,12 +214,12 @@
         "Tom"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "Only the players of one team are wanted. Check the team column for each row, then read the names in the order of the id.",
       "explanation": "Leo and Tom are the players in the Blue team."
     },
     {
       "id": 13,
-      "region": 3,
+      "region": 5,
       "topic": "sql_aggregates",
       "difficulty": "Amateur",
       "type": "CorrectModule",
@@ -227,17 +227,17 @@
       "code": "",
       "choices": [
         "MEAN(score)",
-        "AVG(score)",
+        "MID(score)",
         "AVERAGE(score)",
-        "MID(score)"
+        "AVG(score)"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "The function is one of the aggregate functions, which work on all the values of a column at once.",
       "explanation": "AVG() gives the average. Other aggregate functions are SUM, COUNT, MIN and MAX."
     },
     {
       "id": 14,
-      "region": 3,
+      "region": 5,
       "topic": "sql_aggregates",
       "difficulty": "Amateur",
       "type": "CorrectModule",
@@ -245,17 +245,17 @@
       "code": "",
       "choices": [
         "COUNT(name)",
-        "SIZE(name)",
         "LENGTH(name)",
+        "SIZE(name)",
         "CHARS(name)"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "Look for the function that measures a text, not the ones that count rows or add numbers.",
       "explanation": "LENGTH('Mia') is 3. COUNT counts rows, not characters."
     },
     {
       "id": 15,
-      "region": 3,
+      "region": 1,
       "topic": "sql_select",
       "difficulty": "Amateur",
       "type": "FindError",
@@ -263,17 +263,17 @@
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT name FROM players\nWHERE score = NULL;",
       "choices": [
         "WHERE score = 0",
-        "WHERE score IS NULL",
         "WHERE score = 'NULL'",
+        "WHERE score IS NULL",
         "WHERE NULL"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "A missing value is not an ordinary value, so the usual comparison with = does not work for it.",
       "explanation": "NULL means unknown, so score = NULL is never true. Use IS NULL to test for it."
     },
     {
       "id": 16,
-      "region": 4,
+      "region": 6,
       "topic": "sql_security",
       "difficulty": "Amateur",
       "type": "CorrectDataStructure",
@@ -286,30 +286,30 @@
         "id REAL"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "The column must identify every row and may never be repeated. Which constraint does exactly that?",
       "explanation": "A PRIMARY KEY must be unique and not empty, so it identifies exactly one row."
     },
     {
       "id": 17,
-      "region": 4,
+      "region": 6,
       "topic": "sql_security",
       "difficulty": "Amateur",
       "type": "CorrectDataStructure",
       "text": "Teams have their own table. Which column in players links each player to a team?",
       "code": "",
       "choices": [
-        "team_name TEXT UNIQUE",
-        "teams TABLE",
         "team_id INTEGER REFERENCES teams(id)",
+        "teams TABLE",
+        "team_name TEXT UNIQUE",
         "team_id INTEGER PRIMARY KEY"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "The column holds the id of a row in another table. Which keyword creates that link?",
       "explanation": "A foreign key (REFERENCES) points to the primary key of another table."
     },
     {
       "id": 18,
-      "region": 3,
+      "region": 5,
       "topic": "sql_aggregates",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -317,17 +317,17 @@
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT COUNT(DISTINCT team) FROM players;",
       "choices": [
         "4",
-        "1",
+        "2",
         "3",
-        "2"
+        "1"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "DISTINCT removes repeated values before the counting. How many different teams are there?",
       "explanation": "DISTINCT counts each different team only once: Red and Blue."
     },
     {
       "id": 19,
-      "region": 4,
+      "region": 5,
       "topic": "sql_aggregates",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -335,71 +335,71 @@
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT COUNT(score) FROM players;",
       "choices": [
         "4",
-        "3",
         "0",
+        "3",
         "NULL"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "COUNT(column) counts only the rows in which the column has a value. Is every score present?",
       "explanation": "COUNT(score) counts only rows where score is not NULL. Tom's score is NULL."
     },
     {
       "id": 20,
-      "region": 4,
+      "region": 5,
       "topic": "sql_aggregates",
       "difficulty": "Amateur",
       "type": "FindError",
       "text": "This query gives an error. Which change fixes it?",
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT team FROM players\nWHERE COUNT(*) > 1\nGROUP BY team;",
       "choices": [
-        "Use HAVING after GROUP BY: HAVING COUNT(*) > 1",
+        "Write WHERE COUNT(*) >= 1",
         "Write COUNT(team) instead of COUNT(*)",
         "Remove GROUP BY team",
-        "Write WHERE COUNT(*) >= 1"
+        "Use HAVING after GROUP BY: HAVING COUNT(*) > 1"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "WHERE is applied to single rows, before the groups are made. Which clause is applied to groups?",
       "explanation": "WHERE filters rows before they are grouped, so it cannot use COUNT. HAVING filters the groups."
     },
     {
       "id": 21,
-      "region": 3,
+      "region": 1,
       "topic": "sql_select",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
       "text": "Which names does this query return?",
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT name FROM players\nWHERE name LIKE 'M%'\n   OR name LIKE '%m'\nORDER BY id;",
       "choices": [
-        "Mia",
         "Mia Tom",
+        "Mia",
         "Tom",
         "Mia Ana Tom"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "The percent sign in LIKE stands for any number of characters. Check the start and the end of each name.",
       "explanation": "'M%' means starts with M (Mia). '%m' means ends with m (Tom)."
     },
     {
       "id": 22,
-      "region": 4,
+      "region": 6,
       "topic": "sql_modify",
       "difficulty": "Amateur",
       "type": "CorrectModule",
       "text": "Leo's score must change to 80. Which statement does this?",
       "code": "",
       "choices": [
-        "UPDATE players SET score = 80 WHERE name = 'Leo';",
+        "SET players.score = 80;",
         "CHANGE players score = 80 WHERE name = 'Leo';",
         "INSERT INTO players (score) VALUES (80);",
-        "SET players.score = 80;"
+        "UPDATE players SET score = 80 WHERE name = 'Leo';"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "You need a statement that changes rows that already exist, and a condition that chooses the right row.",
       "explanation": "UPDATE changes rows that already exist. Without the WHERE it would change every player."
     },
     {
       "id": 23,
-      "region": 4,
+      "region": 5,
       "topic": "sql_aggregates",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -417,25 +417,25 @@
     },
     {
       "id": 24,
-      "region": 5,
+      "region": 6,
       "topic": "sql_security",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
       "text": "The players table has a million rows, and you search by name all the time. What makes these searches fast?",
       "code": "",
       "choices": [
-        "CREATE INDEX idx_name ON players(name);",
-        "ORDER BY name in every query",
         "A second copy of the table",
+        "ORDER BY name in every query",
+        "CREATE INDEX idx_name ON players(name);",
         "SELECT DISTINCT name"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "Think of the pages at the back of a book.",
       "explanation": "An index works like the index of a book: the database finds a name without reading every row."
     },
     {
       "id": 25,
-      "region": 4,
+      "region": 3,
       "topic": "sql_functions",
       "difficulty": "Professional",
       "type": "CorrectModule",
@@ -443,11 +443,11 @@
       "code": "",
       "choices": [
         "IFNOT(score, 0)",
-        "NVL0(score)",
+        "COALESCE(score, 0)",
         "ZERO(score)",
-        "COALESCE(score, 0)"
+        "NVL0(score)"
       ],
-      "correctIndex": 3,
+      "correctIndex": 1,
       "hint": "The function name means \"come together\".",
       "explanation": "COALESCE gives the first value that is not NULL: the score, or 0 when the score is NULL."
     },
@@ -461,17 +461,17 @@
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT t.base\nFROM players p\nJOIN teams t ON p.team = t.name\nWHERE p.id = 2;",
       "choices": [
         "Mars",
-        "Moon",
         "Leo",
+        "Moon",
         "No rows"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "Find player 2's team first, then look it up in teams.",
       "explanation": "JOIN matches each player with the team row of the same name. Leo (id 2) is in Blue, and Blue's base is Moon."
     },
     {
       "id": 27,
-      "region": 5,
+      "region": 6,
       "topic": "sql_modify",
       "difficulty": "Professional",
       "type": "FindError",
@@ -480,34 +480,34 @@
       "choices": [
         "A semicolon",
         "The word TABLE",
-        "A WHERE clause: WHERE name = 'Tom'",
-        "An ORDER BY clause"
+        "An ORDER BY clause",
+        "A WHERE clause: WHERE name = 'Tom'"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "How does the database know which rows you mean?",
       "explanation": "Without WHERE, DELETE removes every row of the table."
     },
     {
       "id": 28,
-      "region": 4,
+      "region": 5,
       "topic": "sql_aggregates",
       "difficulty": "Professional",
       "type": "MultipleChoice",
       "text": "Which team does this query return?",
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT team FROM players\nGROUP BY team\nHAVING AVG(score) > 80;",
       "choices": [
-        "Blue",
         "Red",
+        "Blue",
         "Red Blue",
         "No rows"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hint": "Work out each team's average. Remember that AVG skips NULL.",
       "explanation": "Red's average is 90. Blue's is 75, because Tom's NULL is skipped. Only Red is above 80."
     },
     {
       "id": 29,
-      "region": 5,
+      "region": 6,
       "topic": "sql_security",
       "difficulty": "Professional",
       "type": "FindError",
@@ -532,12 +532,12 @@
       "text": "Each student takes many courses, and each course has many students. How do you store this?",
       "code": "",
       "choices": [
-        "A third table enrollments(student_id, course_id)",
-        "A course column in students",
         "A student column in courses",
+        "A course column in students",
+        "A third table enrollments(student_id, course_id)",
         "One big table with every column"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "Neither table alone can hold \"many\" on both sides.",
       "explanation": "A many-to-many relationship needs a link table with one row for each student and course pair."
     },
@@ -550,12 +550,12 @@
       "text": "What does this query return?",
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT COUNT(*) FROM players\nWHERE id NOT IN (1, NULL);",
       "choices": [
-        "3",
-        "4",
         "0",
+        "4",
+        "3",
         "1"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "hint": "Any comparison with NULL is unknown, never true.",
       "explanation": "id NOT IN (1, NULL) means id <> 1 AND id <> NULL. id <> NULL is never true, so no row passes."
     },
@@ -570,10 +570,10 @@
       "choices": [
         "Ana",
         "Mia",
-        "Leo",
-        "No rows"
+        "No rows",
+        "Leo"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "With RANK, a tie uses up the next rank number too.",
       "explanation": "Mia and Ana tie for rank 1. RANK then skips to 3 for the next player, Leo."
     },
@@ -622,36 +622,36 @@
       "text": "What does this query return?",
       "code": "WITH RECURSIVE c(n) AS (\n  SELECT 1\n  UNION ALL\n  SELECT n + 1 FROM c WHERE n < 5\n)\nSELECT SUM(n) FROM c;",
       "choices": [
-        "5",
-        "10",
         "15",
+        "10",
+        "5",
         "It never stops"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "hint": "List the rows: 1, then 2, ... until the WHERE stops it.",
       "explanation": "A recursive query is SQL's loop: it starts with 1 and adds n + 1 while n < 5, giving 1 to 5. Their sum is 15."
     },
     {
       "id": 36,
-      "region": 1,
+      "region": 0,
       "topic": "sql_select",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
       "text": "Which names does this query return?",
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT name FROM players\nWHERE score < 80\nORDER BY id;",
       "choices": [
-        "Leo",
+        "Tom",
         "Leo Tom",
         "Mia Ana",
-        "Tom"
+        "Leo"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Keep the rows whose score is below 80. Remember that a missing score is not smaller than 80.",
       "explanation": "Only Leo (75) has a score below 80. Tom's score is NULL (unknown), and NULL is never less than 80."
     },
     {
       "id": 37,
-      "region": 2,
+      "region": 6,
       "topic": "sql_security",
       "difficulty": "Beginner",
       "type": "QuickQuestion",
@@ -659,17 +659,17 @@
       "code": "",
       "choices": [
         "UNIQUE",
-        "DISTINCT",
+        "ONLY",
         "SINGLE",
-        "ONLY"
+        "DISTINCT"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "The keyword is a single word and is written directly after SELECT.",
       "explanation": "SELECT DISTINCT returns each different row only once."
     },
     {
       "id": 38,
-      "region": 2,
+      "region": 5,
       "topic": "sql_aggregates",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
@@ -677,17 +677,17 @@
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT MAX(score) FROM players;",
       "choices": [
         "75",
-        "90",
         "NULL",
+        "90",
         "255"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "Look at the name of the function and at the values in the score column, including the missing one.",
       "explanation": "MAX() gives the biggest score in the column. NULL values are skipped."
     },
     {
       "id": 39,
-      "region": 2,
+      "region": 0,
       "topic": "sql_select",
       "difficulty": "Beginner",
       "type": "FindError",
@@ -700,12 +700,12 @@
         "name must be in capital letters"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "Compare the sorting clause with the one that you know. Which word is missing?",
       "explanation": "Sorting is written ORDER BY. ORDER alone is a syntax error."
     },
     {
       "id": 40,
-      "region": 2,
+      "region": 6,
       "topic": "sql_modify",
       "difficulty": "Beginner",
       "type": "QuickQuestion",
@@ -718,7 +718,7 @@
         "CREATE ROW"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "The statement that adds data begins with two words that say what to put and where.",
       "explanation": "INSERT INTO players VALUES (...) adds a row. UPDATE changes rows that are already there."
     },
     {
@@ -730,18 +730,18 @@
       "text": "Which teams does this query return?",
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT DISTINCT team FROM players\nORDER BY team;",
       "choices": [
-        "Red Blue Red Blue",
         "Blue Red",
+        "Red Blue Red Blue",
         "Red",
         "Blue"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "Each team appears in several rows, but the result should show it only once, in alphabetical order.",
       "explanation": "DISTINCT keeps each team only once, and ORDER BY puts them in alphabetical order."
     },
     {
       "id": 42,
-      "region": 3,
+      "region": 1,
       "topic": "sql_select",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -754,48 +754,48 @@
         "Ana Tom"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "The percent sign comes first in the pattern. What does that say about the end of the name?",
       "explanation": "'%a' means any text that ends with a. Mia and Ana end with a; Leo and Tom do not."
     },
     {
       "id": 43,
-      "region": 4,
+      "region": 6,
       "topic": "sql_security",
       "difficulty": "Amateur",
       "type": "CorrectDataStructure",
       "text": "A player must never be saved without a name. Which column definition makes sure of this?",
       "code": "",
       "choices": [
-        "name TEXT NOT NULL",
+        "name NULLABLE TEXT",
         "name TEXT NULL",
         "name TEXT DEFAULT NULL",
-        "name NULLABLE TEXT"
+        "name TEXT NOT NULL"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "The column may never be empty. Which constraint forbids a missing value?",
       "explanation": "NOT NULL makes the database refuse any row in which the name is missing."
     },
     {
       "id": 44,
-      "region": 3,
+      "region": 1,
       "topic": "sql_select",
       "difficulty": "Amateur",
       "type": "FindError",
       "text": "This query gives an error. What is wrong?",
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT nme FROM players;",
       "choices": [
-        "There is no column called nme: the column is name",
-        "SELECT needs a * as well",
         "The table must be called player",
+        "SELECT needs a * as well",
+        "There is no column called nme: the column is name",
         "A query cannot end with a semicolon"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "Compare the column in the query with the columns of the table, letter by letter.",
       "explanation": "SQL only knows the columns that the table has. nme is a spelling mistake for name."
     },
     {
       "id": 45,
-      "region": 4,
+      "region": 5,
       "topic": "sql_aggregates",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -808,30 +808,30 @@
         "2"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "First keep only the players of the Red team, then add their scores.",
       "explanation": "Only the Red players count: Mia (90) and Ana (90). 90 + 90 = 180."
     },
     {
       "id": 46,
-      "region": 4,
+      "region": 5,
       "topic": "sql_subqueries",
       "difficulty": "Professional",
       "type": "MultipleChoice",
       "text": "Which name does this query return?",
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT name FROM players\nWHERE score = (SELECT MIN(score)\n               FROM players);",
       "choices": [
-        "Leo",
+        "Leo Tom",
         "Tom",
         "Mia",
-        "Leo Tom"
+        "Leo"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "hint": "Does MIN() count a NULL score?",
       "explanation": "The inner query finds the smallest score, 75. MIN() skips Tom's NULL, so only Leo matches."
     },
     {
       "id": 47,
-      "region": 4,
+      "region": 5,
       "topic": "sql_aggregates",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -839,17 +839,17 @@
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT COUNT(*) FROM players\nWHERE CASE WHEN score >= 80\n      THEN 'pass' ELSE 'fail' END = 'fail';",
       "choices": [
         "1",
-        "2",
         "3",
+        "2",
         "0"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "When score is NULL, is score >= 80 true?",
       "explanation": "Leo (75) fails. Tom's score is NULL, so the WHEN test is not true and ELSE gives 'fail' too: 2 rows."
     },
     {
       "id": 48,
-      "region": 5,
+      "region": 6,
       "topic": "sql_modify",
       "difficulty": "Professional",
       "type": "FindError",
@@ -867,25 +867,25 @@
     },
     {
       "id": 49,
-      "region": 5,
+      "region": 6,
       "topic": "sql_security",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
       "text": "Every order belongs to one customer, and deleting a customer must also delete that customer's orders. Which column fits in orders?",
       "code": "",
       "choices": [
-        "customer_id INTEGER REFERENCES customers(id) ON DELETE CASCADE",
         "customer_id INTEGER",
+        "customer_id INTEGER REFERENCES customers(id) ON DELETE CASCADE",
         "customer TEXT UNIQUE",
         "customer_id INTEGER PRIMARY KEY"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "hint": "Something must happen to the orders when their customer is deleted.",
       "explanation": "REFERENCES links each order to a customer, and ON DELETE CASCADE removes the orders when the customer is deleted."
     },
     {
       "id": 50,
-      "region": 5,
+      "region": 6,
       "topic": "sql_modify",
       "difficulty": "Professional",
       "type": "QuickQuestion",
@@ -910,12 +910,12 @@
       "text": "Which name does this query return?",
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT name FROM (\n  SELECT name, RANK() OVER\n    (ORDER BY score DESC) AS r\n  FROM players)\nWHERE r = 3;",
       "choices": [
-        "Leo",
-        "Ana",
         "Tom",
+        "Ana",
+        "Leo",
         "No row"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "RANK() gives equal scores the same rank, then skips a number.",
       "explanation": "RANK() gives Mia and Ana rank 1 (both 90), skips rank 2, and gives Leo rank 3. NULL sorts last here."
     },
@@ -930,28 +930,28 @@
       "choices": [
         "4",
         "3",
-        "2",
-        "1"
+        "1",
+        "2"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "DISTINCT removes repeats, and COUNT() of a column skips NULL.",
       "explanation": "DISTINCT removes the repeated 90, and COUNT() skips NULL, so only 90 and 75 are counted."
     },
     {
       "id": 53,
-      "region": 6,
+      "region": 5,
       "topic": "sql_aggregates",
       "difficulty": "Legend",
       "type": "FindError",
       "text": "This should count the players whose score is not 75, but it returns 0. Why?",
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT COUNT(*) FROM players\nWHERE score NOT IN (75, NULL);",
       "choices": [
-        "The NULL in the list makes every NOT IN test unknown, so no row passes",
+        "75 must be in quotes",
         "NOT IN cannot be used with numbers",
         "COUNT(*) skips every row",
-        "75 must be in quotes"
+        "The NULL in the list makes every NOT IN test unknown, so no row passes"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "hint": "Is 90 different from NULL? SQL cannot say.",
       "explanation": "score NOT IN (75, NULL) also asks whether score <> NULL, which is always unknown. Unknown is never true."
     },
@@ -964,30 +964,30 @@
       "text": "Each player may have many tags, such as 'fast' or 'new', and you must find every player with one tag quickly. Which design is best?",
       "code": "",
       "choices": [
-        "A table player_tags(player_id, tag) with an index on tag",
-        "One TEXT column with the tags joined by commas",
         "A new column for each possible tag",
+        "One TEXT column with the tags joined by commas",
+        "A table player_tags(player_id, tag) with an index on tag",
         "A separate table for each tag"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "Keep one value in each cell, and help the search with an index.",
       "explanation": "One row per player and tag keeps the data simple, and an index on tag finds the players at once."
     },
     {
       "id": 55,
-      "region": 6,
+      "region": 5,
       "topic": "sql_subqueries",
       "difficulty": "Legend",
       "type": "MultipleChoice",
       "text": "Which names does this query return?",
       "code": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT name FROM players p\nWHERE score >= (SELECT AVG(score)\n  FROM players q WHERE q.team = p.team)\nORDER BY id;",
       "choices": [
-        "Mia Ana",
         "Mia Leo Ana",
+        "Mia Ana",
         "Leo",
         "Mia Leo Ana Tom"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hint": "The average is worked out again for each player's own team.",
       "explanation": "The average is worked out for each player's own team. Red's is 90 and Blue's is 75 (NULL is skipped). Tom's NULL score fails the test."
     }

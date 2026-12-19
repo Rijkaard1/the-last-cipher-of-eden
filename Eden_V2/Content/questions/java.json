@@ -11,12 +11,12 @@
       "code": "",
       "choices": [
         "echo(\"Hi\");",
-        "System.out.println(\"Hi\");",
+        "Console.WriteLine(\"Hi\");",
         "print(\"Hi\");",
-        "Console.WriteLine(\"Hi\");"
+        "System.out.println(\"Hi\");"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "The statement belongs to the System.out object and ends with a word that means to print a whole line.",
       "explanation": "System.out.println() prints the text and then moves to a new line."
     },
     {
@@ -28,13 +28,13 @@
       "text": "What does this code print?",
       "code": "System.out.println(10 - 2 * 3);",
       "choices": [
-        "24",
         "4",
+        "24",
         "0",
         "16"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "Java follows the usual order of operations. Decide which operator is worked out first.",
       "explanation": "Multiplication comes before subtraction: 2 * 3 = 6, then 10 - 6 = 4."
     },
     {
@@ -47,17 +47,17 @@
       "code": "",
       "choices": [
         "#",
-        "--",
         "//",
+        "--",
         "<!--"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "Java and C share this symbol. It is made of two identical characters.",
       "explanation": "Everything after // on a line is a comment."
     },
     {
       "id": 4,
-      "region": 1,
+      "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
@@ -66,16 +66,16 @@
       "choices": [
         "int",
         "String",
-        "char",
-        "boolean"
+        "boolean",
+        "char"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "The name of this type is written in lower case and has only two possible values.",
       "explanation": "A boolean can only be true or false."
     },
     {
       "id": 5,
-      "region": 1,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Beginner",
       "type": "CorrectLoop",
@@ -88,12 +88,12 @@
         "for (int i = 0; i < 4; i++)"
       ],
       "correctIndex": 2,
-      "hint": "",
+      "hint": "Check the starting value, the condition and the step. How many times does the condition stay true?",
       "explanation": "It starts at 0 and keeps going while i is less than 5, so it stops after 4."
     },
     {
       "id": 6,
-      "region": 2,
+      "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
       "type": "FindError",
@@ -106,7 +106,7 @@
         "int must be written as Int"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "Look at the end of the first line. Every Java statement needs one small symbol there.",
       "explanation": "Every statement in Java ends with a semicolon: int x = 10;"
     },
     {
@@ -124,12 +124,12 @@
         "An error"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "Java reads from left to right. Once a text is part of the expression, what does + do to the numbers?",
       "explanation": "Java reads from left to right: \"Hi\" + 2 is the text \"Hi2\", then + 3 gives \"Hi23\"."
     },
     {
       "id": 8,
-      "region": 2,
+      "region": 4,
       "topic": "classes",
       "difficulty": "Beginner",
       "type": "QuickQuestion",
@@ -142,12 +142,12 @@
         "new"
       ],
       "correctIndex": 3,
-      "hint": "",
+      "hint": "This keyword is placed before the name of the class when an object is created.",
       "explanation": "new builds an object, for example: new Scanner(System.in)"
     },
     {
       "id": 9,
-      "region": 2,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Beginner",
       "type": "CorrectDataStructure",
@@ -160,7 +160,7 @@
         "boolean[] scores = 5;"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "You need a fixed number of values that are read by their position. Which structure has a fixed size?",
       "explanation": "int[] is an array of whole numbers, and new int[5] makes room for 5 of them."
     },
     {
@@ -172,18 +172,18 @@
       "text": "What does this code print?",
       "code": "System.out.println(7 / 2);",
       "choices": [
-        "3.5",
-        "4",
         "3",
+        "4",
+        "3.5",
         "3.0"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "Both numbers are whole numbers. What type does the result have, and what happens to the decimal part?",
       "explanation": "Dividing two int values gives an int. The part after the decimal point is dropped."
     },
     {
       "id": 11,
-      "region": 2,
+      "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
       "type": "FindError",
@@ -196,7 +196,7 @@
         "Text must be in double quotes: \"Eden\""
       ],
       "correctIndex": 3,
-      "hint": "",
+      "hint": "Java uses different quotation marks for one character and for a whole text.",
       "explanation": "Single quotes are only for one character (char). Text (String) needs double quotes."
     },
     {
@@ -210,11 +210,11 @@
       "choices": [
         "5",
         "53",
-        "3",
-        "8"
+        "8",
+        "3"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "The operator += changes the variable itself. Work out the new value.",
       "explanation": "a += 3 means a = a + 3, so a becomes 8."
     },
     {
@@ -227,12 +227,12 @@
       "code": "",
       "choices": [
         "import java.math.Random;",
-        "import java.util.Random;",
         "import java.io.Random;",
+        "import java.util.Random;",
         "import java.lang.Dice;"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "The tool for random values is in the java.util package. Which class has an obvious name?",
       "explanation": "The Random class is in the java.util package."
     },
     {
@@ -246,16 +246,16 @@
       "choices": [
         "import java.util.Math;",
         "import java.math.*;",
-        "Nothing: Math is in java.lang, which is always available",
-        "import java.sqrt;"
+        "import java.sqrt;",
+        "Nothing: Math is in java.lang, which is always available"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Some classes are always available without an import. Think about which package holds Math.",
       "explanation": "Classes in java.lang, such as Math and String, can be used without any import."
     },
     {
       "id": 15,
-      "region": 3,
+      "region": 1,
       "topic": "data_types",
       "difficulty": "Amateur",
       "type": "FindError",
@@ -268,12 +268,12 @@
         "It prints the whole array"
       ],
       "correctIndex": 2,
-      "hint": "",
+      "hint": "Count the items of the array and remember that the first index is 0. Does the compiler notice the problem?",
       "explanation": "An array of 3 items has the indexes 0, 1 and 2. nums[3] throws ArrayIndexOutOfBoundsException."
     },
     {
       "id": 16,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Amateur",
       "type": "CorrectDataStructure",
@@ -281,17 +281,17 @@
       "code": "",
       "choices": [
         "ArrayList<String>",
-        "String[]",
+        "HashSet<String>",
         "LinkedList<String>",
-        "HashSet<String>"
+        "String[]"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "You do not want the same name to appear twice. Which collection ignores values that it already holds?",
       "explanation": "A set ignores a value that is already inside it, so every name is kept only once."
     },
     {
       "id": 17,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Amateur",
       "type": "CorrectDataStructure",
@@ -304,30 +304,30 @@
         "HashSet<String>"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "You look up a value by a name, not by a position. Which collection stores pairs?",
       "explanation": "A HashMap stores key and value pairs: the name is the key and the number is the value."
     },
     {
       "id": 18,
-      "region": 3,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Amateur",
       "type": "CorrectLoop",
       "text": "The program must ask for a password at least once, and ask again until it is right. Which loop fits best?",
       "code": "",
       "choices": [
-        "for (int i = 0; i < 3; i++) { ... }",
         "do { ... } while (!pass.equals(secret));",
+        "for (int i = 0; i < 3; i++) { ... }",
         "for (String p : passwords) { ... }",
         "if (!pass.equals(secret)) { ... }"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "The loop body must run before the first check of the condition. Which loop checks at the end?",
       "explanation": "A do-while loop always runs its body once before it checks the condition."
     },
     {
       "id": 19,
-      "region": 4,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -336,34 +336,34 @@
       "choices": [
         "true true",
         "true false",
-        "false true",
-        "false false"
+        "false false",
+        "false true"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "The operator == and the method equals() answer two different questions. Work out each one separately.",
       "explanation": "== checks if both are the same object. equals() compares the text. Always compare String with equals()."
     },
     {
       "id": 20,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
       "type": "FindError",
       "text": "This method does not compile. Why?",
       "code": "static int add(int a, int b) {\n    int sum = a + b;\n}",
       "choices": [
-        "The return statement is missing: it must return sum",
         "int cannot be added",
+        "The return statement is missing: it must return sum",
         "static is not allowed here",
         "sum must be declared outside the method"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "Compare the type that the method promises with what the method really gives back.",
       "explanation": "A method declared to give back an int must end with return, for example: return sum;"
     },
     {
       "id": 21,
-      "region": 3,
+      "region": 1,
       "topic": "data_types",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -372,34 +372,34 @@
       "choices": [
         "5 6",
         "6 7",
-        "5 7",
-        "6 6"
+        "6 6",
+        "5 7"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "The operator x++ gives the old value first and increases the variable afterwards. Follow the two lines in order.",
       "explanation": "x++ gives the old value (5) and then adds 1. So y = 5 + 1 = 6, and x is now 6."
     },
     {
       "id": 22,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
       "type": "CorrectModule",
       "text": "Which import gives you today's date?",
       "code": "",
       "choices": [
-        "import java.util.Today;",
+        "import java.time.LocalDate;",
         "import java.date.Now;",
         "import java.time.Clock.today;",
-        "import java.time.LocalDate;"
+        "import java.util.Today;"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "Dates are in the java.time package. Which class represents a date without a time?",
       "explanation": "LocalDate.now() from java.time gives today's date."
     },
     {
       "id": 23,
-      "region": 4,
+      "region": 2,
       "topic": "conditions",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -407,17 +407,17 @@
       "code": "int day = 2;\nswitch (day) {\n    case 1: System.out.print(\"A\");\n    case 2: System.out.print(\"B\");\n    case 3: System.out.print(\"C\");\n    default: System.out.print(\"D\");\n}",
       "choices": [
         "B",
-        "BCD",
+        "ABCD",
         "BD",
-        "ABCD"
+        "BCD"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "Look for the word break. Is it there?",
       "explanation": "Without break, a switch keeps running every case after the one that matched."
     },
     {
       "id": 24,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
@@ -425,17 +425,17 @@
       "code": "",
       "choices": [
         "ArrayList with remove(0)",
-        "int[]",
         "ArrayDeque",
+        "int[]",
         "String"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "hint": "Removing the first item of an ArrayList moves all the other items.",
       "explanation": "ArrayDeque adds and removes at both ends quickly. ArrayList.remove(0) has to move every other item."
     },
     {
       "id": 25,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
       "type": "CorrectModule",
@@ -444,34 +444,34 @@
       "choices": [
         "import java.util.Sort;",
         "import java.lang.Sorter;",
-        "import java.io.Order;",
-        "import java.util.Collections;"
+        "import java.util.Collections;",
+        "import java.io.Order;"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "hint": "The class name is the plural of a word that means a group of things.",
       "explanation": "Collections.sort(list) sorts a list. The Collections class is in java.util."
     },
     {
       "id": 26,
-      "region": 4,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Professional",
       "type": "CorrectLoop",
       "text": "You only need each value of an array, not its position. Which loop is the clearest?",
       "code": "",
       "choices": [
-        "for (int n : nums)",
         "for (n in nums)",
+        "for (int n : nums)",
         "foreach (int n in nums)",
         "for (int n = nums)"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "hint": "Java uses a colon (:) for this kind of loop.",
       "explanation": "The enhanced for loop reads: for each int n in nums."
     },
     {
       "id": 27,
-      "region": 4,
+      "region": 1,
       "topic": "arithmetic",
       "difficulty": "Professional",
       "type": "FindError",
@@ -489,43 +489,43 @@
     },
     {
       "id": 28,
-      "region": 4,
+      "region": 1,
       "topic": "data_types",
       "difficulty": "Professional",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "double d = 5 / 2;\nSystem.out.println(d);",
       "choices": [
-        "2.5",
         "2.0",
+        "2.5",
         "2",
         "An error"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hint": "The division happens before the value is stored in d.",
       "explanation": "5 / 2 is worked out with int values first and gives 2. Only then is it stored as the double 2.0."
     },
     {
       "id": 29,
-      "region": 5,
+      "region": 6,
       "topic": "debugging",
       "difficulty": "Professional",
       "type": "FindError",
       "text": "This code still crashes. What is wrong?",
       "code": "try {\n    int n = Integer.parseInt(\"abc\");\n} catch (ArithmeticException e) {\n    System.out.println(\"Not a number\");\n}",
       "choices": [
-        "parseInt cannot be used in try",
         "It catches the wrong exception: parseInt(\"abc\") throws NumberFormatException",
+        "parseInt cannot be used in try",
         "n must be declared before try",
         "catch needs a semicolon"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hint": "Which exception does parseInt throw for text that is not a number?",
       "explanation": "Integer.parseInt(\"abc\") throws NumberFormatException, so catch (ArithmeticException e) never catches it."
     },
     {
       "id": 30,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
@@ -533,17 +533,17 @@
       "code": "",
       "choices": [
         "HashSet<String>",
-        "TreeSet<String>",
+        "String[]",
         "ArrayList<String>",
-        "String[]"
+        "TreeSet<String>"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "One kind of set is built like a tree to keep its items in order.",
       "explanation": "A TreeSet keeps its items sorted and, like every set, keeps each one only once."
     },
     {
       "id": 31,
-      "region": 5,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -551,17 +551,17 @@
       "code": "static int f(int n) {\n    if (n <= 1) return n;\n    return f(n - 1) + f(n - 2);\n}\n\n// in main:\nSystem.out.println(f(7));",
       "choices": [
         "21",
-        "8",
         "13",
+        "8",
         "It never stops"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "hint": "Work it out from the bottom: f(0) = 0, f(1) = 1, f(2) = 1, f(3) = 2 ...",
       "explanation": "This is the Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8, 13. f(7) is 13."
     },
     {
       "id": 32,
-      "region": 5,
+      "region": 1,
       "topic": "data_types",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -570,16 +570,16 @@
       "choices": [
         "true true",
         "false false",
-        "false true",
-        "true false"
+        "true false",
+        "false true"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "hint": "== compares objects, not numbers. Small Integer values are cached.",
       "explanation": "Java keeps one shared Integer object for each value from -128 to 127. 128 is outside, so c and d are two objects."
     },
     {
       "id": 33,
-      "region": 6,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "CorrectDataStructure",
@@ -597,7 +597,7 @@
     },
     {
       "id": 34,
-      "region": 6,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "FindError",
@@ -606,16 +606,16 @@
       "choices": [
         "Change Integer to int in the loop",
         "Make nums a LinkedList",
-        "Use nums.delete(n) instead of remove",
-        "Replace the loop with nums.removeIf(n -> n % 2 == 0);"
+        "Replace the loop with nums.removeIf(n -> n % 2 == 0);",
+        "Use nums.delete(n) instead of remove"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "hint": "A for-each loop does not allow the list to change while it is walking through it.",
       "explanation": "Changing a list inside a for-each loop over that same list throws ConcurrentModificationException. removeIf() removes safely."
     },
     {
       "id": 35,
-      "region": 5,
+      "region": 1,
       "topic": "data_types",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -624,10 +624,10 @@
       "choices": [
         "1 1",
         "9 9",
-        "9 1",
-        "1 9"
+        "1 9",
+        "9 1"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "Which one did the method change: the array itself, or only its own copy of a number?",
       "explanation": "Java passes a copy of each value. The copy of the array reference still points to the same array, but changing the copy of b does not change x."
     },
@@ -646,7 +646,7 @@
         "3.33"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "The symbol % does not give a percentage. Think about what is left after a division.",
       "explanation": "% gives the remainder of a division: 10 divided by 3 is 3, with 1 left over."
     },
     {
@@ -659,12 +659,12 @@
       "code": "",
       "choices": [
         "String",
-        "double",
         "int",
+        "double",
         "boolean"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "You need the type for whole numbers, not the one for decimal numbers.",
       "explanation": "int stores whole numbers. double is for numbers with a decimal part."
     },
     {
@@ -682,12 +682,12 @@
         "5 must be written as 5.0"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "Compare the two names in the code letter by letter, including capital letters.",
       "explanation": "The variable is called count. Count with a capital C was never created."
     },
     {
       "id": 39,
-      "region": 2,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
@@ -695,12 +695,12 @@
       "code": "String s = \"Eden\";\nSystem.out.println(s.length());",
       "choices": [
         "3",
-        "4",
         "5",
+        "4",
         "Eden"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "The method counts something in the text. Count the letters of the word.",
       "explanation": "length() gives the number of characters in the text: E, d, e, n."
     },
     {
@@ -713,17 +713,17 @@
       "code": "System.out.println(3 > 2 && 2 > 5);",
       "choices": [
         "true",
-        "false",
+        "An error",
         "1",
-        "An error"
+        "false"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "The operator && needs both sides to be true. Check each comparison on its own.",
       "explanation": "&& is true only when both sides are true. 3 > 2 is true, but 2 > 5 is false."
     },
     {
       "id": 41,
-      "region": 3,
+      "region": 0,
       "topic": "printing",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -736,30 +736,30 @@
         "L"
       ],
       "correctIndex": 2,
-      "hint": "",
+      "hint": "Work in two steps: first change the case of the whole text, then pick the character at the index. Counting starts at 0.",
       "explanation": "toUpperCase() gives \"HELLO\", and charAt(1) is the second character, because counting starts at 0."
     },
     {
       "id": 42,
-      "region": 3,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Amateur",
       "type": "CorrectLoop",
       "text": "Which loop prints 10, 8, 6, 4, 2?",
       "code": "",
       "choices": [
-        "for (int i = 10; i > 0; i -= 2)",
+        "for (int i = 10; i > 2; i -= 2)",
         "for (int i = 10; i >= 0; i -= 2)",
         "for (int i = 2; i <= 10; i += 2)",
-        "for (int i = 10; i > 2; i -= 2)"
+        "for (int i = 10; i > 0; i -= 2)"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Check the starting value, the condition and the step. Does the last value that the loop prints match the list?",
       "explanation": "It starts at 10, goes down by 2, and stops before 0. The second one also prints 0."
     },
     {
       "id": 43,
-      "region": 4,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Amateur",
       "type": "FindError",
@@ -772,30 +772,30 @@
         "It crashes with ArrayIndexOutOfBoundsException"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "Look at the value of the variable before the method is called. Is there an object to ask?",
       "explanation": "name is null, so there is no String to ask for its length. Java throws NullPointerException."
     },
     {
       "id": 44,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Amateur",
       "type": "CorrectDataStructure",
       "text": "You need a list of names that grows as new players join. Which is the best choice?",
       "code": "",
       "choices": [
-        "String[] names = new String[3];",
         "ArrayList<String> names = new ArrayList<>();",
+        "String[] names = new String[3];",
         "String names = \"\";",
         "char[] names = new char[3];"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "The list must grow while the program runs. Which structure changes its size by itself?",
       "explanation": "An ArrayList grows by itself when you add an item. An array keeps the size it was created with."
     },
     {
       "id": 45,
-      "region": 3,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -804,52 +804,52 @@
       "choices": [
         "3",
         "2",
-        "12",
-        "7"
+        "7",
+        "12"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "Follow the loop with the three numbers. What does the variable max keep at each step?",
       "explanation": "The loop looks at every number and keeps the biggest one it has seen so far: 7."
     },
     {
       "id": 46,
-      "region": 5,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Professional",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "StringBuilder sb = new StringBuilder(\"abc\");\nsb.reverse();\nsb.append(\"!\");\nSystem.out.println(sb);",
       "choices": [
-        "abc!",
         "cba!",
+        "abc!",
         "!cba",
         "cba"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hint": "Unlike a String, a StringBuilder changes itself.",
       "explanation": "reverse() turns the builder itself around to \"cba\", and append() adds \"!\" at the end."
     },
     {
       "id": 47,
-      "region": 5,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
       "type": "CorrectModule",
       "text": "You want to read what the user types on the keyboard. Which import do you need?",
       "code": "",
       "choices": [
-        "import java.util.Scanner;",
         "import java.io.Keyboard;",
+        "import java.util.Scanner;",
         "import java.lang.Input;",
         "import java.util.Reader;"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "hint": "The class reads the input piece by piece, like a scanner.",
       "explanation": "A Scanner reads the user's input from System.in, one word, number or line at a time."
     },
     {
       "id": 48,
-      "region": 4,
+      "region": 1,
       "topic": "arithmetic",
       "difficulty": "Professional",
       "type": "FindError",
@@ -867,25 +867,25 @@
     },
     {
       "id": 49,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
       "text": "You must count how many times each word appears in a text. Which structure fits best?",
       "code": "",
       "choices": [
-        "HashMap<String, Integer>",
+        "String[]",
         "ArrayList<String>",
         "HashSet<String>",
-        "String[]"
+        "HashMap<String, Integer>"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "hint": "Each word must be linked to a number.",
       "explanation": "A HashMap links each word (the key) to its count (the value) and finds it quickly."
     },
     {
       "id": 50,
-      "region": 5,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -894,16 +894,16 @@
       "choices": [
         "int int",
         "double double",
-        "int double",
-        "double int"
+        "double int",
+        "int double"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "Two methods have the same name. Look at the type of each value passed in.",
       "explanation": "Java chooses the method whose parameter type matches: 5 is an int and 5.0 is a double."
     },
     {
       "id": 51,
-      "region": 6,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -921,7 +921,7 @@
     },
     {
       "id": 52,
-      "region": 5,
+      "region": 1,
       "topic": "arithmetic",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -939,55 +939,55 @@
     },
     {
       "id": 53,
-      "region": 5,
+      "region": 2,
       "topic": "conditions",
       "difficulty": "Legend",
       "type": "FindError",
       "text": "Why does this code not compile?",
       "code": "List<int> nums = new ArrayList<>();\nnums.add(5);",
       "choices": [
-        "Generics need a class type: write List<Integer>",
         "ArrayList must be written as Arraylist",
+        "Generics need a class type: write List<Integer>",
         "The list needs a size",
         "List cannot be used with new ArrayList"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "hint": "Can a generic type use a primitive type such as int?",
       "explanation": "Generic types such as List only work with classes. int is a primitive type; its class is Integer."
     },
     {
       "id": 54,
-      "region": 6,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "CorrectDataStructure",
       "text": "You must keep the 3 files used most recently: a file used again becomes the newest, and the oldest is dropped. Which class is built for this?",
       "code": "",
       "choices": [
-        "LinkedHashMap with access order",
-        "TreeMap",
         "HashSet",
+        "TreeMap",
+        "LinkedHashMap with access order",
         "PriorityQueue"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "One kind of map can keep its keys in the order they were last used.",
       "explanation": "A LinkedHashMap made with accessOrder = true moves an entry to the end when it is used, and removeEldestEntry() can drop the oldest one."
     },
     {
       "id": 55,
-      "region": 6,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Legend",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "static int count = 0;\nstatic int next() { return ++count; }\n\n// in main:\nint a = next();\nint b = next();\nSystem.out.println(a + b + count);",
       "choices": [
-        "3",
         "5",
+        "3",
         "12",
         "4"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hint": "++count changes count first, then gives its new value.",
       "explanation": "++count adds 1 before the value is returned, so a is 1, b is 2, and count is 2: 1 + 2 + 2 = 5."
     }

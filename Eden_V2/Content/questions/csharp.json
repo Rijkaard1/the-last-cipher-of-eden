@@ -16,7 +16,7 @@
         "echo \"Hi\";"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "The statement belongs to the Console class and ends with a word that means to write a whole line.",
       "explanation": "Console.WriteLine() prints the text and then moves to a new line."
     },
     {
@@ -34,12 +34,12 @@
         "3.33"
       ],
       "correctIndex": 2,
-      "hint": "",
+      "hint": "The symbol % does not give a percentage. Think about what is left after a division.",
       "explanation": "% gives the remainder of a division: 10 divided by 3 is 3, remainder 1."
     },
     {
       "id": 3,
-      "region": 1,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Beginner",
       "type": "QuickQuestion",
@@ -47,12 +47,12 @@
       "code": "",
       "choices": [
         "let",
-        "dim",
+        "var",
         "auto",
-        "var"
+        "dim"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "This keyword is only three letters long and lets the compiler work out the type from the value.",
       "explanation": "var x = 5; makes x an int, because 5 is an int."
     },
     {
@@ -65,35 +65,35 @@
       "code": "",
       "choices": [
         "int",
-        "double",
+        "string",
         "float",
-        "string"
+        "double"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "A number with a decimal point and no letter after it has a default type. Which one is it?",
       "explanation": "A number with a decimal point is a double. A float needs an f at the end, like 3.14f."
     },
     {
       "id": 5,
-      "region": 1,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Beginner",
       "type": "CorrectLoop",
       "text": "Which loop prints the numbers 0, 1, 2, 3, 4?",
       "code": "",
       "choices": [
-        "for (int i = 0; i < 5; i++)",
+        "for (int i = 0; i < 4; i++)",
         "for (int i = 1; i < 5; i++)",
         "for (int i = 0; i <= 5; i++)",
-        "for (int i = 0; i < 4; i++)"
+        "for (int i = 0; i < 5; i++)"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Check the starting value, the condition and the step. How many times does the condition stay true?",
       "explanation": "It starts at 0 and keeps going while i is less than 5, so it stops after 4."
     },
     {
       "id": 6,
-      "region": 2,
+      "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
       "type": "FindError",
@@ -106,7 +106,7 @@
         "int cannot hold the number 10"
       ],
       "correctIndex": 2,
-      "hint": "",
+      "hint": "Compare the type of the variable with the type of the value on the right of the equals sign.",
       "explanation": "Quotes make \"10\" a string. Write int x = 10; without quotes."
     },
     {
@@ -119,35 +119,35 @@
       "code": "int age = 20;\nConsole.WriteLine($\"Age: {age + 1}\");",
       "choices": [
         "Age: {age + 1}",
-        "Age: 201",
+        "Age: 21",
         "Age: age + 1",
-        "Age: 21"
+        "Age: 201"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "The braces inside the text are evaluated. Work out the expression before you read the whole line.",
       "explanation": "The $ before the quotes lets you put code inside { }. age + 1 is worked out first, giving 21."
     },
     {
       "id": 8,
-      "region": 2,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Beginner",
       "type": "QuickQuestion",
       "text": "Which word means that a method gives nothing back?",
       "code": "",
       "choices": [
-        "null",
         "void",
+        "null",
         "empty",
         "none"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "The word describes the return type of a method that does not return a value.",
       "explanation": "A method declared as void does its job and does not return a value."
     },
     {
       "id": 9,
-      "region": 2,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Beginner",
       "type": "CorrectDataStructure",
@@ -155,12 +155,12 @@
       "code": "",
       "choices": [
         "string[] names = new string[3];",
-        "string names = \"\";",
         "List<string> names = new List<string>();",
+        "string names = \"\";",
         "char names;"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "The number of names is not known in advance. Which collection changes its size when you add an item?",
       "explanation": "A List can grow: names.Add(\"Mia\") adds one more name at any time. An array has a fixed size."
     },
     {
@@ -172,31 +172,31 @@
       "text": "What does this code print?",
       "code": "Console.WriteLine(7 / 2);",
       "choices": [
-        "3",
+        "3.0",
         "3.5",
         "4",
-        "3.0"
+        "3"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Both numbers are whole numbers. What type does the result have, and what happens to the decimal part?",
       "explanation": "Dividing two int values gives an int. The part after the decimal point is dropped."
     },
     {
       "id": 11,
-      "region": 2,
+      "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
       "type": "FindError",
       "text": "Why does this code not compile?",
       "code": "string name = 'Eden';\nConsole.WriteLine(name);",
       "choices": [
-        "string must be written as String",
         "Text must be in double quotes: \"Eden\"",
+        "string must be written as String",
         "name is a reserved word",
         "A string cannot hold a name"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "C# uses different quotation marks for one character and for a whole text.",
       "explanation": "Single quotes are only for one character (char). Text (string) needs double quotes."
     },
     {
@@ -214,7 +214,7 @@
         "13"
       ],
       "correctIndex": 2,
-      "hint": "",
+      "hint": "Follow the two lines in order and write down the value of a after each one.",
       "explanation": "a *= 2 makes a 10. Then a -= 3 makes it 7."
     },
     {
@@ -226,13 +226,13 @@
       "text": "Which using line lets you write List<string> without its full name?",
       "code": "",
       "choices": [
-        "using System.List;",
         "using System.Collections.Generic;",
+        "using System.List;",
         "using System.Text;",
         "using List;"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "Generic collections live in a namespace whose name says Collections.Generic. Which using line loads it?",
       "explanation": "List<T>, Dictionary<K, V> and HashSet<T> are all in System.Collections.Generic."
     },
     {
@@ -244,18 +244,18 @@
       "text": "The Random class makes random numbers, like a dice. Which namespace is it in?",
       "code": "",
       "choices": [
-        "System",
         "System.Math",
+        "System",
         "System.Dice",
         "System.IO"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "Random is a basic class. Think about the namespace that holds the most basic types.",
       "explanation": "Random is in the System namespace, so using System; is enough: new Random().Next(1, 7)"
     },
     {
       "id": 15,
-      "region": 3,
+      "region": 1,
       "topic": "data_types",
       "difficulty": "Amateur",
       "type": "FindError",
@@ -268,12 +268,12 @@
         "It crashes: index 3 does not exist, the last index is 2"
       ],
       "correctIndex": 3,
-      "hint": "",
+      "hint": "Count the items of the array and remember that the first index is 0. Does the compiler notice the problem?",
       "explanation": "An array of 3 items has the indexes 0, 1 and 2. nums[3] throws IndexOutOfRangeException."
     },
     {
       "id": 16,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Amateur",
       "type": "CorrectDataStructure",
@@ -281,17 +281,17 @@
       "code": "",
       "choices": [
         "List<string>",
-        "HashSet<string>",
         "string[]",
+        "HashSet<string>",
         "Queue<string>"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "You do not want the same name to appear twice. Which collection ignores values that it already holds?",
       "explanation": "A HashSet ignores a value that is already inside it, so every name is kept only once."
     },
     {
       "id": 17,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Amateur",
       "type": "CorrectDataStructure",
@@ -304,12 +304,12 @@
         "HashSet<string>"
       ],
       "correctIndex": 2,
-      "hint": "",
+      "hint": "You look up a value by a name, not by a position. Which collection stores pairs?",
       "explanation": "A Dictionary stores key and value pairs: the name is the key and the number is the value."
     },
     {
       "id": 18,
-      "region": 3,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Amateur",
       "type": "CorrectLoop",
@@ -322,12 +322,12 @@
         "while (names)"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "You need every item but not its index. Which loop is written for that?",
       "explanation": "foreach reads: for each string n in names. C# uses the word in."
     },
     {
       "id": 19,
-      "region": 4,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -335,17 +335,17 @@
       "code": "string a = \"hi\";\nstring b = new string(new[] { 'h', 'i' });\nConsole.WriteLine(a == b);",
       "choices": [
         "False",
-        "An error",
+        "True",
         "hi",
-        "True"
+        "An error"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "The operator == on two strings compares something other than the object address. Think about what C# compares.",
       "explanation": "In C#, == on two strings compares the text, so two strings with the same letters are equal."
     },
     {
       "id": 20,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
       "type": "FindError",
@@ -354,16 +354,16 @@
       "choices": [
         "int cannot be added",
         "static is not allowed here",
-        "The return is missing: it must return sum",
-        "sum must be declared outside the method"
+        "sum must be declared outside the method",
+        "The return is missing: it must return sum"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Compare the type that the method promises with what the method really gives back.",
       "explanation": "A method declared to give back an int must end with return, for example: return sum;"
     },
     {
       "id": 21,
-      "region": 3,
+      "region": 1,
       "topic": "arithmetic",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -376,48 +376,48 @@
         "339"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "Work from left to right. Once a text appears in the expression, what does + do to the numbers after it?",
       "explanation": "C# works from left to right: 1 + 2 = 3, then 3 + \"3\" is the text \"33\", then \"334\", then \"3345\"."
     },
     {
       "id": 22,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
       "type": "CorrectModule",
       "text": "Which using line gives arrays and lists methods like .Where() and .Sum()?",
       "code": "",
       "choices": [
-        "using System.Linq;",
+        "using System.Array;",
         "using System.Query;",
         "using System.Math;",
-        "using System.Array;"
+        "using System.Linq;"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Methods such as Where and Sum belong to a query library. Which namespace is named after it?",
       "explanation": "LINQ (Language Integrated Query) is in System.Linq. It adds methods such as Where, Select and Sum."
     },
     {
       "id": 23,
-      "region": 4,
+      "region": 1,
       "topic": "data_types",
       "difficulty": "Professional",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "int x = 5;\nint y = x++ + ++x;\nConsole.WriteLine(y);",
       "choices": [
-        "10",
-        "11",
         "12",
+        "11",
+        "10",
         "13"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "hint": "x++ gives the value before adding 1. ++x adds 1 first and then gives the value.",
       "explanation": "x++ gives 5, then x is 6. ++x makes x 7 first and gives 7. So y = 5 + 7 = 12."
     },
     {
       "id": 24,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
@@ -425,17 +425,17 @@
       "code": "",
       "choices": [
         "List<int> with RemoveAt(0)",
-        "Queue<int>",
         "int[]",
+        "Queue<int>",
         "string"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "Removing the first item of a List moves all the other items.",
       "explanation": "Queue<T> adds with Enqueue and removes with Dequeue quickly. List.RemoveAt(0) has to move every other item."
     },
     {
       "id": 25,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
       "type": "CorrectModule",
@@ -444,88 +444,88 @@
       "choices": [
         "using System.IO;",
         "using System.Collections;",
-        "using System.Text;",
-        "using System.String;"
+        "using System.String;",
+        "using System.Text;"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "The tool is called StringBuilder.",
       "explanation": "StringBuilder in System.Text changes one buffer. Joining strings with + builds a new string every time."
     },
     {
       "id": 26,
-      "region": 4,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Professional",
       "type": "CorrectLoop",
       "text": "You must double every number inside the array nums. Which loop works?",
       "code": "",
       "choices": [
-        "foreach (int n in nums) n *= 2;",
+        "for (int i = 0; i < nums.Length; i++) nums[i] *= 2;",
         "foreach (var n in nums) nums[n] *= 2;",
         "while (nums) nums *= 2;",
-        "for (int i = 0; i < nums.Length; i++) nums[i] *= 2;"
+        "foreach (int n in nums) n *= 2;"
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "hint": "Can you change the loop variable of a foreach loop?",
       "explanation": "The variable of a foreach loop is read-only, so it cannot change the array. A for loop changes nums[i] directly."
     },
     {
       "id": 27,
-      "region": 4,
+      "region": 2,
       "topic": "conditions",
       "difficulty": "Professional",
       "type": "FindError",
       "text": "The average of 3 and 4 should be 3.5, but this code prints 3. Which line fixes it?",
       "code": "int[] s = {3, 4};\ndouble avg = (s[0] + s[1]) / 2;\nConsole.WriteLine(avg);",
       "choices": [
-        "double avg = (s[0] + s[1]) / 2.0;",
-        "int avg = (s[0] + s[1]) / 2;",
         "double avg = (double)((s[0] + s[1]) / 2);",
+        "int avg = (s[0] + s[1]) / 2;",
+        "double avg = (s[0] + s[1]) / 2.0;",
         "float avg = (s[0] + s[1]) / 2;"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "The division happens before the value is stored in avg.",
       "explanation": "7 / 2 with two int values gives 3. Dividing by 2.0 makes it a double division, giving 3.5."
     },
     {
       "id": 28,
-      "region": 4,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Professional",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "string s = null;\nConsole.WriteLine(s?.Length ?? -1);",
       "choices": [
-        "-1",
         "0",
+        "-1",
         "An error",
         "null"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "hint": "?. stops when the left side is null. ?? gives a backup value for null.",
       "explanation": "s?.Length gives null when s is null, instead of crashing. ?? then uses the value on its right: -1."
     },
     {
       "id": 29,
-      "region": 5,
+      "region": 6,
       "topic": "debugging",
       "difficulty": "Professional",
       "type": "FindError",
       "text": "This code still crashes. What is wrong?",
       "code": "try\n{\n    int n = int.Parse(\"abc\");\n}\ncatch (OverflowException)\n{\n    Console.WriteLine(\"Not a number\");\n}",
       "choices": [
-        "int.Parse cannot be used in try",
+        "It catches the wrong exception: int.Parse(\"abc\") throws FormatException",
         "n must be declared before try",
         "catch needs a semicolon",
-        "It catches the wrong exception: int.Parse(\"abc\") throws FormatException"
+        "int.Parse cannot be used in try"
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "hint": "Which exception does int.Parse throw for text that is not a number?",
       "explanation": "int.Parse(\"abc\") throws FormatException, so catch (OverflowException) never catches it."
     },
     {
       "id": 30,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
@@ -543,7 +543,7 @@
     },
     {
       "id": 31,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -551,17 +551,17 @@
       "code": "var actions = new List<Action>();\nfor (int i = 0; i < 3; i++)\n    actions.Add(() => Console.Write(i));\nforeach (var a in actions) a();",
       "choices": [
         "012",
-        "333",
+        "An error",
         "222",
-        "An error"
+        "333"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "The lambdas do not save the value of i. They read i later, when they run.",
       "explanation": "All three lambdas share the one variable i of the for loop. They run after the loop has ended, when i is 3."
     },
     {
       "id": 32,
-      "region": 6,
+      "region": 4,
       "topic": "classes",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -569,17 +569,17 @@
       "code": "struct P { public int X; }\n\n// in main:\nP a = new P { X = 1 };\nP b = a;\nb.X = 5;\nConsole.WriteLine(a.X);",
       "choices": [
         "5",
-        "0",
+        "1",
         "An error",
-        "1"
+        "0"
       ],
-      "correctIndex": 3,
+      "correctIndex": 1,
       "hint": "P is a struct, not a class. What does b = a copy?",
       "explanation": "A struct is a value type: b = a copies the whole value. Changing b does not change a."
     },
     {
       "id": 33,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "CorrectDataStructure",
@@ -587,17 +587,17 @@
       "code": "",
       "choices": [
         "A List sorted again after every add",
-        "Stack<string>",
         "PriorityQueue<string, int>",
+        "Stack<string>",
         "HashSet<string>"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "hint": "Sorting the whole list every time is slow. One queue always keeps the smallest item at the front.",
       "explanation": "A PriorityQueue is a heap: it adds an item and removes the smallest one in logarithmic time."
     },
     {
       "id": 34,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "FindError",
@@ -615,7 +615,7 @@
     },
     {
       "id": 35,
-      "region": 6,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -624,16 +624,16 @@
       "choices": [
         "2",
         "4",
-        "An error",
-        "3"
+        "3",
+        "An error"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "hint": "A LINQ query is worked out when you use its result, not when you write it.",
       "explanation": "Where() does not run straight away. It runs when Count() asks for the items, and by then 4 is in the list too."
     },
     {
       "id": 36,
-      "region": 1,
+      "region": 0,
       "topic": "variables",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
@@ -641,12 +641,12 @@
       "code": "Console.WriteLine(\"Eden\".Length);",
       "choices": [
         "3",
-        "4",
+        "Eden",
         "5",
-        "Eden"
+        "4"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Length is a property that counts something in the text. Count the letters of the word.",
       "explanation": "Length gives the number of characters in the text: E, d, e, n."
     },
     {
@@ -658,31 +658,31 @@
       "text": "Which symbol starts a one-line comment in C#?",
       "code": "",
       "choices": [
-        "#",
-        "--",
         "//",
+        "--",
+        "#",
         "<!--"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "C# shares this symbol with Java and C. It is made of two identical characters.",
       "explanation": "Everything after // on a line is a comment."
     },
     {
       "id": 38,
-      "region": 2,
+      "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
       "type": "FindError",
       "text": "Why does this code not compile?",
       "code": "int count = 5;\nConsole.WriteLine(Count);",
       "choices": [
-        "C# is case-sensitive: Count is not the same as count",
+        "5 must be written as 5.0",
         "count must be a string",
         "WriteLine cannot print a number",
-        "5 must be written as 5.0"
+        "C# is case-sensitive: Count is not the same as count"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Compare the two names in the code letter by letter, including capital letters.",
       "explanation": "The variable is called count. Count with a capital C was never created."
     },
     {
@@ -700,30 +700,30 @@
         "An error"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "The operator && needs both sides to be true. Check each comparison on its own.",
       "explanation": "&& is true only when both sides are true. 3 > 2 is true, but 2 > 5 is false."
     },
     {
       "id": 40,
-      "region": 2,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Beginner",
       "type": "CorrectDataStructure",
       "text": "You need to keep exactly 7 daily temperatures and read them by position. Which line creates the right structure?",
       "code": "",
       "choices": [
-        "int[] temps = new int[7];",
-        "int temps = new int(7);",
         "string temps = \"7\";",
+        "int temps = new int(7);",
+        "int[] temps = new int[7];",
         "bool[] temps = 7;"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "You need a fixed number of values that are read by their position. Which structure has a fixed size?",
       "explanation": "int[] is an array of whole numbers, and new int[7] makes room for 7 of them."
     },
     {
       "id": 41,
-      "region": 3,
+      "region": 0,
       "topic": "printing",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -732,34 +732,34 @@
       "choices": [
         "e",
         "H",
-        "E",
-        "L"
+        "L",
+        "E"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Work in two steps: first change the case of the whole text, then pick the character at the index. Counting starts at 0.",
       "explanation": "ToUpper() gives \"HELLO\", and [1] is the second character, because counting starts at 0."
     },
     {
       "id": 42,
-      "region": 3,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Amateur",
       "type": "CorrectLoop",
       "text": "Which loop prints 10, 8, 6, 4, 2?",
       "code": "",
       "choices": [
-        "for (int i = 10; i > 0; i -= 2)",
         "for (int i = 10; i >= 0; i -= 2)",
+        "for (int i = 10; i > 0; i -= 2)",
         "for (int i = 2; i <= 10; i += 2)",
         "for (int i = 10; i > 2; i -= 2)"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "Check the starting value, the condition and the step. Does the last value that the loop prints match the list?",
       "explanation": "It starts at 10, goes down by 2, and stops before 0. The second one also prints 0."
     },
     {
       "id": 43,
-      "region": 4,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Amateur",
       "type": "FindError",
@@ -767,17 +767,17 @@
       "code": "string name = null;\nConsole.WriteLine(name.Length);",
       "choices": [
         "It prints 0",
-        "It crashes with NullReferenceException: name points to no object",
         "It prints an empty line",
+        "It crashes with NullReferenceException: name points to no object",
         "It crashes with IndexOutOfRangeException"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "Look at the value of the variable before the property is read. Is there an object to ask?",
       "explanation": "name is null, so there is no string to ask for its length. C# throws NullReferenceException."
     },
     {
       "id": 44,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
       "type": "CorrectModule",
@@ -790,30 +790,30 @@
         "using System.Linq;"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "File and folder tools are grouped in a namespace named after input and output.",
       "explanation": "The File class, with ReadAllText() and WriteAllText(), is in the System.IO namespace."
     },
     {
       "id": 45,
-      "region": 3,
+      "region": 1,
       "topic": "data_types",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "int[] a = { 3, 7, 2 };\nConsole.WriteLine(a.Max() + a.Min());",
       "choices": [
-        "10",
         "9",
+        "10",
         "12",
         "7"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "Work out the largest and the smallest number of the array separately, then add them.",
       "explanation": "With System.Linq, Max() is 7 and Min() is 2: 7 + 2 = 9."
     },
     {
       "id": 46,
-      "region": 5,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -821,17 +821,17 @@
       "code": "var sb = new StringBuilder(\"ab\");\nsb.Insert(0, \"c\");\nsb.Append(\"d\");\nConsole.WriteLine(sb);",
       "choices": [
         "abcd",
-        "cabd",
         "abdc",
+        "cabd",
         "cab"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "Position 0 is the very start of the text.",
       "explanation": "Insert(0, \"c\") puts \"c\" at the very start, and Append(\"d\") adds \"d\" at the end."
     },
     {
       "id": 47,
-      "region": 4,
+      "region": 1,
       "topic": "arithmetic",
       "difficulty": "Professional",
       "type": "FindError",
@@ -849,25 +849,25 @@
     },
     {
       "id": 48,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
       "text": "You must count how many times each word appears in a text. Which structure fits best?",
       "code": "",
       "choices": [
-        "Dictionary<string, int>",
+        "string[]",
         "List<string>",
         "HashSet<string>",
-        "string[]"
+        "Dictionary<string, int>"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "hint": "Each word must be linked to a number.",
       "explanation": "A Dictionary links each word (the key) to its count (the value) and finds it quickly."
     },
     {
       "id": 49,
-      "region": 5,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -875,17 +875,17 @@
       "code": "static string Kind(int x) => \"int\";\nstatic string Kind(double x) => \"double\";\n\n// in main:\nConsole.WriteLine(Kind(5) + \" \" + Kind(5.0));",
       "choices": [
         "int int",
-        "double double",
         "int double",
+        "double double",
         "double int"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "hint": "Two methods have the same name. Look at the type of each value passed in.",
       "explanation": "C# chooses the method whose parameter type matches: 5 is an int and 5.0 is a double."
     },
     {
       "id": 50,
-      "region": 5,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -903,7 +903,7 @@
     },
     {
       "id": 51,
-      "region": 6,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -911,17 +911,17 @@
       "code": "string s = \"code\";\ns.ToUpper();\nConsole.WriteLine(s);",
       "choices": [
         "CODE",
-        "code",
         "Code",
+        "code",
         "An error"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "Where is the result of ToUpper() kept?",
       "explanation": "A string can never change. ToUpper() returns a new string, but the result is not stored, so s is still \"code\"."
     },
     {
       "id": 52,
-      "region": 5,
+      "region": 1,
       "topic": "data_types",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -930,16 +930,16 @@
       "choices": [
         "6 6",
         "3 3",
-        "6 3",
-        "3 6"
+        "3 6",
+        "6 3"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "Which method received the variable itself, and which one received only a copy of its value?",
       "explanation": "ref passes the variable a itself, so Twice() changes it to 6. Copy() only gets a copy of b, so b stays 3."
     },
     {
       "id": 53,
-      "region": 6,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -957,7 +957,7 @@
     },
     {
       "id": 54,
-      "region": 6,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "CorrectDataStructure",
@@ -975,19 +975,19 @@
     },
     {
       "id": 55,
-      "region": 5,
+      "region": 2,
       "topic": "conditions",
       "difficulty": "Legend",
       "type": "FindError",
       "text": "Why does this code not compile?",
       "code": "struct P { public int X; }\n\n// in main:\nvar list = new List<P> { new P() };\nlist[0].X = 5;",
       "choices": [
-        "list[0] gives back a copy of the struct, so changing that copy is not allowed",
-        "P must have a constructor",
         "A List cannot hold a struct",
+        "P must have a constructor",
+        "list[0] gives back a copy of the struct, so changing that copy is not allowed",
         "X must be static"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "Is a struct passed around as itself or as a copy?",
       "explanation": "A struct is copied when it is read from the list, so C# refuses to change the copy. Read it into a variable, change it, and store it back."
     }

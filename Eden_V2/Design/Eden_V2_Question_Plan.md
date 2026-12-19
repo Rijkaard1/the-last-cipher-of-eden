@@ -125,7 +125,7 @@ Every answer is checked with the real compiler or interpreter. The tools are ins
 | Multiple choice and quick (facts) | Reviewed by hand; no program is possible |
 | Code Fixer and final programs | The broken program fails; the program with all fixes runs and prints the passcode |
 
-The checker is a new program, `Content/tools/verify_questions.py` (to write). Each question gets one extra line in
+The checker is `Content/tools/verify_questions.py` (see its `README.md`). Each question gets one extra line in
 `Content/verify/<language>.json` that says how it is checked (`stdout`, `compiles`, `fails`, `review`) and the expected
 output. The shipped question file does not change. A language cannot be released until every question passes and
 `coverage.py` shows no missing slot.
@@ -142,8 +142,8 @@ topic statistics comparable.
 |------|------|--------|
 | Q1 | Decide D1 to D6 (section 10) | Decisions in this file |
 | Q2 | Importer: accept `FillBlank` and `PredictOutput` (D2); add the Typo Moth marker `tags` (D3). **Done 19 Dec 2026** (migration 005) | Server change, tests |
-| Q3 | Write the checker `verify_questions.py` and the `verify` files for the existing 495 | Checker passes on the old questions |
-| Q4 | Re-sort the 483 reusable questions by topic and fix their quality (answer positions, length, hints) | Files updated |
+| Q3 | Write the checker `verify_questions.py` (in `Content/tools`) and the `verify` files. **Done 19 Dec 2026**: 249 of the 495 old questions are checked by running their code, with no error; the other 246 are marked review | Checker passes on the old questions |
+| Q4 | Re-sort the reusable questions by topic and fix their quality (answer positions, length, hints). **Done 19 Dec 2026**: 483 of 495 questions sit in a planned slot, the answers are balanced (25% each), every question has a hint; the longest-choice bias of the old questions (44 to 60%) is left, because the new questions dilute it (section 7, rule 3) | Files updated |
 | Q5 | Write the spine for the 250 slots | `Content/plan/spine.md` |
 | Q6 | **Wave 1**: Python, then Java and C# (about 600 new questions) | 3 languages released |
 | Q7 | **Wave 2**: JavaScript, TypeScript, PHP (about 600) | released |

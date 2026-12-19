@@ -1,5 +1,5 @@
 {
   "contentVersion": 1,
-  "note": "The 495 questions of version 1, sorted into regions and topics (provisional)",
+  "note": "The 495 questions of version 1, sorted into the regions and topics of the question plan (step Q4), with hints. Raise contentVersion before the first deployment of a changed bank (nothing is deployed yet).",
   "releasedLanguages": []
 }

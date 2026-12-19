@@ -10,13 +10,13 @@
       "text": "Which statement shows text in the console?",
       "code": "",
       "choices": [
-        "print(\"Hi\");",
         "console.log(\"Hi\");",
+        "print(\"Hi\");",
         "echo(\"Hi\");",
         "System.out.println(\"Hi\");"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "The statement belongs to the console object and its name says that it writes a log.",
       "explanation": "console.log() writes the text to the console."
     },
     {
@@ -30,16 +30,16 @@
       "choices": [
         "8",
         "An error",
-        "53",
-        "5 3"
+        "5 3",
+        "53"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "One operand is a text. What does + do when it meets a text?",
       "explanation": "When one side of + is text, JavaScript joins them as text: \"5\" + 3 gives \"53\"."
     },
     {
       "id": 3,
-      "region": 1,
+      "region": 0,
       "topic": "variables",
       "difficulty": "Beginner",
       "type": "QuickQuestion",
@@ -48,11 +48,11 @@
       "choices": [
         "var",
         "let",
-        "static",
-        "const"
+        "const",
+        "static"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "Two keywords create variables. One of them forbids a new value later.",
       "explanation": "A const variable keeps the value it was given. let and var can be changed."
     },
     {
@@ -64,13 +64,13 @@
       "text": "What does this code print?",
       "code": "console.log(typeof 42);",
       "choices": [
-        "number",
         "int",
+        "number",
         "integer",
         "float"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "The typeof operator gives the name of a category, written as a text. Think about the category of 42.",
       "explanation": "JavaScript has one type for all numbers, whole or decimal: number."
     },
     {
@@ -84,16 +84,16 @@
       "choices": [
         "for (let i = 1; i < 5; i++)",
         "for (let i = 0; i <= 5; i++)",
-        "for (let i = 0; i < 5; i++)",
-        "for (i in 5)"
+        "for (i in 5)",
+        "for (let i = 0; i < 5; i++)"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Check the starting value, the condition and the step. How many times does the condition stay true?",
       "explanation": "It starts at 0 and keeps going while i is less than 5, so it stops after 4."
     },
     {
       "id": 6,
-      "region": 1,
+      "region": 0,
       "topic": "variables",
       "difficulty": "Beginner",
       "type": "FindError",
@@ -106,7 +106,7 @@
         "console.log needs two values"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "Compare the two names in the code letter by letter, including capital letters.",
       "explanation": "x and X are two different names. X was never created, so this throws ReferenceError."
     },
     {
@@ -118,13 +118,13 @@
       "text": "What does this code print?",
       "code": "console.log(\"5\" - 3);",
       "choices": [
-        "53",
+        "2",
         "NaN",
         "An error",
-        "2"
+        "53"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "The operator - works only on numbers. What does JavaScript do with the text before it subtracts?",
       "explanation": "- only works with numbers, so JavaScript turns \"5\" into the number 5. 5 - 3 = 2."
     },
     {
@@ -136,18 +136,18 @@
       "text": "Which symbol starts a one-line comment in JavaScript?",
       "code": "",
       "choices": [
-        "//",
-        "#",
         "--",
+        "#",
+        "//",
         "<!--"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "JavaScript shares this symbol with Java and C. It is made of two identical characters.",
       "explanation": "Everything after // on a line is a comment."
     },
     {
       "id": 9,
-      "region": 2,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Beginner",
       "type": "CorrectDataStructure",
@@ -156,11 +156,11 @@
       "choices": [
         "let scores = (90, 75, 60);",
         "let scores = <90, 75, 60>;",
-        "let scores = [90, 75, 60];",
-        "let scores = \"90 75 60\";"
+        "let scores = \"90 75 60\";",
+        "let scores = [90, 75, 60];"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "The scores must keep their order. Which brackets create an ordered list in JavaScript?",
       "explanation": "Square brackets make an array: an ordered list of values."
     },
     {
@@ -172,36 +172,36 @@
       "text": "What does this code print?",
       "code": "console.log(7 / 2);",
       "choices": [
-        "3",
         "3.5",
+        "3",
         "4",
         "3.0"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "JavaScript has only one kind of number. Does the division keep the decimal part?",
       "explanation": "JavaScript numbers keep their decimal part, so 7 / 2 is 3.5."
     },
     {
       "id": 11,
-      "region": 2,
+      "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
       "type": "FindError",
       "text": "Why does this code not run at all?",
       "code": "let name = \"Eden;\nconsole.log(name);",
       "choices": [
-        "The closing quote of the text is missing",
-        "name is a reserved word",
         "let cannot hold text",
+        "name is a reserved word",
+        "The closing quote of the text is missing",
         "console.log must be written as Console.Log"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "Look closely at the quotation marks around the text. Does every opening mark have a closing mark?",
       "explanation": "\"Eden needs a closing quote: \"Eden\". Without it, the rest of the line is not valid code."
     },
     {
       "id": 12,
-      "region": 1,
+      "region": 0,
       "topic": "variables",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
@@ -209,12 +209,12 @@
       "code": "let a = [1, 2, 3];\na.push(4);\nconsole.log(a.length);",
       "choices": [
         "3",
-        "5",
+        "4",
         "[1, 2, 3, 4]",
-        "4"
+        "5"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "The method push() adds an item to the array. Count the items afterwards.",
       "explanation": "push(4) adds a fourth item to the end of the array, so its length is 4."
     },
     {
@@ -232,12 +232,12 @@
         "const fs = require(\"io\");"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "Node.js loads modules with a function whose name says that something is required.",
       "explanation": "fs stands for file system. It has readFileSync, writeFileSync and more."
     },
     {
       "id": 14,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
       "type": "CorrectModule",
@@ -246,16 +246,16 @@
       "choices": [
         "Math.random(1, 6)",
         "random.randint(1, 6)",
-        "Math.round(Math.random() * 6)",
-        "Math.floor(Math.random() * 6) + 1"
+        "Math.floor(Math.random() * 6) + 1",
+        "Math.round(Math.random() * 6)"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "Math.random() gives a decimal number between 0 and 1. Think about how to turn it into a whole number from 1 to 6.",
       "explanation": "Math.random() gives 0 up to (not including) 1. Times 6, rounded down, gives 0 to 5. Plus 1 gives 1 to 6."
     },
     {
       "id": 15,
-      "region": 3,
+      "region": 1,
       "topic": "data_types",
       "difficulty": "Amateur",
       "type": "FindError",
@@ -264,16 +264,16 @@
       "choices": [
         "It prints null",
         "It prints undefined",
-        "It crashes: you cannot read a property of null",
-        "It prints an empty line"
+        "It prints an empty line",
+        "It crashes: you cannot read a property of null"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Look at the value of the constant. Can you read a property of that value?",
       "explanation": "user is null, so user.name throws TypeError. Check first, or use user?.name."
     },
     {
       "id": 16,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Amateur",
       "type": "CorrectDataStructure",
@@ -286,12 +286,12 @@
         "new Array(10)"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "You do not want the same name to appear twice. Which built-in collection ignores values that it already holds?",
       "explanation": "A Set ignores a value that is already inside it, so every name is kept only once."
     },
     {
       "id": 17,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Amateur",
       "type": "CorrectDataStructure",
@@ -304,30 +304,30 @@
         "\"\""
       ],
       "correctIndex": 2,
-      "hint": "",
+      "hint": "You look up a value by a name. Which built-in collection stores pairs of a key and a value?",
       "explanation": "A Map stores key and value pairs: the name is the key and the number is the value."
     },
     {
       "id": 18,
-      "region": 3,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Amateur",
       "type": "CorrectLoop",
       "text": "You want each value of the array nums, not its position. Which loop gives the values?",
       "code": "",
       "choices": [
-        "for (const n in nums)",
         "for (const n of nums)",
+        "for (const n in nums)",
         "for (const n = nums)",
         "for each (n in nums)"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "You need each value, not its position. Which loop gives values and which loop gives positions?",
       "explanation": "for...of gives the values. for...in gives the positions (0, 1, 2 ...) as text."
     },
     {
       "id": 19,
-      "region": 3,
+      "region": 1,
       "topic": "arithmetic",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -335,35 +335,35 @@
       "code": "console.log(0.1 + 0.2 === 0.3);",
       "choices": [
         "true",
-        "false",
+        "An error",
         "0.3",
-        "An error"
+        "false"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Decimal fractions are stored with a small error in most languages. Does 0.1 + 0.2 give exactly 0.3?",
       "explanation": "Computers store 0.1 and 0.2 with tiny rounding errors, so 0.1 + 0.2 is 0.30000000000000004."
     },
     {
       "id": 20,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
       "type": "FindError",
       "text": "This code prints undefined instead of 5. Why?",
       "code": "function add(a, b) {\n  const sum = a + b;\n}\nconsole.log(add(2, 3));",
       "choices": [
-        "The function does not return sum",
         "a and b must be numbers in quotes",
+        "The function does not return sum",
         "const cannot be used inside a function",
         "add must be called with new"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "Compare what the function calculates with what it gives back to the caller.",
       "explanation": "A function without return gives back undefined. Add: return sum;"
     },
     {
       "id": 21,
-      "region": 3,
+      "region": 2,
       "topic": "conditions",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -376,12 +376,12 @@
         "true false"
       ],
       "correctIndex": 3,
-      "hint": "",
+      "hint": "One operator converts the types before it compares and the other does not. Evaluate each comparison on its own.",
       "explanation": "== changes the types before comparing, so 1 == \"1\" is true. === also checks the type, so it is false."
     },
     {
       "id": 22,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
       "type": "CorrectModule",
@@ -390,34 +390,34 @@
       "choices": [
         "require(\"folder\")",
         "require(\"url\")",
-        "require(\"fs\")",
-        "require(\"path\")"
+        "require(\"path\")",
+        "require(\"fs\")"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "File and folder names are handled by a Node.js module whose name is a single word.",
       "explanation": "The path module builds file paths with the right separator for the computer: path.join(\"data\", \"save.json\")."
     },
     {
       "id": 23,
-      "region": 4,
+      "region": 1,
       "topic": "variables",
       "difficulty": "Professional",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "console.log(x);\nvar x = 5;",
       "choices": [
-        "5",
         "undefined",
+        "5",
         "An error",
         "null"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hint": "var is created before the code runs, but gets its value only on its own line.",
       "explanation": "A var declaration is moved to the top of its function (hoisting), but its value is not. So x exists, but it is still undefined."
     },
     {
       "id": 24,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
@@ -425,17 +425,17 @@
       "code": "",
       "choices": [
         "A plain object {}",
-        "An array",
         "new Map()",
+        "An array",
         "new Set()"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "hint": "A plain object turns every key into a string.",
       "explanation": "A Map keeps every key as it is. A plain object turns every key into a string."
     },
     {
       "id": 25,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
       "type": "CorrectModule",
@@ -453,7 +453,7 @@
     },
     {
       "id": 26,
-      "region": 4,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Professional",
       "type": "CorrectLoop",
@@ -489,7 +489,7 @@
     },
     {
       "id": 28,
-      "region": 5,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -497,17 +497,17 @@
       "code": "const r = [1, 2, 3]\n  .map(x => x * 2)\n  .filter(x => x > 2);\nconsole.log(r.join(\",\"));",
       "choices": [
         "2,4,6",
-        "4,6",
         "6",
+        "4,6",
         "1,2,3"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "Do the map() first, then the filter().",
       "explanation": "map() doubles every number: 2, 4, 6. filter() then keeps only the ones above 2: 4 and 6."
     },
     {
       "id": 29,
-      "region": 5,
+      "region": 4,
       "topic": "classes",
       "difficulty": "Professional",
       "type": "FindError",
@@ -516,16 +516,16 @@
       "choices": [
         "return must be written as resolve",
         "async must be removed from getData",
-        "The result must be awaited: const v = await getData();",
-        "v + 1 must be written as v++"
+        "v + 1 must be written as v++",
+        "The result must be awaited: const v = await getData();"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "What does an async function give back?",
       "explanation": "An async function always gives back a Promise. await waits for the Promise and takes out its value."
     },
     {
       "id": 30,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
@@ -534,16 +534,16 @@
       "choices": [
         "An array used with push() and shift()",
         "A Set",
-        "A string",
-        "An array used with push() and pop()"
+        "An array used with push() and pop()",
+        "A string"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "hint": "Last in, first out.",
       "explanation": "push() and pop() both work at the end of the array, so the last action in is the first out (a stack)."
     },
     {
       "id": 31,
-      "region": 5,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -568,18 +568,18 @@
       "text": "In which order are the letters printed?",
       "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");",
       "choices": [
-        "A B C D",
+        "A D C B",
         "A D B C",
         "A C D B",
-        "A D C B"
+        "A B C D"
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "hint": "Promise callbacks run before timer callbacks.",
       "explanation": "Normal code runs first (A, D). Then promise callbacks (C). Then timers, even with 0 ms (B)."
     },
     {
       "id": 33,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "CorrectDataStructure",
@@ -597,37 +597,37 @@
     },
     {
       "id": 34,
-      "region": 6,
+      "region": 4,
       "topic": "classes",
       "difficulty": "Legend",
       "type": "FindError",
       "text": "This code should print 5 but prints undefined. Which change fixes it?",
       "code": "const timer = {\n  seconds: 5,\n  start() {\n    [1].forEach(function () {\n      console.log(this.seconds);\n    });\n  }\n};\ntimer.start();",
       "choices": [
-        "Write the callback as an arrow function: [1].forEach(() => { ... })",
-        "Rename seconds to this.seconds",
         "Make timer a class",
+        "Rename seconds to this.seconds",
+        "Write the callback as an arrow function: [1].forEach(() => { ... })",
         "Change const timer to let timer"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "Which kind of function does not have its own this?",
       "explanation": "A normal function gets its own this. An arrow function uses the this of start(), which is timer."
     },
     {
       "id": 35,
-      "region": 5,
+      "region": 2,
       "topic": "conditions",
       "difficulty": "Legend",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "console.log(typeof NaN, NaN === NaN);",
       "choices": [
-        "number false",
+        "number true",
         "NaN true",
         "undefined false",
-        "number true"
+        "number false"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "hint": "NaN is never equal to anything, not even to NaN.",
       "explanation": "NaN (Not a Number) still has the type number, and NaN is the only value not equal to itself. Use Number.isNaN()."
     },
@@ -640,18 +640,18 @@
       "text": "What does this code print?",
       "code": "console.log(10 % 3);",
       "choices": [
-        "3",
         "1",
+        "3",
         "0",
         "3.33"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "The symbol % does not give a percentage. Think about what is left after a division.",
       "explanation": "% gives the remainder of a division: 10 divided by 3 is 3, with 1 left over."
     },
     {
       "id": 37,
-      "region": 2,
+      "region": 1,
       "topic": "variables",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
@@ -659,17 +659,17 @@
       "code": "console.log(\"Eden\".length);",
       "choices": [
         "3",
-        "4",
+        "Eden",
         "5",
-        "Eden"
+        "4"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "length is a property that counts something in the text. Count the letters of the word.",
       "explanation": "length gives the number of characters in the text: E, d, e, n."
     },
     {
       "id": 38,
-      "region": 2,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Beginner",
       "type": "QuickQuestion",
@@ -677,53 +677,53 @@
       "code": "",
       "choices": [
         "def",
-        "func",
         "function",
+        "func",
         "method"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "The keyword is a full English word that describes what the code block does.",
       "explanation": "function starts a function, for example: function greet() { ... }"
     },
     {
       "id": 39,
-      "region": 2,
+      "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
       "type": "FindError",
       "text": "Why does this code not run at all?",
       "code": "let total = 5;\nif (total > 3 {\n  console.log(\"big\");\n}",
       "choices": [
-        "The closing bracket ) is missing after total > 3",
-        "let must be written as var",
         "console.log needs a semicolon",
+        "let must be written as var",
+        "The closing bracket ) is missing after total > 3",
         "3 must be in quotes"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "Look at the line with if. Count the opening and the closing brackets.",
       "explanation": "The condition of an if must be inside round brackets: if (total > 3) {"
     },
     {
       "id": 40,
-      "region": 2,
+      "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "console.log(3 > 2 && 2 > 5);",
       "choices": [
-        "true",
         "false",
+        "true",
         "1",
         "An error"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "The operator && needs both sides to be true. Check each comparison on its own.",
       "explanation": "&& is true only when both sides are true. 3 > 2 is true, but 2 > 5 is false."
     },
     {
       "id": 41,
-      "region": 3,
+      "region": 0,
       "topic": "printing",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -731,17 +731,17 @@
       "code": "console.log(\"Hello\".toUpperCase()[1]);",
       "choices": [
         "e",
-        "H",
         "E",
+        "H",
         "L"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "Work in two steps: first change the case of the whole text, then pick the character at the index. Counting starts at 0.",
       "explanation": "toUpperCase() gives \"HELLO\", and [1] is the second character, because counting starts at 0."
     },
     {
       "id": 42,
-      "region": 3,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Amateur",
       "type": "CorrectLoop",
@@ -754,12 +754,12 @@
         "for (let i = 10; i > 2; i -= 2)"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "Check the starting value, the condition and the step. Does the last value that the loop prints match the list?",
       "explanation": "It starts at 10, goes down by 2, and stops before 0. The second one also prints 0."
     },
     {
       "id": 43,
-      "region": 4,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -767,35 +767,35 @@
       "code": "const words = [\"sun\", \"moon\"];\nconsole.log(words.join(\"-\"));",
       "choices": [
         "sun,moon",
-        "sun-moon",
         "sunmoon",
+        "sun-moon",
         "[sun-moon]"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "The method join() puts its argument between the items. Write out the result with the separator.",
       "explanation": "join() puts the text it is given between the items of the array."
     },
     {
       "id": 44,
-      "region": 3,
+      "region": 1,
       "topic": "variables",
       "difficulty": "Amateur",
       "type": "FindError",
       "text": "What goes wrong when this code runs?",
       "code": "const max = 5;\nmax = 6;\nconsole.log(max);",
       "choices": [
-        "It crashes with TypeError: a const cannot be given a new value",
+        "It crashes because max is a reserved word",
         "It prints 6",
         "It prints 5",
-        "It crashes because max is a reserved word"
+        "It crashes with TypeError: a const cannot be given a new value"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Look at how the variable is created. What does that keyword promise about later changes?",
       "explanation": "A const variable keeps its first value. Giving it a new one throws TypeError. Use let if it must change."
     },
     {
       "id": 45,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Amateur",
       "type": "CorrectDataStructure",
@@ -808,30 +808,30 @@
         "const player = \"Ann 90 3\";"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "The data has names for its parts. Which structure stores values under names?",
       "explanation": "An object keeps values under names (keys), so player.score reads the score."
     },
     {
       "id": 46,
-      "region": 4,
+      "region": 1,
       "topic": "variables",
       "difficulty": "Professional",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "const [first, ...rest] = [1, 2, 3];\nconsole.log(first, rest.length);",
       "choices": [
-        "1 2",
         "1 3",
+        "1 2",
         "[1] 2",
         "1 [2, 3]"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "hint": "...rest collects all the items that are left over.",
       "explanation": "first takes the first item, and ...rest collects all the items that are left: [2, 3], which has a length of 2."
     },
     {
       "id": 47,
-      "region": 4,
+      "region": 1,
       "topic": "data_types",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -839,17 +839,17 @@
       "code": "const user = { name: \"Ann\" };\nconsole.log(user.address?.city ?? \"none\");",
       "choices": [
         "undefined",
-        "none",
         "An error",
+        "none",
         "null"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "?. does not crash when the value before it is missing.",
       "explanation": "?. stops and gives undefined because there is no address, and ?? replaces undefined with \"none\"."
     },
     {
       "id": 48,
-      "region": 5,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
       "type": "FindError",
@@ -867,25 +867,25 @@
     },
     {
       "id": 49,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
       "text": "You must count how many times each word appears in a text. Which structure fits best?",
       "code": "",
       "choices": [
-        "A Map from each word to its count",
+        "One long string",
         "An array of the words",
         "A Set of the words",
-        "One long string"
+        "A Map from each word to its count"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "hint": "Each word must be linked to a number.",
       "explanation": "A Map links each word (the key) to its count (the value) and finds it quickly."
     },
     {
       "id": 50,
-      "region": 4,
+      "region": 1,
       "topic": "variables",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -903,7 +903,7 @@
     },
     {
       "id": 51,
-      "region": 6,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -911,17 +911,17 @@
       "code": "function counter() {\n  let count = 0;\n  return () => ++count;\n}\nconst c = counter();\nc();\nc();\nconsole.log(c());",
       "choices": [
         "1",
-        "0",
+        "3",
         "undefined",
-        "3"
+        "0"
       ],
-      "correctIndex": 3,
+      "correctIndex": 1,
       "hint": "The same count is kept between the calls.",
       "explanation": "The arrow function remembers count from counter() (a closure). Each call adds 1, so the third call gives 3."
     },
     {
       "id": 52,
-      "region": 5,
+      "region": 1,
       "topic": "data_types",
       "difficulty": "Legend",
       "type": "MultipleChoice",
@@ -930,10 +930,10 @@
       "choices": [
         "null",
         "undefined",
-        "object",
-        "number"
+        "number",
+        "object"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "This is a famous old mistake in the language.",
       "explanation": "typeof null gives \"object\". It is a mistake from the first version of JavaScript that was never changed."
     },
@@ -957,37 +957,37 @@
     },
     {
       "id": 54,
-      "region": 5,
+      "region": 1,
       "topic": "variables",
       "difficulty": "Legend",
       "type": "FindError",
       "text": "This code should print same, but it prints different. Why?",
       "code": "const a = [1, 2];\nconst b = [1, 2];\nconsole.log(a === b ? \"same\" : \"different\");",
       "choices": [
-        "=== checks if a and b are the same object, not if their items match",
-        "The arrays have different lengths",
         "=== cannot be used with arrays",
+        "The arrays have different lengths",
+        "=== checks if a and b are the same object, not if their items match",
         "The items must be strings"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "Are a and b one array or two arrays?",
       "explanation": "a and b are two separate arrays that happen to hold the same items. === compares the objects, not their contents."
     },
     {
       "id": 55,
-      "region": 6,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "CorrectDataStructure",
       "text": "You must keep extra data for some objects, and the data must disappear when an object is no longer used, so memory is not wasted. Which structure is built for this?",
       "code": "",
       "choices": [
-        "WeakMap",
+        "Set",
         "Map",
         "Array",
-        "Set"
+        "WeakMap"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "hint": "One structure does not keep its keys alive by itself.",
       "explanation": "A WeakMap does not keep its keys alive. When an object is no longer used, its entry can be removed by itself."
     }

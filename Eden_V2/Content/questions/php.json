@@ -12,11 +12,11 @@
       "choices": [
         "print(\"Hi\")",
         "console.log(\"Hi\");",
-        "System.out.println(\"Hi\");",
-        "echo \"Hi\";"
+        "echo \"Hi\";",
+        "System.out.println(\"Hi\");"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "The statement is a language construct, not a function, and its name says that it sends text out.",
       "explanation": "echo sends text to the page or the console."
     },
     {
@@ -28,18 +28,18 @@
       "text": "What does this code print?",
       "code": "echo \"5\" + 3;",
       "choices": [
-        "53",
         "8",
+        "53",
         "An error",
         "5 3"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "The operator + works on numbers. What does PHP do with the text before it adds?",
       "explanation": "+ always adds numbers in PHP. The text \"5\" is turned into the number 5, so 5 + 3 = 8."
     },
     {
       "id": 3,
-      "region": 1,
+      "region": 0,
       "topic": "variables",
       "difficulty": "Beginner",
       "type": "QuickQuestion",
@@ -48,11 +48,11 @@
       "choices": [
         "@",
         "#",
-        "$",
-        "&"
+        "&",
+        "$"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Every variable name begins with one symbol. It is not a letter.",
       "explanation": "Variables always start with $, for example $score = 10;"
     },
     {
@@ -64,13 +64,13 @@
       "text": "What does this code print?",
       "code": "echo \"Hi\" . \" \" . \"Eden\";",
       "choices": [
-        "Hi Eden",
         "Hi + Eden",
+        "Hi Eden",
         "HiEden",
         "An error"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "In PHP the dot joins texts. Write out the three parts in order, including the space.",
       "explanation": "The dot (.) joins text in PHP. \"Hi\" . \" \" . \"Eden\" gives Hi Eden."
     },
     {
@@ -83,12 +83,12 @@
       "code": "",
       "choices": [
         "for ($i = 1; $i < 5; $i++)",
-        "for ($i = 0; $i < 5; $i++)",
+        "for (i = 0; i < 5; i++)",
         "for ($i = 0; $i <= 5; $i++)",
-        "for (i = 0; i < 5; i++)"
+        "for ($i = 0; $i < 5; $i++)"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Check the starting value, the condition and the step. How many times does the condition stay true?",
       "explanation": "It starts at 0 and keeps going while $i is less than 5, so it stops after 4. Do not forget the $."
     },
     {
@@ -106,7 +106,7 @@
         "x is a reserved word"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "Compare the name used by echo with the name of the variable. What is missing?",
       "explanation": "Without $, PHP thinks x is a constant, and no constant called x exists."
     },
     {
@@ -124,12 +124,12 @@
         "3.0"
       ],
       "correctIndex": 2,
-      "hint": "",
+      "hint": "In PHP the division of two whole numbers does not always give a whole number.",
       "explanation": "/ in PHP keeps the decimal part, so 7 / 2 is 3.5. (intdiv(7, 2) would give 3.)"
     },
     {
       "id": 8,
-      "region": 2,
+      "region": 5,
       "topic": "data_handling",
       "difficulty": "Beginner",
       "type": "QuickQuestion",
@@ -142,12 +142,12 @@
         "<script php>"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "The opening tag has a question mark and the name of the language.",
       "explanation": "The PHP code goes after the opening tag <?php."
     },
     {
       "id": 9,
-      "region": 2,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Beginner",
       "type": "CorrectDataStructure",
@@ -155,35 +155,35 @@
       "code": "",
       "choices": [
         "$names = \"Mia\" \"Leo\";",
-        "$names = (Mia, Leo);",
         "$names = [\"Mia\", \"Leo\"];",
+        "$names = (Mia, Leo);",
         "names[] = Mia, Leo;"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "The names must keep their order. Which brackets create an ordered list?",
       "explanation": "Square brackets make an array, an ordered list of values."
     },
     {
       "id": 10,
-      "region": 1,
+      "region": 0,
       "topic": "variables",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "echo strlen(\"Eden\");",
       "choices": [
-        "Eden",
+        "4",
         "3",
         "5",
-        "4"
+        "Eden"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "The function counts something in the text. Count the letters of the word.",
       "explanation": "strlen() gives the number of characters in a string. \"Eden\" has 4."
     },
     {
       "id": 11,
-      "region": 2,
+      "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
       "type": "FindError",
@@ -191,17 +191,17 @@
       "code": "$a = 5\necho $a;",
       "choices": [
         "$a must be written as a",
-        "The semicolon (;) is missing after $a = 5",
         "5 must be in quotes",
+        "The semicolon (;) is missing after $a = 5",
         "echo cannot print numbers"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "Look at the end of the first line. Every PHP statement needs one small symbol there.",
       "explanation": "Every statement in PHP ends with a semicolon: $a = 5;"
     },
     {
       "id": 12,
-      "region": 1,
+      "region": 0,
       "topic": "variables",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
@@ -209,12 +209,12 @@
       "code": "$a = [1, 2, 3];\n$a[] = 4;\necho count($a);",
       "choices": [
         "3",
-        "4",
+        "An error",
         "5",
-        "An error"
+        "4"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "The empty square brackets add an item to the end. Count the items afterwards.",
       "explanation": "$a[] = 4; adds 4 to the end of the array, so it now has 4 items."
     },
     {
@@ -232,7 +232,7 @@
         "#include \"config.php\""
       ],
       "correctIndex": 2,
-      "hint": "",
+      "hint": "Some keywords stop the program when the file is missing and others only warn. Which keyword fits a file that is needed?",
       "explanation": "require loads the file, and stops the program if the file is missing."
     },
     {
@@ -244,13 +244,13 @@
       "text": "Which function gives a random whole number from 1 to 6, like a dice?",
       "code": "",
       "choices": [
-        "random_int(1, 6)",
+        "rand.int(1, 6)",
         "Math.random(1, 6)",
         "random(1, 6)",
-        "rand.int(1, 6)"
+        "random_int(1, 6)"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "The function name begins with the word random and ends with the type of the value.",
       "explanation": "random_int(1, 6) gives a whole number from 1 to 6, both included."
     },
     {
@@ -263,53 +263,53 @@
       "code": "$a = [1, 2, 3];\necho $a[3];",
       "choices": [
         "It prints 3",
-        "It prints 0",
         "PHP warns that index 3 does not exist, and prints nothing",
+        "It prints 0",
         "It prints the whole array"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "Count the items of the array and remember that the first index is 0. Does PHP stop the program here?",
       "explanation": "The indexes are 0, 1 and 2. PHP gives the warning Undefined array key 3, and the value is null."
     },
     {
       "id": 16,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Amateur",
       "type": "CorrectDataStructure",
       "text": "You want to store visitor names with no duplicates, and check them quickly. Which fits best?",
       "code": "",
       "choices": [
-        "A string with all the names",
         "Use the names as array keys: $seen[$name] = true;",
+        "A string with all the names",
         "A normal list: $names[] = $name;",
         "One variable for each name"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "You want to look up names quickly and keep each name only once. What can serve as a key?",
       "explanation": "An array key can only exist once, and isset($seen[$name]) checks it quickly."
     },
     {
       "id": 17,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Amateur",
       "type": "CorrectDataStructure",
       "text": "You want to find a phone number quickly by the person's name. Which fits best?",
       "code": "",
       "choices": [
-        "$phones = [\"0812\", \"0899\"];",
+        "$phones = [\"Mia\" => \"0812\", \"Leo\" => \"0899\"];",
         "$phones = \"Mia 0812\";",
         "$phones = 0812;",
-        "$phones = [\"Mia\" => \"0812\", \"Leo\" => \"0899\"];"
+        "$phones = [\"0812\", \"0899\"];"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "You look up a value by a name, not by a position. Which kind of array stores pairs?",
       "explanation": "An associative array stores key => value pairs: the name is the key and the number is the value."
     },
     {
       "id": 18,
-      "region": 3,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Amateur",
       "type": "CorrectLoop",
@@ -322,12 +322,12 @@
         "while ($phones)"
       ],
       "correctIndex": 0,
-      "hint": "",
+      "hint": "You need both the key and the value in each round. Look at the part after as.",
       "explanation": "foreach ($array as $key => $value) gives each key with its value."
     },
     {
       "id": 19,
-      "region": 3,
+      "region": 0,
       "topic": "conditions",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -336,34 +336,34 @@
       "choices": [
         "bool(true)",
         "true",
-        "bool(false)",
-        "An error"
+        "An error",
+        "bool(false)"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Since PHP 8, the comparison of a non-numeric text and the number 0 no longer converts the text to a number.",
       "explanation": "Since PHP 8, comparing a number with text that is not a number compares them as text, so \"abc\" == 0 is false."
     },
     {
       "id": 20,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
       "type": "FindError",
       "text": "This should print 5, but prints nothing. Why?",
       "code": "function add($a, $b) {\n    $sum = $a + $b;\n}\necho add(2, 3);",
       "choices": [
-        "The function does not return $sum",
         "$a and $b must be numbers in quotes",
+        "The function does not return $sum",
         "function must be written as func",
         "echo cannot print a function"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "Compare what the function calculates with what it gives back to the caller.",
       "explanation": "A function without return gives back null, and echo null prints nothing. Add: return $sum;"
     },
     {
       "id": 21,
-      "region": 3,
+      "region": 1,
       "topic": "arithmetic",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -372,34 +372,34 @@
       "choices": [
         "5 5",
         "6 6",
-        "5 6",
-        "6 5"
+        "6 5",
+        "5 6"
       ],
-      "correctIndex": 3,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "The operator ++ after a variable returns the old value first. Follow the two lines in order.",
       "explanation": "$x++ gives the old value (5) to $y, then adds 1 to $x. Inside double quotes, variables are replaced by their values."
     },
     {
       "id": 22,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
       "type": "CorrectModule",
       "text": "Which function turns a PHP array into JSON text, to send to a game or a web page?",
       "code": "",
       "choices": [
-        "json_encode($data)",
+        "serialize_json($data)",
         "json_decode($data)",
         "to_json($data)",
-        "serialize_json($data)"
+        "json_encode($data)"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "The function name is made of the data format and a verb that says what it does.",
       "explanation": "json_encode() turns PHP values into JSON text. json_decode() does the opposite."
     },
     {
       "id": 23,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -417,7 +417,7 @@
     },
     {
       "id": 24,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
@@ -435,7 +435,7 @@
     },
     {
       "id": 25,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
       "type": "CorrectModule",
@@ -453,7 +453,7 @@
     },
     {
       "id": 26,
-      "region": 4,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Professional",
       "type": "CorrectLoop",
@@ -461,17 +461,17 @@
       "code": "",
       "choices": [
         "foreach ($nums as $n) { $n *= 2; }",
-        "foreach ($nums as &$n) { $n *= 2; }",
+        "for ($nums as $n) { $n *= 2; }",
         "foreach ($n as $nums) { $n *= 2; }",
-        "for ($nums as $n) { $n *= 2; }"
+        "foreach ($nums as &$n) { $n *= 2; }"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "Does $n hold a copy or the item itself?",
       "explanation": "&$n makes $n a reference to the item itself, so the change goes into the array. Without &, $n is only a copy."
     },
     {
       "id": 27,
-      "region": 4,
+      "region": 0,
       "topic": "printing",
       "difficulty": "Professional",
       "type": "FindError",
@@ -479,17 +479,17 @@
       "code": "$text = \"Hello\";\nif (strpos($text, \"H\")) {\n    echo \"found\";\n} else {\n    echo \"missing\";\n}",
       "choices": [
         "Use strpos($text, \"h\")",
-        "Write if (strpos($text, \"H\") !== false)",
         "Write if (strpos($text, \"H\") > 0)",
+        "Write if (strpos($text, \"H\") !== false)",
         "Remove the else part"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "What position does the first letter have?",
       "explanation": "strpos gives the position 0 because H is the first letter, and 0 counts as false. Compare with !== false."
     },
     {
       "id": 28,
-      "region": 4,
+      "region": 1,
       "topic": "arithmetic",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -507,25 +507,25 @@
     },
     {
       "id": 29,
-      "region": 5,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Professional",
       "type": "FindError",
       "text": "This code crashes. Why?",
       "code": "declare(strict_types=1);\n\nfunction twice(int $n): int {\n    return $n * 2;\n}\necho twice(\"5\");",
       "choices": [
-        "int is not a PHP type",
-        "return must be written before the function",
         "With strict_types, the text \"5\" is not accepted where an int is needed",
+        "return must be written before the function",
+        "int is not a PHP type",
         "twice() needs two values"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "hint": "What does the first line change?",
       "explanation": "Normally PHP turns \"5\" into 5 for you. declare(strict_types=1) turns that off, so it throws TypeError."
     },
     {
       "id": 30,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
@@ -534,28 +534,28 @@
       "choices": [
         "Three separate global variables",
         "One string like \"Mia,90,Red\"",
-        "A class Player with typed properties",
-        "A number for each player"
+        "A number for each player",
+        "A class Player with typed properties"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "PHP can check the types of class properties.",
       "explanation": "class Player { public string $name; public int $score; public string $team; } keeps them together and checks the types."
     },
     {
       "id": 31,
-      "region": 5,
+      "region": 2,
       "topic": "conditions",
       "difficulty": "Legend",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "var_dump(\"10\" == \"1e1\");",
       "choices": [
-        "bool(true)",
-        "bool(false)",
         "An error",
+        "bool(false)",
+        "bool(true)",
         "1e1"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "\"1e1\" is a number written in scientific notation.",
       "explanation": "Both strings look like numbers, so == compares them as numbers: \"1e1\" means 1 x 10 = 10. Use === to compare the text."
     },
@@ -579,7 +579,7 @@
     },
     {
       "id": 33,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "CorrectDataStructure",
@@ -597,7 +597,7 @@
     },
     {
       "id": 34,
-      "region": 5,
+      "region": 1,
       "topic": "arithmetic",
       "difficulty": "Legend",
       "type": "FindError",
@@ -615,19 +615,19 @@
     },
     {
       "id": 35,
-      "region": 5,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Legend",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "$count = 0;\n$inc = function () use ($count) {\n    $count++;\n    return $count;\n};\n$inc();\necho $inc() . \" \" . $count;",
       "choices": [
-        "2 2",
-        "2 0",
         "1 0",
+        "2 0",
+        "2 2",
         "1 1"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "hint": "use without & copies the variable.",
       "explanation": "use ($count) copies the value 0 into the function each time. The function changes only its copy. use (&$count) would share it."
     },
@@ -640,13 +640,13 @@
       "text": "What does this code print?",
       "code": "echo 10 % 4;",
       "choices": [
-        "2",
-        "2.5",
         "4",
+        "2.5",
+        "2",
         "0"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "The symbol % does not give a percentage. Think about what is left after a division.",
       "explanation": "% gives the remainder of a division: 10 divided by 4 is 2, with 2 left over."
     },
     {
@@ -658,72 +658,72 @@
       "text": "Which symbol starts a one-line comment in PHP?",
       "code": "",
       "choices": [
-        "//",
         "--",
+        "//",
         "<!--",
         "**"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 1,
+      "hint": "PHP accepts more than one comment symbol. This one is shared with Java and C.",
       "explanation": "Everything after // on a line is a comment."
     },
     {
       "id": 38,
-      "region": 2,
+      "region": 3,
       "topic": "strings",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "echo strtoupper(\"eden\");",
       "choices": [
-        "eden",
-        "Eden",
         "EDEN",
+        "Eden",
+        "eden",
         "eDEN"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "The function name says what it does to the letters of the text.",
       "explanation": "strtoupper() turns every letter into a capital letter."
     },
     {
       "id": 39,
-      "region": 2,
+      "region": 0,
       "topic": "conditions",
       "difficulty": "Beginner",
       "type": "FindError",
       "text": "This code does not print 5. What is the error?",
       "code": "$count = 5;\necho $Count;",
       "choices": [
-        "PHP variable names are case-sensitive: $Count is not $count",
+        "$count must be created with var",
         "echo cannot print a number",
         "5 must be in quotes",
-        "$count must be created with var"
+        "PHP variable names are case-sensitive: $Count is not $count"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "Compare the two variable names letter by letter, including capital letters.",
       "explanation": "The variable is called $count. $Count with a capital C was never given a value."
     },
     {
       "id": 40,
-      "region": 2,
+      "region": 1,
       "topic": "arithmetic",
       "difficulty": "Beginner",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "$a = 5;\n$a *= 2;\n$a -= 3;\necho $a;",
       "choices": [
-        "7",
-        "10",
         "2",
+        "10",
+        "7",
         "13"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "Follow the three lines in order and write down the value of $a after each one.",
       "explanation": "$a *= 2 makes $a 10, then $a -= 3 makes it 7."
     },
     {
       "id": 41,
-      "region": 4,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -736,66 +736,66 @@
         "Mia Leo Ana"
       ],
       "correctIndex": 1,
-      "hint": "",
+      "hint": "The function puts its first argument between the items. Write out the result with the separator.",
       "explanation": "implode() joins the items of an array and puts the given text (a comma and a space) between them."
     },
     {
       "id": 42,
-      "region": 3,
+      "region": 2,
       "topic": "loops",
       "difficulty": "Amateur",
       "type": "CorrectLoop",
       "text": "Which loop prints 10, 8, 6, 4, 2?",
       "code": "",
       "choices": [
-        "for ($i = 10; $i > 0; $i -= 2)",
-        "for ($i = 10; $i >= 0; $i -= 2)",
         "for ($i = 2; $i <= 10; $i += 2)",
+        "for ($i = 10; $i >= 0; $i -= 2)",
+        "for ($i = 10; $i > 0; $i -= 2)",
         "for ($i = 10; $i > 2; $i -= 2)"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "Check the starting value, the condition and the step. Does the last value that the loop prints match the list?",
       "explanation": "It starts at 10, goes down by 2, and stops before 0. The second one also prints 0."
     },
     {
       "id": 43,
-      "region": 3,
+      "region": 1,
       "topic": "arithmetic",
       "difficulty": "Amateur",
       "type": "FindError",
       "text": "What goes wrong when this code runs?",
       "code": "$d = 0;\necho 10 / $d;",
       "choices": [
-        "It prints 0",
-        "It prints INF",
         "It stops with DivisionByZeroError",
+        "It prints INF",
+        "It prints 0",
         "It prints 10"
       ],
-      "correctIndex": 2,
-      "hint": "",
+      "correctIndex": 0,
+      "hint": "Think about what is mathematically impossible, and what PHP 8 does when the program asks for it.",
       "explanation": "In PHP 8, dividing by zero throws a DivisionByZeroError and stops the script."
     },
     {
       "id": 44,
-      "region": 4,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Amateur",
       "type": "CorrectModule",
       "text": "Which function reads a whole text file into one string?",
       "code": "",
       "choices": [
-        "file_get_contents(\"data.txt\")",
+        "include \"data.txt\";",
         "fopen(\"data.txt\")",
         "read_file(\"data.txt\")",
-        "include \"data.txt\";"
+        "file_get_contents(\"data.txt\")"
       ],
-      "correctIndex": 0,
-      "hint": "",
+      "correctIndex": 3,
+      "hint": "The function name tells you what it gets, from where, and in what form.",
       "explanation": "file_get_contents() opens the file, reads all of it and returns it as a string."
     },
     {
       "id": 45,
-      "region": 4,
+      "region": 5,
       "topic": "sorting",
       "difficulty": "Amateur",
       "type": "MultipleChoice",
@@ -803,17 +803,17 @@
       "code": "$nums = [4, 1, 3];\nsort($nums);\necho implode(\" \", $nums);",
       "choices": [
         "4 1 3",
-        "1 3 4",
         "4 3 1",
+        "1 3 4",
         "Array"
       ],
-      "correctIndex": 1,
-      "hint": "",
+      "correctIndex": 2,
+      "hint": "The function changes the array itself. Think about how the items are arranged afterwards.",
       "explanation": "sort() puts the numbers in order, from the smallest to the largest, and implode() joins them with spaces."
     },
     {
       "id": 46,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -831,7 +831,7 @@
     },
     {
       "id": 47,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -839,17 +839,17 @@
       "code": "$user = [\"name\" => \"Mia\"];\necho $user[\"city\"] ?? \"unknown\";",
       "choices": [
         "An empty line",
-        "unknown",
+        "Mia",
         "An error",
-        "Mia"
+        "unknown"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "?? does not warn about a missing key.",
       "explanation": "There is no \"city\" key. ?? gives the value on its right when the left side is missing or null."
     },
     {
       "id": 48,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "FindError",
@@ -867,25 +867,25 @@
     },
     {
       "id": 49,
-      "region": 5,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Professional",
       "type": "CorrectDataStructure",
       "text": "You must count how many times each word appears in a text. Which line starts the right structure?",
       "code": "",
       "choices": [
-        "$counts = []; // word => count",
-        "$counts = 0;",
         "$counts = \"\";",
+        "$counts = 0;",
+        "$counts = []; // word => count",
         "$counts = new SplQueue();"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "Each word must be linked to a number.",
       "explanation": "An array with the words as keys and the counts as values: $counts[$word]++ adds one for each word."
     },
     {
       "id": 50,
-      "region": 4,
+      "region": 2,
       "topic": "conditions",
       "difficulty": "Professional",
       "type": "MultipleChoice",
@@ -893,29 +893,29 @@
       "code": "$code = 404;\necho match (true) {\n    $code >= 500 => \"server\",\n    $code >= 400 => \"client\",\n    default => \"ok\",\n};",
       "choices": [
         "server",
-        "client",
+        "An error",
         "ok",
-        "An error"
+        "client"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "The arms are checked from the top.",
       "explanation": "match (true) checks each arm from the top. 404 is not >= 500, but it is >= 400, so it gives \"client\"."
     },
     {
       "id": 51,
-      "region": 5,
+      "region": 3,
       "topic": "functions",
       "difficulty": "Legend",
       "type": "MultipleChoice",
       "text": "What does this code print?",
       "code": "function counter() {\n    static $c = 0;\n    return ++$c;\n}\ncounter();\ncounter();\necho counter();",
       "choices": [
-        "1",
-        "0",
         "3",
+        "0",
+        "1",
         "2"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "hint": "static means the variable is not reset on each call.",
       "explanation": "A static variable inside a function is created only once and keeps its value between calls: 1, 2, then 3."
     },
@@ -946,48 +946,48 @@
       "text": "What does this code print?",
       "code": "$a = [3, 10, 2];\nusort($a, fn($x, $y) => $y <=> $x);\necho implode(\",\", $a);",
       "choices": [
-        "2,3,10",
         "10,3,2",
+        "2,3,10",
         "3,10,2",
         "10,2,3"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hint": "Swapping $x and $y reverses the order.",
       "explanation": "<=> gives -1, 0 or 1. Comparing $y with $x, instead of $x with $y, sorts from the largest to the smallest."
     },
     {
       "id": 54,
-      "region": 6,
+      "region": 4,
       "topic": "classes",
       "difficulty": "Legend",
       "type": "FindError",
       "text": "What goes wrong when this code runs?",
       "code": "class Point {\n    public function __construct(\n        public readonly int $x\n    ) {}\n}\n$p = new Point(1);\n$p->x = 2;",
       "choices": [
-        "x is readonly, so it cannot be changed after the object is made",
         "The constructor must return a value",
+        "x is readonly, so it cannot be changed after the object is made",
         "An int property cannot be public",
         "new must be written as New"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "hint": "Look at the word in front of int $x.",
       "explanation": "A readonly property can be set only once, in the constructor. Changing it later throws an Error."
     },
     {
       "id": 55,
-      "region": 6,
+      "region": 3,
       "topic": "collections",
       "difficulty": "Legend",
       "type": "CorrectDataStructure",
       "text": "You need a list of one million integers that never changes size and uses as little memory as possible. Which class fits?",
       "code": "",
       "choices": [
-        "SplFixedArray",
+        "ArrayObject",
         "A normal array []",
         "SplObjectStorage",
-        "ArrayObject"
+        "SplFixedArray"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "hint": "Its size is fixed when it is made.",
       "explanation": "SplFixedArray has a size fixed when it is made and uses much less memory than a normal PHP array."
     }

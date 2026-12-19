@@ -1,0 +1,9 @@
+{
+  "language": "sql",
+  "checks": {
+    "26": {
+      "mode": "sql",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red','Mars'); INSERT INTO teams VALUES ('Blue','Moon');"
+    }
+  }
+}

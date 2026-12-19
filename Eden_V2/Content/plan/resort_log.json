@@ -1,0 +1,3056 @@
+{
+ "note": "What resort_questions.py changed. Keys are question ids.",
+ "languages": {
+  "python": {
+   "regionChanges": {
+    "6": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "8": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "9": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "10": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "18": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "19": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "20": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "21": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "22": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "23": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "24": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "25": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "26": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "27": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "28": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "29": {
+     "oldRegion": 5,
+     "newRegion": 6
+    },
+    "30": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "31": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "33": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "34": {
+     "oldRegion": 6,
+     "newRegion": 5
+    },
+    "38": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "40": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "41": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "42": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "43": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "44": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "45": {
+     "oldRegion": 4,
+     "newRegion": 5
+    },
+    "46": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "47": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "48": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "49": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "50": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "52": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "53": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "54": {
+     "oldRegion": 5,
+     "newRegion": 2
+    },
+    "55": {
+     "oldRegion": 6,
+     "newRegion": 3
+    }
+   },
+   "positionMoves": {
+    "1": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "2": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "4": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "5": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "6": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "7": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "8": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "9": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "10": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "11": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "12": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "13": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "14": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "15": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "16": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "17": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "18": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "19": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "21": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "22": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "24": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "28": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "29": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "31": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "32": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "33": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "34": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "35": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "37": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "38": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "39": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "40": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "42": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "46": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "47": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "48": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "49": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "51": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "52": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "53": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "54": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "55": {
+     "oldIndex": 2,
+     "newIndex": 0
+    }
+   },
+   "unplanned": []
+  },
+  "java": {
+   "regionChanges": {
+    "4": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "5": {
+     "oldRegion": 1,
+     "newRegion": 2
+    },
+    "6": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "8": {
+     "oldRegion": 2,
+     "newRegion": 4
+    },
+    "9": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "11": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "15": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "16": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "17": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "18": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "19": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "20": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "21": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "22": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "23": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "24": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "25": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "26": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "27": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "28": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "29": {
+     "oldRegion": 5,
+     "newRegion": 6
+    },
+    "30": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "31": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "32": {
+     "oldRegion": 5,
+     "newRegion": 1
+    },
+    "33": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "34": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "35": {
+     "oldRegion": 5,
+     "newRegion": 1
+    },
+    "39": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "41": {
+     "oldRegion": 3,
+     "newRegion": 0
+    },
+    "42": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "43": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "44": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "45": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "46": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "47": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "48": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "49": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "50": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "51": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "52": {
+     "oldRegion": 5,
+     "newRegion": 1
+    },
+    "53": {
+     "oldRegion": 5,
+     "newRegion": 2
+    },
+    "54": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "55": {
+     "oldRegion": 6,
+     "newRegion": 3
+    }
+   },
+   "positionMoves": {
+    "1": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "2": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "3": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "4": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "10": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "12": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "13": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "14": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "16": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "18": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "19": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "20": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "21": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "22": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "23": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "24": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "25": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "26": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "28": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "29": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "30": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "31": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "32": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "34": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "35": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "37": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "39": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "40": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "42": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "44": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "45": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "46": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "47": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "49": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "50": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "53": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "54": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "55": {
+     "oldIndex": 1,
+     "newIndex": 0
+    }
+   },
+   "unplanned": []
+  },
+  "csharp": {
+   "regionChanges": {
+    "3": {
+     "oldRegion": 1,
+     "newRegion": 2
+    },
+    "5": {
+     "oldRegion": 1,
+     "newRegion": 2
+    },
+    "6": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "8": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "9": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "11": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "15": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "16": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "17": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "18": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "19": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "20": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "21": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "22": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "23": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "24": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "25": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "26": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "27": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "28": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "29": {
+     "oldRegion": 5,
+     "newRegion": 6
+    },
+    "30": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "31": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "32": {
+     "oldRegion": 6,
+     "newRegion": 4
+    },
+    "33": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "34": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "35": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "36": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "38": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "40": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "41": {
+     "oldRegion": 3,
+     "newRegion": 0
+    },
+    "42": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "43": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "44": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "45": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "46": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "47": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "48": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "49": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "50": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "51": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "52": {
+     "oldRegion": 5,
+     "newRegion": 1
+    },
+    "53": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "54": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "55": {
+     "oldRegion": 5,
+     "newRegion": 2
+    }
+   },
+   "positionMoves": {
+    "3": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "4": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "5": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "7": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "8": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "9": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "10": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "11": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "13": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "14": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "16": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "19": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "20": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "22": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "23": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "24": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "25": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "26": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "27": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "28": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "29": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "31": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "32": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "33": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "35": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "36": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "37": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "38": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "40": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "41": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "42": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "43": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "45": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "46": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "48": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "49": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "51": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "52": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "55": {
+     "oldIndex": 0,
+     "newIndex": 2
+    }
+   },
+   "unplanned": []
+  },
+  "javascript": {
+   "regionChanges": {
+    "3": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "6": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "9": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "11": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "12": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "14": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "15": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "16": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "17": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "18": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "19": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "20": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "21": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "22": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "23": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "24": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "25": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "26": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "28": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "29": {
+     "oldRegion": 5,
+     "newRegion": 4
+    },
+    "30": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "31": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "33": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "34": {
+     "oldRegion": 6,
+     "newRegion": 4
+    },
+    "35": {
+     "oldRegion": 5,
+     "newRegion": 2
+    },
+    "37": {
+     "oldRegion": 2,
+     "newRegion": 1
+    },
+    "38": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "39": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "40": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "41": {
+     "oldRegion": 3,
+     "newRegion": 0
+    },
+    "42": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "43": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "44": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "45": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "46": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "47": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "48": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "49": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "50": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "51": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "52": {
+     "oldRegion": 5,
+     "newRegion": 1
+    },
+    "54": {
+     "oldRegion": 5,
+     "newRegion": 1
+    },
+    "55": {
+     "oldRegion": 6,
+     "newRegion": 3
+    }
+   },
+   "positionMoves": {
+    "1": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "2": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "3": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "4": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "5": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "7": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "8": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "9": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "10": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "11": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "12": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "14": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "15": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "18": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "19": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "20": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "22": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "23": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "24": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "28": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "29": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "30": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "32": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "34": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "35": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "36": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "37": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "38": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "39": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "40": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "41": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "43": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "44": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "46": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "47": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "49": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "51": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "52": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "54": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "55": {
+     "oldIndex": 0,
+     "newIndex": 3
+    }
+   },
+   "unplanned": []
+  },
+  "typescript": {
+   "regionChanges": {
+    "1": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "3": {
+     "oldRegion": 2,
+     "newRegion": 5
+    },
+    "4": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "5": {
+     "oldRegion": 1,
+     "newRegion": 2
+    },
+    "6": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "7": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "8": {
+     "oldRegion": 2,
+     "newRegion": 5
+    },
+    "9": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "11": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "15": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "17": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "18": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "19": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "20": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "21": {
+     "oldRegion": 3,
+     "newRegion": 0
+    },
+    "22": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "23": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "24": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "25": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "26": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "27": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "28": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "30": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "31": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "32": {
+     "oldRegion": 6,
+     "newRegion": 4
+    },
+    "33": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "34": {
+     "oldRegion": 5,
+     "newRegion": 0
+    },
+    "35": {
+     "oldRegion": 5,
+     "newRegion": 2
+    },
+    "37": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "40": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "41": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "42": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "43": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "44": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "45": {
+     "oldRegion": 4,
+     "newRegion": 5
+    },
+    "46": {
+     "oldRegion": 5,
+     "newRegion": 4
+    },
+    "47": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "48": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "49": {
+     "oldRegion": 5,
+     "newRegion": 4
+    },
+    "50": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "51": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "52": {
+     "oldRegion": 6,
+     "newRegion": 4
+    },
+    "53": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "54": {
+     "oldRegion": 5,
+     "newRegion": 1
+    },
+    "55": {
+     "oldRegion": 6,
+     "newRegion": 3
+    }
+   },
+   "positionMoves": {
+    "1": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "2": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "3": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "4": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "5": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "6": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "7": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "10": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "11": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "12": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "13": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "14": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "15": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "17": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "18": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "19": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "21": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "23": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "24": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "26": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "27": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "29": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "31": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "32": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "33": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "34": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "35": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "36": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "37": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "38": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "39": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "40": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "41": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "42": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "43": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "44": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "45": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "46": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "48": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "49": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "50": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "52": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "53": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "54": {
+     "oldIndex": 1,
+     "newIndex": 2
+    }
+   },
+   "unplanned": []
+  },
+  "php": {
+   "regionChanges": {
+    "3": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "8": {
+     "oldRegion": 2,
+     "newRegion": 5
+    },
+    "9": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "10": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "11": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "12": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "16": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "17": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "18": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "19": {
+     "oldRegion": 3,
+     "newRegion": 0
+    },
+    "20": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "21": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "22": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "23": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "24": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "25": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "26": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "27": {
+     "oldRegion": 4,
+     "newRegion": 0
+    },
+    "28": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "29": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "30": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "31": {
+     "oldRegion": 5,
+     "newRegion": 2
+    },
+    "33": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "34": {
+     "oldRegion": 5,
+     "newRegion": 1
+    },
+    "35": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "38": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "39": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "40": {
+     "oldRegion": 2,
+     "newRegion": 1
+    },
+    "41": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "42": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "43": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "44": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "45": {
+     "oldRegion": 4,
+     "newRegion": 5
+    },
+    "46": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "47": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "48": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "49": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "50": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "51": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "54": {
+     "oldRegion": 6,
+     "newRegion": 4
+    },
+    "55": {
+     "oldRegion": 6,
+     "newRegion": 3
+    }
+   },
+   "positionMoves": {
+    "1": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "2": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "3": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "4": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "5": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "9": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "10": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "11": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "12": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "14": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "15": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "16": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "17": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "19": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "20": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "21": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "22": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "26": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "27": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "29": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "30": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "31": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "35": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "36": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "37": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "38": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "39": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "40": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "42": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "43": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "44": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "45": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "47": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "49": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "50": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "51": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "53": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "54": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "55": {
+     "oldIndex": 0,
+     "newIndex": 3
+    }
+   },
+   "unplanned": []
+  },
+  "cpp": {
+   "regionChanges": {
+    "4": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "5": {
+     "oldRegion": 1,
+     "newRegion": 2
+    },
+    "6": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "8": {
+     "oldRegion": 2,
+     "newRegion": 5
+    },
+    "9": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "11": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "12": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "14": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "15": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "16": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "17": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "18": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "19": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "20": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "21": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "22": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "23": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "24": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "25": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "26": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "27": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "28": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "29": {
+     "oldRegion": 5,
+     "newRegion": 6
+    },
+    "30": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "31": {
+     "oldRegion": 5,
+     "newRegion": 0
+    },
+    "32": {
+     "oldRegion": 6,
+     "newRegion": 4
+    },
+    "33": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "34": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "35": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "36": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "41": {
+     "oldRegion": 3,
+     "newRegion": 0
+    },
+    "42": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "43": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "44": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "45": {
+     "oldRegion": 4,
+     "newRegion": 5
+    },
+    "46": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "47": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "48": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "49": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "50": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "51": {
+     "oldRegion": 6,
+     "newRegion": 4
+    },
+    "52": {
+     "oldRegion": 5,
+     "newRegion": 1
+    },
+    "53": {
+     "oldRegion": 5,
+     "newRegion": 2
+    },
+    "54": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "55": {
+     "oldRegion": 6,
+     "newRegion": 3
+    }
+   },
+   "positionMoves": {
+    "1": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "2": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "3": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "4": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "5": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "6": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "7": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "10": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "11": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "12": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "13": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "16": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "17": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "18": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "21": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "23": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "25": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "26": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "27": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "28": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "30": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "33": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "34": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "35": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "36": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "37": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "38": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "39": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "40": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "41": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "43": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "45": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "47": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "48": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "49": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "50": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "51": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "53": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "54": {
+     "oldIndex": 2,
+     "newIndex": 1
+    }
+   },
+   "unplanned": []
+  },
+  "rust": {
+   "regionChanges": {
+    "3": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "5": {
+     "oldRegion": 1,
+     "newRegion": 2
+    },
+    "6": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "7": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "9": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "11": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "13": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "14": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "15": {
+     "oldRegion": 3,
+     "newRegion": 0
+    },
+    "16": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "17": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "18": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "19": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "20": {
+     "oldRegion": 3,
+     "newRegion": 2
+    },
+    "21": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "22": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "23": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "24": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "25": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "26": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "27": {
+     "oldRegion": 4,
+     "newRegion": 1
+    },
+    "28": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "30": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "31": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "32": {
+     "oldRegion": 5,
+     "newRegion": 2
+    },
+    "33": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "34": {
+     "oldRegion": 5,
+     "newRegion": 1
+    },
+    "35": {
+     "oldRegion": 6,
+     "newRegion": 4
+    },
+    "37": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "38": {
+     "oldRegion": 2,
+     "newRegion": 3
+    },
+    "39": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "41": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "42": {
+     "oldRegion": 3,
+     "newRegion": 0
+    },
+    "43": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "44": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "45": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "46": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "47": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "48": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "49": {
+     "oldRegion": 4,
+     "newRegion": 2
+    },
+    "50": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "51": {
+     "oldRegion": 5,
+     "newRegion": 3
+    },
+    "52": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "53": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "54": {
+     "oldRegion": 6,
+     "newRegion": 3
+    },
+    "55": {
+     "oldRegion": 6,
+     "newRegion": 3
+    }
+   },
+   "positionMoves": {
+    "1": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "2": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "4": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "5": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "6": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "8": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "9": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "10": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "11": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "12": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "13": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "16": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "17": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "18": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "20": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "21": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "23": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "24": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "27": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "28": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "29": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "30": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "31": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "33": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "34": {
+     "oldIndex": 3,
+     "newIndex": 0
+    },
+    "36": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "37": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "38": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "39": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "40": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "43": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "44": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "45": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "48": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "50": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "51": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "52": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "53": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "54": {
+     "oldIndex": 1,
+     "newIndex": 0
+    }
+   },
+   "unplanned": []
+  },
+  "sql": {
+   "regionChanges": {
+    "1": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "2": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "3": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "4": {
+     "oldRegion": 2,
+     "newRegion": 5
+    },
+    "5": {
+     "oldRegion": 2,
+     "newRegion": 5
+    },
+    "6": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "7": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "8": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "10": {
+     "oldRegion": 2,
+     "newRegion": 5
+    },
+    "11": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "12": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "13": {
+     "oldRegion": 3,
+     "newRegion": 5
+    },
+    "14": {
+     "oldRegion": 3,
+     "newRegion": 5
+    },
+    "15": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "16": {
+     "oldRegion": 4,
+     "newRegion": 6
+    },
+    "17": {
+     "oldRegion": 4,
+     "newRegion": 6
+    },
+    "18": {
+     "oldRegion": 3,
+     "newRegion": 5
+    },
+    "19": {
+     "oldRegion": 4,
+     "newRegion": 5
+    },
+    "20": {
+     "oldRegion": 4,
+     "newRegion": 5
+    },
+    "21": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "22": {
+     "oldRegion": 4,
+     "newRegion": 6
+    },
+    "23": {
+     "oldRegion": 4,
+     "newRegion": 5
+    },
+    "24": {
+     "oldRegion": 5,
+     "newRegion": 6
+    },
+    "25": {
+     "oldRegion": 4,
+     "newRegion": 3
+    },
+    "27": {
+     "oldRegion": 5,
+     "newRegion": 6
+    },
+    "28": {
+     "oldRegion": 4,
+     "newRegion": 5
+    },
+    "29": {
+     "oldRegion": 5,
+     "newRegion": 6
+    },
+    "36": {
+     "oldRegion": 1,
+     "newRegion": 0
+    },
+    "37": {
+     "oldRegion": 2,
+     "newRegion": 6
+    },
+    "38": {
+     "oldRegion": 2,
+     "newRegion": 5
+    },
+    "39": {
+     "oldRegion": 2,
+     "newRegion": 0
+    },
+    "40": {
+     "oldRegion": 2,
+     "newRegion": 6
+    },
+    "42": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "43": {
+     "oldRegion": 4,
+     "newRegion": 6
+    },
+    "44": {
+     "oldRegion": 3,
+     "newRegion": 1
+    },
+    "45": {
+     "oldRegion": 4,
+     "newRegion": 5
+    },
+    "46": {
+     "oldRegion": 4,
+     "newRegion": 5
+    },
+    "47": {
+     "oldRegion": 4,
+     "newRegion": 5
+    },
+    "48": {
+     "oldRegion": 5,
+     "newRegion": 6
+    },
+    "49": {
+     "oldRegion": 5,
+     "newRegion": 6
+    },
+    "50": {
+     "oldRegion": 5,
+     "newRegion": 6
+    },
+    "53": {
+     "oldRegion": 6,
+     "newRegion": 5
+    },
+    "55": {
+     "oldRegion": 6,
+     "newRegion": 5
+    }
+   },
+   "positionMoves": {
+    "1": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "2": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "3": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "4": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "6": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "7": {
+     "oldIndex": 3,
+     "newIndex": 2
+    },
+    "9": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "10": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "13": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "14": {
+     "oldIndex": 2,
+     "newIndex": 1
+    },
+    "15": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "17": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "18": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "19": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "20": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "21": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "22": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "24": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "25": {
+     "oldIndex": 3,
+     "newIndex": 1
+    },
+    "26": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "27": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "28": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "30": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "31": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "32": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "35": {
+     "oldIndex": 2,
+     "newIndex": 0
+    },
+    "36": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "37": {
+     "oldIndex": 1,
+     "newIndex": 3
+    },
+    "38": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "41": {
+     "oldIndex": 1,
+     "newIndex": 0
+    },
+    "43": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "44": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "46": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "47": {
+     "oldIndex": 1,
+     "newIndex": 2
+    },
+    "49": {
+     "oldIndex": 0,
+     "newIndex": 1
+    },
+    "51": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "52": {
+     "oldIndex": 2,
+     "newIndex": 3
+    },
+    "53": {
+     "oldIndex": 0,
+     "newIndex": 3
+    },
+    "54": {
+     "oldIndex": 0,
+     "newIndex": 2
+    },
+    "55": {
+     "oldIndex": 1,
+     "newIndex": 0
+    }
+   },
+   "unplanned": []
+  }
+ }
+}
