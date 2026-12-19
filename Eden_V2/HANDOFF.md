@@ -1,7 +1,7 @@
 # Eden_V2 Handoff
 
 **Read this first.** It tells a new agent (or person) what version 2 of *The Last Cipher of Eden* is, what is done, what is left,
-where everything is, how to run it, and what to avoid. Updated on 19 December 2026 after Q8 (all 2,250 question slots) and Q9 (135 Code Fixer and 27 Scorpion programs), including Code Fixer and Chapter 6 Scorpion scoring and server validation on branch `v2`.
+where everything is, how to run it, and what to avoid. Updated on 19 December 2026 after Q8 (all 2,250 question slots) and Q9 (135 Code Fixer and 27 Scorpion programs), including the push of Chapter 6 Scorpion validation to `v2` at [`064478f`](https://github.com/Rijkaard1/the-last-cipher-of-eden/commit/064478fd063258c72873e1839d28152d27972bf1).
 The detailed tracker (decisions, check boxes, a dated log of every step) is `V2_Track.md`; this file is the short map to it.
 
 ---
@@ -10,8 +10,8 @@ The detailed tracker (decisions, check boxes, a dated log of every step) is `V2_
 
 - A university project (DTI413 Innovation Project, Kasem Bundit University). Team: Paing Htoo Kyaw, Kaung Htoo Tint, Htin Lin Aung, Linn Thant. The user in the chat is on this team.
 - **Version 1** is a finished 2D Unity game that was presented. It stays untouched in `../TheLastCipherOfEden` (and is described in `../Project_Track.md`). Git tag `v1.0-2d-presented` marks it.
-- **Version 2** (this folder) answers the instructor's feedback ("too small: 4 levels and a final program"): a **3D low-poly** game with **6 regions plus a prologue and a finale (about 26 steps)**, **9 modes**, **9 programming languages**, an **online server** with a database (profiles, leaderboards, Daily Challenge, Duels, classes), and about **2,250 questions** (250 for each language).
-- The player opens gates in a 3D world by answering programming questions; wrong answers fill a Bug cage (5 Bugs end the stage); a general (mini-boss) ends each region; the Overlord ends the game.
+- **Version 2** (this folder) answers the instructor's feedback ("too small: 4 levels and a final program"): a **3D low-poly** game with **6 regions plus a prologue and a finale (about 26 steps)**, **9 modes**, **9 programming languages**, an **online server** with a database (profiles, leaderboards, Daily Challenge, Duels, classes), and **2,284 questions** (250 planned slots per language plus 34 extras across the bank).
+- The player opens gates in a 3D world by answering programming questions; wrong answers fill a Bug cage (5 Bugs end a Story run); a general (mini-boss) ends each region; the Overlord ends the game.
 - Decisions: Windows only (Android paused); accounts are **optional** (the game makes a secret player key; a username and password may be added later); all online dates use **Bangkok time (UTC+7)**; hosting on **Render** (Docker web service + Render PostgreSQL); no deadline pressure.
 
 ## 2. Rules from the user that you must keep
@@ -34,7 +34,8 @@ The detailed tracker (decisions, check boxes, a dated log of every step) is `V2_
 | `v2` | all version 2 work; tracks `origin/v2`. Q7 is `27bd2de`, C++ questions `c2f795e`, Rust questions `5fccd56`, SQL questions `c2f974d`; Code Fixer (Q9): format and Python `17f6152`, Java `01ceaa6`, C# `7e3a195`, JavaScript `79292ba`, TypeScript `e4c6c94`, PHP `e3ffcc9`, C++ `64b7d72`, Rust `0d51f20`, SQL `799a1ab` (all pushed at the time of writing) |
 | Repository root | `D:\2027\Kasem Bundit\DTI413 Project` (the folder above `Eden_V2`) |
 | Line endings | Windows: git prints "LF will be replaced by CRLF" warnings; they are harmless |
-| This handoff | Scorpion content `876cc90` and Code Fixer replay `f3786d9` are pushed on `v2`. Chapter 6 Scorpion replay follows them. Run `git status -sb` and `git log --oneline -5` to check the current branch and recent changes. |
+| Latest pushed work | `876cc90` added the Scorpion programs and migration 006. `f3786d9` added Code Fixer scoring and server validation. `064478f` added Chapter 6 Scorpion validation. All three were pushed as Rijkaard1. |
+| Last branch check | `v2` and `origin/v2` matched at `064478f` on 19 December 2026. Check `git status -sb` and `git log --oneline -5` before starting new work. |
 
 Commits before Q7 on `v2` include `523d4c5` add Eden_V2; `a091504` question plan, importer types and tags; `4406153` checker and re-sorted bank with hints; `d154180` spine and Python; `0107e4a` Java and C# and `de981bd` handoff.
 
@@ -63,7 +64,7 @@ Stop PGlite when you are done (find the process that listens on port 54329 and s
 | `README.md` | Overview of the folder | - |
 | `Design/` | Design documents (PDFs built by Python scripts): `Eden_V2_Game_Design.pdf` (22 pp), `Eden_V2_Story.pdf` (27 pp), `Eden_V2_Database_Design.pdf` (19 pp), `Eden_V2_Server_Design.pdf` (34 pp); and **`Eden_V2_Question_Plan.md`** (the plan of the 2,250 questions) | `Design/README.md` |
 | `Content/` | The question bank and everything that makes it (section 6) | `Content/tools/README.md`, `Content/authoring/README.md`, `Content/plan/README.md` |
-| `Core/` | `Eden.Core`: the shared rules in plain C# (.NET Standard 2.1): Bug cage, scoring, XP, ranks, run replay, Duel and class rules, achievements. Used by the game and the server. `fixtures/` = 45 hand-worked cases | `Core/README.md` |
+| `Core/` | `Eden.Core`: the shared rules in plain C# (.NET Standard 2.1): Bug cage, scoring, XP, ranks, run replay, Duel and class rules, achievements. Used by the game and the server. `fixtures/` = 46 hand-worked cases | `Core/README.md` |
 | `Client/` | `Eden.Client`: the online library for the game (player key, SQLite cache, outbox, sync, account, boards, friends, Duels, classes). Plain C#, no Unity code | `Client/README.md` |
 | `Server/` | ASP.NET Core Web API (`EdenServer.sln`), 52 calls in `openapi.yaml`, Dockerfile, `render.yaml`, `DEPLOYMENT.md`, load test, backup tool, question importer | `Server/README.md` |
 | `Database/` | PostgreSQL schema (28 tables), migrations 002 to 006, seed, SQLite schema for the game, queries, 7 ERD pictures, PGlite tests | `Database/README.md` |
@@ -72,11 +73,11 @@ Stop PGlite when you are done (find the process that listens on port 54329 and s
 
 Builds go to `.build/` (ignored by git); `node_modules`, `bin`, `obj` are ignored.
 
-## 6. The question bank (the work in progress)
+## 6. The question bank and review status
 
 ### 6.1 What exists
 
-- Target: **250 questions for each of 9 languages = 2,250** (`Content/plan/blueprint.json`): prologue 10 + regions 1 to 6 with 40 each. A run draws 24 of the 40 of a region.
+- Target: **250 questions for each of 9 languages = 2,250** (`Content/plan/blueprint.json`): prologue 10 + regions 1 to 6 with 40 each. The Prologue uses five questions. Each chapter has 18 stage questions. Chapters 1 to 5 then use question-based fights. Chapter 6 requires three distinct `scorpion` programs in the selected language.
 - Languages: `python java csharp javascript typescript php cpp rust sql` (files `Content/questions/<language>.json`). Waves (accepted): **wave 1** Python, Java, C# **done**; **wave 2** JavaScript, TypeScript, PHP **done**; **wave 3** C++, Rust and SQL **done**.
 - Counts after Q8 and Q9 (every language also has 15 Code Fixer and 3 Scorpion programs)
 
@@ -91,6 +92,9 @@ Builds go to `.build/` (ignored by git); `node_modules`, `bin`, `obj` are ignore
 | cpp | 256 | 177 | 18 | 79 | **all 250 slots filled** |
 | rust | 252 | 177 | 41 | 75 | **all 250 slots filled** |
 | sql | 257 | 188 | 30 | 69 | **all 250 slots filled** (own spine, `plan/spine_sql.txt`) |
+| **Total** | **2,284** | **1,568** | **245** | **716** | **2,250 slots filled** |
+
+The [checker report](Content/verify/verify_report.md) covers 1,323 answer or order checks, 245 checks of code behaviour alone and 716 questions marked for human review. The behaviour-only checks are included in the 1,568 execution checks.
 
 There are **2,284 questions** across nine languages: **all 9 x 250 = 2,250 slots are filled** (the extra 34 questions are old version 1 questions that fit no slot). Code Fixer and Scorpion programs are separate (see 6.5).
 
@@ -113,7 +117,7 @@ To reproduce the wave 2 report, run `python tools/verify_questions.py --lang jav
 | Path | Role |
 |------|------|
 | `plan/blueprint.json` | Target shape: topics, types and difficulty for each region (general languages and SQL) |
-| `plan/spine_general.txt`, `plan/spine_sql.txt` | **The spine:** 250 concept slots each (`R4-08 | classes | predict_output | 3 | concept`). Every language fills the same slots in its own syntax. Header notes explain Rust and typed-language differences. `plan/spine.json` is generated by `plan/spine.py check` |
+| `plan/spine_general.txt`, `plan/spine_sql.txt` | **The spine:** 250 concept slots each (`R4-08 \| classes \| predict_output \| 3 \| concept`). Every language fills the same slots in its own syntax. Header notes explain Rust and typed-language differences. `plan/spine.json` is generated by `plan/spine.py check` |
 | `plan/spine_matrix.json` | How many questions of each type each topic gets per region (sums equal the blueprint) |
 | `plan/assign_old.py`, `plan/assigned_<language>.json` | Puts the version 1 questions of a language into free slots |
 | `plan/coverage.py` -> `plan/coverage_report.md` | Compares the files with the blueprint; quality numbers |
@@ -154,7 +158,7 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 - **SQL questions** (done). The reservation of the Typo Moth slots in `plan/assign_old.py` covers JavaScript, TypeScript, PHP, C++, Rust and SQL. SQLite quirks: it accepts `==`, a double-quoted unknown name becomes a text, aliases may be used in WHERE (so avoid that as an error question), LIKE ignores case, and `.mode list` resets `.nullvalue` (the checker writes the dot commands in the right order). The server test `ShippedContentTests` accepts the topics `order_lines` and `fixing_code` for SQL as well as `sql_*`.
 - **Code Fixer programs** (Q9): 15 for each language first (135), later 30 (270). **All 9 languages are done: 15 of 15 each, 135 of 135 (first release).** The 30 for each language (270 in all) are for later. Format: `"fixerPrograms"` in `Content/questions/<language>.json` (title, description, difficulty, the BROKEN lines, 1 to 3 errors with 4 fix choices each, hint and explanation; no passcode; at most 14 lines). Author them in `Content/authoring/<language>/fixers.py` with `FX(title, about, d, correct_lines, [E(line, broken_line, [3 wrong fixes], why, hint)], out=...)` (see `authoring/python/fixers.py`; the builder writes the file and the entry `"fixers"` of `verify/<language>.json`). The checker runs the repaired program (it must print `out`), the broken program, every wrong line left alone and every wrong fix (all must fail or print something else), so a fix that also works is caught. The server reads, imports (table `programs`, kind `fixer`, passcode NULL, difficulty 1 to 4), serves (`fixerPrograms` and `removedFixerPrograms` in `GET /content/questions/{language}`, in `openapi.yaml`) and the client model has the two properties. Code Fixer scoring, server validation, offline sync and leaderboard support are complete. The Unity screens remain open. See `Core/README.md` and `Server/README.md` for the scoring choices and request format. SQL programs are scripts: the tables are made by the `setup` entry of the verify file and described in the text of the program, and the SQLite shell has extra functions such as `MEDIAN`, so do not use them as wrong fixes. Pitfalls: the C++ wrapper now also recognises functions with a scope or two words in the type (`std::vector<int> f(int n) {`, `long long f(int n) {`; `CPP_FUNC` in `verify_questions.py`); C++ code that falls off the end of a function with a result is undefined behaviour, so it is not a safe broken line; PHP prints warnings to the error stream and exits normally, so a fault that only gives a warning (for example an undefined array key) is found only if the output differs; a loop that never ends would hit the 20 s limit, so avoid wrong fixes that loop forever; a wrong fix must change the output (for example `range(0, 6)` gives the same sum as `range(1, 6)`); the lines of the CORRECT program go into `FX`, never the broken ones.
 - **Zero-Day Scorpion (Q9)**. All 27 programs exist in `authoring/<language>/scorpions.py`. The eight procedural versions share feedback and objectives in `authoring/scorpion.py`. SQL uses self-contained SQLite queries. Build as usual. The builder writes `scorpionPrograms` and the verification key `scorpions`. Each program has a title, description, broken lines, three errors with four fixes per line, hints and explanations, and a numeric passcode stored as text. Migration `006_scorpion_programs` adds `scorpion` to `program_kind`. The API and client expose `scorpionPrograms` and `removedScorpionPrograms`. The finale remains a single `finalChallenge`. The first design draft says one error per program. Follow the updated question plan with at least three. Chapter 6 replay is complete. The Unity fight and timing playtest are pending.
-- The 9 languages' `releasedLanguages` and the **human review** of the hints and explanations of the fact questions (about one third of each language is "review": no program can check it). All hints and explanations of the new questions were written by the AI agent, not by a person.
+- **Release pending.** `Content/manifest.json` still has `contentVersion` 1 and an empty `releasedLanguages` list. Human review of the AI-written hints, explanations and distractors remains open.
 - The Typo Moth fight must **use the `close_choices` tag when it draws questions**; only the data exists (file, database column `questions.tags`, content call, client model). Core and game do not use it yet.
 
 ## 7. Known limits of the checker (be honest in reports)
@@ -169,14 +173,27 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 - **Database** (`Database/`): `schema_postgres.sql` (001), `seed_postgres.sql`, migrations `002_server_support`, `003_content_support`, `004_social_support`, `005_question_tags`, `006_scorpion_programs`; the runner finds numbered scripts by name. Tests: `npm test` in `Database/` (PGlite + SQLite).
 - **Core** (`Core/`): 179 tests, 46 fixtures with hand-worked numbers. It supports `OrderLines`; `FillBlank` and `PredictOutput` are choice-based so they replay like multiple choice.
 - **Client** (`Client/`): 39 tests (27 run the client against the real server in-process). The screens that use it do not exist yet.
-- **Test counts at `0107e4a`:** Core 147 pass; Client 36 pass; Server 251 tests: 247 pass with PGlite, 4 skipped (backup, need real PostgreSQL); Database `npm test`: 72+14+11+5+13+7+14 checks; Content: 32 + 9 Python tests; Unity: 47 EditMode + 2 PlayMode (see 9).
-- **Q7 checks on 19 Dec 2026.** After each language, 32 checker tests, 10 spine tests, 147 Core tests and 247 server tests passed. The four backup tests still need real PostgreSQL. PGlite was stopped after each run. Client, standalone database and Unity tests were not rerun for Q7.
+
+### Latest recorded checks
+
+| Component | Latest result | Scope |
+|---|---|---|
+| Core | 179 passed | Includes all 46 shared fixtures |
+| Server | 273 passed, 4 skipped out of 277 | PGlite. The four backup tests require standalone PostgreSQL |
+| Client | 39 passed | 12 standalone and 27 in-process server tests. Offline sync covered all 135 Code Fixer and 27 Scorpion programs |
+| Content and database | 45 checker tests, 10 spine tests and 141 database checks passed | Recorded during Q9 content verification. All 3,375 Scorpion repair combinations were checked |
+| Unity | 47 EditMode and 2 PlayMode passed | Earlier slice with 41 fixtures. See section 9 for the pending retest |
+
+### Replay and content milestones
+
 - **Chapter 6 Scorpion replay, 19 Dec 2026.** Submit 18 fortress questions, then attempts on three distinct `scorpion` programs in Story region 6. Use `LiveRun.Repair` for a line and `LiveRun.TimeoutProgram` for expiry (`given: null`). Use elapsed milliseconds per attempt. Each whole program takes two hit points. See `Core/README.md` and `Server/README.md` for provisional timing, scoring and request examples. Passed 179 Core, 273 server and 39 client tests, including offline wins with all 27 programs. The four server backup tests require standalone PostgreSQL and were skipped. PGlite was stopped. Unity and student timing tests remain open.
 - **Code Fixer replay, 19 Dec 2026.** `LiveRun.Repair` and `RunReplay` use `ProgramFacts.Kind = "fixer"` and the stored program difficulty. A run ends at ten completed programs or three mistakes. Each completed program pays 25 coins and counts toward Code Fixer 50. A finished run ranks by points at band 0. Use `programKind: "fixer"` with the exact title in `POST /runs`. The server resolves active programs by language, kind and title. Tests passed for 167 Core, 270 server and 38 client cases, including offline sync of all 135 programs across nine languages. The four backup tests require standalone PostgreSQL. PGlite was stopped. The Unity fixture reader was updated but Unity tests were not run.
 - **Q9 Scorpion checks on 19 Dec 2026.** The strict checker reported zero errors and zero warnings across nine languages, with 135 of 135 Code Fixer and 27 of 27 Scorpion passes. The revised Watchtower was also checked separately in all languages. The additional `test_scorpion_combinations.py` test found exactly one solution per shipped program across 3,375 combinations. All nine builds were reproducible. All 45 checker tests, 10 spine tests, 141 database checks, 147 Core tests, 267 server tests and 37 client tests passed. The PGlite instances were stopped. Four server backup tests still need standalone PostgreSQL. No Unity test, playtest or human review of the new text was performed. The .NET build server was unavailable in the sandbox. Building each test project with `-m:1 -p:UseSharedCompilation=false` and running `dotnet test <project> --no-build -m:1` worked.
 - **Q9 checks on 19 Dec 2026 (after the SQL programs).** Full run of all nine languages: 0 errors, 0 warnings, **135 of 135 Code Fixer programs pass**. 40 checker, 10 spine, 147 Core and 257 server tests passed (261 server tests: 4 backup tests skipped; PGlite stopped). The Client tests that need a database (24 of 36) were skipped in the one run of the Client; standalone database and Unity tests were not rerun.
 - **Q8 SQL checks on 19 Dec 2026.** 33 checker, 10 spine, 147 Core and 247 server tests passed (4 backup tests skipped; PGlite was stopped). Flipping the correct answer on seven checked SQL questions made the checker fail all seven. Client, standalone database and Unity tests were not rerun.
 - **Q8 Rust checks on 19 Dec 2026.** All 32 checker, 10 spine, 147 Core and 247 server tests passed (also after C++). PGlite was stopped. Four backup tests need real PostgreSQL and were skipped. Client, standalone database and Unity tests were not rerun.
+- **Q7 checks on 19 Dec 2026.** After each language, 32 checker tests, 10 spine tests, 147 Core tests and 247 server tests passed. The four backup tests still need real PostgreSQL. PGlite was stopped after each run. Client, standalone database and Unity tests were not rerun for Q7.
+- **Test counts at `0107e4a`:** Core 147 pass; Client 36 pass; Server 251 tests: 247 pass with PGlite, 4 skipped (backup, need real PostgreSQL); Database `npm test`: 72+14+11+5+13+7+14 checks; Content: 32 + 9 Python tests; Unity: 47 EditMode + 2 PlayMode (see 9).
 
 ## 9. The game (`Game/`) and the art
 
@@ -196,20 +213,19 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 | 5 Low-poly art | Designs done; models, rigs, animations, environments (village, 6 regions, tower), subtitle screen **to do** |
 | 6 Story and questions | Question plan, checker, spine, all three waves done (2,250 slots, 9 languages). Code Fixer (135) and Scorpion (27) content and server replay done. Dialogue, cutscenes, 6 chapters with generals and new question screens in Unity **to do** |
 | 7 The 9 modes | Server checks Story, Practice, Time Attack, Survival, Code Fixer, Daily, Duel and Class. Boss Rush validation and the Unity mode screens remain open. |
-| 8 Progression (coins, XP, shop, power-ups, achievements, statistics, settings) | Server side done; **game screens to do** |
+| 8 Progression (coins, XP, shop, power-ups, achievements, statistics, settings) | Server supports 28 of 30 achievement rules. `eden_reborn`, `boss_rusher` and Unity screens remain open. |
 | 9 Polish (music, effects, loading) | To do |
-| 10 Testing and Windows build | To do (playtest with at least 10 students; run the build on other computers) |
+| 10 Testing and Windows build | Automated checks and slice build complete. Final regression tests, a playtest with at least 10 students and tests on other computers remain open. |
 | 11 Documents (report chapters 2 and 3, diagrams, ERD, presentation, demo script, backup video) | To do |
 
 ## 11. What to do next (suggested order)
 
-1. **The 2,250 questions are complete.** The next quality step is a human review of the fact questions, the legacy difficulty labels and the AI-written hints and explanations.
-2. **The 135 Code Fixer and 27 Scorpion programs are written and checked**. Both replays are complete. Next steps include the Unity Scorpion fight, Code Fixer and leaderboard screens, and playtesting the 45-second Scorpion timer. A human review of the hints and explanations of the programs is still open.
-3. **Re-run the Unity tests** against the new `python.json`, then extend the game: question screens for all types (fill, predict, order lines, tags), hints, language choice, regions 2 to 6, general fights, the name box, settings, profile and boards screens.
-4. **Deployment** when the user agrees: Docker build, Render resources, load test against Render, release the reviewed languages (`releasedLanguages` in `Content/manifest.json`, raise `contentVersion`).
-5. **Art** (phase 5) when the user says: models, rigs, animations, environments, subtitle screen.
-6. **Documents** (phase 1 leftovers and phase 11), and ask the user to paste the diagram feedback.
-7. A person should read the fact questions (hints, explanations, distractors) of the finished languages.
+1. **Proposed next feature, awaiting direction.** Build the Unity Code Fixer gameplay screen using `LiveRun.Repair` and the existing `code_fixer` API. Follow with the language leaderboard. See the [Core scoring rules](Core/README.md#code-fixer) and [server request format](Server/README.md#code-fixer-runs).
+2. **Unity verification and Story.** When requested, sync shared files and retest the Python slice and 46 fixtures. The Chapter 6 fight needs a Unity screen and a student playtest of its 45-second program timer. The remaining game work includes question types, hints, language choice, chapter areas, generals and account screens.
+3. **Server.** Boss Rush is the last mode without run validation. The Typo Moth draw still needs to use `close_choices`.
+4. **Content quality.** Review the 716 questions marked for review, the answer choices behind 245 behaviour-only checks, legacy difficulty labels and AI-written feedback across questions and programs. Q10 student playtesting remains open. Expanding Code Fixer to 30 programs per language is deferred.
+5. **Release and art.** Wait for the user to request deployment or Unity art. Release work includes changing the manifest for reviewed languages, building the Docker image, setting up Render and testing the hosted server.
+6. **Documents.** The world map, art direction, updated diagrams and phase 11 materials remain open. The instructor's diagram feedback is still needed.
 
 ## 12. Open decisions and risks
 
@@ -234,5 +250,5 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 
 1. Read sections 1 to 3 of this file, then the last 15 lines of the log in `V2_Track.md`.
 2. `git status` and `git log --oneline -5` in `D:\2027\Kasem Bundit\DTI413 Project`; you should be on `v2`.
-3. Run `python Content/plan/spine.py check` and `python Content/tools/verify_questions.py --static --quiet` (a second each) to confirm the tools work.
-4. Ask the user which next step they want (suggested: section 11, step 1), do it, check it, update `V2_Track.md` (checkbox + a log line) and this file if the state changes, and ask before committing.
+3. Run `python Content/plan/spine.py check` and `python Content/tools/verify_questions.py --static --quiet --no-report` (a second each) to confirm the tools work.
+4. Follow the requested task. If no task was named, offer the next step from section 11. Check the work, update `V2_Track.md` and this handoff, and keep the question plan current when content or rules change. Ask before committing and separately before pushing.

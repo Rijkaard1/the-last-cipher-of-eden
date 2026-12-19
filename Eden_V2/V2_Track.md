@@ -34,19 +34,30 @@ The diagrams also received feedback (the comments are to be pasted and added in 
 
 ## 2. Where we are
 
+**19 December 2026.** The latest gameplay change pushed to `v2` is [`064478f`](https://github.com/Rijkaard1/the-last-cipher-of-eden/commit/064478fd063258c72873e1839d28152d27972bf1). The server validates Code Fixer and the Chapter 6 Scorpion fight. Offline sync passed for all 135 Code Fixer and 27 Scorpion programs across nine languages.
+
+| Latest checks | Passed | Scope |
+|---|---:|---|
+| Core | 179 | Includes 46 shared replay fixtures |
+| Server | 273 of 277 | PGlite. Four backup tests require standalone PostgreSQL |
+| Client | 39 | Includes 27 tests against the server in the same process |
+| Unity | 47 EditMode and 2 PlayMode | Earlier vertical slice only. The updated question files and 46 fixtures still need a Unity run |
+
+The [question plan](Design/Eden_V2_Question_Plan.md) covers the bank and review backlog. The [handoff](HANDOFF.md#11-what-to-do-next-suggested-order) lists the remaining work. No languages have been released and no Render deployment has been made.
+
 | Phase | What | Status |
 |-------|------|--------|
 | 0 | Freeze version 1 and set up | Done (commit, tag `v1.0-2d-presented`, branch `v2`, pushed) |
 | 1 | Design on paper (design document, story, database, server, question plan, diagrams) | Characters, story, design document, database, server and question plan done (first drafts); world map, 3D art direction and the updated diagrams (with the instructor's feedback) to do |
 | 2 | Server and database | Done (S1 to S7); not yet deployed to Render |
-| 3 | Online layer: the client library `Client/Eden.Client` (player key, offline outbox, sync, account, cloud save, boards, friends, Duels, classes) | Library done; the screens are built in phase 4, in the 3D game |
+| 3 | Online layer: the client library `Client/Eden.Client` (player key, offline outbox, sync, account, cloud save, boards, friends, Duels, classes) | Library integrated in the Unity slice. Full account, social and leaderboard screens remain open. |
 | 4 | 3D vertical slice (one room, one gate, one question) | Done: built, tested, and played by hand (grey boxes, placeholder shapes); see `Game/README.md` |
 | 5 | Low-poly art (characters, environments) | All 17 character designs settled (the Coder and the Girl are faithful 3D copies; the user still to confirm they match) |
-| 6 | Story and questions (6 chapters, about 2,250 questions) | Question tools and all three waves complete (nine languages with 250 slots each, 2,284 questions). Code Fixer (135) and Scorpion (27) content complete. Dialogue, gameplay and chapters remain |
+| 6 | Story and questions (6 chapters, about 2,250 questions) | Question tools and all three waves complete (nine languages with 250 slots each, 2,284 questions). Code Fixer (135) and Scorpion (27) content and server replay complete. Unity chapters, dialogue and fights remain open. |
 | 7 | The 9 modes | Server validation covers eight modes, including Code Fixer. Boss Rush validation and Unity screens remain open. |
-| 8 | Progression features (coins, XP, shop, power-ups, achievements, statistics) | To do |
+| 8 | Progression features (coins, XP, shop, power-ups, achievements, statistics) | Server support in place. Unity screens and two achievement rules remain open. |
 | 9 | Polish (music, effects, settings) | To do |
-| 10 | Testing and the Windows build | To do |
+| 10 | Testing and the Windows build | Automated checks and slice build complete. Final regression tests, student playtests and tests on other computers remain open. |
 | 11 | Report, diagrams, ERD, presentation | To do |
 
 ---
@@ -59,7 +70,8 @@ The diagrams also received feedback (the comments are to be pasted and added in 
 - [x] `Eden_V2` folder created; this tracker made
 - [x] Commit the pending version 1 changes (commit `8ad41ca`, 19 Dec 2026)
 - [x] Tag the presented 2D game in git as `v1.0-2d-presented` (on `8ad41ca`)
-- [x] Create the `v2` branch (from `main` at `8ad41ca`). [ ] Commit `Eden_V2` on `v2` (still untracked)
+- [x] Create the `v2` branch (from `main` at `8ad41ca`).
+- [x] Commit `Eden_V2` on `v2` (`523d4c5`) and push the branch.
 
 ### Phase 1: Design on paper
 
@@ -76,16 +88,16 @@ The diagrams also received feedback (the comments are to be pasted and added in 
 ### Phase 2: Server and database (`Server/`, `Database/`)
 
 - [x] Choose the hosting service: Render
-The steps follow section 19 of `Design/Eden_V2_Server_Design.pdf`.
+The steps follow section 19 of `Design/Eden_V2_Server_Design.pdf`. S1 through S7 record the original milestones. Section 2 gives the latest test totals.
 
 - [x] Tables written and tested (see `Database/schema_postgres.sql` and migration `002_server_support.sql`)
 - [x] The API contract: `Server/openapi.yaml`
 - [x] S1 Skeleton: solution, `/health`, `/health/db`, `/status`, error shape, Dockerfile, migration runner (38 tests + 2 against a real PostgreSQL pass). [ ] Deployed to Render (Docker image not yet built; waits for the go-ahead to create Render resources)
 - [x] S2 Players: `POST /me` (the game introduces itself with its player key), the key check on every call, name, teacher code, delete my data; the optional account (add, log in, log out, change password, reset by an administrator; Argon2id); rate limits. 99 tests pass (29 against a real PostgreSQL)
-- [x] S3 Content: the question importer (`Server/tools/Eden.Tools.ImportQuestions`), the question bank (495 questions and 9 final programs imported from `Content/`), `GET /content/questions/{language}`; migration `003_content_support.sql`. 154 server tests pass (40 against a real PostgreSQL). The region and topic of every question are provisional
-- [x] S4 Core and runs: `Core/Eden.Core` (shared rules, replay of a run; 88 tests and 31 fixtures worked out by hand), the run checker, `POST /runs`, `GET /runs/{id}`, `POST /sync`, history, statistics, inventory, saves, modes that open with the chapters. Checked modes: Story (Prologue, regions 1 to 6, finale), Practice, Time Attack, Survival. 173 server tests pass (59 against a real PostgreSQL). Not yet: Daily, Duel, Class (S5, S6), Boss Rush, Code Fixer, the Scorpion's programs
-- [x] S5 Boards, Daily Challenge, shop, achievements: `GET /leaderboards/{mode}/{language}` (all, today, week, friends), the Daily Challenge (`GET /daily/{language}`, its board, runs of mode `daily`, streak), `GET /shop`, `POST /shop/purchases`, `PUT /me/profile` (costume), `GET /me/achievements` and the rules of the 30 achievements (24 can be earned now). 117 Core tests and 194 server tests pass (80 against a real PostgreSQL)
-- [x] S6 Friends, Duels, classes, administration: `POST/GET /friends`, accept, remove, block (20 requests a day); Duels against a friend or the ghost of Rook (`POST/GET/DELETE /duels`; the result is a run with `duelId`; Elo step of 24, 100 coins for the first 3 wins of a Bangkok day); classes (`POST/GET /classes`, join with the code, results, CSV export, close, leave; a run with `classId`); administration (teacher codes, ban, switch a question off, list of rejected and flagged runs). `Eden.Core` has the rules of a Duel and the draw of a fixed set, and the run checker now checks the modes Duel and Class Mode. Migration `004_social_support.sql`. 140 Core tests and 220 server tests pass (106 against a real PostgreSQL); Duelist, Rival Friend and Teacher's Pet can be earned (27 of 30)
+- [x] S3 Content. The importer and `GET /content/questions/{language}` support 2,284 questions, 135 Code Fixer programs, 27 Scorpion programs and 9 finales. Migrations 003, 005 and 006 cover content, question tags and the separate `scorpion` kind.
+- [x] S4 Core and runs. `Core/Eden.Core` replays runs for `POST /runs` and `POST /sync`. The server also supports `GET /runs/{id}`, history, statistics, inventory, saves and mode unlocks. Eight modes have server validation, including Story through the finale. See phases 6 and 7.
+- [x] S5 Boards, Daily Challenge, shop, achievements: `GET /leaderboards/{mode}/{language}` (all, today, week, friends), the Daily Challenge (`GET /daily/{language}`, its board, runs of mode `daily`, streak), `GET /shop`, `POST /shop/purchases`, `PUT /me/profile` (costume), `GET /me/achievements` and the rules of the 30 achievements (24 were earnable at S5). 117 Core tests and 194 server tests pass (80 against a real PostgreSQL)
+- [x] S6 Friends, Duels, classes, administration: `POST/GET /friends`, accept, remove, block (20 requests a day); Duels against a friend or the ghost of Rook (`POST/GET/DELETE /duels`; the result is a run with `duelId`; Elo step of 24, 100 coins for the first 3 wins of a Bangkok day); classes (`POST/GET /classes`, join with the code, results, CSV export, close, leave; a run with `classId`); administration (teacher codes, ban, switch a question off, list of rejected and flagged runs). `Eden.Core` has the rules of a Duel and the draw of a fixed set, and the run checker now checks the modes Duel and Class Mode. Migration `004_social_support.sql`. 140 Core tests and 220 server tests pass (106 against a real PostgreSQL); Duelist, Rival Friend and Teacher's Pet became earnable at S6 (27 of 30)
 - [x] S7 Hardening: 14 security tests and a contract test (the routes of the server are the 52 calls of `openapi.yaml`); the load test `Server/loadtest/load.mjs` (100 players, 200 readers: 1,602 calls, 0 problems on a computer); backup and restore without `pg_dump` (`Eden.Tools.Backup`); `ops/` (demonstration setup, keep-alive, purge of runs older than two years); `Server/DEPLOYMENT.md`. Two real faults found and fixed (a null character gave 503; a name ending with a new line passed the server and failed the database). 140 Core tests and 241 server tests pass on a real PostgreSQL 19. [ ] Deployed to Render, built with Docker, load test against Render: not done
 
 ### Phase 3: Online layer in the game
@@ -94,14 +106,16 @@ The steps follow section 19 of `Design/Eden_V2_Server_Design.pdf`.
 - [x] Local SQLite cache so the game works offline and sends results later: `SqliteClientStore` behind `IClientStore`; the outbox, the run log, saves, and the last answer of every read call
 - [x] The logic of the name box (a skipped box gives `Coder_48213`; a name that the server refuses is reported), Protect my progress, I already have an account (with the question before the progress of the computer is replaced), log out, change password, delete my data, profile with the friend code, run history, statistics. [ ] The screens themselves (phase 4)
 - [x] Reading the boards (all, today, week, friends), the Daily Challenge, friends, Duels, classes, achievements, shop and inventory, with the last answer kept for offline. [ ] The screens (phase 4)
-- [x] Cloud save: the newer save wins; a login on another computer pulls the saves. 36 tests: 12 need nothing, 24 run the client against the real server in the same process. [ ] Build inside Unity (SQLite and System.Text.Json need to be put in the Unity project: the first task of phase 4)
+- [x] Cloud save. The newer save wins and another computer pulls the saves on login. The Unity slice uses `Eden.Client` with SQLite and System.Text.Json.
+- [x] Verify queued runs against the server in all nine languages for Code Fixer and Chapter 6 Scorpion.
 
 ### Phase 4: 3D vertical slice (`Game/`)
 
 - [x] New Unity 3D project (URP) in `Game/` (Unity 6000.6.9f1, URP 17.6; made from the URP template in batch mode)
 - [x] Third-person controller (WASD, new Input System), follow camera (right mouse turns it), interaction (E at a gate)
 - [x] One room (Eden Village in grey boxes) with the Coder and a Byte Spider as PLACEHOLDER shapes (the approved designs are not in the game: they go in only when the team says so), and two gates that open the quiz (3 questions each = one stage of the Story). Built from code by `Editor/SceneBuilder.cs`
-- [x] The rules are the shared `Eden.Core` (package `com.eden.core`, no copy): the 41 fixtures run inside Unity and pass; new `LiveRun` makes the score on the screen the score of the server's replay. [x] `Eden.Client` (package `com.eden.client`) compiles and works in Unity (SQLite, System.Text.Json, HTTP). 47 EditMode and 2 PlayMode tests pass
+- [x] The original Unity slice used `Eden.Core` and `Eden.Client` as local packages. All 41 fixtures available then passed in Unity. The slice passed 47 EditMode tests and 2 PlayMode tests.
+- [ ] Run **Eden > Sync shared files** before retesting Unity with the current Python bank and all 46 shared fixtures.
 - [x] Windows build (`Game/Build/Windows/EdenSlice.exe`, 102 MB). The build plays itself with `-eden-autoplay` against a real server: 6 answers sent, verified, score 755 on the screen and 755 from the server. [x] Played by hand by the user on 19 Dec 2026 (walk, E, 1-4, Space, R): it looked and worked well
 
 ### Phase 5: Low-poly art
@@ -116,7 +130,7 @@ The steps follow section 19 of `Design/Eden_V2_Server_Design.pdf`.
 
 - [ ] Dialogue system and cutscenes
 - [ ] 6 chapters with 3 stages and a mini-boss each; prologue and finale
-- [ ] New question types: fill in the blank, put lines in order, predict the output, find the bug
+- [ ] Build Unity screens for fill in the blank, put lines in order, predict the output and find the bug.
 - [x] Question bank with 250 slots per language. **Done for all 9 languages** (Python, Java, C#, JavaScript, TypeScript, PHP, C++, Rust, SQL: 250 slots each, 2,284 questions, checked by running the code where a program can check it); a human review of the fact questions and of the AI-written hints and explanations is still open
 - [x] Code Fixer programs, first release: **135 written and checked (15 for each of the 9 languages)**: format `fixerPrograms` in the question files, server import and content call, checker (`check_fixer`), `authoring/<language>/fixers.py`. [ ] The 30 for each language (270 in all) come later. [ ] A human review of the hints and explanations of the programs.
 - [x] Zero-Day Scorpion content. All 27 Chapter 6 programs use `scorpionPrograms`, three per language with a passcode and three repairs each. Migration 006, import, download and client model included.
@@ -127,12 +141,16 @@ The steps follow section 19 of `Design/Eden_V2_Server_Design.pdf`.
 ### Phase 7: Modes
 
 - [x] Code Fixer scoring, `POST /runs` validation, offline sync, points leaderboard and Code Fixer 50 achievement.
-- [ ] Unity mode screens for Story, Practice, Time Attack, Survival, Boss Rush, Code Fixer, Daily Challenge, Duel and Class Mode. Boss Rush still needs server validation.
+- [ ] Add Boss Rush server validation, the last of the nine modes.
+- [ ] Build the Code Fixer gameplay and leaderboard screens in Unity.
+- [ ] Complete the Unity screens for Story, Practice, Time Attack, Survival, Boss Rush, Daily Challenge, Duel and Class Mode.
 
 ### Phase 8: Progression features
 
-- [ ] Coins, XP, player level, shop and costumes
-- [ ] Power-ups: 50/50, freeze the timer, shield, extra hint
+- [x] Server support for progression, shop, inventory, statistics and boards. Code Fixer 50 brings the implemented achievement rules to 28 of 30.
+- [ ] Complete the `eden_reborn` and `boss_rusher` achievement rules.
+- [ ] Unity screens for coins, XP, player level, shop and costumes
+- [ ] Unity controls for 50/50, Freeze, Shield, Extra Hint and Streak Saver
 - [ ] Achievements, statistics page, friends leaderboard
 - [ ] Settings: volume, graphics, key bindings
 
@@ -143,7 +161,8 @@ The steps follow section 19 of `Design/Eden_V2_Server_Design.pdf`.
 
 ### Phase 10: Testing and build
 
-- [ ] Rules test and database test
+- [x] Run the Core rules and database checks for the Q9 milestones.
+- [ ] Repeat the suites for the final build, including all four backup tests on standalone PostgreSQL.
 - [ ] Playtests with students and a short feedback form
 - [ ] Windows build tested on other computers
 - [ ] Keep the F7 to F12 test keys until demonstration day
@@ -198,7 +217,7 @@ Skilled, Professional, Expert, Master, Legend.
 | Chapter 3 | The Library of Functions | Functions, strings, collections | Scroll Beetle: put the lines in order |
 | Chapter 4 | The Tower of Objects | Classes (SQL: joins) | Crown Wasp: no hints |
 | Chapter 5 | The Data Tunnels | Algorithms, errors (SQL: aggregates) | Leak Slug: the timer shrinks |
-| Chapter 6 | The Bug Fortress | Debugging, advanced, security | Zero-Day Scorpion: fix a whole program |
+| Chapter 6 | The Bug Fortress | Debugging, advanced, security | Zero-Day Scorpion requires three separate programs after 18 questions. Each program has a 45-second clock and takes two hit points when repaired. |
 | Finale | The Overlord's Tower | Final program | The Overlord |
 
 Each chapter: 3 stages and a mini-boss, so about 4 steps; 6 chapters, a prologue and a finale give about 26.
@@ -214,7 +233,7 @@ Each chapter: 3 stages and a mini-boss, so about 4 steps; 6 chapters, a prologue
 | Time Attack | Most correct answers in 3 minutes | Leaderboard |
 | Survival | Endless, harder each round, ends at 5 Bugs | Leaderboard |
 | Boss Rush | All the bosses in a row | Leaderboard |
-| Code Fixer | Find and fix the wrong line | Leaderboard |
+| Code Fixer | Repair up to ten programs. The third mistake ends the run. | Finished runs rank by language and points |
 | Daily Challenge | The same 10 questions for everyone each day | Daily leaderboard |
 | Duel | Same questions as another player; compare score and time (rival: Rook) | Yes |
 | Class Mode | A teacher makes a class code; students join; the teacher sees results | Yes |
@@ -232,10 +251,9 @@ Unity client (Windows)  <--HTTPS/JSON-->  ASP.NET Core Web API  <-->  PostgreSQL
 ```
 
 - The rules in `Core` (bug cell, timer, final challenge) stay plain C# and keep their tests.
-- The questions stay inside the game, so it can always be played offline. Only results, profiles and
-  leaderboards go online.
+- The client can download questions and programs by language, use local content offline and queue runs for later sync.
 - No account is needed to play; an optional account (username and password) recovers the profile on another computer. No e-mail, no real name. Keys are stored only as SHA-256 hashes and passwords only as Argon2id hashes.
-- The server recomputes the score from the answer log, so a changed client cannot cheat.
+- The server replays the answer log and computes rewards from stored questions and programs. It caps claims such as world coins that the log cannot verify.
 
 ---
 
@@ -254,9 +272,7 @@ Unity client (Windows)  <--HTTPS/JSON-->  ASP.NET Core Web API  <-->  PostgreSQL
 
 - [ ] Paste the diagram feedback from the presentation, so each comment is placed in a phase.
 - [x] Hosting: **Render** (decided 18 December 2026). To remember: a free web service sleeps after 15 minutes and wakes in about a minute; a free database expires after 30 days (14 days of grace) and holds 1 GB; ASP.NET Core runs there as a Docker image. Plan: free while building, paid database before real players and the demonstration.
-- [x] The team accepted the three language waves. Waves 1 and 2 are complete.
-- [x] Wave 3 C++ question bank.
-- [x] Complete wave 3 with C++, Rust and SQL.
+- [x] Complete all three language waves, including C++, Rust and SQL in wave 3.
 - [ ] Interface in Thai as well as English? (game text rule says formal English)
 - [ ] Optional extras: Language Guardians, the First Coder, Coder costumes: keep or drop?
 - [ ] The Glitch Beetle and the Glitch Moth share the word "Glitch". Kept for now; rename to "Patrol Beetle" if wanted.
@@ -272,6 +288,7 @@ section 6); keeping the question quality while the number grows.
 | What | Where |
 |------|-------|
 | This tracker | `Eden_V2/V2_Track.md` |
+| Current status, setup and next steps | `Eden_V2/HANDOFF.md` |
 | Overview of this folder | `Eden_V2/README.md` |
 | Low-poly character sheets (open the HTML files by double-click) | `Eden_V2/Characters3D/<name>_options/<Name>_Options.html` |
 | Character designs and sheet builder | `Eden_V2/Characters3D/src`, `build_sheet.js` (how-to in its `README.md`) |
@@ -279,7 +296,7 @@ section 6); keeping the question quality while the number grows.
 | Game Design Document (PDF) and its builder | `Eden_V2/Design/Eden_V2_Game_Design.pdf`, `Design/build_gdd_pdf.py` |
 | Question plan, blueprint and coverage report | `Eden_V2/Design/Eden_V2_Question_Plan.md`, `Eden_V2/Content/plan` |
 | Other design documents (to come) | `Eden_V2/Design` |
-| 3D Unity game (to come) | `Eden_V2/Game` |
+| Unity project and playable Windows slice | `Eden_V2/Game` |
 | Server design (PDF) and its builder | `Eden_V2/Design/Eden_V2_Server_Design.pdf`, `Design/build_server_pdf.py` |
 | The API contract (OpenAPI) | `Eden_V2/Server/openapi.yaml` |
 | Client library (phase 3) | `Eden_V2/Client` (`EdenClient.sln`, see its README) |
@@ -349,3 +366,4 @@ section 6); keeping the question quality while the number grows.
 - **19 Dec 2026 — Chapter 6 Scorpion replay.** Story region 6 requires 18 fortress questions followed by three distinct `scorpion` programs in the selected language. Each completed program removes two hit points. The server checks each line and fix, rejects ordinary boss questions and false wins, and awards the normal Story rewards, Master rank and Fortress Breaker achievement on victory.
   - Pending playtesting, each correct repair earns Chapter 6 rewards once using the time remaining on a shared 45-second clock. Freeze extends a clock once. A timeout counts as a Story mistake and keeps the repaired lines when the clock restarts.
   - Passed 179 Core tests including 46 shared fixtures, 273 server tests and 39 client tests. Offline sync verified the 27 programs across all nine languages. Four backup tests needed standalone PostgreSQL and were skipped. PGlite was stopped. The Unity fight and timing playtest remain open. No deployment.
+- **19 Dec 2026 — Pushed all three Q9 changes to `v2`.** `876cc90` added Scorpion content and migration 006, `f3786d9` added Code Fixer scoring and validation, and `064478f` added Chapter 6 Scorpion validation. Verified `v2` and `origin/v2` at `064478f`. Updated the phase checklist, handoff and question plan. The spine check and static scan of all nine banks passed with zero problems or warnings. The bank remains unreleased. Unity screens, playtesting and human review are pending.

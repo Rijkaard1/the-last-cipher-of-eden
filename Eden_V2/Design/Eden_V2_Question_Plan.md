@@ -1,6 +1,8 @@
 # Question Plan - The Last Cipher of Eden, Version 2
 
-First draft, 19 December 2026. Decisions D1 to D6 were accepted on 19 December 2026 (section 10).
+Updated 19 December 2026 after the Chapter 6 replay push. Decisions D1 to D6 were accepted on 19 December 2026 (section 10).
+
+**Current status.** All three waves and the first Q9 program set are complete. The [coverage report](../Content/plan/coverage_report.md) shows all 2,250 planned slots filled. The bank contains 2,284 questions, including 34 legacy extras, plus 135 Code Fixer programs, 27 Scorpion programs and nine finales. The [manifest](../Content/manifest.json) remains at version 1 with no released languages. Human review, Unity integration and Q10 student playtesting remain open.
 
 Files: the target shape is `Content/plan/blueprint.json`; `Content/plan/coverage.py` compares it with the real
 question files and writes `Content/plan/coverage_report.md`. Run it after every batch of questions.
@@ -18,20 +20,15 @@ question files and writes `Content/plan/coverage_report.md`. Run it after every 
 | Final program (already imported) | 1 | 9 |
 | Scorpion programs (chapter 6 general) | 3 | 27 |
 
-A Story run draws 24 of the 40 questions of a region (18 for the three stages, 6 for the general's fight) and 5 of the
-10 of the Prologue, so two plays are never the same.
+The Prologue draws five of its ten questions. Each chapter starts with three stages of six distinct questions. Chapters 1 to 5 then use questions to deplete the general's six hit points. In Chapter 6, the fight uses three separate programs from the selected language (section 12).
 
-## 2. Where we start (from `coverage_report.md`)
+## 2. Original baseline and current coverage
 
-- 495 questions exist (55 for each language), all from version 1. Their region and topic were guessed by a program
-  and are wrong in many places: version 1 had four levels, version 2 has six regions.
-- Filed as they are, only **149** fit the blueprint (region and topic match). If they are re-sorted by topic,
-  **483** can be reused. That leaves about **1,767 to write** (about 195 for each language).
-- Almost nothing exists for the middle and late regions. Regions 4 (classes) and 5 (searching, errors) are
-  almost empty: across all languages there are only 8 questions on classes, 4 on inheritance and 1 on searching.
-- Three question types have **no** question yet: fill in the blank (378 needed), predict the output (486) and put the
-  lines in order (126). The 270 Code Fixer programs were also still to be made (at the start of the plan; since 19 Dec 2026 all questions and the first 135 programs exist).
-- Quality problems found in the existing 495 (they must be fixed when a question is reused):
+Version 1 supplied 495 questions, 55 per language. At the start of planning, 149 matched both the region and topic of a planned slot. The initial estimate was that 483 could be reused after sorting by topic. Later allocations reserved slots for questions such as the Typo Moth's near-identical choices.
+
+The completed bank places 461 legacy questions and 1,789 new questions in planned slots. It retains the remaining 34 legacy questions as extras. All nine languages now include fill-in-the-blank, output prediction and line ordering.
+
+These measurements describe the original 495 questions before the quality pass.
 
 | Check | Found | Wanted |
 |-------|-------|--------|
@@ -74,16 +71,16 @@ code more than recalls facts, which gives the game more depth than the four leve
 
 ## 5. Special pools for the generals
 
-The fight uses 6 of the 24 questions of the draw, so the pool of 40 must contain enough questions for each rule.
+Chapters 1 to 5 draw fight questions from the regional pool. The number of answers depends on mistakes and damage per correct answer. Chapter 6 uses its own program bank after the stage questions.
 
-| General | Rule | What the pool of 40 needs |
+| General | Rule | Content needed |
 |---------|------|---------------------------|
 | Typo Moth (1) | Answers differ by one letter | At least 10 questions whose four choices differ by one letter or symbol (names, keywords, small typos) |
 | Loop Worm (2) | The timer restarts once | Nothing special |
 | Scroll Beetle (3) | Two hit points come from ordering lines | The 8 `order_lines` questions, each of 4 to 6 lines; a draw takes 2 |
 | Crown Wasp (4) | No hints | Nothing special; the hint text is simply not shown |
 | Leak Slug (5) | The timer shrinks | Nothing special |
-| Zero-Day Scorpion (6) | Fix a whole program | Three programs per language, each with three wrong lines and a numeric passcode |
+| Zero-Day Scorpion (6) | Repair three whole programs for two hit points each | Three distinct `scorpion` programs per language, each with three wrong lines and a numeric passcode |
 
 The Typo Moth needs a marker, because the draw has to find those questions (decision D3).
 
@@ -113,7 +110,9 @@ Each question names the language only through its code, so a student can see how
 
 ## 8. How the questions are made and checked
 
-Every answer is checked with the real compiler or interpreter. The tools are installed on this computer: Python, Node.js,
+The latest [execution report](../Content/verify/verify_report.md) records zero errors and zero warnings. Of 2,284 questions, the checker ran code for 1,568. It verified the answer or line order for 1,323 and code behaviour alone for 245. Another 716 questions are marked for human review. All 135 Code Fixer and 27 Scorpion programs passed. The exhaustive Scorpion check found one solution per program across 3,375 combinations.
+
+The installed tools include Python, Node.js,
 `tsc`, Java (`javac`), .NET, PHP, `g++`, `rustc` and SQLite.
 
 | Type | Check |
@@ -122,7 +121,7 @@ Every answer is checked with the real compiler or interpreter. The tools are ins
 | Fill in the blank | Put the correct choice in the blank: the program must compile and give the output in the explanation. Put each wrong choice in: it must fail or give a different output |
 | Find error / correct module / loop / data structure | The code with the correct choice must compile and run; the code with each wrong choice must fail or behave differently |
 | Order lines | Put the lines in the correct order: the program runs. A second order must be wrong (not a different valid program) |
-| Multiple choice and quick (facts) | Reviewed by hand; no program is possible |
+| Multiple choice and quick (facts) | A person must review the answer, distractors, hint and explanation. |
 | Code Fixer and Scorpion programs | The repaired program prints the expected output. The broken version and every single incorrect repair must fail or give a different output. Only Scorpion requires a passcode among these two kinds. |
 | Finale | A separate final program prints the passcode for the cage. |
 
@@ -146,15 +145,13 @@ topic statistics comparable.
 | Q3 | Write the checker `verify_questions.py` (in `Content/tools`) and the `verify` files. **Done 19 Dec 2026**: 249 of the 495 old questions are checked by running their code, with no error; the other 246 are marked review | Checker passes on the old questions |
 | Q4 | Re-sort the reusable questions by topic and fix their quality (answer positions, length, hints). **Done 19 Dec 2026**: 483 of 495 questions sit in a planned slot, the answers are balanced (25% each), every question has a hint; the longest-choice bias of the old questions (44 to 60%) is left, because the new questions dilute it (section 7, rule 3) | Files updated |
 | Q5 | Write the spine for the 250 slots. **Done 19 Dec 2026**: `Content/plan/spine_general.txt` and `spine_sql.txt` (250 concept slots each, checked against the blueprint by `spine.py`; 12 slots of region 1 are marked `close_choices` for the Typo Moth) | `Content/plan/spine_*.txt` |
-| Q6 | **Wave 1**: Python, then Java and C# (about 600 new questions). **Wave 1 done 19 Dec 2026: Python, Java and C#** (198, 197 and 199 new questions; every slot filled; 165, 176 and 177 questions checked by running their code, of which 35, 39 and 39 check only the behaviour of the code) | 3 languages released |
+| Q6 | **Wave 1**: Python, then Java and C# (about 600 new questions). **Wave 1 done 19 Dec 2026: Python, Java and C#** (198, 197 and 199 new questions; every slot filled; 165, 176 and 177 questions checked by running their code, of which 35, 39 and 39 check only the behaviour of the code) | All three banks complete. Human review and release pending. |
 | Q7 | **Wave 2 completed 19 Dec 2026.** JavaScript, TypeScript and PHP gained 199, 196 and 200 questions. Each language fills 250 slots, including 15 for the Typo Moth. The checker ran 167, 171 and 170 questions respectively, including 14, 17 and 12 behaviour-only checks. All three passed with zero errors and warnings. | Human review and release pending |
 | Q8 | **Wave 3 complete (19 Dec 2026).** C++ completed 19 Dec 2026 with 201 new questions, 250 filled slots, six extras and 15 Typo Moth questions (177 of 256 checked by execution, 18 of them behaviour only; 79 for review). **Rust completed 19 Dec 2026** with 197 new questions, 250 filled slots, two extras (ids 39 and 45) and 15 Typo Moth questions (177 of 252 checked by execution, 41 of them behaviour only; 75 for review); zero errors and warnings. **SQL completed 19 Dec 2026** with 202 new questions, 250 filled slots, seven extras (ids 39, 43, 45, 47, 49, 52, 54) (188 of 257 checked by execution, 30 of them behaviour only; 69 for review); zero errors and warnings. All 2,250 slots are filled. | Human review and release pending. |
-| Q9 | Code Fixer and Scorpion programs | **First-release content complete, 19 Dec 2026.** All nine languages have 15 Code Fixer and 3 Scorpion programs each. Code Fixer and Chapter 6 Scorpion scoring and server replay are complete. The Unity screens and expansion to 30 Code Fixer programs per language remain open. |
-| Q10 | Playtest with students; correct the questions that are too hard or too easy using the real statistics | Content version 2 |
+| Q9 | **First program set complete, 19 Dec 2026.** Each language has 15 Code Fixer and three Scorpion programs. Server replay and offline sync cover all nine languages. | Unity screens and human review pending. The expansion to 30 Code Fixer programs per language is deferred. |
+| Q10 | **Pending.** Playtest with students, including the Scorpion timer and Code Fixer scoring. Use results to adjust question difficulty. | Reviewed content for a future release |
 
-Rough size: about 1,770 questions plus 300 programs (status 19 Dec 2026: all 2,250 question slots and the first 135 Code Fixer programs are written and checked). The time for a wave is not estimated yet; measure it on Python
-(Q6) and then plan the other two. This is the biggest risk in the tracker; the waves make sure that something complete
-is always playable.
+The team pushed Scorpion content (`876cc90`), Code Fixer scoring and validation (`f3786d9`) and Chapter 6 Scorpion validation (`064478f`) to `v2`. See the [phase tracker](../V2_Track.md#2-where-we-are) for test results and Unity work.
 
 Until a language is released, its version 1 files stay playable in the old four levels (the rule in the design document).
 
