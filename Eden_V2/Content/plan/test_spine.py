@@ -88,6 +88,13 @@ class SpineTests(unittest.TestCase):
                 plan = assign_old.assign(lang, "general")
                 self.assertTrue(marked.issubset(plan["remaining"]))
                 self.assertTrue(marked.isdisjoint(plan["taken"]))
+        sql_rows, _ = spine.read_spine("sql")
+        sql_marked = {r["id"] for r in sql_rows if "close_choices" in r["tags"]}
+        self.assertGreaterEqual(len(sql_marked), 10)
+        with self.subTest(lang="sql"):
+            plan = assign_old.assign("sql", "sql")
+            self.assertTrue(sql_marked.issubset(plan["remaining"]))
+            self.assertTrue(sql_marked.isdisjoint(plan["taken"]))
 
     def test_skeleton_does_not_overwrite(self):
         path = Path(self.tmp, "spine_general.txt")

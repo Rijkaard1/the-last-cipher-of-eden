@@ -52,3 +52,18 @@ def type_name(slot_type):
 
 def clean(text):
     return re.sub(r"\s+$", "", text.replace("\r", ""))
+
+
+# The standard table of the SQL questions (plan/spine_sql.txt): shown as a comment above the query and read by the checker as a table.
+PLAYERS = ("-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n"
+           "-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\n")
+# The second table, for the joins: described in the text of the question and made by the verify entry ("setup")
+TEAMS_SETUP = "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+# The same table as SQL statements, for the questions in which the lines of a query are put in order (verify entry "setup")
+PLAYERS_SQL = ("CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); "
+               "INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); "
+               "INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');")
+# A fifth player whose team is not in the table teams (for the LEFT JOIN questions); the header shows him, the setup inserts him
+PLAYERS5 = PLAYERS.rstrip("\n") + "\n-- 5  | Zed  | 60    | Green\n\n"
+ZED_SETUP = "INSERT INTO players VALUES (5, 'Zed', 60, 'Green');"
+BASES_SETUP = "CREATE TABLE bases (name, km); INSERT INTO bases VALUES ('Mars', 225); INSERT INTO bases VALUES ('Moon', 384);"

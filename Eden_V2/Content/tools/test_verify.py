@@ -190,6 +190,16 @@ class ProgramTests(unittest.TestCase):
         self.assertEqual(program({**q, "correctIndex": 2}, entry)[0], "fail")
         self.assertEqual(program(q, {"mode": "template", "template": "no marker"})[0], "fail")
 
+    @unittest.skipUnless(__import__("shutil").which("sqlite3"), "sqlite3 is missing")
+    def test_sql_setup_is_run_first_in_every_mode(self):
+        code = "-- players\n-- id | name\n-- 1 | Mia\n-- 2 | Leo\n\nSELECT name FROM players ___;"
+        q = mc(code=code, choices=("WHERE id = 1", "WHERE id = 2", "WHERE id > 0", "ORDER BY id"), correct=0)
+        entry = {"mode": "substitute", "find": "___", "expected": "Mia", "setup": "CREATE TABLE teams (name); INSERT INTO teams VALUES ('Red');"}
+        self.assertEqual(program(q, entry, lang="sql")[0], "pass")
+        q2 = mc(code="SELECT name FROM teams;", choices=("Red", "Blue", "Mia", "None"), correct=0)
+        self.assertEqual(program(q2, {"mode": "sql", "setup": "CREATE TABLE teams (name); INSERT INTO teams VALUES ('Red');"}, lang="sql")[0], "pass")
+        self.assertEqual(program(q2, {"mode": "template", "template": "SELECT {choice} FROM teams;", "expected": "Red", "setup": "CREATE TABLE teams (name); INSERT INTO teams VALUES ('Red');"}, lang="sql")[0], "fail")
+
     def test_put_the_lines_in_order(self):
         q = {"id": 3, "type": "OrderLines", "text": "Put the lines in order.", "lines": ["print(a + 1)", "a = 2"], "correctOrder": [1, 0], "hint": "h", "explanation": "e"}
         self.assertEqual(program(q, {"mode": "order", "expected": "3"})[0], "pass")

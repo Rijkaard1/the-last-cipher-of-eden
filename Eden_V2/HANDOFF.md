@@ -31,7 +31,7 @@ The detailed tracker (decisions, check boxes, a dated log of every step) is `V2_
 |------|-------|
 | Remote | `https://github.com/Rijkaard1/the-last-cipher-of-eden.git` |
 | `main` | frozen version 1 at `8ad41ca` (also tag `v1.0-2d-presented`) |
-| `v2` | all version 2 work; tracks `origin/v2`. Q7 is commit `27bd2de`, C++ is `c2f795e`; the Rust work was done after `c2f795e` and may be uncommitted |
+| `v2` | all version 2 work; tracks `origin/v2`. Q7 is commit `27bd2de`, C++ is `c2f795e`, Rust is `5fccd56` (committed, check whether it is pushed); the SQL work (Q8, last language) was done after `5fccd56` and may be uncommitted |
 | Repository root | `D:\2027\Kasem Bundit\DTI413 Project` (the folder above `Eden_V2`) |
 | Line endings | Windows: git prints "LF will be replaced by CRLF" warnings; they are harmless |
 | This handoff | Run `git status` and `git log --oneline -5` to check whether the Rust changes have been committed |
@@ -90,11 +90,11 @@ Builds go to `.build/` (ignored by git); `node_modules`, `bin`, `obj` are ignore
 | php | 255 | 170 | 12 | 85 | **all 250 slots filled** |
 | cpp | 256 | 177 | 18 | 79 | **all 250 slots filled** |
 | rust | 252 | 177 | 41 | 75 | **all 250 slots filled** |
-| sql | 55 | 24 | 0 | 31 | version 1 questions, re-sorted, with hints; **about 195 to write** (own spine, `plan/spine_sql.txt`) |
+| sql | 257 | 188 | 30 | 69 | **all 250 slots filled** (own spine, `plan/spine_sql.txt`) |
 
-There are **2,082 questions** across nine languages. **Only SQL (about 195 questions) is left** of the 2,250. Code Fixer and Scorpion programs are separate (see 6.5).
+There are **2,284 questions** across nine languages: **all 9 x 250 = 2,250 slots are filled** (the extra 34 questions are old version 1 questions that fit no slot). Code Fixer and Scorpion programs are separate (see 6.5).
 
-**Q8 is in progress (Rust done, SQL left).** Rust added 197 questions in `authoring/rust/r0.py .. r6.py`: 53 of the 55 older questions were placed (ids 39 and 45 stay as extras), the allocator reserves all 15 Typo Moth slots for authored questions (`rust` was added to `plan/assign_old.py` and to the test in `plan/test_spine.py`), and 31 of the placed old questions keep a difficulty label that differs from their slot. The Rust questions use the Rust forms of the spine: structs and `impl` blocks, traits for inheritance (supertraits, default methods, trait objects), `mod` and `pub` for privacy, `Result`, `match` and `unwrap` for errors, `Drop` for cleanup (like finally), closures, and `OpenOptions`/`File` for files. The Rust checker passed 177 of 252 questions (136 check the answer or the line order, 41 behaviour only), 75 need review, with zero errors and warnings. Reproduce with `python tools/verify_questions.py --lang rust`. C++ added 201 questions across seven region files. The allocator placed 49 of the 55 older questions, retained six extras and reserved all 15 Typo Moth slots. As in Q7, the original difficulty stays on legacy questions, including 33 whose assigned slots have different levels. All new questions match their slot difficulty. Review those legacy levels and the AI-written hints, explanations and distractors before release.
+**Q8 is complete (C++, Rust and SQL done).** SQL added 202 questions in `authoring/sql/r0.py .. r6.py` (regions: select and WHERE, order and logic, functions and DISTINCT, joins, aggregates and subqueries, changing data, security and fixing code): 48 of the 55 older questions were placed (ids 39, 43, 45, 47, 49, 52 and 54 stay as extras), the allocator reserves the Typo Moth slots for authored questions, and the file has 257 questions. The SQL checker (SQLite 3.53) passed 188 of 257 questions (158 check the answer or the line order, 30 behaviour only), 69 need review, with zero errors and warnings. The checker entry may now carry a `setup` (SQL run first) in every mode, which the join and order-lines questions use. Reproduce with `python tools/verify_questions.py --lang sql`. Rust added 197 questions in `authoring/rust/r0.py .. r6.py`: 53 of the 55 older questions were placed (ids 39 and 45 stay as extras), the allocator reserves all 15 Typo Moth slots for authored questions (`rust` was added to `plan/assign_old.py` and to the test in `plan/test_spine.py`), and 31 of the placed old questions keep a difficulty label that differs from their slot. The Rust questions use the Rust forms of the spine: structs and `impl` blocks, traits for inheritance (supertraits, default methods, trait objects), `mod` and `pub` for privacy, `Result`, `match` and `unwrap` for errors, `Drop` for cleanup (like finally), closures, and `OpenOptions`/`File` for files. The Rust checker passed 177 of 252 questions (136 check the answer or the line order, 41 behaviour only), 75 need review, with zero errors and warnings. Reproduce with `python tools/verify_questions.py --lang rust`. C++ added 201 questions across seven region files. The allocator placed 49 of the 55 older questions, retained six extras and reserved all 15 Typo Moth slots. As in Q7, the original difficulty stays on legacy questions, including 33 whose assigned slots have different levels. All new questions match their slot difficulty. Review those legacy levels and the AI-written hints, explanations and distractors before release.
 
 The C++20 checker passed 177 questions with zero errors and warnings. Of these, 159 check answers or line order and 18 check behaviour alone. Another 79 need review. Run `python tools/verify_questions.py --lang cpp --strict` in `Content` to reproduce the latest report. C++ uses a guard before integer division by zero. A local object's destructor demonstrates cleanup during exception handling.
 
@@ -138,7 +138,7 @@ python tools/test_verify.py                  # tests of the checker (needs all l
 
 `authoring/build.py` can be run again at any time (it replaces the questions it wrote). **Do not edit `questions/<language>.json` by hand for a question that came from `authoring/`**: change the `.py` file and rebuild. Old version 1 questions (ids 1 to 55) live only in the JSON.
 
-### 6.4 How to write the next language (the last one: SQL)
+### 6.4 How a language was written (all nine are done; this is the method, in case a language is redone)
 
 1. `python plan/assign_old.py sql` and read `plan/spine_sql.txt` (its header gives the standard tables `players` and `teams` and the meaning of the types in SQL). **First add `sql` to the languages in `plan/assign_old.py` that reserve the Typo Moth slots** (`if language in (...)`) **and add the profile `sql` to the test `test_typo_moth_slots_are_reserved_for_authored_choices` in `plan/test_spine.py`** (that test uses the profile `general` for the other languages, so it needs a small change for SQL).
 2. Create `authoring/<language>/r0.py .. r6.py`. **Use the SQL spine as the source** (the general languages have other topics for the same region; SQL slots such as `R4-08` have their own concept) and the questions of the other languages only as models for wording and structure and rewrite code, answers, hints and explanations in the syntax of the new language. For slots where the old question of the language is already placed, `build.py` refuses a second question (it tells you).
@@ -150,7 +150,7 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 
 ### 6.5 What is not written yet
 
-- **SQL questions** (the last language of wave 3). The reservation of the Typo Moth slots in `plan/assign_old.py` currently covers JavaScript, TypeScript, PHP, C++ and Rust; add SQL before assigning (see 6.4).
+- **SQL questions** (done). The reservation of the Typo Moth slots in `plan/assign_old.py` covers JavaScript, TypeScript, PHP, C++, Rust and SQL. SQLite quirks: it accepts `==`, a double-quoted unknown name becomes a text, aliases may be used in WHERE (so avoid that as an error question), LIKE ignores case, and `.mode list` resets `.nullvalue` (the checker writes the dot commands in the right order). The server test `ShippedContentTests` accepts the topics `order_lines` and `fixing_code` for SQL as well as `sql_*`.
 - **Code Fixer programs**: 15 for each language first (135), later 30 (270); **Scorpion programs** (chapter 6 general fixes a whole program): 3 for each language (27). The importer and API currently handle only the 9 `final` programs (`programs` table kind `final`); `fixer` programs need importer, content call and design work first.
 - The 9 languages' `releasedLanguages` and the **human review** of the hints and explanations of the fact questions (about one third of each language is "review": no program can check it). All hints and explanations of the new questions were written by the AI agent, not by a person.
 - The Typo Moth fight must **use the `close_choices` tag when it draws questions**; only the data exists (file, database column `questions.tags`, content call, client model). Core and game do not use it yet.
@@ -169,6 +169,7 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 - **Client** (`Client/`): 36 tests (24 run the client against the real server in-process). The screens that use it do not exist yet.
 - **Test counts at `0107e4a`:** Core 147 pass; Client 36 pass; Server 251 tests: 247 pass with PGlite, 4 skipped (backup, need real PostgreSQL); Database `npm test`: 72+14+11+5+13+7+14 checks; Content: 32 + 9 Python tests; Unity: 47 EditMode + 2 PlayMode (see 9).
 - **Q7 checks on 19 Dec 2026.** After each language, 32 checker tests, 10 spine tests, 147 Core tests and 247 server tests passed. The four backup tests still need real PostgreSQL. PGlite was stopped after each run. Client, standalone database and Unity tests were not rerun for Q7.
+- **Q8 SQL checks on 19 Dec 2026.** 33 checker, 10 spine, 147 Core and 247 server tests passed (4 backup tests skipped; PGlite was stopped). Flipping the correct answer on seven checked SQL questions made the checker fail all seven. Client, standalone database and Unity tests were not rerun.
 - **Q8 Rust checks on 19 Dec 2026.** All 32 checker, 10 spine, 147 Core and 247 server tests passed (also after C++). PGlite was stopped. Four backup tests need real PostgreSQL and were skipped. Client, standalone database and Unity tests were not rerun.
 
 ## 9. The game (`Game/`) and the art
@@ -187,7 +188,7 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 | 3 Online library | Done; screens belong to phase 4+ |
 | 4 3D vertical slice | Done (placeholder art) |
 | 5 Low-poly art | Designs done; models, rigs, animations, environments (village, 6 regions, tower), subtitle screen **to do** |
-| 6 Story and questions | Question plan, checker, spine, waves 1 and 2, C++ and Rust done. SQL, Code Fixer and Scorpion programs, dialogue system and cutscenes, 6 chapters with generals, new question screens **to do** |
+| 6 Story and questions | Question plan, checker, spine, all three waves done (2,250 slots, 9 languages). Code Fixer and Scorpion programs, dialogue system and cutscenes, 6 chapters with generals, new question screens **to do** |
 | 7 The 9 modes | Server checks Story, Practice, Time Attack, Survival, Daily, Duel, Class; Boss Rush and Code Fixer not checked yet; **no mode exists in the game yet** |
 | 8 Progression (coins, XP, shop, power-ups, achievements, statistics, settings) | Server side done; **game screens to do** |
 | 9 Polish (music, effects, loading) | To do |
@@ -196,7 +197,7 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 
 ## 11. What to do next (suggested order)
 
-1. **Finish wave 3 with SQL** (section 6.4). SQL has its own spine and the tables `players` and `teams`. After that the 2,250 questions are complete, and a human review of the fact questions, the legacy difficulty labels and the AI-written hints and explanations is the next quality step.
+1. **The 2,250 questions are complete.** The next quality step is a human review of the fact questions, the legacy difficulty labels and the AI-written hints and explanations. Then the Code Fixer (135 first) and Scorpion (27) programs, which the importer and the API do not handle yet (they accept only `final` programs).
 2. **Code Fixer and Scorpion programs** (design the format, extend importer and API, write 135 + 27 programs).
 3. **Re-run the Unity tests** against the new `python.json`, then extend the game: question screens for all types (fill, predict, order lines, tags), hints, language choice, regions 2 to 6, general fights, the name box, settings, profile and boards screens.
 4. **Deployment** when the user agrees: Docker build, Render resources, load test against Render, release the reviewed languages (`releasedLanguages` in `Content/manifest.json`, raise `contentVersion`).

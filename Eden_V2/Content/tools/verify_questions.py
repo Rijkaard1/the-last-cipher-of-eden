@@ -23,7 +23,7 @@ Entries of Content/verify/<language>.json  ("checks": { "<question id>": { ... }
     {"mode": "compile_fails"}                   the code must not compile (or, for an interpreter, must not start)
     {"mode": "runtime_fails"}                   it must compile and then fail when it runs
     {"mode": "sql", "expected": "Leo"}          run a query on the tables written in the comment header of the code box
-    {"mode": "sql", "setup": "CREATE TABLE ...;"}   SQL that is run first (a table that only the text of the question describes)
+    {"mode": "sql", "setup": "CREATE TABLE ...;"}   SQL that is run first (a table that only the text of the question describes); "setup" works in every mode for SQL
     {"mode": "substitute", "find": "___", "expected": "4"}
                                                 fill in the blank / replace a line: put each choice in place of `find`;
                                                 the correct choice must give `expected` (or only run when it is omitted);
@@ -548,7 +548,7 @@ def sql_program(code):
             setup.append(f"INSERT INTO {table} VALUES ({', '.join(vals)});")
         else:
             rest.append(line)
-    return ".nullvalue NULL\n.mode list\n.separator ' '\n" + "\n".join(setup) + "\n.headers off\n" + "\n".join(rest) + "\n"
+    return ".mode list\n.separator ' '\n.nullvalue NULL\n" + "\n".join(setup) + "\n.headers off\n" + "\n".join(rest) + "\n"
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -569,6 +569,8 @@ def check_program(lang, q, entry, cache):
     code = q.get("code") or ""
 
     def run(c):
+        if lang == "sql" and entry.get("setup"):
+            c = entry["setup"].rstrip() + "\n" + c   # SQL that is run first, for example a second table that the text describes (all modes)
         key = (lang, c)
         if key not in cache:
             cache[key] = execute(lang, sql_program(c) if lang == "sql" else c)
@@ -582,8 +584,6 @@ def check_program(lang, q, entry, cache):
         return "review", issues
 
     if mode in ("stdout", "sql"):
-        if entry.get("setup"):
-            code = entry["setup"].rstrip() + "\n" + code   # for example a second table that the text describes
         expected = entry.get("expected")
         if expected is None and q.get("choices") and isinstance(q.get("correctIndex"), int):
             expected = correct_text(q)

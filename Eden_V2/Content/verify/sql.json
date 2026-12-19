@@ -4,6 +4,744 @@
     "26": {
       "mode": "sql",
       "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red','Mars'); INSERT INTO teams VALUES ('Blue','Moon');"
+    },
+    "207": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\n{choice}",
+      "expected": "Mia 90 Leo 75 Ana 90 Tom NULL"
+    },
+    "208": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\n{choice}",
+      "expected": "1 Mia 90 Red 3 Ana 90 Red"
+    },
+    "209": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\n{choice}",
+      "expected": "Mia Ana"
+    },
+    "210": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\n{choice}",
+      "expected": "Leo"
+    },
+    "211": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\n{choice}",
+      "expected": "Ana"
+    },
+    "212": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\n{choice}",
+      "expected": "Mia"
+    },
+    "213": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT name FROM players {choice};",
+      "expected": "Mia Ana"
+    },
+    "214": {
+      "mode": "compile_fails"
+    },
+    "215": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\n{choice}",
+      "expected": "Mia 90 Leo 75 Ana 90 Tom NULL"
+    },
+    "218": {
+      "mode": "sql",
+      "expected": ""
+    },
+    "219": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia Leo Ana Tom"
+    },
+    "220": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Red Blue Red Blue"
+    },
+    "221": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia Ana"
+    },
+    "222": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Leo Tom"
+    },
+    "223": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Leo"
+    },
+    "224": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia Ana"
+    },
+    "225": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Tom"
+    },
+    "226": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia Leo Ana"
+    },
+    "227": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT {choice} FROM players;",
+      "expected": "4"
+    },
+    "228": {
+      "mode": "template",
+      "template": "{choice}\nINSERT INTO users VALUES (1, 'Ann');\nSELECT name FROM users;",
+      "expected": "Ann"
+    },
+    "231": {
+      "mode": "sql"
+    },
+    "232": {
+      "mode": "sql"
+    },
+    "233": {
+      "mode": "sql"
+    },
+    "234": {
+      "mode": "sql"
+    },
+    "235": {
+      "mode": "sql"
+    },
+    "236": {
+      "mode": "sql"
+    },
+    "239": {
+      "mode": "substitute",
+      "find": "WHERE score <> NULL;",
+      "expected": "Mia Leo Ana"
+    },
+    "240": {
+      "mode": "compile_fails"
+    },
+    "303": {
+      "mode": "sql"
+    },
+    "305": {
+      "mode": "sql",
+      "expected": "75 90 90"
+    },
+    "306": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\n{choice}",
+      "expected": "Mia Ana Leo"
+    },
+    "307": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia Ana Leo"
+    },
+    "308": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Ana Mia"
+    },
+    "309": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Leo Ana"
+    },
+    "310": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia"
+    },
+    "311": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT name FROM players {choice};",
+      "expected": "Leo"
+    },
+    "312": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT name FROM players {choice};",
+      "expected": "Mia Leo Ana Tom"
+    },
+    "313": {
+      "mode": "sql"
+    },
+    "314": {
+      "mode": "sql"
+    },
+    "315": {
+      "mode": "sql"
+    },
+    "316": {
+      "mode": "sql"
+    },
+    "317": {
+      "mode": "sql"
+    },
+    "318": {
+      "mode": "sql"
+    },
+    "319": {
+      "mode": "compile_fails"
+    },
+    "320": {
+      "mode": "compile_fails"
+    },
+    "322": {
+      "mode": "sql",
+      "expected": ""
+    },
+    "323": {
+      "mode": "sql"
+    },
+    "324": {
+      "mode": "sql"
+    },
+    "325": {
+      "mode": "sql"
+    },
+    "326": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT name FROM players WHERE {choice};",
+      "expected": "Mia Leo Ana"
+    },
+    "327": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Leo"
+    },
+    "328": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia Leo Ana"
+    },
+    "329": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Leo"
+    },
+    "330": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Leo Tom"
+    },
+    "331": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT name FROM players {choice};",
+      "expected": "Mia Leo Ana Tom"
+    },
+    "332": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT name FROM players {choice};",
+      "expected": "Leo Ana"
+    },
+    "333": {
+      "mode": "sql"
+    },
+    "334": {
+      "mode": "sql"
+    },
+    "335": {
+      "mode": "sql"
+    },
+    "336": {
+      "mode": "sql"
+    },
+    "337": {
+      "mode": "substitute",
+      "find": "WHERE team = 'Red' OR team = 'Blue' AND score = 75;",
+      "expected": "Leo"
+    },
+    "338": {
+      "mode": "compile_fails"
+    },
+    "339": {
+      "mode": "substitute",
+      "find": "WHERE team <> 'Red' OR team <> 'Blue';",
+      "expected": ""
+    },
+    "340": {
+      "mode": "substitute",
+      "find": "WHERE score = 75 OR 90;",
+      "expected": "Mia Leo Ana"
+    },
+    "401": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT {choice} FROM players WHERE id = 1;",
+      "expected": "3"
+    },
+    "402": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT {choice} FROM players WHERE id = 1;",
+      "expected": "MIA"
+    },
+    "403": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT {choice} FROM players WHERE id = 1;",
+      "expected": "MiaRed"
+    },
+    "404": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT {choice} FROM players WHERE id = 1;",
+      "expected": "Mi"
+    },
+    "405": {
+      "mode": "template",
+      "template": "SELECT {choice};",
+      "expected": "3.14"
+    },
+    "406": {
+      "mode": "template",
+      "template": "SELECT {choice} = date('now');",
+      "expected": "1"
+    },
+    "407": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "3"
+    },
+    "408": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia-Red"
+    },
+    "409": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "3.14"
+    },
+    "410": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Ano"
+    },
+    "412": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT {choice} FROM players WHERE id = 4;",
+      "expected": "0"
+    },
+    "417": {
+      "mode": "sql"
+    },
+    "418": {
+      "mode": "sql"
+    },
+    "419": {
+      "mode": "sql"
+    },
+    "420": {
+      "mode": "sql"
+    },
+    "421": {
+      "mode": "sql"
+    },
+    "422": {
+      "mode": "compile_fails"
+    },
+    "423": {
+      "mode": "compile_fails"
+    },
+    "424": {
+      "mode": "substitute",
+      "find": "score || 10",
+      "expected": "100"
+    },
+    "425": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT {choice} team FROM players;",
+      "expected": "Red Blue"
+    },
+    "426": {
+      "mode": "sql"
+    },
+    "427": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Red Blue"
+    },
+    "428": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia"
+    },
+    "429": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\n{choice}",
+      "expected": "Red Blue"
+    },
+    "430": {
+      "mode": "sql"
+    },
+    "431": {
+      "mode": "review",
+      "by": "claude"
+    },
+    "432": {
+      "mode": "compile_fails"
+    },
+    "433": {
+      "mode": "order",
+      "expected": "Ana Mia",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "434": {
+      "mode": "order",
+      "expected": "Blue",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "435": {
+      "mode": "order",
+      "expected": "ANA LEO MIA",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "436": {
+      "mode": "order",
+      "expected": "Rex"
+    },
+    "437": {
+      "mode": "order",
+      "expected": "Ana Mia",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "438": {
+      "mode": "order",
+      "expected": "Abe Zed"
+    },
+    "439": {
+      "mode": "order",
+      "expected": "90 90 75",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "440": {
+      "mode": "order",
+      "expected": "ANA LEO",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "505": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT players.name, teams.base FROM players JOIN teams {choice};",
+      "expected": "Mia Mars Leo Moon Ana Mars Tom Moon",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "506": {
+      "mode": "sql",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "509": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia Mars Leo Moon Ana Mars Tom Moon",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "510": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia Mars Leo Moon Ana Mars Tom Moon",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "511": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia Red Leo Blue Ana Red Tom Blue",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "512": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia Mars Leo Moon Ana Mars Tom Moon Zed NULL",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "513": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia Mars Leo Moon Ana Mars Tom Moon",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "514": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia Mars Leo Moon Ana Mars Tom Moon",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "517": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n-- 5  | Zed  | 60    | Green\n\n{choice}",
+      "expected": "Zed",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "519": {
+      "mode": "sql",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "520": {
+      "mode": "sql",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "521": {
+      "mode": "sql",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "522": {
+      "mode": "sql",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon'); CREATE TABLE bases (name, km); INSERT INTO bases VALUES ('Mars', 225); INSERT INTO bases VALUES ('Moon', 384);"
+    },
+    "523": {
+      "mode": "sql",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "524": {
+      "mode": "sql",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "525": {
+      "mode": "sql",
+      "expected": "8",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "526": {
+      "mode": "compile_fails",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "527": {
+      "mode": "sql",
+      "expected": "",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "528": {
+      "mode": "sql",
+      "expected": "Mia Mars Leo Moon Ana Mars Tom Moon",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "529": {
+      "mode": "order",
+      "expected": "Leo Tom",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue'); CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "530": {
+      "mode": "order",
+      "expected": "Ana Mars Leo Moon Mia Mars Tom Moon",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue'); CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "531": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\nSELECT players.name FROM players JOIN teams ON players.team = teams.name {choice};",
+      "expected": "Mia Ana",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "532": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\n{choice}",
+      "expected": "Mia Mars Leo Moon Ana Mars Tom Moon",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "533": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Ana Mars Mia Mars Leo Moon Tom Moon",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "534": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Ana Mars Mia Mars Leo Moon Tom Moon",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "537": {
+      "mode": "template",
+      "template": "{choice}",
+      "expected": "players teams",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue'); CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "538": {
+      "mode": "sql",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "539": {
+      "mode": "compile_fails",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "540": {
+      "mode": "compile_fails"
+    },
+    "606": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "85.0"
+    },
+    "607": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Blue 2 Red 2"
+    },
+    "608": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Red"
+    },
+    "609": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Blue 75.0 Red 90.0"
+    },
+    "612": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\n{choice}",
+      "expected": "Blue Red"
+    },
+    "621": {
+      "mode": "compile_fails"
+    },
+    "622": {
+      "mode": "sql",
+      "expected": "3"
+    },
+    "623": {
+      "mode": "sql",
+      "expected": "0.0"
+    },
+    "624": {
+      "mode": "order",
+      "expected": "Blue 1 Red 2",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "628": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia Ana",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "629": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "Mia Ana"
+    },
+    "631": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\n{choice}",
+      "expected": "Mia Ana"
+    },
+    "632": {
+      "mode": "template",
+      "template": "-- players\n-- id | name | score | team\n-- 1  | Mia  | 90    | Red\n-- 2  | Leo  | 75    | Blue\n-- 3  | Ana  | 90    | Red\n-- 4  | Tom  | NULL  | Blue\n\n{choice}",
+      "expected": "Red",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "637": {
+      "mode": "substitute",
+      "find": "(SELECT score FROM players\n               ORDER BY id DESC)",
+      "expected": "Mia Ana"
+    },
+    "638": {
+      "mode": "compile_fails"
+    },
+    "639": {
+      "mode": "compile_fails"
+    },
+    "640": {
+      "mode": "order",
+      "expected": "Mia Ana",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "705": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "100"
+    },
+    "706": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "1 90 2 100 3 90 4 NULL"
+    },
+    "707": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "5"
+    },
+    "710": {
+      "mode": "sql"
+    },
+    "711": {
+      "mode": "sql"
+    },
+    "712": {
+      "mode": "sql"
+    },
+    "713": {
+      "mode": "runtime_fails"
+    },
+    "716": {
+      "mode": "compile_fails"
+    },
+    "717": {
+      "mode": "compile_fails"
+    },
+    "718": {
+      "mode": "order",
+      "expected": "100",
+      "setup": "CREATE TABLE players (id, name, score, team); INSERT INTO players VALUES (1, 'Mia', 90, 'Red'); INSERT INTO players VALUES (2, 'Leo', 75, 'Blue'); INSERT INTO players VALUES (3, 'Ana', 90, 'Red'); INSERT INTO players VALUES (4, 'Tom', NULL, 'Blue');"
+    },
+    "723": {
+      "mode": "review",
+      "by": "claude"
+    },
+    "724": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "95"
+    },
+    "726": {
+      "mode": "review",
+      "by": "claude"
+    },
+    "727": {
+      "mode": "sql"
+    },
+    "730": {
+      "mode": "review",
+      "by": "claude"
+    },
+    "731": {
+      "mode": "sql",
+      "expected": "2"
+    },
+    "732": {
+      "mode": "review",
+      "by": "claude"
+    },
+    "733": {
+      "mode": "substitute",
+      "find": "___",
+      "expected": "3"
+    },
+    "734": {
+      "mode": "review",
+      "by": "claude"
+    },
+    "735": {
+      "mode": "sql"
+    },
+    "736": {
+      "mode": "sql",
+      "setup": "CREATE TABLE teams (name, base); INSERT INTO teams VALUES ('Red', 'Mars'); INSERT INTO teams VALUES ('Blue', 'Moon');"
+    },
+    "737": {
+      "mode": "compile_fails"
+    },
+    "738": {
+      "mode": "compile_fails"
+    },
+    "739": {
+      "mode": "compile_fails"
+    },
+    "740": {
+      "mode": "compile_fails"
     }
   }
 }

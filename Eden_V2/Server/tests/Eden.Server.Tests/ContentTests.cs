@@ -224,7 +224,9 @@ public class ShippedContentTests
             Assert.InRange(q.Region!.Value, 0, 6);
             Assert.True(ContentCatalog.TopicHomeRegion.ContainsKey(q.Topic!), $"{q.Language} #{q.Id}: {q.Topic}");
             Assert.False(string.IsNullOrWhiteSpace(q.Explanation));
-            Assert.Equal(q.Language == "sql", q.Topic!.StartsWith("sql_"));
+            // the SQL file uses its own topics (sql_*) and also order_lines and fixing_code of the plan; the other languages never use sql_*
+            if (q.Language == "sql") Assert.True(q.Topic!.StartsWith("sql_") || q.Topic is "order_lines" or "fixing_code", $"sql #{q.Id} {q.Topic}");
+            else Assert.False(q.Topic!.StartsWith("sql_"), $"{q.Language} #{q.Id} {q.Topic}");
         });
     }
 

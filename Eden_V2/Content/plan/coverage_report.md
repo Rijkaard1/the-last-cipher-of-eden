@@ -14,8 +14,8 @@ Made by `Content/plan/coverage.py` from `blueprint.json` and `Content/questions/
 | php | 2 | 255 | 250 | 250 | 250 | 0 |
 | cpp | 3 | 256 | 250 | 250 | 250 | 0 |
 | rust | 3 | 252 | 250 | 250 | 250 | 0 |
-| sql | 3 | 55 | 250 | 55 | 55 | 195 |
-| **All 9** |  | **2082** | **2250** | **2055** | **2055** | **195** |
+| sql | 3 | 257 | 250 | 250 | 250 | 0 |
+| **All 9** |  | **2284** | **2250** | **2250** | **2250** | **0** |
 
 Both usable numbers are upper bounds: each question still has to be reread against the quality rules, and a question moved to another region may need a harder or easier wording.
 
@@ -31,21 +31,21 @@ Both usable numbers are upper bounds: each question still has to be reread again
 | php | 12 / 10 / 10 | 43 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 |
 | cpp | 11 / 10 / 10 | 44 / 40 / 40 | 40 / 40 / 40 | 41 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 |
 | rust | 11 / 10 / 10 | 41 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 |
-| sql | 10 / 10 / 10 | 4 / 4 / 40 | 1 / 1 / 40 | 2 / 2 / 40 | 2 / 2 / 40 | 21 / 21 / 40 | 15 / 15 / 40 |
+| sql | 11 / 10 / 10 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 40 / 40 / 40 | 43 / 40 / 40 | 43 / 40 / 40 |
 
 ## Question types (all languages together)
 
 | Type | Have | Target | Missing |
 |---|---|---|---|
-| multiple_choice | 516 | 540 | 24 |
-| quick | 103 | 108 | 5 |
-| fill_blank | 336 | 378 | 42 |
-| predict_output | 432 | 486 | 54 |
-| find_error | 340 | 360 | 20 |
-| order_lines | 112 | 126 | 14 |
-| correct_module | 71 | 72 | 1 |
-| correct_loop | 48 | 54 | 6 |
-| correct_data_structure | 124 | 126 | 2 |
+| multiple_choice | 555 | 540 | 0 |
+| quick | 108 | 108 | 0 |
+| fill_blank | 378 | 378 | 0 |
+| predict_output | 486 | 486 | 0 |
+| find_error | 370 | 360 | 0 |
+| order_lines | 126 | 126 | 0 |
+| correct_module | 74 | 72 | 0 |
+| correct_loop | 54 | 54 | 0 |
+| correct_data_structure | 133 | 126 | 0 |
 
 ## Quality of the questions that exist
 

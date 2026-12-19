@@ -29,7 +29,7 @@ def assign(language, profile):
     # Wave 2 and C++ write every Typo Moth slot explicitly. Legacy choices have no
     # distance guarantee. Keep the existing wave 1 assignments reproducible.
     available = spine
-    if language in ("javascript", "typescript", "php", "cpp", "rust"):
+    if language in ("javascript", "typescript", "php", "cpp", "rust", "sql"):
         available = [s for s in spine if "close_choices" not in s.get("tags", [])]
     with open(os.path.join(CONTENT, "questions", language + ".json"), encoding="utf-8") as f:
         questions = [q for q in json.load(f)["questions"] if q["id"] < 100]
