@@ -118,11 +118,13 @@ The steps follow section 19 of `Design/Eden_V2_Server_Design.pdf`.
 - [ ] 6 chapters with 3 stages and a mini-boss each; prologue and finale
 - [ ] New question types: fill in the blank, put lines in order, predict the output, find the bug
 - [ ] About 2,250 questions (250 for each of the 9 languages), every answer checked with the real compiler. **Done for all 9 languages** (Python, Java, C#, JavaScript, TypeScript, PHP, C++, Rust, SQL: 250 slots each, 2,284 questions, checked by running the code where a program can check it); a human review of the fact questions and of the AI-written hints and explanations is still open
+- [x] Code Fixer programs, first release: **135 written and checked (15 for each of the 9 languages)**: format `fixerPrograms` in the question files, server import and content call, checker (`check_fixer`), `authoring/<language>/fixers.py`. [ ] The 30 for each language (270 in all) come later. [ ] A human review of the hints and explanations of the programs.
+- [ ] Scorpion programs (27: 3 for each language; same format as the final program)
 - [ ] All game text in formal English
 
 ### Phase 7: Modes
 
-- [ ] Story, Practice, Time Attack, Survival, Boss Rush, Code Fixer, Daily Challenge, Duel, Class Mode
+- [ ] Story, Practice, Time Attack, Survival, Boss Rush, Code Fixer, Daily Challenge, Duel, Class Mode (Code Fixer: the 135 programs and their server import and content call exist; the run check (`programKind fixer` in `POST /runs`), the score rules in `Core`, the screen and the leaderboard are not built)
 
 ### Phase 8: Progression features
 
@@ -279,7 +281,7 @@ section 6); keeping the question quality while the number grows.
 | The API contract (OpenAPI) | `Eden_V2/Server/openapi.yaml` |
 | Client library (phase 3) | `Eden_V2/Client` (`EdenClient.sln`, see its README) |
 | Server code (S1 to S7 done) | `Eden_V2/Server` (`EdenServer.sln`, see its README) |
-| Question files of version 2 | `Eden_V2/Content` (`questions/<language>.json`, `manifest.json`) |
+| Question files of version 2 (questions, `fixerPrograms`, `finalChallenge`) | `Eden_V2/Content` (`questions/<language>.json`, `manifest.json`); the sources are `Content/authoring/<language>/r0..r6.py` and `fixers.py`; the checker is `Content/tools/verify_questions.py` |
 | Shared rules (game and server) | `Eden_V2/Core` (`Eden.Core`, tests, `fixtures/`) |
 | Database scripts, tests and ERD pictures | `Eden_V2/Database` (start with its `README.md`) |
 | Database design (PDF) and its builder | `Eden_V2/Design/Eden_V2_Database_Design.pdf`, `Design/build_db_pdf.py` |

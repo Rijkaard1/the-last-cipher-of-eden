@@ -30,7 +30,7 @@ A Story run draws 24 of the 40 questions of a region (18 for the three stages, 6
 - Almost nothing exists for the middle and late regions. Regions 4 (classes) and 5 (searching, errors) are
   almost empty: across all languages there are only 8 questions on classes, 4 on inheritance and 1 on searching.
 - Three question types have **no** question yet: fill in the blank (378 needed), predict the output (486) and put the
-  lines in order (126). The 270 Code Fixer programs are also still to be made.
+  lines in order (126). The 270 Code Fixer programs were also still to be made (at the start of the plan; since 19 Dec 2026 all questions and the first 135 programs exist).
 - Quality problems found in the existing 495 (they must be fixed when a question is reused):
 
 | Check | Found | Wanted |
@@ -151,7 +151,7 @@ topic statistics comparable.
 | Q9 | Code Fixer programs (270) and Scorpion programs (27) | **Started 19 Dec 2026:** format, importer, API and checker done; **All 9 languages, 135 of 135, written and checked (19 Dec 2026)**. The 30 for each language (270) come later;, the Scorpion programs and the replay check of the mode remain. |
 | Q10 | Playtest with students; correct the questions that are too hard or too easy using the real statistics | Content version 2 |
 
-Rough size: about 1,770 questions plus 300 programs. The time for a wave is not estimated yet; measure it on Python
+Rough size: about 1,770 questions plus 300 programs (status 19 Dec 2026: all 2,250 question slots and the first 135 Code Fixer programs are written and checked). The time for a wave is not estimated yet; measure it on Python
 (Q6) and then plan the other two. This is the biggest risk in the tracker; the waves make sure that something complete
 is always playable.
 

@@ -1,7 +1,7 @@
 # Eden_V2 Handoff
 
 **Read this first.** It tells a new agent (or person) what version 2 of *The Last Cipher of Eden* is, what is done, what is left,
-where everything is, how to run it, and what to avoid. Updated on 19 December 2026 for the Rust part of Q8 on branch `v2`.
+where everything is, how to run it, and what to avoid. Updated on 19 December 2026 after Q8 (all 2,250 question slots) and Q9 (135 Code Fixer programs) on branch `v2`.
 The detailed tracker (decisions, check boxes, a dated log of every step) is `V2_Track.md`; this file is the short map to it.
 
 ---
@@ -31,10 +31,10 @@ The detailed tracker (decisions, check boxes, a dated log of every step) is `V2_
 |------|-------|
 | Remote | `https://github.com/Rijkaard1/the-last-cipher-of-eden.git` |
 | `main` | frozen version 1 at `8ad41ca` (also tag `v1.0-2d-presented`) |
-| `v2` | all version 2 work; tracks `origin/v2`. Q7 is commit `27bd2de`, C++ is `c2f795e`, Rust is `5fccd56` (committed, check whether it is pushed); the SQL work (Q8, last language) was done after `5fccd56` and may be uncommitted |
+| `v2` | all version 2 work; tracks `origin/v2`. Q7 is `27bd2de`, C++ questions `c2f795e`, Rust questions `5fccd56`, SQL questions `c2f974d`; Code Fixer (Q9): format and Python `17f6152`, Java `01ceaa6`, C# `7e3a195`, JavaScript `79292ba`, TypeScript `e4c6c94`, PHP `e3ffcc9`, C++ `64b7d72`, Rust `0d51f20`, SQL `799a1ab` (all pushed at the time of writing) |
 | Repository root | `D:\2027\Kasem Bundit\DTI413 Project` (the folder above `Eden_V2`) |
 | Line endings | Windows: git prints "LF will be replaced by CRLF" warnings; they are harmless |
-| This handoff | Run `git status` and `git log --oneline -5` to check whether the Rust changes have been committed |
+| This handoff | Run `git status -sb` and `git log --oneline -5` to see whether anything was changed after the commit `799a1ab` |
 
 Commits before Q7 on `v2` include `523d4c5` add Eden_V2; `a091504` question plan, importer types and tags; `4406153` checker and re-sorted bank with hints; `d154180` spine and Python; `0107e4a` Java and C# and `de981bd` handoff.
 
@@ -77,8 +77,8 @@ Builds go to `.build/` (ignored by git); `node_modules`, `bin`, `obj` are ignore
 ### 6.1 What exists
 
 - Target: **250 questions for each of 9 languages = 2,250** (`Content/plan/blueprint.json`): prologue 10 + regions 1 to 6 with 40 each. A run draws 24 of the 40 of a region.
-- Languages: `python java csharp javascript typescript php cpp rust sql` (files `Content/questions/<language>.json`). Waves (accepted): **wave 1** Python, Java, C# **done**; **wave 2** JavaScript, TypeScript, PHP **done**; **wave 3** C++ **done**, Rust **done**, SQL remaining.
-- Counts after the Rust part of Q8
+- Languages: `python java csharp javascript typescript php cpp rust sql` (files `Content/questions/<language>.json`). Waves (accepted): **wave 1** Python, Java, C# **done**; **wave 2** JavaScript, TypeScript, PHP **done**; **wave 3** C++, Rust and SQL **done**.
+- Counts after Q8 and Q9 (every language also has 15 Code Fixer programs)
 
 | Language | Questions | Checked by running code | Of those, behaviour only | For review | Status |
 |----------|-----------|-------------------------|--------------------------|-------------------------|--------|
@@ -117,8 +117,8 @@ To reproduce the wave 2 report, run `python tools/verify_questions.py --lang jav
 | `plan/spine_matrix.json` | How many questions of each type each topic gets per region (sums equal the blueprint) |
 | `plan/assign_old.py`, `plan/assigned_<language>.json` | Puts the version 1 questions of a language into free slots |
 | `plan/coverage.py` -> `plan/coverage_report.md` | Compares the files with the blueprint; quality numbers |
-| `authoring/<language>/r0.py .. r6.py` | The **source of the new questions**: one `Q("R4-08", text, right=, wrong=[...], hint=, why=, code=, out=, verify=)` or `OL(...)` per slot. `authoring/authoring.py` (helpers), `authoring/build.py` (builder) |
-| `tools/verify_questions.py` | **The checker**: rules + runs the code of each question with the real compiler or interpreter and compares with the correct choice. `tools/test_verify.py` = 32 tests |
+| `authoring/<language>/r0.py .. r6.py` | The **source of the new questions**: one `Q("R4-08", text, right=, wrong=[...], hint=, why=, code=, out=, verify=)` or `OL(...)` per slot. `authoring/authoring.py` (helpers), `authoring/build.py` (builder). `authoring/<language>/fixers.py`: the 15 Code Fixer programs (`FX(...)`, `E(...)`) |
+| `tools/verify_questions.py` | **The checker**: rules + runs the code of each question with the real compiler or interpreter and compares with the correct choice. `tools/test_verify.py` = 40 tests |
 | `verify/<language>.json` | How a question is checked (modes `stdout`, `sql`, `compile_fails`, `runtime_fails`, `substitute`, `template`, `order`, `review`); `verify/verify_report.md` = the latest report |
 | `tools/resort_questions.py`, `tools/set_hints.py` | One-time tools of step Q4 (re-sort, hints) |
 | `questions/<language>.json` | The shipped question files (the server imports them; the game reads them) |
@@ -169,13 +169,14 @@ Language notes found so far: **Python 3.14+** does not evaluate annotations (a w
 - **Client** (`Client/`): 36 tests (24 run the client against the real server in-process). The screens that use it do not exist yet.
 - **Test counts at `0107e4a`:** Core 147 pass; Client 36 pass; Server 251 tests: 247 pass with PGlite, 4 skipped (backup, need real PostgreSQL); Database `npm test`: 72+14+11+5+13+7+14 checks; Content: 32 + 9 Python tests; Unity: 47 EditMode + 2 PlayMode (see 9).
 - **Q7 checks on 19 Dec 2026.** After each language, 32 checker tests, 10 spine tests, 147 Core tests and 247 server tests passed. The four backup tests still need real PostgreSQL. PGlite was stopped after each run. Client, standalone database and Unity tests were not rerun for Q7.
+- **Q9 checks on 19 Dec 2026 (after the SQL programs).** Full run of all nine languages: 0 errors, 0 warnings, **135 of 135 Code Fixer programs pass**. 40 checker, 10 spine, 147 Core and 257 server tests passed (261 server tests: 4 backup tests skipped; PGlite stopped). The Client tests that need a database (24 of 36) were skipped in the one run of the Client; standalone database and Unity tests were not rerun.
 - **Q8 SQL checks on 19 Dec 2026.** 33 checker, 10 spine, 147 Core and 247 server tests passed (4 backup tests skipped; PGlite was stopped). Flipping the correct answer on seven checked SQL questions made the checker fail all seven. Client, standalone database and Unity tests were not rerun.
 - **Q8 Rust checks on 19 Dec 2026.** All 32 checker, 10 spine, 147 Core and 247 server tests passed (also after C++). PGlite was stopped. Four backup tests need real PostgreSQL and were skipped. Client, standalone database and Unity tests were not rerun.
 
 ## 9. The game (`Game/`) and the art
 
 - **Phase 4 vertical slice is done and played by hand (19 Dec 2026):** Eden Village in grey boxes, a placeholder Coder (capsule) and Byte Spider, two gates, six chapter-1 questions in Python, Bug cage, timer, explanations, result from the server (score 755 on screen = 755 from the server), Windows build `Game/Build/Windows/EdenSlice.exe`. The Unity project uses `Core` and `Client` as local packages (`file:` in `Packages/manifest.json`), so there is one copy of the rules.
-- **Unity tests were NOT run after the question files changed** (steps Q3 through the Rust part of Q8). `Assets/StreamingAssets` holds a copy of `python.json` that is *not in git*; run the editor menu **Eden > Sync shared files** (or rebuild the scene) first. The slice only asks questions that have choices; `FillBlank` and `PredictOutput` have choices and will show as multiple choice; `OrderLines` questions are skipped by the slice. Expected to work, unverified. Commands are in `Game/README.md`.
+- **Unity tests were NOT run after the question files changed** (steps Q3 through Q9). `Assets/StreamingAssets` holds a copy of `python.json` that is *not in git*; run the editor menu **Eden > Sync shared files** (or rebuild the scene) first. The slice only asks questions that have choices; `FillBlank` and `PredictOutput` have choices and will show as multiple choice; `OrderLines` questions are skipped by the slice. Expected to work, unverified. Commands are in `Game/README.md`.
 - **Art:** all 17 characters are designed as low-poly sheets (`Characters3D/<name>_options/`), chosen designs listed in `V2_Track.md` section 4. The Coder and the Girl are 3D copies of the 2D designs (the user should confirm they match). **No model, rig or animation exists yet**, and none of the art may go into Unity until the user says so.
 
 ## 10. Status by phase (details in `V2_Track.md`)
