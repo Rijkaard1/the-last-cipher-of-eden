@@ -4812,5 +4812,612 @@
       }
     ],
     "passcode": "HOPE-64"
-  }
+  },
+  "fixerPrograms": [
+    {
+      "title": "The Short Count",
+      "description": "This program should print the sum of the numbers from 1 to 5. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "int total = 0;",
+        "for (int i = 1; i < 5; i++) {",
+        "  total += i;",
+        "}",
+        "std::cout << total;"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "for (int i = 2; i <= 5; i++) {",
+            "for (int i = 0; i < 5; i++) {",
+            "for (int i = 1; i <= 6; i++) {",
+            "for (int i = 1; i <= 5; i++) {"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The condition i < 5 stops the loop before the number 5 is added. The condition must allow the value 5, which is written i <= 5.",
+          "hint": "Count the numbers that the loop visits. Is the number 5 one of them?"
+        }
+      ]
+    },
+    {
+      "title": "The Missing Semicolon",
+      "description": "This program should print the word Hot, because the temperature is above 30. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "int temperature = 31;",
+        "if (temperature > 30) {",
+        "  std::cout << \"Hot\"",
+        "} else {",
+        "  std::cout << \"Mild\";",
+        "}"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "  std::cout < \"Hot\";",
+            "  std::cout << \"Hot\":",
+            "  std::cout << \"Hot\";",
+            "  std::cout << 'Hot';"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "Every statement in C++ ends with a semicolon. Without it, the compiler cannot find the end of the statement.",
+          "hint": "Look at the end of the line. What symbol finishes a statement in C++?"
+        }
+      ]
+    },
+    {
+      "title": "The Wrong Type",
+      "description": "This program should print the total price of three items that cost 12 each. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "int price = 12;",
+        "int quantity = 3;",
+        "std::string total = price * quantity;",
+        "std::cout << \"Total: \" << total;"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "int total = price + quantity;",
+            "int total = price * quantity;",
+            "int total = price / quantity;",
+            "int total = price * Quantity;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The product of two int values is an int. A std::string variable cannot be created from a number, so the compiler refuses the line.",
+          "hint": "What type does the expression price * quantity have? The variable on the left must be able to hold it."
+        }
+      ]
+    },
+    {
+      "title": "The Integer Share",
+      "description": "This program should print how many sweets each of two friends receives when 7 sweets are shared exactly. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "int sweets = 7;",
+        "int friends = 2;",
+        "double share = sweets / friends;",
+        "std::cout << share;"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "double share = (double)sweets / friends;",
+            "double share = (double)(sweets / friends);",
+            "double share = sweets / friends * 1.0;",
+            "double share = sweets % friends;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "Dividing an int by an int gives an int, so 7 / 2 is 3. The decimal part is lost before the result is stored in the double. One of the two numbers must be a double before the division.",
+          "hint": "The program prints 3, but the exact result has a decimal part. When must one number become a double?"
+        }
+      ]
+    },
+    {
+      "title": "The Assignment Slip",
+      "description": "This program should print the word Good, because the score of 75 is below 90. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "int score = 75;",
+        "if (score = 90) {",
+        "  std::cout << \"Great\";",
+        "} else {",
+        "  std::cout << \"Good\";",
+        "}"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "if (score >=) {",
+            "if (score <= 90) {",
+            "if (score = 75) {",
+            "if (score >= 90) {"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "A single equals sign assigns the value 90 to score, and the result 90 counts as true. The condition must compare the score with a comparison operator.",
+          "hint": "The program prints Great, although the score is low. Which operator compares, and which operator stores a value?"
+        }
+      ]
+    },
+    {
+      "title": "The Even Numbers",
+      "description": "This program should print how many even numbers the vector holds. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "std::vector<int> numbers = {1, 2, 3, 4, 5, 6, 8};",
+        "int count = 0;",
+        "for (int n in numbers) {",
+        "  if (n % 2 = 0) {",
+        "    count++;",
+        "  }",
+        "}",
+        "std::cout << count;"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "for (int n : numbers) {",
+            "for (int n = numbers) {",
+            "for (n : numbers) {",
+            "for (int n; numbers) {"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "C++ has no keyword in. The range-based for loop separates the variable and the container with a colon.",
+          "hint": "Which symbol joins the variable and the container in a range-based for loop?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "  if (n / 2 == 0) {",
+            "  if (n % 2 == 1) {",
+            "  if (n % 2 == 0) {",
+            "  if (n % 2 != 0) {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "A single equals sign assigns a value, and n % 2 cannot receive one. A condition must compare two values with a double equals sign.",
+          "hint": "Which operator compares two values, and which operator stores a value?"
+        }
+      ]
+    },
+    {
+      "title": "The Fruit Prices",
+      "description": "This program should print the total of the prices of the map. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "std::map<std::string, int> prices;",
+        "prices.add(\"apple\", 3);",
+        "prices[\"pear\"] = 5;",
+        "int total = 0;",
+        "for (auto entry : prices) {",
+        "  total += entry.first;",
+        "}",
+        "std::cout << total;"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "prices.put(\"apple\", 3);",
+            "prices[\"apple\"] = 3;",
+            "prices.insert(\"apple\");",
+            "prices(\"apple\") = 3;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "A std::map has no method add(). A value is stored under a key with square brackets, as the next line does.",
+          "hint": "How does line 3 store a value under a key? Write line 2 in the same way."
+        },
+        {
+          "line": 6,
+          "fixChoices": [
+            "  total += entry.second;",
+            "  total += entry;",
+            "  total += entry.first.size();",
+            "  total = entry.second;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "Each entry of a map is a pair. The member first is the key, which is a string, and the member second is the value, which is the price.",
+          "hint": "Which member of the pair holds the price, the first or the second?"
+        }
+      ]
+    },
+    {
+      "title": "The Countdown",
+      "description": "This program should print the numbers 3, 2 and 1, each on its own line, and then the word Liftoff. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "int count = 3;",
+        "while (count >= 0) {",
+        "  std::cout << count << \"\\n\";",
+        "  count -= 2;",
+        "}",
+        "std::cout << \"Liftoff\";"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "while (count < 3) {",
+            "while (count > 1) {",
+            "while (count > 0) {",
+            "while (count > 3) {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The condition count >= 0 is still true when the count is 0, so the program prints 0 as well. The loop must stop before 0.",
+          "hint": "The program prints one number too many. Which comparison is false when the count is 0?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "  count -= 3;",
+            "  count--;",
+            "  count /= 2;",
+            "  count -= 1.5;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "Each round must reduce the count by exactly 1. A step of 2 skips the number 2.",
+          "hint": "The program skips a number. By how much must the count fall in each round?"
+        }
+      ]
+    },
+    {
+      "title": "The Robot Class",
+      "description": "This program should print the sentence I am Zed. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "class Robot {",
+        "  std::string name;",
+        "public:",
+        "  Robot(std::string name) {",
+        "    name = name;",
+        "  }",
+        "  std::string speak() {",
+        "    return \"I am \" + Name;",
+        "  }",
+        "};",
+        "Robot bot(\"Zed\");",
+        "std::cout << bot.speak();"
+      ],
+      "errors": [
+        {
+          "line": 5,
+          "fixChoices": [
+            "    this.name = name;",
+            "    this->name = this->name;",
+            "    name = this->name;",
+            "    this->name = name;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "Inside the constructor, the parameter name hides the member name. The line copies the parameter to itself, so the member stays empty. The pointer this selects the member.",
+          "hint": "The program prints only the words I am. Which name on the left side of the line must be the member of the object?"
+        },
+        {
+          "line": 8,
+          "fixChoices": [
+            "    return \"I am \" + name.length();",
+            "    return \"I am \" + name();",
+            "    return \"I am \" + this;",
+            "    return \"I am \" + name;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "C++ is case sensitive. The member is called name, with a small letter, so Name is an unknown variable.",
+          "hint": "Compare the spelling of the name on this line with the member in line 2, letter by letter."
+        }
+      ]
+    },
+    {
+      "title": "The Safe Division",
+      "description": "This program should print the results of two integer divisions, and print 0 when the divisor is 0. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "int divide(int a, int b) {",
+        "  try {",
+        "    if (b == 0) {",
+        "      throw std::runtime_error(\"zero\");",
+        "    }",
+        "    return a % b;",
+        "  } catch (const std::logic_error& e) {",
+        "    return 0;",
+        "  }",
+        "}",
+        "std::cout << divide(11, 4) << \"\\n\";",
+        "std::cout << divide(5, 0);"
+      ],
+      "errors": [
+        {
+          "line": 6,
+          "fixChoices": [
+            "    return a * b;",
+            "    return a / b;",
+            "    return b / a;",
+            "    return a - b;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The operator % gives the remainder of the division, which is 3 for 11 and 4. The operator / gives the quotient, which is 2.",
+          "hint": "The first line prints 3, but 11 divided by 4 gives 2 with a remainder. Which operator gives the quotient?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "  } catch (const std::runtime_error& e) {",
+            "  } catch (const std::out_of_range& e) {",
+            "  } catch (int e) {",
+            "  } catch (const std::bad_alloc& e) {"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The program throws a std::runtime_error. A catch block handles only the exception types that it names, and a logic_error is a different kind of exception.",
+          "hint": "Which type does the throw statement in line 4 create? The catch block must name the same type."
+        }
+      ]
+    },
+    {
+      "title": "The Word Counter",
+      "description": "This program should count how often each word appears and print the number for the word the. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "std::string sentence = \"the cat and the dog\";",
+        "std::istringstream stream();",
+        "std::map<std::string, int> counts;",
+        "std::string word;",
+        "while (stream << word) {",
+        "  counts[word] = 1;",
+        "}",
+        "std::cout << counts[\"the\"];"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "std::istringstream stream(\"sentence\");",
+            "std::istringstream stream(word);",
+            "std::istringstream stream(sentence);",
+            "std::ostringstream stream(sentence);"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "With empty round brackets, the line declares a function, not a stream. The stream must be created from the text of the sentence.",
+          "hint": "From which variable must the stream read its words?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "while (stream.eof()) {",
+            "while (stream >> sentence) {",
+            "while (stream > word) {",
+            "while (stream >> word) {"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The operator >> reads the next word from the stream into a variable. The operator << writes into a stream, which an input stream cannot do.",
+          "hint": "In which direction must the words move: from the stream into the variable, or the other way?"
+        },
+        {
+          "line": 6,
+          "fixChoices": [
+            "  counts[word]--;",
+            "  counts[word]++;",
+            "  counts[word] += 2;",
+            "  counts[word] = counts.size();"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "Each word must add 1 to its count. Assigning 1 sets the count back to 1 every time the word appears.",
+          "hint": "The word the appears twice. How does the count grow from the first to the second time?"
+        }
+      ]
+    },
+    {
+      "title": "The Sorted Scores",
+      "description": "This program should print the best score and the average score of the vector. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "std::vector<int> scores = {9, 100, 82, 64};",
+        "std::sort(scores.begin(), scores.end(), std::greater<int>());",
+        "int best = scores.back();",
+        "int sum = std::accumulate(scores.begin(), scores.end(), 0);",
+        "double average = sum / 4;",
+        "std::cout << best << \" \" << average;"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "std::sort(scores.begin(), scores.end());",
+            "std::sort(scores.begin(), scores.end() - 1);",
+            "std::sort(scores);",
+            "std::sort(scores.begin(), scores.begin());"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The comparison std::greater sorts from the largest to the smallest, so the last item is the smallest score. The normal sort puts the largest score last.",
+          "hint": "After the sort, the best score is read from the end. In which order must the scores be sorted for that?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "double average = sum / 5.0;",
+            "double average = sum / 3.0;",
+            "double average = sum / 4.0;",
+            "double average = sum * 4.0;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "Dividing an int by an int gives an int, so 255 / 4 is 63 and the decimal part is lost. A divisor of 4.0 makes the division exact.",
+          "hint": "The average should have a decimal part. What type must one of the two numbers of the division have?"
+        }
+      ]
+    },
+    {
+      "title": "The Fibonacci Fix",
+      "description": "This program should print the first seven numbers of the Fibonacci sequence. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "std::vector<int> fibonacci(int n) {",
+        "  int a = 1, b = 1;",
+        "  std::vector<int> result;",
+        "  for (int i = 0; i < n - 1; i++) {",
+        "    result.push_back(a);",
+        "    int next = a + b;",
+        "    a = next;",
+        "    b = next;",
+        "  }",
+        "  return result;",
+        "}",
+        "for (int x : fibonacci(7)) {",
+        "  std::cout << x << \" \";",
+        "}"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "  int a = 0, b = 0;",
+            "  int a = 0, b = 1;",
+            "  int a = 1, b = 0;",
+            "  int a = 0, b = 2;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The sequence starts with 0 and 1. Starting with 1 and 1 gives a list that has no 0 at the beginning.",
+          "hint": "Which two numbers begin the Fibonacci sequence?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "  for (int i = 1; i < n; i++) {",
+            "  for (int i = 0; i <= n; i++) {",
+            "  for (int i = 0; i < n; i++) {",
+            "  for (int i = 0; i > n; i++) {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The loop must run n times to add n numbers. The condition i < n - 1 runs one time too few.",
+          "hint": "The list has six items, but seven are needed. How many rounds does the loop give?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "    a = b;",
+            "    a = a + b;",
+            "    a = 0;",
+            "    a = next + b;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The first number of the next pair must become the old b. If a receives next, both variables hold the same number and the sequence grows too fast.",
+          "hint": "After each round, which old variable must become the new a?"
+        }
+      ]
+    },
+    {
+      "title": "The Stack of Plates",
+      "description": "This program should push two plates on a stack, take the top plate and print it with the number of plates left. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "class Stack {",
+        "public:",
+        "  std::vector<std::string> items;",
+        "  void push(std::string item) { items.add(item); }",
+        "  std::string pop() {",
+        "    std::string top = items.front();",
+        "    items.pop_front();",
+        "    return top;",
+        "  }",
+        "};",
+        "Stack stack;",
+        "stack.push(\"A\");",
+        "stack.push(\"B\");",
+        "std::cout << stack.pop() << \" \" << stack.items.size();"
+      ],
+      "errors": [
+        {
+          "line": 4,
+          "fixChoices": [
+            "  void push(std::string item) { items = item; }",
+            "  void push(std::string item) { items.append(item); }",
+            "  void push(std::string item) { items.insert(items.begin(), item); }",
+            "  void push(std::string item) { items.push_back(item); }"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "A std::vector has no method add(). The method push_back() puts the new item at the end, where the top of the stack is.",
+          "hint": "Which vector method puts an item at the end of the vector?"
+        },
+        {
+          "line": 6,
+          "fixChoices": [
+            "    std::string top = items[items.size() - 2];",
+            "    std::string top = items.at(items.size());",
+            "    std::string top = items.top();",
+            "    std::string top = items.back();"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "A stack gives back the item that was added last. The method front() reads the first item, so back() is needed.",
+          "hint": "Which plate lies on the top of the stack: the first one or the last one?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "    items.clear();",
+            "    items.pop_back();",
+            "    items.pop();",
+            "    items.remove_back();"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "A std::vector has no method pop_front(). The method pop_back() removes the last item, which is the top of the stack.",
+          "hint": "Which vector method removes the last item?"
+        }
+      ]
+    },
+    {
+      "title": "The Factorial List",
+      "description": "This program should print the factorials of the numbers 1 to 5. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "long long factorial(int n) {",
+        "  if (n <= 1) {",
+        "    return 0;",
+        "  }",
+        "  return n + factorial(n - 1);",
+        "}",
+        "for (int i = 0; i <= 5; i++) {",
+        "  std::cout << factorial(i) << \" \";",
+        "}"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "    return 1;",
+            "    return 2;",
+            "    return -1;",
+            "    return 10;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The factorial of 1 is 1. The recursion ends with this value, and every other result is built from it by multiplication. A base of 0 makes every result 0.",
+          "hint": "Which value must the smallest case give back so that the multiplications do not become 0?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "  return n * factorial(n - 2);",
+            "  return factorial(n - 1);",
+            "  return n * factorial(n - 1);",
+            "  return n * n;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "A factorial multiplies the number by the factorial of the next smaller number. Adding the numbers gives a different sequence.",
+          "hint": "The factorial of 4 is 4 times the factorial of 3. Which operator does the line need?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "for (int i = 2; i <= 5; i++) {",
+            "for (int i = 1; i < 5; i++) {",
+            "for (int i = 1; i <= 6; i++) {",
+            "for (int i = 1; i <= 5; i++) {"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The loop starts at 0, so it prints the factorial of 0 as well. The numbers 1 to 5 need a loop that starts at 1.",
+          "hint": "Write down the numbers that the loop visits. Which of them is wrong?"
+        }
+      ]
+    }
+  ]
 }

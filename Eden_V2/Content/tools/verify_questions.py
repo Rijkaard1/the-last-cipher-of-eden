@@ -318,6 +318,8 @@ CS_TYPE = re.compile(r"^(?:\[[^\]]*\]\s*)*(?:(?:public|private|protected|interna
 METHOD = re.compile(r"^(?:@\w+(?:\([^)]*\))?\s*|\[[^\]]*\]\s*)*(?:(?:public|private|protected|internal|static|final|abstract|override|virtual|async|synchronized|unsafe)\s+)*"
                     r"(?!(?:return|new|throw|await|yield|else|if|for|foreach|while|switch|using|lock|try|do|var|let)\b)[\w<>\[\],.?]+(?:\s*<[^>]*>)?\s+\w+\s*(?:<[^>]*>)?\s*\([^;{=]*\)\s*(?:=>|\{|where\b|throws\b)", re.S)
 MEMBER_MOD = re.compile(r"^(?:@\w+\s*)*(?:public|private|protected|internal|static)\b")
+# a C++ function whose type has a scope or several words: std::vector<int> f(int n) {   long long f(int n) {   const std::string& f() {
+CPP_FUNC = re.compile(r"^(?:(?:static|inline|constexpr|const|unsigned|long|short|signed)\s+)*[\w:]+(?:\s*<[^;{}()]*>)?(?:::\w+)*[\s*&]+\w+(?:::\w+)*\s*\([^;{=]*\)\s*(?:const\s*)?(?:noexcept\s*)?\{")
 STATEMENT_START = re.compile(r"^(?:if|for|foreach|while|switch|try|do|using|lock)\b")
 
 
@@ -351,6 +353,8 @@ def classify_cstyle(unit, lang):
         return "stmt"
     if METHOD.match(first):
         return "cppfunc" if lang == "cpp" else "member"
+    if lang == "cpp" and CPP_FUNC.match(first):
+        return "cppfunc"
     if lang in ("java", "csharp") and MEMBER_MOD.match(first):
         return "member"
     return "stmt"

@@ -319,5 +319,15 @@ class FixerTests(unittest.TestCase):
                 self.assertIn(p["title"], entries, f"{lang} {p['title']}")
 
 
+class CppFunctionTests(unittest.TestCase):
+    def test_functions_with_a_scope_or_two_words_in_the_type_are_put_before_main(self):
+        code = "long long twice(int n) {\n  return n * 2;\n}\nstd::vector<int> pair(int n) {\n  return {n, n};\n}\nstd::cout << twice(4) << pair(1)[0];"
+        files, = [vq.wrap_cpp(code)]
+        source = files["main.cpp"]
+        self.assertLess(source.index("long long twice"), source.index("int main()"))
+        self.assertLess(source.index("std::vector<int> pair"), source.index("int main()"))
+        self.assertIn("std::cout << twice(4)", source[source.index("int main()"):])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

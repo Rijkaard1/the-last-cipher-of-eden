@@ -635,5 +635,52 @@
       "find": "add(2, 3);",
       "expected": "5"
     }
+  },
+  "fixers": {
+    "The Short Count": {
+      "expected": "15"
+    },
+    "The Missing Semicolon": {
+      "expected": "Hot"
+    },
+    "The Wrong Type": {
+      "expected": "Total: 36"
+    },
+    "The Integer Share": {
+      "expected": "3.5"
+    },
+    "The Assignment Slip": {
+      "expected": "Good"
+    },
+    "The Even Numbers": {
+      "expected": "4"
+    },
+    "The Fruit Prices": {
+      "expected": "8"
+    },
+    "The Countdown": {
+      "expected": "3\n2\n1\nLiftoff"
+    },
+    "The Robot Class": {
+      "expected": "I am Zed"
+    },
+    "The Safe Division": {
+      "expected": "2\n0"
+    },
+    "The Word Counter": {
+      "expected": "2"
+    },
+    "The Sorted Scores": {
+      "expected": "100 63.75"
+    },
+    "The Fibonacci Fix": {
+      "expected": "0 1 1 2 3 5 8"
+    },
+    "The Stack of Plates": {
+      "expected": "B 1"
+    },
+    "The Factorial List": {
+      "expected": "1 2 6 24 120"
+    }
   }
 }
