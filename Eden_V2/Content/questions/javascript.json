@@ -4775,5 +4775,603 @@
       }
     ],
     "passcode": "HOPE-720"
-  }
+  },
+  "fixerPrograms": [
+    {
+      "title": "The Short Count",
+      "description": "This program should print the sum of the numbers from 1 to 5. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "let total = 0;",
+        "for (let i = 1; i < 5; i++) {",
+        "  total += i;",
+        "}",
+        "console.log(total);"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "for (let i = 0; i < 5; i++) {",
+            "for (let i = 1; i <= 5; i++) {",
+            "for (let i = 1; i <= 6; i++) {",
+            "for (let i = 2; i <= 5; i++) {"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The condition i < 5 stops the loop before the number 5 is added. The condition must allow the value 5, which is written i <= 5.",
+          "hint": "Count the numbers that the loop visits. Is the number 5 one of them?"
+        }
+      ]
+    },
+    {
+      "title": "The Missing Bracket",
+      "description": "This program should print the word Hot, because the temperature is above 30. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "const temperature = 31;",
+        "if (temperature > 30) {",
+        "  console.log(\"Hot\"",
+        "} else {",
+        "  console.log(\"Mild\");",
+        "}"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "  console.log(\"Hot\"));",
+            "  console.log(\"Hot\";",
+            "  console.log(\"Hot\");",
+            "  console.log(\"Hot\"];"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The round bracket that opens the call of console.log must be closed again. Without the closing bracket, JavaScript cannot read the line.",
+          "hint": "Count the opening and the closing brackets of the line. Do they match?"
+        }
+      ]
+    },
+    {
+      "title": "The Constant Price",
+      "description": "This program should print the total price of three items that cost 12 each. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "const price = 12;",
+        "const quantity = 3;",
+        "price = price * quantity;",
+        "console.log(\"Total: \" + price);"
+      ],
+      "errors": [
+        {
+          "line": 1,
+          "fixChoices": [
+            "let price = 12;",
+            "let price = 21;",
+            "let price;",
+            "let price == 12;"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "A variable that is declared with const cannot be assigned a new value. The variable price changes on line 3, so it must be declared with let.",
+          "hint": "The error message says that an assignment to a constant is not allowed. Which keyword creates a variable that can change?"
+        }
+      ]
+    },
+    {
+      "title": "The Strict Compare",
+      "description": "This program should print the word Accepted, because the answer is the text 5, which is the number 5. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "let answer = \"5\";",
+        "if (answer === 5) {",
+        "  console.log(\"Accepted\");",
+        "} else {",
+        "  console.log(\"Refused\");",
+        "}"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "if (Number(answer) = 5) {",
+            "if (answer == \"6\") {",
+            "if (Number(answer) === \"5\") {",
+            "if (Number(answer) === 5) {"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The operator === compares the type as well as the value, and the text \"5\" is not the number 5. The function Number() changes the text to a number before the comparison.",
+          "hint": "One side of the comparison is a text and the other side is a number. What must change the text into a number?"
+        }
+      ]
+    },
+    {
+      "title": "The Missing Return",
+      "description": "This program should print the double of 21. Find the wrong line and choose the right fix.",
+      "difficulty": "Beginner",
+      "lines": [
+        "function doubled(number) {",
+        "  number * 2;",
+        "}",
+        "",
+        "console.log(doubled(21));"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "  return;",
+            "  return number + 2;",
+            "  console.log(number * 2);",
+            "  return number * 2;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "Without the keyword return, the function calculates the value and throws it away. The function then gives back undefined.",
+          "hint": "The program prints undefined. How does a function give a value back to the line that called it?"
+        }
+      ]
+    },
+    {
+      "title": "The Even Numbers",
+      "description": "This program should print a list of the even numbers of the array numbers. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "const numbers = [1, 2, 3, 4, 5, 6, 8];",
+        "const evens = [];",
+        "for (const n in numbers) {",
+        "  if (n % 2 === 0) {",
+        "    evens.add(n);",
+        "  }",
+        "}",
+        "console.log(evens);"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "for (const n = numbers) {",
+            "for (const n of numbers.length) {",
+            "for (const n of numbers) {",
+            "for (const n from numbers) {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The loop for...in gives the keys of an array, which are the indexes as texts. The loop for...of gives the items themselves.",
+          "hint": "The list holds the places of the numbers, not the numbers. Which keyword gives the items of an array?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "    evens.push(n);",
+            "    evens.append(n);",
+            "    evens = n;",
+            "    evens.push[n];"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "An array has no method add(). The method push() puts a new item at the end, and it is called with round brackets.",
+          "hint": "Which method puts a new item at the end of an array?"
+        }
+      ]
+    },
+    {
+      "title": "The Fruit Prices",
+      "description": "This program should print the total of the prices of the object. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "const prices = { apple: 3, pear: 5 };",
+        "prices.add(\"plum\", 4);",
+        "let total = 0;",
+        "for (const fruit in prices) {",
+        "  total += fruit;",
+        "}",
+        "console.log(total);"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "prices.plum(4);",
+            "prices.plum = 4;",
+            "prices[plum] = 4;",
+            "prices = { plum: 4 };"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "An object has no method add(). A new property is created by assigning a value to a name with a dot or with square brackets and a text.",
+          "hint": "How does the first line write the keys apple and pear? Add the new key in a similar way."
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "  total += fruit.length;",
+            "  total += prices;",
+            "  total += prices[fruit];",
+            "  total = prices[fruit];"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The loop variable fruit holds only the key, which is a text. Adding a text to a number joins them as text. The price is found with prices[fruit].",
+          "hint": "Is fruit the key or the value? Which expression reads the value that belongs to a key?"
+        }
+      ]
+    },
+    {
+      "title": "The Countdown",
+      "description": "This program should print the numbers 3, 2 and 1, and then the word Liftoff. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "let count = 3;",
+        "while (count >= 0) {",
+        "  console.log(count);",
+        "  count -= 2;",
+        "}",
+        "console.log(\"Liftoff\");"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "while (count > 0) {",
+            "while (count > 1) {",
+            "while (count < 3) {",
+            "while (count > 3) {"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "The condition count >= 0 is still true when the count is 0, so the program prints 0 as well. The loop must stop before 0.",
+          "hint": "The program prints one number too many. Which comparison is false when the count is 0?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "  count -= 1.5;",
+            "  count -= 3;",
+            "  count = 0;",
+            "  count--;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "Each round must reduce the count by exactly 1. A step of 2 skips the number 2.",
+          "hint": "The program skips a number. By how much must the count fall in each round?"
+        }
+      ]
+    },
+    {
+      "title": "The Robot Class",
+      "description": "This program should print the sentence I am Zed. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Amateur",
+      "lines": [
+        "class Robot {",
+        "  constructor(name) {",
+        "    name = name;",
+        "  }",
+        "  speak() {",
+        "    return \"I am \" + name;",
+        "  }",
+        "}",
+        "const bot = new Robot(\"Zed\");",
+        "console.log(bot.speak());"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "    this.name = this.name;",
+            "    this.name = name;",
+            "    name = this.name;",
+            "    this.name == name;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The line assigns the parameter to itself, so the object never receives a property called name. The prefix this. creates the property of the object.",
+          "hint": "The program prints undefined as the name. Which name on the left side of the line must belong to the object?"
+        },
+        {
+          "line": 6,
+          "fixChoices": [
+            "    return \"I am \" + self.name;",
+            "    return \"I am \" + this;",
+            "    return \"I am \" + this.Name;",
+            "    return \"I am \" + this.name;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The variable name exists only inside the constructor. The method must read the property that the object stored, which is this.name.",
+          "hint": "Where did the constructor store the name? Read it from the same place."
+        }
+      ]
+    },
+    {
+      "title": "The Safe Parse",
+      "description": "This program should print the age that is stored in a text of JSON, and print -1 when the text is not valid JSON. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "function parseAge(text) {",
+        "  try {",
+        "    return JSON.parse(text).Age;",
+        "  } finally {",
+        "    return -1;",
+        "  }",
+        "}",
+        "console.log(parseAge('{\"age\": 16}'));",
+        "console.log(parseAge(\"not json\"));"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "    return JSON.parse(text)[age];",
+            "    return JSON.stringify(text).age;",
+            "    return JSON.parse(text).age;",
+            "    return text.age;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "JavaScript is case sensitive. The property is called age, with a small letter, so the property Age does not exist and gives undefined.",
+          "hint": "The first line prints undefined. Compare the spelling of the property with the text of JSON."
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "  } catch (error) {",
+            "  } except (error) {",
+            "  } catch error {",
+            "  } else (error) {"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "A try block needs a catch block to handle an error. The block finally runs after the try block, but it does not stop the error.",
+          "hint": "Which keyword starts the block that handles an error of a try block?"
+        }
+      ]
+    },
+    {
+      "title": "The Word Counter",
+      "description": "This program should count how often each word appears and print the number for the word the. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "const sentence = \"the cat and the dog\";",
+        "const words = sentence.split;",
+        "const counts = {};",
+        "for (const word of words) {",
+        "  counts[word] = counts[word] + 1;",
+        "}",
+        "console.log(counts[the]);"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "const words = sentence.trim();",
+            "const words = sentence.split(\" \");",
+            "const words = sentence.split(\",\");",
+            "const words = sentence.split(\"\");"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "A method is run only when it is called with round brackets and its arguments. Without them, words holds the method itself, which cannot be used in a loop.",
+          "hint": "What must follow the name of a method so that it is carried out, and at which character is the sentence cut?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "  counts[word] = (counts[word] || 1) + 1;",
+            "  counts[word] = (counts[word] || 0) + 1;",
+            "  counts[word] = 1;",
+            "  counts[word] = counts[word] ?? 0 + 1;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The first time a word appears, counts[word] is undefined, and undefined + 1 is NaN. The operator || can give 0 as a start value.",
+          "hint": "What should the object answer when a word has not been counted yet?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "console.log(counts[\"the\"]);",
+            "console.log(counts[\"The\"]);",
+            "console.log(counts.length);",
+            "console.log(Object.keys(counts));"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "Without quotation marks, the is read as the name of a variable, which does not exist. The key is the text \"the\".",
+          "hint": "Is the key a variable or a text? Check how the words were stored."
+        }
+      ]
+    },
+    {
+      "title": "The Sorted Scores",
+      "description": "This program should print the best score and the average score of the array. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Professional",
+      "lines": [
+        "const scores = [9, 100, 82, 64];",
+        "scores.sort();",
+        "const best = scores[scores.length - 1];",
+        "const sum = scores.reduce((a, b) => a + b, 0);",
+        "const average = sum / (scores.length - 1);",
+        "console.log(best, average);"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "scores.sort(a - b);",
+            "scores.sort((a, b) => b - a);",
+            "scores.sorted();",
+            "scores.sort((a, b) => a - b);"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "Without a comparison function, sort() orders the items as texts, so 100 comes before 64 and 9 comes last. The function (a, b) => a - b orders numbers.",
+          "hint": "The array holds numbers, but sort() compares texts by default. What does sort() need to order numbers?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "const average = sum / scores.length + 1;",
+            "const average = sum * scores.length;",
+            "const average = sum / scores.length;",
+            "const average = scores.length / sum;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The average is the sum divided by the number of items. Dividing by one less gives a result that is too large.",
+          "hint": "By which number must the sum be divided to give the average of four scores?"
+        }
+      ]
+    },
+    {
+      "title": "The Fibonacci Fix",
+      "description": "This program should print the first seven numbers of the Fibonacci sequence. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "function fibonacci(n) {",
+        "  let a = 1, b = 1;",
+        "  const result = [];",
+        "  for (let i = 0; i < n - 1; i++) {",
+        "    result.push(a);",
+        "    [a, b] = [a, a + b];",
+        "  }",
+        "  return result;",
+        "}",
+        "console.log(fibonacci(7).join(\", \"));"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "  let a = 0, b = 2;",
+            "  let a = 0, b = 0;",
+            "  let a = 1, b = 0;",
+            "  let a = 0, b = 1;"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "The sequence starts with 0 and 1. Starting with 1 and 1 gives a list that has no 0 at the beginning.",
+          "hint": "Which two numbers begin the Fibonacci sequence?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "  for (let i = 1; i < n; i++) {",
+            "  for (let i = 0; i <= n; i++) {",
+            "  for (let i = 0; i < n; i++) {",
+            "  for (let i = 0; i > n; i++) {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The loop must run n times to add n numbers. The condition i < n - 1 runs one time too few.",
+          "hint": "The list has six items, but seven are needed. How many rounds does the loop give?"
+        },
+        {
+          "line": 6,
+          "fixChoices": [
+            "    [a, b] = [a + b, b];",
+            "    [a, b] = [b, a + b];",
+            "    [b, a] = [b, a + b];",
+            "    a = b;"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "The first number of the next pair must become the old b. If a keeps its value, the numbers do not move forward in the sequence.",
+          "hint": "After each round, which old variable must become the new a?"
+        }
+      ]
+    },
+    {
+      "title": "The Stack of Plates",
+      "description": "This program should push two plates on a stack, take the top plate and print it with the number of plates left. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "class Stack {",
+        "  items = {};",
+        "  push(item) {",
+        "    this.items.add(item);",
+        "  }",
+        "  pop() {",
+        "    return this.items.shift();",
+        "  }",
+        "}",
+        "const stack = new Stack();",
+        "stack.push(\"A\");",
+        "stack.push(\"B\");",
+        "console.log(stack.pop(), stack.items.length);"
+      ],
+      "errors": [
+        {
+          "line": 2,
+          "fixChoices": [
+            "  items = [];",
+            "  items = \"\";",
+            "  items = null;",
+            "  items = [\"\"];"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "An object has no method push() and no length. A stack that can grow and shrink needs an array, which is written with square brackets.",
+          "hint": "The stack must grow and shrink. Which data structure can do both?"
+        },
+        {
+          "line": 4,
+          "fixChoices": [
+            "    this.items = item;",
+            "    this.items.append(item);",
+            "    this.items.unshift(item);",
+            "    this.items.push(item);"
+          ],
+          "correctFixIndex": 3,
+          "explanation": "An array has no method add(). The method push() puts the new item at the end, where the top of the stack is.",
+          "hint": "Which array method puts an item at the end of the array?"
+        },
+        {
+          "line": 7,
+          "fixChoices": [
+            "    return this.items.pop;",
+            "    return this.items.pop();",
+            "    return this.items.popLast();",
+            "    return this.items[this.items.length];"
+          ],
+          "correctFixIndex": 1,
+          "explanation": "A stack gives back the item that was added last. The method shift() takes the first item, so pop() is needed.",
+          "hint": "Which plate lies on the top of the stack: the first one or the last one?"
+        }
+      ]
+    },
+    {
+      "title": "The Factorial List",
+      "description": "This program should print the factorials of the numbers 1 to 5. Find the wrong lines and choose the right fixes.",
+      "difficulty": "Legend",
+      "lines": [
+        "function factorial(n) {",
+        "  if (n <= 1) {",
+        "    return 0;",
+        "  }",
+        "  return n + factorial(n - 1);",
+        "}",
+        "const values = [];",
+        "for (let i = 0; i <= 5; i++) {",
+        "  values.push(factorial(i));",
+        "}",
+        "console.log(values.join(\" \"));"
+      ],
+      "errors": [
+        {
+          "line": 3,
+          "fixChoices": [
+            "    return -1;",
+            "    return 2;",
+            "    return 1;",
+            "    return 10;"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The factorial of 1 is 1. The recursion ends with this value, and every other result is built from it by multiplication. A base of 0 makes every result 0.",
+          "hint": "Which value must the smallest case give back so that the multiplications do not become 0?"
+        },
+        {
+          "line": 5,
+          "fixChoices": [
+            "  return n * factorial(n - 1);",
+            "  return n * factorial(n);",
+            "  return factorial(n - 1);",
+            "  return n * factorial(n - 2);"
+          ],
+          "correctFixIndex": 0,
+          "explanation": "A factorial multiplies the number by the factorial of the next smaller number. Adding the numbers gives a different sequence.",
+          "hint": "The factorial of 4 is 4 times the factorial of 3. Which operator does the line need?"
+        },
+        {
+          "line": 8,
+          "fixChoices": [
+            "for (let i = 1; i <= 6; i++) {",
+            "for (let i = 1; i < 5; i++) {",
+            "for (let i = 1; i <= 5; i++) {",
+            "for (let i = 2; i <= 5; i++) {"
+          ],
+          "correctFixIndex": 2,
+          "explanation": "The loop starts at 0, so it prints the factorial of 0 as well. The numbers 1 to 5 need a loop that starts at 1.",
+          "hint": "Write down the numbers that the loop visits. Which of them is wrong?"
+        }
+      ]
+    }
+  ]
 }
